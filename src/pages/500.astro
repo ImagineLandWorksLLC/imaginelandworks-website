@@ -1,0 +1,206 @@
+---
+import DefaultLayout from "@layouts/DefaultLayout.astro";
+import { contact } from "@data/contact";
+---
+
+<DefaultLayout
+  title="Server Error | Imagine Land Works"
+  description="Something went wrong on our end. Head back home or get a free estimate for land clearing and excavation in Lakeland, FL."
+  noindex={true}
+>
+  <section
+    id="error-section"
+    class="bg-base-100 relative"
+    style="padding-bottom: clamp(200px, 28vw, 380px);"
+  >
+    <!-- Content at z-20 — grass (z-10) slides behind this on scroll -->
+    <div class="container mx-auto px-6 text-center relative z-20 pt-28 lg:pt-36">
+      <p
+        class="font-heading text-accent leading-none mb-2"
+        style="font-size:clamp(5rem,15vw,10rem);"
+      >
+        500
+      </p>
+      <h1 class="font-heading text-primary text-2xl lg:text-4xl uppercase mb-4 leading-snug">
+        Whoa — looks like we hit a stump.
+      </h1>
+      <p class="text-base-content/60 max-w-sm mx-auto mb-10 leading-relaxed">
+        Something broke on our end. Give it a moment and try again, or reach us
+        directly at{" "}
+        <a
+          href={`tel:+1${contact.phone.raw}`}
+          class="text-primary font-heading hover:text-accent transition-colors"
+          >{contact.phone.display}</a
+        >.
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <a href="/" class="btn btn-primary btn-lg">Go Home</a>
+        <a href="javascript:location.reload()" class="btn btn-outline btn-primary btn-lg">Try Again</a>
+        <a href="/book" class="btn btn-secondary btn-lg">Get a Free Estimate</a>
+      </div>
+    </div>
+
+    <!-- Ground fill — same colour as footer so the parallax gap blends in -->
+    <div
+      class="absolute bottom-0 left-0 w-full"
+      style="height: 140px; background: #1F3D2B; z-index: 9;"
+      aria-hidden="true"
+    ></div>
+
+    <!-- Grass scene — z-10 (behind buttons z-20, above ground fill z-9) -->
+    <div
+      id="grass-scene"
+      aria-hidden="true"
+      class="absolute bottom-0 left-0 w-full"
+      style="z-index: 10; will-change: transform;"
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 380" preserveAspectRatio="none" class="w-full block" style="height:clamp(200px,28vw,380px);">
+        <path d="M0,220 C180,180 360,200 540,185 C720,170 900,190 1080,178 C1260,166 1380,185 1440,180 L1440,380 L0,380 Z" fill="#4a7c1f"/>
+        <path d="M0,240 C200,210 400,225 600,215 C800,205 1000,220 1200,212 C1320,207 1400,218 1440,215 L1440,380 L0,380 Z" fill="#5d8f28"/>
+        <path d="M0,258 C150,242 340,252 520,246 C700,240 880,250 1060,245 C1240,240 1360,250 1440,248 L1440,380 L0,380 Z" fill="#6ba030"/>
+        <path d="M0,268 C180,262 360,266 540,264 C720,262 900,266 1080,264 C1260,262 1380,265 1440,264 L1440,380 L0,380 Z" fill="#3a5e10"/>
+        <path d="M0,278 C200,272 400,276 600,274 C800,272 1000,276 1200,274 C1320,272 1400,275 1440,274 L1440,380 L0,380 Z" fill="#5c3d1e"/>
+        <path d="M0,295 C180,288 360,292 540,290 C720,288 900,292 1080,290 C1260,288 1380,291 1440,290 L1440,380 L0,380 Z" fill="#6b4a24"/>
+        <path d="M0,315 C200,308 400,312 600,310 C800,308 1000,312 1200,310 C1320,308 1400,311 1440,310 L1440,380 L0,380 Z" fill="#7a5530"/>
+        <path d="M0,338 C180,332 360,336 540,334 C720,332 900,336 1080,334 C1260,332 1380,335 1440,334 L1440,380 L0,380 Z" fill="#8a6038"/>
+        <rect x="0" y="350" width="1440" height="30" fill="#4a2e10"/>
+        <g opacity="0.35" fill="#3a2810">
+          <ellipse cx="120" cy="300" rx="18" ry="4"/>
+          <ellipse cx="320" cy="318" rx="14" ry="3"/>
+          <ellipse cx="580" cy="308" rx="20" ry="4"/>
+          <ellipse cx="790" cy="325" rx="16" ry="3.5"/>
+          <ellipse cx="1010" cy="312" rx="22" ry="4"/>
+          <ellipse cx="1220" cy="328" rx="15" ry="3"/>
+          <ellipse cx="1400" cy="305" rx="12" ry="3"/>
+        </g>
+        <g opacity="0.25" fill="#2a1e0a">
+          <ellipse cx="200" cy="342" rx="24" ry="4"/>
+          <ellipse cx="480" cy="348" rx="18" ry="3.5"/>
+          <ellipse cx="720" cy="344" rx="26" ry="4.5"/>
+          <ellipse cx="960" cy="349" rx="20" ry="3.5"/>
+          <ellipse cx="1180" cy="343" rx="22" ry="4"/>
+        </g>
+        <g fill="#3a6412">
+          <path d="M30,260 C28,240 24,215 26,192 C29,212 33,238 35,260 Z"/>
+          <path d="M44,258 C48,235 44,208 37,185 C41,206 48,232 51,258 Z"/>
+          <path d="M20,262 C16,244 14,224 18,205 C20,222 24,242 26,262 Z"/>
+          <path d="M56,260 C54,242 50,222 52,204 C54,220 58,240 60,260 Z"/>
+        </g>
+        <g fill="#4d7a1a">
+          <path d="M37,261 C34,244 30,225 32,208 C35,224 39,242 42,261 Z"/>
+          <path d="M50,259 C53,240 50,218 43,198 C47,216 54,238 57,259 Z"/>
+        </g>
+        <g fill="#3a6412">
+          <path d="M220,255 C218,232 213,203 216,178 C219,200 224,229 227,255 Z"/>
+          <path d="M236,253 C240,229 236,200 228,176 C232,198 239,226 242,253 Z"/>
+          <path d="M209,257 C205,236 202,212 206,190 C208,210 213,234 215,257 Z"/>
+          <path d="M250,254 C248,234 244,212 246,192 C248,210 252,232 254,254 Z"/>
+        </g>
+        <g fill="#4d7a1a">
+          <path d="M228,256 C226,235 222,210 224,188 C227,208 231,233 234,256 Z"/>
+          <path d="M243,254 C246,233 243,208 235,186 C239,206 246,231 249,254 Z"/>
+        </g>
+        <g fill="#2e5c0e">
+          <path d="M390,252 C386,222 379,185 383,152 C387,180 394,218 398,252 Z"/>
+          <path d="M408,250 C412,222 408,186 400,153 C404,182 411,218 415,250 Z"/>
+          <path d="M376,254 C371,228 366,198 370,170 C373,194 378,225 381,254 Z"/>
+          <path d="M424,251 C422,226 417,198 420,172 C422,195 426,224 428,251 Z"/>
+        </g>
+        <g fill="#3d7018">
+          <path d="M400,253 C397,224 391,190 395,160 C399,186 405,220 408,253 Z"/>
+          <path d="M416,251 C420,225 416,192 408,162 C412,188 419,222 422,251 Z"/>
+        </g>
+        <g fill="#2d5a0c">
+          <path d="M630,250 C625,215 617,172 622,132 C626,166 634,210 638,250 Z"/>
+          <path d="M650,248 C655,216 651,172 642,132 C647,166 654,212 658,248 Z"/>
+          <path d="M616,252 C611,222 605,186 609,152 C612,180 618,218 621,252 Z"/>
+          <path d="M666,250 C664,222 659,188 662,156 C664,182 668,219 670,250 Z"/>
+        </g>
+        <g fill="#406e18">
+          <path d="M640,251 C636,218 629,178 634,140 C638,172 645,214 648,251 Z"/>
+          <path d="M658,249 C662,218 658,178 649,140 C654,172 661,214 664,249 Z"/>
+        </g>
+        <g fill="#2e5c0e">
+          <path d="M940,252 C935,218 927,178 932,142 C936,174 943,214 947,252 Z"/>
+          <path d="M959,250 C964,218 960,178 951,142 C956,172 963,214 966,250 Z"/>
+          <path d="M926,254 C921,226 915,192 919,160 C922,188 928,222 931,254 Z"/>
+          <path d="M975,251 C973,225 968,194 971,164 C973,190 977,222 979,251 Z"/>
+        </g>
+        <g fill="#3d7018">
+          <path d="M950,253 C946,220 939,182 944,148 C948,178 955,216 958,253 Z"/>
+          <path d="M968,251 C972,221 968,184 959,150 C964,180 971,217 974,251 Z"/>
+        </g>
+        <g fill="#3a6412">
+          <path d="M1180,255 C1177,234 1172,208 1175,184 C1178,206 1183,232 1186,255 Z"/>
+          <path d="M1195,253 C1199,232 1195,206 1187,182 C1191,204 1198,230 1201,253 Z"/>
+          <path d="M1168,257 C1164,237 1160,214 1163,192 C1166,212 1170,235 1173,257 Z"/>
+          <path d="M1210,254 C1208,235 1203,212 1206,190 C1208,210 1212,233 1214,254 Z"/>
+        </g>
+        <g fill="#4d7a1a">
+          <path d="M1188,256 C1185,236 1180,213 1183,192 C1186,211 1190,234 1193,256 Z"/>
+          <path d="M1203,254 C1206,234 1203,210 1195,188 C1199,208 1206,232 1209,254 Z"/>
+        </g>
+        <g fill="#3a6814">
+          <path d="M1395,258 C1392,240 1388,220 1390,202 C1393,219 1397,238 1399,258 Z"/>
+          <path d="M1410,256 C1414,237 1411,215 1403,194 C1407,213 1413,235 1416,256 Z"/>
+          <path d="M1383,260 C1379,243 1376,224 1379,207 C1381,223 1385,241 1387,260 Z"/>
+          <path d="M1425,257 C1428,239 1425,218 1417,198 C1421,216 1427,237 1430,257 Z"/>
+        </g>
+        <g fill="#7ab535" opacity="0.85">
+          <path d="M85,262 C83,250 81,239 83,230 C85,239 89,249 91,262 Z"/>
+          <path d="M100,261 C103,248 100,236 93,226 C97,235 103,247 106,261 Z"/>
+          <path d="M310,260 C308,248 306,237 308,228 C310,237 314,247 316,260 Z"/>
+          <path d="M325,259 C328,246 325,234 318,224 C322,233 328,245 331,259 Z"/>
+          <path d="M520,261 C518,249 516,238 518,229 C520,238 524,248 526,261 Z"/>
+          <path d="M535,260 C538,247 535,235 528,225 C532,234 538,246 541,260 Z"/>
+          <path d="M770,261 C768,249 766,238 768,229 C770,238 774,248 776,261 Z"/>
+          <path d="M1040,260 C1038,248 1036,237 1038,228 C1040,237 1044,247 1046,260 Z"/>
+          <path d="M1260,262 C1258,250 1256,239 1258,230 C1260,239 1264,249 1266,262 Z"/>
+        </g>
+        <!-- Stump -->
+        <rect x="788" y="222" width="44" height="50" rx="3" fill="#6b3a12"/>
+        <rect x="782" y="266" width="56" height="12" rx="3" fill="#7a4418"/>
+        <ellipse cx="810" cy="223" rx="26" ry="9" fill="#8a5220"/>
+        <ellipse cx="810" cy="223" rx="20" ry="6.5" fill="#9e6030"/>
+        <ellipse cx="810" cy="223" rx="13" ry="4.5" fill="#b07040"/>
+        <ellipse cx="810" cy="223" rx="7" ry="3" fill="#c08050"/>
+        <path d="M810,223 C804,219 800,217 796,221" fill="none" stroke="#5a2e08" stroke-width="0.8" stroke-linecap="round"/>
+        <path d="M810,223 C816,219 820,218 824,222" fill="none" stroke="#5a2e08" stroke-width="0.8" stroke-linecap="round"/>
+        <path d="M810,223 C809,218 808,215 810,213" fill="none" stroke="#5a2e08" stroke-width="0.8" stroke-linecap="round"/>
+        <path d="M795,237 C792,235 789,235 788,237" fill="none" stroke="#5a2e08" stroke-width="0.6" stroke-linecap="round" opacity="0.6"/>
+        <path d="M824,241 C827,239 829,239 831,241" fill="none" stroke="#5a2e08" stroke-width="0.6" stroke-linecap="round" opacity="0.6"/>
+        <g fill="#4a7a1a" opacity="0.9">
+          <path d="M776,257 C774,246 771,236 773,228 C775,236 778,245 780,257 Z"/>
+          <path d="M840,256 C842,245 840,235 834,227 C838,235 843,244 845,256 Z"/>
+          <path d="M782,259 C780,249 777,239 779,231 C781,239 784,248 786,259 Z"/>
+          <path d="M836,258 C838,248 836,239 830,231 C834,239 838,247 840,258 Z"/>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      var grass = document.getElementById("grass-scene");
+      if (!grass) return;
+
+      var ticking = false;
+
+      function update() {
+        grass.style.transform = "translateY(-" + window.scrollY * 0.15 + "px)";
+        ticking = false;
+      }
+
+      window.addEventListener(
+        "scroll",
+        function () {
+          if (!ticking) {
+            requestAnimationFrame(update);
+            ticking = true;
+          }
+        },
+        { passive: true }
+      );
+    })();
+  </script>
+</DefaultLayout>

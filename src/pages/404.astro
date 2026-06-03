@@ -8,25 +8,31 @@ import { contact } from "@data/contact";
   description="The page you're looking for doesn't exist. Head back home or get a free estimate for land clearing and excavation in Lakeland, FL."
   noindex={true}
 >
-  <section class="bg-base-100 relative overflow-hidden" style="min-height: 80vh; display: flex; flex-direction: column; justify-content: center;">
-
-    <div class="container mx-auto px-6 text-center pt-20 pb-16 relative z-10">
-
-      <p class="font-heading text-accent text-8xl lg:text-[10rem] leading-none mb-2 drop-shadow-sm">404</p>
-
+  <section
+    id="error-section"
+    class="bg-base-100 relative"
+    style="padding-bottom: clamp(200px, 28vw, 380px);"
+  >
+    <!-- Content at z-20 — grass (z-10) slides behind this on scroll -->
+    <div class="container mx-auto px-6 text-center relative z-20 pt-28 lg:pt-36">
+      <p
+        class="font-heading text-accent leading-none mb-2"
+        style="font-size:clamp(5rem,15vw,10rem);"
+      >
+        404
+      </p>
       <h1 class="font-heading text-primary text-2xl lg:text-4xl uppercase mb-4 leading-snug">
         Uh oh! This page got lost<br class="hidden sm:block" /> amongst all this rough.
       </h1>
-
       <p class="text-base-content/60 max-w-sm mx-auto mb-10 leading-relaxed">
-        We cleared acres of land, but we couldn't find this one.
-        Try heading back, or give us a call at{" "}
+        We cleared acres of land, but we couldn't find this one. Try heading back, or give us a call
+        at{" "}
         <a
           href={`tel:+1${contact.phone.raw}`}
           class="text-primary font-heading hover:text-accent transition-colors"
-        >{contact.phone.display}</a>.
+          >{contact.phone.display}</a
+        >.
       </p>
-
       <div class="flex flex-wrap items-center justify-center gap-4">
         <a href="/" class="btn btn-primary btn-lg">Go Home</a>
         <a href="/services" class="btn btn-outline btn-primary btn-lg">View Services</a>
@@ -34,123 +40,189 @@ import { contact } from "@data/contact";
       </div>
     </div>
 
-    <!-- Cartoon grass scene -->
-    <div class="w-full" aria-hidden="true">
-      <svg
-        viewBox="0 0 1440 320"
-        xmlns="http://www.w3.org/2000/svg"
-        preserveAspectRatio="none"
-        class="w-full block"
-        style="height: clamp(180px, 28vw, 340px);"
-      >
-        <!-- Sky-to-ground gradient background -->
-        <defs>
-          <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="oklch(97% 0.01 130)" />
-            <stop offset="100%" stop-color="oklch(88% 0.06 130)" />
-          </linearGradient>
-          <linearGradient id="dirtGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#8B5E3C" />
-            <stop offset="100%" stop-color="#6B4226" />
-          </linearGradient>
-        </defs>
+    <!-- Ground fill behind the grass — same colour as footer (bg-primary = #1F3D2B)
+         so the gap exposed when the grass shifts up on scroll blends seamlessly -->
+    <div
+      class="absolute bottom-0 left-0 w-full"
+      style="height: 140px; background: #1F3D2B; z-index: 9;"
+      aria-hidden="true"
+    ></div>
 
-        <!-- Ground fill -->
-        <rect x="0" y="240" width="1440" height="80" fill="url(#dirtGrad)" />
-
-        <!-- Rolling ground hill -->
-        <path d="M0,260 Q180,210 360,250 Q540,290 720,245 Q900,200 1080,255 Q1260,305 1440,252 L1440,320 L0,320 Z" fill="#5a7a2a" />
-        <path d="M0,270 Q200,230 400,265 Q600,300 800,260 Q1000,220 1200,268 Q1350,300 1440,265 L1440,320 L0,320 Z" fill="#4a6e1e" />
-
-        <!-- Back row of tall overgrown grass (short, dense) -->
-        <!-- blade clusters left -->
-        <g fill="#3d6b15">
-          <path d="M30,260 Q28,220 26,200 Q30,225 34,200 Q36,225 38,260 Z" />
-          <path d="M55,258 Q52,215 50,190 Q55,218 60,190 Q62,220 65,258 Z" />
-          <path d="M85,262 Q83,225 80,205 Q84,228 88,205 Q90,230 92,262 Z" />
-          <path d="M115,256 Q112,210 110,188 Q115,215 120,188 Q122,215 125,256 Z" />
-          <path d="M148,260 Q145,218 143,198 Q148,222 153,198 Q155,222 157,260 Z" />
+    <!-- Grass scene — z-10 (behind buttons z-20, above ground fill z-9) -->
+    <div
+      id="grass-scene"
+      aria-hidden="true"
+      class="absolute bottom-0 left-0 w-full"
+      style="z-index: 10; will-change: transform;"
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 380" preserveAspectRatio="none" class="w-full block" style="height:clamp(200px,28vw,380px);">
+        <path d="M0,220 C180,180 360,200 540,185 C720,170 900,190 1080,178 C1260,166 1380,185 1440,180 L1440,380 L0,380 Z" fill="#4a7c1f"/>
+        <path d="M0,240 C200,210 400,225 600,215 C800,205 1000,220 1200,212 C1320,207 1400,218 1440,215 L1440,380 L0,380 Z" fill="#5d8f28"/>
+        <path d="M0,258 C150,242 340,252 520,246 C700,240 880,250 1060,245 C1240,240 1360,250 1440,248 L1440,380 L0,380 Z" fill="#6ba030"/>
+        <path d="M0,268 C180,262 360,266 540,264 C720,262 900,266 1080,264 C1260,262 1380,265 1440,264 L1440,380 L0,380 Z" fill="#3a5e10"/>
+        <path d="M0,278 C200,272 400,276 600,274 C800,272 1000,276 1200,274 C1320,272 1400,275 1440,274 L1440,380 L0,380 Z" fill="#5c3d1e"/>
+        <path d="M0,295 C180,288 360,292 540,290 C720,288 900,292 1080,290 C1260,288 1380,291 1440,290 L1440,380 L0,380 Z" fill="#6b4a24"/>
+        <path d="M0,315 C200,308 400,312 600,310 C800,308 1000,312 1200,310 C1320,308 1400,311 1440,310 L1440,380 L0,380 Z" fill="#7a5530"/>
+        <path d="M0,338 C180,332 360,336 540,334 C720,332 900,336 1080,334 C1260,332 1380,335 1440,334 L1440,380 L0,380 Z" fill="#8a6038"/>
+        <rect x="0" y="350" width="1440" height="30" fill="#4a2e10"/>
+        <g opacity="0.35" fill="#3a2810">
+          <ellipse cx="120" cy="300" rx="18" ry="4"/>
+          <ellipse cx="320" cy="318" rx="14" ry="3"/>
+          <ellipse cx="580" cy="308" rx="20" ry="4"/>
+          <ellipse cx="790" cy="325" rx="16" ry="3.5"/>
+          <ellipse cx="1010" cy="312" rx="22" ry="4"/>
+          <ellipse cx="1220" cy="328" rx="15" ry="3"/>
+          <ellipse cx="1400" cy="305" rx="12" ry="3"/>
         </g>
-        <g fill="#5a8a22">
-          <path d="M40,260 Q38,230 36,212 Q40,232 44,212 Q46,232 48,260 Z" />
-          <path d="M70,258 Q68,222 66,200 Q70,224 74,200 Q76,224 78,258 Z" />
-          <path d="M100,262 Q98,228 96,210 Q100,230 104,210 Q106,230 108,262 Z" />
-          <path d="M130,256 Q128,216 126,196 Q130,220 134,196 Q136,220 138,256 Z" />
-          <path d="M162,260 Q160,224 158,204 Q162,226 166,204 Q168,226 170,260 Z" />
+        <g opacity="0.25" fill="#2a1e0a">
+          <ellipse cx="200" cy="342" rx="24" ry="4"/>
+          <ellipse cx="480" cy="348" rx="18" ry="3.5"/>
+          <ellipse cx="720" cy="344" rx="26" ry="4.5"/>
+          <ellipse cx="960" cy="349" rx="20" ry="3.5"/>
+          <ellipse cx="1180" cy="343" rx="22" ry="4"/>
         </g>
-
-        <!-- Tall wild grass blades — main overgrown cluster, left -->
+        <g fill="#3a6412">
+          <path d="M30,260 C28,240 24,215 26,192 C29,212 33,238 35,260 Z"/>
+          <path d="M44,258 C48,235 44,208 37,185 C41,206 48,232 51,258 Z"/>
+          <path d="M20,262 C16,244 14,224 18,205 C20,222 24,242 26,262 Z"/>
+          <path d="M56,260 C54,242 50,222 52,204 C54,220 58,240 60,260 Z"/>
+        </g>
+        <g fill="#4d7a1a">
+          <path d="M37,261 C34,244 30,225 32,208 C35,224 39,242 42,261 Z"/>
+          <path d="M50,259 C53,240 50,218 43,198 C47,216 54,238 57,259 Z"/>
+        </g>
+        <g fill="#3a6412">
+          <path d="M220,255 C218,232 213,203 216,178 C219,200 224,229 227,255 Z"/>
+          <path d="M236,253 C240,229 236,200 228,176 C232,198 239,226 242,253 Z"/>
+          <path d="M209,257 C205,236 202,212 206,190 C208,210 213,234 215,257 Z"/>
+          <path d="M250,254 C248,234 244,212 246,192 C248,210 252,232 254,254 Z"/>
+        </g>
+        <g fill="#4d7a1a">
+          <path d="M228,256 C226,235 222,210 224,188 C227,208 231,233 234,256 Z"/>
+          <path d="M243,254 C246,233 243,208 235,186 C239,206 246,231 249,254 Z"/>
+        </g>
         <g fill="#2e5c0e">
-          <path d="M180,268 Q168,180 155,120 Q178,195 188,120 Q198,185 195,268 Z" />
-          <path d="M215,265 Q205,175 195,115 Q215,190 225,110 Q235,185 230,265 Z" />
-          <path d="M250,270 Q245,185 238,130 Q252,195 262,125 Q268,190 265,270 Z" />
-          <path d="M285,268 Q282,182 276,125 Q287,190 297,122 Q302,188 298,268 Z" />
-          <path d="M318,265 Q316,178 310,118 Q320,188 330,115 Q336,184 332,265 Z" />
+          <path d="M460,252 C456,222 449,185 453,152 C457,180 464,218 468,252 Z"/>
+          <path d="M478,250 C482,222 478,186 470,153 C474,182 481,218 485,250 Z"/>
+          <path d="M447,254 C442,228 437,198 441,170 C444,194 449,225 452,254 Z"/>
+          <path d="M494,251 C492,226 487,198 490,172 C492,195 496,224 498,251 Z"/>
         </g>
-        <g fill="#4a7c1a">
-          <path d="M195,268 Q188,188 182,135 Q196,198 206,132 Q212,196 208,268 Z" />
-          <path d="M232,266 Q226,180 220,125 Q232,194 242,120 Q248,190 244,266 Z" />
-          <path d="M268,270 Q263,186 257,132 Q268,196 278,128 Q283,192 280,270 Z" />
-          <path d="M302,268 Q298,182 292,126 Q303,194 313,122 Q318,190 315,268 Z" />
-          <path d="M336,265 Q332,178 326,120 Q338,186 348,116 Q353,182 350,265 Z" />
+        <g fill="#3d7018">
+          <path d="M470,253 C467,224 461,190 465,160 C469,186 475,220 478,253 Z"/>
+          <path d="M486,251 C490,225 486,192 478,162 C482,188 489,222 492,251 Z"/>
         </g>
-
-        <!-- Wild grass cluster — centre -->
+        <g fill="#2d5a0c">
+          <path d="M720,250 C715,215 707,172 712,132 C716,166 724,210 728,250 Z"/>
+          <path d="M740,248 C745,216 741,172 732,132 C737,166 744,212 748,248 Z"/>
+          <path d="M706,252 C701,222 695,186 699,152 C702,180 708,218 711,252 Z"/>
+          <path d="M756,250 C754,222 749,188 752,156 C754,182 758,219 760,250 Z"/>
+        </g>
+        <g fill="#406e18">
+          <path d="M730,251 C726,218 719,178 724,140 C728,172 735,214 738,251 Z"/>
+          <path d="M748,249 C752,218 748,178 739,140 C744,172 751,214 754,249 Z"/>
+        </g>
         <g fill="#2e5c0e">
-          <path d="M580,268 Q570,172 560,100 Q578,188 590,95 Q602,182 598,268 Z" />
-          <path d="M618,265 Q610,170 602,98 Q618,184 630,92 Q640,178 636,265 Z" />
-          <path d="M655,270 Q648,175 641,105 Q655,190 667,100 Q672,186 668,270 Z" />
-          <path d="M692,268 Q686,174 680,104 Q692,188 704,100 Q709,184 706,268 Z" />
-          <path d="M728,265 Q722,170 716,100 Q728,184 740,96 Q745,180 742,265 Z" />
+          <path d="M980,252 C975,218 967,178 972,142 C976,174 983,214 987,252 Z"/>
+          <path d="M999,250 C1004,218 1000,178 991,142 C996,172 1003,214 1006,250 Z"/>
+          <path d="M966,254 C961,226 955,192 959,160 C962,188 968,222 971,254 Z"/>
+          <path d="M1015,251 C1013,225 1008,194 1011,164 C1013,190 1017,222 1019,251 Z"/>
         </g>
-        <g fill="#4a7c1a">
-          <path d="M598,268 Q590,174 583,105 Q596,190 608,100 Q614,186 610,268 Z" />
-          <path d="M636,265 Q629,172 622,102 Q635,186 647,98 Q652,182 649,265 Z" />
-          <path d="M673,270 Q667,176 660,108 Q672,192 684,103 Q689,188 685,270 Z" />
-          <path d="M710,268 Q704,174 698,106 Q710,190 722,102 Q727,186 724,268 Z" />
-          <path d="M746,265 Q740,170 734,102 Q746,186 758,98 Q763,182 760,265 Z" />
+        <g fill="#3d7018">
+          <path d="M990,253 C986,220 979,182 984,148 C988,178 995,216 998,253 Z"/>
+          <path d="M1008,251 C1012,221 1008,184 999,150 C1004,180 1011,217 1014,251 Z"/>
         </g>
-
-        <!-- Wild grass cluster — right -->
-        <g fill="#2e5c0e">
-          <path d="M1100,268 Q1090,175 1080,108 Q1098,192 1110,102 Q1122,186 1118,268 Z" />
-          <path d="M1138,265 Q1130,172 1122,102 Q1138,186 1150,96 Q1160,180 1156,265 Z" />
-          <path d="M1175,270 Q1168,178 1161,110 Q1174,194 1186,104 Q1191,188 1187,270 Z" />
-          <path d="M1212,268 Q1206,175 1200,108 Q1212,192 1224,104 Q1229,188 1226,268 Z" />
-          <path d="M1248,265 Q1242,172 1236,104 Q1248,188 1260,100 Q1265,184 1262,265 Z" />
+        <g fill="#3a6412">
+          <path d="M1240,255 C1237,234 1232,208 1235,184 C1238,206 1243,232 1246,255 Z"/>
+          <path d="M1255,253 C1259,232 1255,206 1247,182 C1251,204 1258,230 1261,253 Z"/>
+          <path d="M1228,257 C1224,237 1220,214 1223,192 C1226,212 1230,235 1233,257 Z"/>
+          <path d="M1270,254 C1268,235 1263,212 1266,190 C1268,210 1272,233 1274,254 Z"/>
         </g>
-        <g fill="#4a7c1a">
-          <path d="M1118,268 Q1110,176 1103,108 Q1116,192 1128,103 Q1133,188 1130,268 Z" />
-          <path d="M1156,265 Q1149,173 1142,104 Q1155,188 1167,100 Q1172,184 1169,265 Z" />
-          <path d="M1193,270 Q1187,178 1180,110 Q1192,194 1204,105 Q1209,190 1206,270 Z" />
-          <path d="M1230,268 Q1224,175 1218,108 Q1230,192 1242,104 Q1247,188 1244,268 Z" />
-          <path d="M1266,265 Q1260,173 1254,105 Q1266,189 1278,101 Q1283,185 1280,265 Z" />
+        <g fill="#4d7a1a">
+          <path d="M1248,256 C1245,236 1240,213 1243,192 C1246,211 1250,234 1253,256 Z"/>
+          <path d="M1263,254 C1266,234 1263,210 1255,188 C1259,208 1266,232 1269,254 Z"/>
         </g>
-
-        <!-- Shorter fill-in grass scattered across front -->
-        <g fill="#3d6b15" opacity="0.9">
-          <path d="M420,268 Q415,240 410,220 Q418,242 426,220 Q430,242 432,268 Z" />
-          <path d="M460,266 Q456,238 452,218 Q459,240 466,218 Q469,240 471,266 Z" />
-          <path d="M500,270 Q496,242 492,222 Q499,244 506,222 Q509,244 511,270 Z" />
-          <path d="M540,268 Q536,238 532,218 Q539,240 546,218 Q549,240 551,268 Z" />
-          <path d="M820,268 Q816,240 812,220 Q819,242 826,220 Q829,242 831,268 Z" />
-          <path d="M860,266 Q856,238 852,218 Q859,240 866,218 Q869,240 871,266 Z" />
-          <path d="M900,270 Q896,242 892,222 Q899,244 906,222 Q909,244 911,270 Z" />
-          <path d="M940,268 Q936,238 932,218 Q939,240 946,218 Q949,240 951,268 Z" />
-          <path d="M980,266 Q976,238 972,218 Q979,240 986,218 Q989,240 991,266 Z" />
-          <path d="M1020,268 Q1016,240 1012,220 Q1019,242 1026,220 Q1029,242 1031,268 Z" />
-          <path d="M1060,270 Q1056,242 1052,222 Q1059,244 1066,222 Q1069,244 1071,270 Z" />
-          <path d="M1300,268 Q1296,238 1292,218 Q1299,240 1306,218 Q1309,240 1311,268 Z" />
-          <path d="M1340,266 Q1336,238 1332,218 Q1339,240 1346,218 Q1349,240 1351,266 Z" />
-          <path d="M1380,270 Q1376,242 1372,222 Q1379,244 1386,222 Q1389,244 1391,270 Z" />
-          <path d="M1420,268 Q1416,238 1412,218 Q1419,240 1426,218 Q1429,240 1431,268 Z" />
+        <g fill="#3a6814">
+          <path d="M1400,258 C1397,240 1393,220 1395,202 C1398,219 1402,238 1404,258 Z"/>
+          <path d="M1415,256 C1419,237 1416,215 1408,194 C1412,213 1418,235 1421,256 Z"/>
+          <path d="M1388,260 C1384,243 1381,224 1384,207 C1386,223 1390,241 1392,260 Z"/>
+          <path d="M1430,257 C1433,239 1430,218 1422,198 C1426,216 1432,237 1435,257 Z"/>
         </g>
-
-        <!-- Foreground dark ground strip -->
-        <path d="M0,285 Q360,278 720,282 Q1080,286 1440,280 L1440,320 L0,320 Z" fill="#3d5c12" />
-        <path d="M0,295 Q360,290 720,293 Q1080,296 1440,291 L1440,320 L0,320 Z" fill="#2e4a0a" />
+        <g fill="#7ab535" opacity="0.85">
+          <path d="M85,262 C83,250 81,239 83,230 C85,239 89,249 91,262 Z"/>
+          <path d="M100,261 C103,248 100,236 93,226 C97,235 103,247 106,261 Z"/>
+          <path d="M340,260 C338,248 336,237 338,228 C340,237 344,247 346,260 Z"/>
+          <path d="M355,259 C358,246 355,234 348,224 C352,233 358,245 361,259 Z"/>
+          <path d="M600,261 C598,249 596,238 598,229 C600,238 604,248 606,261 Z"/>
+          <path d="M615,260 C618,247 615,235 608,225 C612,234 618,246 621,260 Z"/>
+          <path d="M850,261 C848,249 846,238 848,229 C850,238 854,248 856,261 Z"/>
+          <path d="M1100,260 C1098,248 1096,237 1098,228 C1100,237 1104,247 1106,260 Z"/>
+          <path d="M1320,262 C1318,250 1316,239 1318,230 C1320,239 1324,249 1326,262 Z"/>
+        </g>
+        <g>
+          <line x1="148" y1="210" x2="148" y2="227" stroke="#5d8f28" stroke-width="1.5" stroke-linecap="round"/>
+          <ellipse cx="144" cy="212" rx="4" ry="2" fill="#6ba030" transform="rotate(-30 144 212)"/>
+          <circle cx="148" cy="232" r="5" fill="#f5e642"/>
+          <circle cx="148" cy="232" r="3" fill="#e8b800"/>
+        </g>
+        <g>
+          <line x1="390" y1="204" x2="390" y2="221" stroke="#5d8f28" stroke-width="1.5" stroke-linecap="round"/>
+          <ellipse cx="386" cy="206" rx="4" ry="2" fill="#6ba030" transform="rotate(-30 386 206)"/>
+          <circle cx="390" cy="226" r="5" fill="#f5e642"/>
+          <circle cx="390" cy="226" r="3" fill="#e8b800"/>
+        </g>
+        <g>
+          <line x1="810" y1="202" x2="810" y2="219" stroke="#5d8f28" stroke-width="1.5" stroke-linecap="round"/>
+          <ellipse cx="806" cy="204" rx="4" ry="2" fill="#6ba030" transform="rotate(-30 806 204)"/>
+          <circle cx="810" cy="224" r="5" fill="#f5e642"/>
+          <circle cx="810" cy="224" r="3" fill="#e8b800"/>
+        </g>
+        <g>
+          <line x1="1060" y1="206" x2="1060" y2="223" stroke="#5d8f28" stroke-width="1.5" stroke-linecap="round"/>
+          <ellipse cx="1056" cy="208" rx="4" ry="2" fill="#6ba030" transform="rotate(-30 1056 208)"/>
+          <circle cx="1060" cy="228" r="5" fill="#f5e642"/>
+          <circle cx="1060" cy="228" r="3" fill="#e8b800"/>
+        </g>
+        <g>
+          <line x1="575" y1="208" x2="575" y2="216" stroke="#5d8f28" stroke-width="1.5" stroke-linecap="round"/>
+          <circle cx="575" cy="220" r="4" fill="#ff8fab"/>
+          <circle cx="575" cy="220" r="2.5" fill="#ff5580"/>
+        </g>
+        <g>
+          <line x1="1290" y1="214" x2="1290" y2="222" stroke="#5d8f28" stroke-width="1.5" stroke-linecap="round"/>
+          <circle cx="1290" cy="226" r="4" fill="#ff8fab"/>
+          <circle cx="1290" cy="226" r="2.5" fill="#ff5580"/>
+        </g>
+        <g>
+          <line x1="900" y1="210" x2="900" y2="218" stroke="#5d8f28" stroke-width="1.5" stroke-linecap="round"/>
+          <circle cx="900" cy="222" r="4" fill="#b8f0a0"/>
+          <circle cx="900" cy="222" r="2.5" fill="#72d44e"/>
+        </g>
       </svg>
     </div>
-
   </section>
+
+  <script is:inline>
+    (function () {
+      var grass = document.getElementById("grass-scene");
+      if (!grass) return;
+
+      var ticking = false;
+
+      function update() {
+        grass.style.transform = "translateY(-" + window.scrollY * 0.15 + "px)";
+        ticking = false;
+      }
+
+      window.addEventListener(
+        "scroll",
+        function () {
+          if (!ticking) {
+            requestAnimationFrame(update);
+            ticking = true;
+          }
+        },
+        { passive: true }
+      );
+    })();
+  </script>
 </DefaultLayout>
