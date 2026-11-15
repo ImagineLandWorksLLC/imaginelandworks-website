@@ -16,6 +16,7 @@ import ServiceArea from "@components/ServiceArea.astro";
 import FreeEstimateCTA from "@components/FreeEstimateCTA.astro";
 import FAQSection from "@components/FAQSection.astro";
 import EstimateCalculator from "@components/EstimateCalculator.astro";
+import PlannerHint from "@components/PlannerHint.astro";
 import EquipmentShowcase from "@components/EquipmentShowcase.astro";
 import { services } from "@data/services";
 import { reviews } from "@data/reviews";
@@ -60,9 +61,7 @@ export const faqSchema = {
 <ServicesOverview services={services} />
 <EstimateCalculator services={estimateServices} ctaHref="/book/" />
 
-<p class="bg-base-200 text-center text-base-content/70 pb-12 -mt-8 px-6">
-  Not sure what you need? <a href="/plan-your-project/" class="underline text-primary font-semibold">Plan your project</a> and see which services may fit.
-</p>
+<PlannerHint />
 <ValueProps items={defaultValueProps} />
 <Testimonials
   layout="featured"

@@ -1,0 +1,124 @@
+export interface MapPin {
+  name: string;
+  slug: string;
+  lat: number;
+  lng: number;
+  primary: boolean;
+}
+
+const OSM_ATTRIBUTION =
+  '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
+const OPENFREEMAP_ATTRIBUTION =
+  '<a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> &copy; <a href="https://openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> Data from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>';
+
+function webglSupported(): boolean {
+  try {
+    const canvas = document.createElement("canvas");
+    return !!(canvas.getContext("webgl2") || canvas.getContext("webgl"));
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Builds the service-area map inside `el`. Leaflet and MapLibre are bundled
+ * with the site and imported on demand, so nothing loads from a third-party CDN
+ * and nothing is fetched until the map is near the viewport.
+ */
+export async function initServiceMap(el: HTMLElement, pins: MapPin[]): Promise<void> {
+  if (el.dataset.leafletInit) return;
+  el.dataset.leafletInit = "1";
+
+  const [L] = await Promise.all([
+    import("leaflet"),
+    import("leaflet/dist/leaflet.css"),
+  ]);
+
+  el.innerHTML = ""; // clear placeholder
+
+  const map = L.map(el, {
+    center: [28.1, -82.5],
+    zoom: 7,
+    scrollWheelZoom: false,
+    zoomControl: true,
+  });
+
+  // OpenFreeMap "positron" vector style (open source, no API key) rendered
+  // through MapLibre GL. Falls back to CARTO raster tiles when WebGL or the
+  // MapLibre chunk is unavailable.
+  let vectorLayerAdded = false;
+  if (webglSupported()) {
+    try {
+      const [{ maplibreGL }, { setWorkerUrl }, { default: workerUrl }] = await Promise.all([
+        import("@maplibre/maplibre-gl-leaflet"),
+        import("maplibre-gl"),
+        // MapLibre locates its worker by filename at runtime, which Vite can't
+        // see, so import the URL explicitly to get the file emitted and served.
+        import("maplibre-gl/dist/maplibre-gl-worker.mjs?url"),
+        import("maplibre-gl/dist/maplibre-gl.css"),
+      ]);
+      setWorkerUrl(workerUrl);
+      maplibreGL({
+        style: "https://tiles.openfreemap.org/styles/positron",
+        attribution: OPENFREEMAP_ATTRIBUTION,
+      } as Parameters<typeof maplibreGL>[0]).addTo(map);
+      vectorLayerAdded = true;
+    } catch {
+      // fall through to raster tiles
+    }
+  }
+  if (!vectorLayerAdded) {
+    L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
+      attribution: `${OSM_ATTRIBUTION} &copy; <a href="https://carto.com/attributions">CARTO</a>`,
+      subdomains: "abcd",
+      maxZoom: 19,
+    }).addTo(map);
+  }
+
+  // Service-area shaded circle (~80-mile radius from the primary city)
+  const home = pins.find((p) => p.primary) ?? pins[0];
+  L.circle([home.lat, home.lng], {
+    radius: 130_000, // metres ≈ 80 miles
+    color: "#2a7a99",
+    weight: 2,
+    dashArray: "8 5",
+    fillColor: "#2a7a99",
+    fillOpacity: 0.07,
+  }).addTo(map);
+
+  // City markers
+  pins.forEach((pin) => {
+    const size = pin.primary ? 16 : 11;
+    const hit = 24; // minimum touch target size (WCAG 2.5.8)
+    const bg = pin.primary ? "#e8952a" : "#2a7a99";
+    const icon = L.divIcon({
+      html: `<div style="width:${hit}px;height:${hit}px;display:flex;align-items:center;justify-content:center;">
+          <div style="
+            width:${size}px;height:${size}px;
+            border-radius:50%;
+            background:${bg};
+            border:2.5px solid #fff;
+            box-shadow:0 1px 5px rgba(0,0,0,.35);
+          " title="${pin.name}, FL"></div>
+        </div>`,
+      iconSize: [hit, hit],
+      iconAnchor: [hit / 2, hit / 2],
+      className: "",
+    });
+
+    const marker = L.marker([pin.lat, pin.lng], {
+      icon,
+      alt: `${pin.name}, FL — view land clearing services`,
+    }).addTo(map);
+    marker.bindPopup(
+      `<div style="font-family:sans-serif;min-width:130px;">
+          <strong style="color:#2a7a99;">${pin.name}</strong><br>
+          <a href="/service-area/${pin.slug}/"
+             style="font-size:12px;color:#2a7a99;text-decoration:underline;">
+            View services →
+          </a>
+        </div>`,
+      { closeButton: false, maxWidth: 180 },
+    );
+  });
+}
