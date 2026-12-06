@@ -76,6 +76,7 @@ const BUSINESS_GEO = { latitude: 27.9887, longitude: -81.962 };
  * and service areas from serviceArea.ts, so no page needs to hand-write its own copy.
  *
  * Pass `city` on a city page to limit areaServed to that city (and its county).
+ * A region page (`city.region`) gets a single AdministrativeArea instead.
  * The business address and geo always stay the Lakeland shop: we do not claim an
  * office in other cities.
  */
@@ -83,7 +84,9 @@ export function buildLocalBusinessSchema(opts: { reviews?: Review[]; city?: Serv
   const { reviews = [], city } = opts;
   const rating = buildAggregateRating(reviews);
 
-  const areaServed = city
+  const areaServed = city?.region
+    ? [{ "@type": "AdministrativeArea", name: city.name }]
+    : city
     ? [
         {
           "@type": "City",

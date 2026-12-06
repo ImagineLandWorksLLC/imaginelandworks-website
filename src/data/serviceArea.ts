@@ -9,6 +9,19 @@ export interface ServiceCity {
   lng: number;
   /** Whether to show a pin on the service area map. Defaults to true. */
   showOnMap?: boolean;
+  /** A region rather than a city (e.g. "Central Florida"): no ", FL" suffix, no City in areaServed. */
+  region?: boolean;
+
+  // Local content: owner-supplied, never invented. Each renders only when set.
+  // See the city checklist in docs/content-backlog.md.
+  /** One or two paragraphs on local conditions and typical properties in this city. */
+  localIntro?: string;
+  /** The kinds of jobs most common here, e.g. "Clearing 1–5 acre homesites". */
+  typicalJobs?: string[];
+  /** Service anchors (from services.ts) to list first on this city's page. */
+  featuredServices?: string[];
+  /** Drive time or distance from the Lakeland shop, e.g. "About 20 minutes from our Lakeland shop". */
+  travelNote?: string;
 }
 
 export const serviceCities: ServiceCity[] = [
@@ -91,6 +104,7 @@ export const serviceCities: ServiceCity[] = [
     lat: 28.6,
     lng: -82.4,
     showOnMap: false,
+    region: true,
     blurb:
       "Imagine Land Works serves clients across Central Florida. If your project falls outside our primary Polk County coverage cities, reach out — we're willing to travel for the right job. Call us and we'll let you know if we can make it work.",
   },

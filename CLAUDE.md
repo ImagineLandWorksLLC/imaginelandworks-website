@@ -5,24 +5,27 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Commands
 
 ```bash
-npm run dev       # Start dev server at localhost:4321 (uses polling for WSL2 compatibility)
+npm run dev       # Start dev server at localhost:3030 (server.port in astro.config.mjs; uses polling for WSL2)
 npm run build     # Build production site to ./dist/
 npm run preview   # Preview the production build locally
-npm run lint      # ESLint (src/)
+npm run lint      # ESLint (src/); `npm run lint:fix` to autofix
+npm run format    # Prettier (src/); `npm run format:check` to verify only
 npm test          # Vitest: unit tests + build-output checks (run `npm run build` first for the latter)
+npx vitest run tests/estimate.test.ts   # Run a single test file (add `-t "name"` for one test)
 ```
 
-Build-output tests in `tests/build.test.ts` read `dist/` and are skipped when it does not exist.
+Build-output tests in `tests/build.test.ts` read `dist/` and are skipped when it does not exist. Requires Node >=22.23.4 (also pinned in `netlify.toml`).
 
 ## Architecture
 
-This is an **Astro 6** static site for Imagine Land Works (a Lakeland, FL land clearing and excavation business). Pages are primarily `.mdx` files; UI is built with Astro components.
+This is an **Astro 7** static site for Imagine Land Works (a Lakeland, FL land clearing and excavation business), deployed on Netlify. Pages are a mix of `.mdx` and `.astro`; UI is built with Astro components. `trailingSlash: 'always'` is set, so internal links and canonical URLs must end in `/`.
 
 ### Layout hierarchy
 
 ```
 BaseLayout.astro       ← <html> shell, loads global CSS, SEO component
   DefaultLayout.astro  ← NavBar + <main> slot + NavFooter (used by most pages)
+  BookingLayout.astro  ← NavBar + <main> slot (used by /book)
   LegalLayout.astro    ← NavBar + sticky TOC sidebar + back-to-top + NavFooter (privacy, terms)
 ```
 
@@ -52,19 +55,24 @@ layout: "@layouts/DefaultLayout.astro"
 | `@data/*` | `src/data/*` |
 | `@utils/*` | `src/utils/*` |
 
+Aliases are also repeated in `vitest.config.ts` (and `@data`/`@utils` in the `vite.resolve.alias` block of `astro.config.mjs`); add a new alias in all of them.
+
 ### SEO
 
 Every page's metadata flows through `SEO.astro`, which handles `<title>`, meta description, canonical URL, robots, Open Graph, and Twitter Card. The `PageFrontmatter` interface exported from `SEO.astro` is the shared type used across all layouts and pages.
 
 ### Icons
 
-FontAwesome icons (`@fortawesome/free-solid-svg-icons`) are used without a React/SVG component library. The pattern is to import icon definitions and manually construct the SVG string in Astro component script blocks (see `ServicesOverview.astro`).
+FontAwesome icons (`@fortawesome/free-solid-svg-icons`) are used without a React/SVG component library. `src/utils/icons.ts` maps string keys (used by data files, e.g. `icon: "gears"`) to icon definitions and exports `iconSvg(key, className)`, rendered with `<Fragment set:html={iconSvg(...)} />`. To use a new icon, import it in `icons.ts` and add a key.
 
 ### External integrations
 
 - **Jobber** — booking/work-request form embedded via `JobberForm.astro`. The form is injected by a third-party script from `d3ey4dbjkt2f6s.cloudfront.net` using a `clienthub_id`. Used on the home page and `/book`.
 - **Map** — `ServiceAreaMap.astro` calls `initServiceMap()` (`src/utils/serviceMap.ts`): Leaflet with an OpenFreeMap vector basemap (MapLibre GL via `@maplibre/maplibre-gl-leaflet`, no API key). Leaflet and MapLibre are bundled npm dependencies, dynamically imported when the map nears the viewport (no third-party CDN). Falls back to CARTO raster tiles without WebGL. The CSP in `netlify.toml` allows `tiles.openfreemap.org` and `worker-src 'self' blob:`.
-- **Sitemap** — generated automatically by `@astrojs/sitemap` at build time; `site` is set to `https://imaginelandworks.com` in `astro.config.mjs`.
+- **Sitemap** — generated automatically by `@astrojs/sitemap` at build time (404/500 filtered out); `site` is set to `https://imaginelandworks.com` in `astro.config.mjs`.
+- **IndexNow** — local Netlify build plugin `netlify/plugins/indexnow/` submits the URLs from the built sitemap after deploy.
+- **astro-webmcp** — Astro integration registered in `astro.config.mjs`.
+- **CSP** — `netlify.toml` sets a strict Content-Security-Policy; any new third-party script, image, font, or fetch origin must be added there or it will be blocked in production.
 
 ### Data layer
 
@@ -76,6 +84,9 @@ All site content is driven by TypeScript data files in `src/data/`:
 | `serviceSections.ts` | Full content for each service detail page |
 | `serviceArea.ts` | City list, lat/lng, map markers, city page generation |
 | `contact.ts` | Phone, email, address, social URLs used site-wide |
+| `legal.ts` | Separate copy of name/email/phone for privacy & terms pages — update alongside `contact.ts` |
+| `serviceZips.ts` | ZIP → city-page map for the ZIP checker (`src/utils/zip.ts`; 33x/34x fall back to "likely") |
+| `gallery.ts`, `equipment.ts` | Gallery photos/before-afters and equipment cards (photos optional until real ones exist) |
 | `faqs.ts` | FAQ accordion on home and service pages |
 | `reviews.ts` | Testimonials carousel |
 | `metrics.ts` | "By the Numbers" statistics |
@@ -90,7 +101,9 @@ All site content is driven by TypeScript data files in `src/data/`:
 
 - **Wrapper component:** `src/components/Schema.astro` — outputs a `<script type="application/ld+json">` block.
 - **Utility:** `src/utils/schema.ts` — exports `buildBreadcrumbSchema()`, `buildLocalBusinessSchema()` (the single LocalBusiness definition; do not hand-write copies), and `SITE_URL`.
-- **Where schemas live:** `buildLocalBusinessSchema()` is used in `src/pages/index.mdx`, `src/pages/book.astro`, `services/[slug].astro`, and `service-area/[city].astro`; other schemas are inline in `src/pages/index.mdx`, `src/pages/book.astro`, `src/pages/services/[slug].astro`, `src/pages/service-area/index.astro`, `src/pages/service-area/[city].astro`.
+- **Where schemas live:** `buildLocalBusinessSchema()` is used in `src/pages/index.astro`, `src/pages/book.astro`, `services/[slug].astro`, and `service-area/[city].astro`; other schemas are inline in `src/pages/index.astro`, `src/pages/book.astro`, `src/pages/services/[slug].astro`, `src/pages/service-area/index.astro`, `src/pages/service-area/[city].astro`.
+- **MDX pitfall:** an `.mdx` page with a frontmatter `layout:` does not pass named slots to its layout, so `slot="head"` content is silently dropped (`tests/mdxHeadSlot.test.ts` guards this). For breadcrumbs on such a page use the `breadcrumb:` frontmatter field (`DefaultLayout` renders the JSON-LD); for anything else, use an `.astro` page.
+- **Titles:** `SEO.astro` appends ` | Imagine Land Works`, so hand-written titles omit the brand and stay ≤ 39 characters. A build test enforces titles ≤ 60 and descriptions 120–160 characters on indexable pages.
 
 ### Do NOT edit these files
 

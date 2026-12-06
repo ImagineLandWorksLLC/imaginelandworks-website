@@ -1,0 +1,91 @@
+---
+import DefaultLayout from "@layouts/DefaultLayout.astro";
+import HomeHero from "@components/HomeHero.astro";
+import Schema from "@components/Schema.astro";
+import ValueProps from "@components/ValueProps.astro";
+import ServicesOverview from "@components/ServicesOverview.astro";
+import HowItWorks from "@components/HowItWorks.astro";
+import KeyMetrics from "@components/KeyMetrics.astro";
+import Testimonials from "@components/Testimonials.astro";
+import ServiceArea from "@components/ServiceArea.astro";
+import FreeEstimateCTA from "@components/FreeEstimateCTA.astro";
+import FAQSection from "@components/FAQSection.astro";
+import EstimateCalculator from "@components/EstimateCalculator.astro";
+import PlannerHint from "@components/PlannerHint.astro";
+import EquipmentShowcase from "@components/EquipmentShowcase.astro";
+import { services } from "@data/services";
+import { reviews } from "@data/reviews";
+import { processSteps } from "@data/processSteps";
+import { metrics } from "@data/metrics";
+import { serviceCities } from "@data/serviceArea";
+import { contact, getSocialHref } from "@data/contact";
+import { faqs } from "@data/faqs";
+import { defaultValueProps } from "@data/valueProps";
+import { estimateServices } from "@data/estimator";
+import { equipmentList } from "@data/equipment";
+import { buildLocalBusinessSchema } from "@utils/schema";
+
+// This page is .astro (not .mdx with a frontmatter `layout:`) because frontmatter
+// layouts do not receive named slots: a slot="head" block there is silently dropped.
+
+const localBusinessSchema = buildLocalBusinessSchema({ reviews });
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map((faq) => ({
+    "@type": "Question",
+    name: faq.question,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: faq.answer,
+    },
+  })),
+};
+---
+
+<DefaultLayout
+  title="Land Clearing & Excavation, Lakeland FL"
+  description="Imagine Land Works provides land clearing, excavation, and site preparation in Lakeland and Polk County, FL. Licensed & insured. Free estimates."
+>
+  <Schema slot="head" schema={localBusinessSchema} />
+  <Schema slot="head" schema={faqSchema} />
+
+  <HomeHero
+    kicker="Land Clearing & Excavation in Lakeland, FL"
+    title="Landworks Done Right"
+    description="Imagine Land Works delivers professional land clearing, excavation, site preparation, and more across Central Florida. Built on reliability, done with care."
+    buttonText="Request an Estimate"
+    buttonHref="/book/"
+    imageAlt="Imagine Land Works excavator on a job site"
+  />
+  <ServicesOverview services={services} />
+  <EstimateCalculator services={estimateServices} ctaHref="/book/" />
+
+  <PlannerHint />
+  <ValueProps items={defaultValueProps} />
+  <Testimonials
+    layout="featured"
+    reviews={reviews}
+    ctaLabel="Read More Reviews"
+    ctaHref={getSocialHref("google")}
+  />
+  <HowItWorks steps={processSteps} />
+  <FreeEstimateCTA
+    headline="Get Your Free Land Clearing Estimate"
+    subheadline="No Obligation. No Guesswork."
+    body="Whether you're prepping a lot, clearing brush, or planning a full excavation project, we'll give you a straight, honest estimate, fast. Serving Central Florida and surrounding areas."
+    ctaLabel="Request a Free Estimate"
+    ctaHref="/book/"
+    phone={contact.phone.display}
+    phoneLabel="Call Us Today"
+  />
+  <KeyMetrics metrics={metrics} heading="By the Numbers" />
+  <ServiceArea
+    cities={serviceCities}
+    ctaLabel="See If We Service Your Area"
+    ctaHref="/book/"
+  />
+  <FAQSection faqs={faqs} />
+  <EquipmentShowcase equipment={equipmentList} />
+</DefaultLayout>

@@ -29,7 +29,23 @@ Items the code deliberately does **not** guess at. Each is currently handled con
 - `/book/` page copy lists **Lake Wales** among served areas, but it is not in `serviceArea.ts`. Structured data now
   uses `serviceArea.ts` only. Decide whether to add Lake Wales or remove it from the copy.
 - Review markup (`aggregateRating`) on the home page uses the site's own reviews; Google may ignore self-serving
-  review markup for LocalBusiness.
+  review markup for LocalBusiness. (This markup was never actually published until the home page moved from
+  `index.mdx` to `index.astro`. It is kept: at worst Google ignores it.)
+
+## City page content (see [src/data/serviceArea.ts](../src/data/serviceArea.ts))
+
+City pages share most of their wording, so search engines may treat them as near-duplicates. Each city can take
+optional, owner-supplied fields that render only when set. Please provide them for each city (Lakeland, Auburndale,
+Winter Haven, Bartow, Polk City, Mulberry, Plant City, Haines City; Central Florida is a regional page):
+
+| Field | What to provide |
+|---|---|
+| `travelNote` | Drive time or distance from the Lakeland shop |
+| `localIntro` | One or two paragraphs on local conditions: lot sizes, soil, typical properties, growth areas |
+| `typicalJobs` | Three to five kinds of jobs common in that city |
+| `featuredServices` | Service anchors from `services.ts` to list first (e.g. `land-clearing`, `bush-hogging`) |
+
+Do not fill these with generic copy; local, specific detail is the point.
 
 ## Maintenance plans (`/maintenance-plans/`)
 

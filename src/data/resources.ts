@@ -39,7 +39,7 @@ export const resources: Resource[] = [
     title: "How Much Does Land Clearing Cost in Florida?",
     shortDescription:
       "The main factors that drive land clearing pricing in Florida, and how to get an accurate estimate for your property.",
-    seoTitle: "How Much Does Land Clearing Cost in Florida? | Imagine Land Works",
+    seoTitle: "Land Clearing Cost in Florida",
     seoDescription:
       "Learn what drives land clearing costs in Florida, from acreage and vegetation density to debris removal, and how to get an accurate quote for your property.",
     publishDate: "2026-01-15",
@@ -96,7 +96,7 @@ export const resources: Resource[] = [
     title: "Do You Need Permits to Clear Land in Florida?",
     shortDescription:
       "Permit requirements for land clearing vary by county and property type in Florida. Here's what to check before you start.",
-    seoTitle: "Do You Need Permits to Clear Land in Florida? | Imagine Land Works",
+    seoTitle: "Land Clearing Permits in Florida",
     seoDescription:
       "Land clearing permit rules vary by Florida county and property use. Learn when a permit is typically required and how to confirm the rules for your property.",
     publishDate: "2026-01-22",
@@ -152,7 +152,7 @@ export const resources: Resource[] = [
     title: "5 Mistakes to Avoid When Prepping Land for a Home Build",
     shortDescription:
       "Common, costly mistakes property owners make when prepping raw land for a home build, and how to avoid them.",
-    seoTitle: "5 Mistakes to Avoid When Prepping Land for a Home Build | Imagine Land Works",
+    seoTitle: "5 Land Prep Mistakes Before You Build",
     seoDescription:
       "Avoid these 5 common mistakes when prepping raw land for a home build in Florida, from skipping utility locates to underestimating soil compaction.",
     publishDate: "2026-02-03",

@@ -4,6 +4,8 @@ import exImg from "@assets/images/Excavator-X1-Transparent.webp";
 
 interface Props {
   title: string;
+  /** Short keyword line rendered inside the h1, above the tagline. */
+  kicker?: string;
   description: string;
   buttonText?: string;
   buttonHref?: string;
@@ -12,6 +14,7 @@ interface Props {
 
 const {
   title,
+  kicker,
   description,
   buttonText = "Get Started",
   buttonHref = "#",
@@ -53,7 +56,14 @@ const {
         <div
           class="relative z-30 lg:z-auto space-y-6 px-8 pt-8 pb-16 lg:px-0 lg:pt-0 lg:pb-0"
         >
-          <h1 class="text-6xl font-extrabold leading-tight">{title}</h1>
+          <h1 class="text-6xl font-extrabold leading-tight">
+            {kicker && (
+              <span class="block font-body text-lg lg:text-xl font-normal text-secondary tracking-wide mb-2">
+                {kicker}
+              </span>
+            )}
+            {title}
+          </h1>
 
           <p class="text-lg text-base-content/80 max-w-lg">
             {description}
