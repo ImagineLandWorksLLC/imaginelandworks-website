@@ -2,16 +2,26 @@
 import BaseLayout from "@layouts/BaseLayout.astro";
 import Navbar from "@components/NavBar.astro";
 import NavFooter from "@components/NavFooter.astro";
+import Schema from "@components/Schema.astro";
 import type { PageFrontmatter } from "@components/SEO.astro";
+import { buildBreadcrumbSchema, SITE_URL } from "@utils/schema";
 
 type Props = PageFrontmatter;
 
 const props = Astro.props.frontmatter ?? Astro.props;
-const { title, description, image, canonical, noindex, ogType, publishedTime, modifiedTime } = props;
+const { title, description, image, canonical, noindex, ogType, publishedTime, modifiedTime, breadcrumb } = props;
+
+const breadcrumbSchema = breadcrumb?.length
+  ? buildBreadcrumbSchema([
+      { name: "Home", item: `${SITE_URL}/` },
+      ...breadcrumb.map((crumb) => ({ name: crumb.name, item: `${SITE_URL}${crumb.path}` })),
+    ])
+  : null;
 ---
 
 <BaseLayout title={title} description={description} image={image} canonical={canonical} noindex={noindex} ogType={ogType} publishedTime={publishedTime} modifiedTime={modifiedTime}>
   <slot name="head" slot="head" />
+  {breadcrumbSchema && <Schema slot="head" schema={breadcrumbSchema} />}
   <header>
     <Navbar />
   </header>

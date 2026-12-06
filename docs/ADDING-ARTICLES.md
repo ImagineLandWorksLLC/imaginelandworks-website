@@ -8,7 +8,7 @@ Articles are TypeScript objects in [src/data/resources.ts](../src/data/resources
 1. Add an object to `resources` with a unique kebab-case `slug` (this is the URL: `/resources/<slug>/`).
    **Never change the slug of a published article** — it would break the URL.
 2. Fill in `category` (`pricing-planning`, `regulations-permitting`, `building-tips`, or `maintenance`),
-   `title`, `shortDescription`, `seoTitle` (aim for ≤ 60 characters), `seoDescription` (about 150–160 characters,
+   `title`, `shortDescription`, `seoTitle` (≤ 39 characters, with no brand: the site appends " | Imagine Land Works", and a build test enforces ≤ 60 in total), `seoDescription` (about 150–160 characters,
    naming the service and Lakeland/Polk County), `publishDate` (`YYYY-MM-DD`), and `body`.
 3. Add `relatedServiceSlugs` so the article links to services. Related articles are chosen automatically
    from the same category and shared services.

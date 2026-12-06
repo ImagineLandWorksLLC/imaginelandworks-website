@@ -5,7 +5,7 @@ import QuoteSummaryCard from "@components/QuoteSummaryCard.astro";
 import Schema from "@components/Schema.astro";
 import { contact } from "@data/contact";
 import { services } from "@data/services";
-import { buildLocalBusinessSchema } from "@utils/schema";
+import { buildBreadcrumbSchema, buildLocalBusinessSchema, SITE_URL } from "@utils/schema";
 
 // Same LocalBusiness node as every other page (shared @id), without its own @context.
 const { "@context": _ctx, ...businessNode } = buildLocalBusinessSchema();
@@ -19,13 +19,19 @@ const contactPageSchema = {
   url: "https://imaginelandworks.com/book/",
   mainEntity: businessNode,
 };
+
+const breadcrumbSchema = buildBreadcrumbSchema([
+  { name: "Home",          item: `${SITE_URL}/` },
+  { name: "Free Estimate", item: `${SITE_URL}/book/` },
+]);
 ---
 
 <BookingLayout
-  title="Get a Free Estimate | Land Clearing & Excavation"
-  description="Request a free estimate from Imagine Land Works in Lakeland, FL. We specialize in land clearing, excavation, site prep, mulching, tree work, and more. Fast response."
+  title="Get a Free Land Clearing Estimate"
+  description="Request a free estimate from Imagine Land Works in Lakeland, FL for land clearing, excavation, site prep, mulching, tree work, and more. Fast response."
 >
   <Schema schema={contactPageSchema} />
+  <Schema schema={breadcrumbSchema} />
 
   <div class="container mx-auto px-4 py-12 lg:py-16">
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">

@@ -51,7 +51,7 @@ export const serviceSections: ServiceSectionData[] = [
     cta: "Get a Lawn Care Quote",
     image: "lawn-care-cover.png",
     imagePlaceholder: "Insert lawn care service image here",
-    seoTitle: "Lawn Care in Lakeland, FL | Imagine Land Works, LLC",
+    seoTitle: "Lawn Care in Lakeland, FL",
     seoDescription:
       "Professional lawn mowing, watering setup, and sod installation in Lakeland, FL and surrounding areas. Call Imagine Land Works for a free estimate.",
     processSteps: [
@@ -115,9 +115,9 @@ export const serviceSections: ServiceSectionData[] = [
     imagePlaceholder: "Insert land clearing service image here",
     shortDescription:
       "Full-service land clearing from brush removal to stump grinding, leaving your property clean and build-ready.",
-    seoTitle: "Land Clearing Services | Imagine Land Works",
+    seoTitle: "Land Clearing in Lakeland, FL",
     seoDescription:
-      "Professional land clearing in Lakeland, FL. Imagine Land Works removes trees, brush, and stumps, leaving your property build-ready. Licensed & insured. Free estimates.",
+      "Land clearing in Lakeland, FL. Imagine Land Works removes trees, brush, and stumps, leaving your property build-ready. Licensed & insured. Free estimates.",
     processSteps: [
       {
         title: "Site Walk & Quote",
@@ -182,7 +182,7 @@ export const serviceSections: ServiceSectionData[] = [
     imagePlaceholder: "Insert site preparation service image here",
     shortDescription:
       "Grading, leveling, compaction, and drainage, everything your lot needs before construction can begin.",
-    seoTitle: "Site Preparation in Lakeland, FL | Imagine Land Works, LLC",
+    seoTitle: "Site Preparation in Lakeland, FL",
     seoDescription:
       "Expert site preparation in Lakeland, FL. Grading, leveling, compaction & drainage for residential and commercial projects. Locally owned. Free estimates.",
     processSteps: [
@@ -245,7 +245,7 @@ export const serviceSections: ServiceSectionData[] = [
     imagePlaceholder: "Insert demolition service image here",
     shortDescription:
       "Safe, controlled teardown of structures, slabs, and outbuildings, with complete debris removal included.",
-    seoTitle: "Demolition Services in Lakeland, FL | Imagine Land Works, LLC",
+    seoTitle: "Demolition Services in Lakeland, FL",
     seoDescription:
       "Licensed demolition contractor in Lakeland, FL. Residential and commercial structure teardown, slab removal, and full debris hauling. Free estimates.",
     processSteps: [
@@ -321,7 +321,7 @@ export const serviceSections: ServiceSectionData[] = [
     imagePlaceholder: "Insert bush hogging service image here",
     shortDescription:
       "Heavy-duty mowing for overgrown fields, fence lines, and right-of-ways, with fast results on any size acreage.",
-    seoTitle: "Bush Hogging in Lakeland, FL | Imagine Land Works, LLC",
+    seoTitle: "Bush Hogging in Lakeland, FL",
     seoDescription:
       "Professional bush hogging in Lakeland, FL. Heavy-duty brush cutting for fields, fence lines, and pastures across Polk County. Free estimates.",
     processSteps: [
@@ -383,7 +383,7 @@ export const serviceSections: ServiceSectionData[] = [
     imagePlaceholder: "Insert excavation service image here",
     shortDescription:
       "Precision digging for foundations, utilities, ponds, and drainage, with professional equipment and on-schedule results.",
-    seoTitle: "Excavation Contractor in Lakeland, FL | Imagine Land Works, LLC",
+    seoTitle: "Excavation Contractor in Lakeland, FL",
     seoDescription:
       "Professional excavation services in Lakeland, FL. Foundation digging, utility trenching, pond excavation, and drainage work. Licensed & insured. Free estimates.",
     processSteps: [
@@ -445,7 +445,7 @@ export const serviceSections: ServiceSectionData[] = [
     imagePlaceholder: "Insert mulching service image here",
     shortDescription:
       "Forestry mulching grinds vegetation in place, faster, cleaner, and more eco-friendly than traditional clearing.",
-    seoTitle: "Forestry Mulching in Lakeland, FL | Imagine Land Works, LLC",
+    seoTitle: "Forestry Mulching in Lakeland, FL",
     seoDescription:
       "Professional forestry mulching in Lakeland, FL. Eco-friendly land clearing that grinds brush and trees in place, no burn piles, no hauling. Free estimates.",
     processSteps: [
@@ -507,7 +507,7 @@ export const serviceSections: ServiceSectionData[] = [
     imagePlaceholder: "Insert tree work service image here",
     shortDescription:
       "Tree removal, trimming, stump grinding, and storm cleanup, keeping your property safe and your trees healthy.",
-    seoTitle: "Tree Removal & Tree Work in Lakeland, FL | Imagine Land Works, LLC",
+    seoTitle: "Tree Removal in Lakeland, FL",
     seoDescription:
       "Professional tree removal, trimming, and stump grinding in Lakeland, FL. Storm cleanup and hazardous tree takedown. Licensed & insured. Free estimates.",
     processSteps: [
@@ -569,7 +569,7 @@ export const serviceSections: ServiceSectionData[] = [
     imagePlaceholder: "Insert pond cleaning service image here",
     shortDescription:
       "Sediment removal, aquatic vegetation clearing, and shoreline cleanup, restoring your pond to full function.",
-    seoTitle: "Pond Cleaning & Restoration in Lakeland, FL | Imagine Land Works, LLC",
+    seoTitle: "Pond Cleaning in Lakeland, FL",
     seoDescription:
       "Professional pond cleaning and restoration in Lakeland, FL. Sediment removal, aquatic weed clearing, and shoreline repair. Serving Polk County. Free estimates.",
     processSteps: [

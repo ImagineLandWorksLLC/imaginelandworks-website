@@ -71,6 +71,7 @@ describe.skipIf(!hasDist)("build output", () => {
     const files = walk(DIST).filter((f) => /sitemap.*\.xml$/.test(f));
     const xml = files.map((f) => readFileSync(f, "utf8")).join("\n");
     expect(xml).not.toMatch(/imaginelandworks\.com\/(404|500)/);
+    expect(xml, "noindex legal pages").not.toMatch(/imaginelandworks\.com\/(privacy|terms)\//);
     expect(xml).toContain("/plan-your-project/");
     expect(xml).toContain("/maintenance-plans/");
   });
@@ -103,6 +104,38 @@ describe.skipIf(!hasDist)("build output", () => {
   it("does not list unserved cities in structured data", () => {
     expect(page("/book/")).not.toContain("Lake Wales, FL");
     expect(page("/")).not.toMatch(/"name":"Lake Wales"/);
+  });
+
+  it("publishes the home page LocalBusiness and FAQPage structured data", () => {
+    const ld = [...page("/").matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+    const types = ld.map((s) => [s["@type"]].flat()).flat();
+    expect(types).toContain("LocalBusiness");
+    expect(types).toContain("FAQPage");
+  });
+
+  it("adds breadcrumb structured data to top-level pages", () => {
+    for (const route of ["/about/", "/book/", "/contact/", "/services/"]) {
+      expect(page(route), route).toContain('"@type":"BreadcrumbList"');
+    }
+  });
+
+  it("omits a canonical link on error pages", () => {
+    for (const route of ["/404.html", "/404/", "/500.html", "/500/"]) {
+      const html = page(route);
+      if (html) expect(html, route).not.toMatch(/<link rel="canonical"/);
+    }
+  });
+
+  it("keeps indexable titles and descriptions within search-result limits", () => {
+    const decode = (s: string) => s.replace(/&amp;/g, "&").replace(/&#39;/g, "'").replace(/&quot;/g, '"');
+    for (const p of content) {
+      if (/<meta name="robots" content="noindex/.test(p.html)) continue;
+      const title = decode(p.html.match(/<title>([^<]*)<\/title>/)?.[1] ?? "");
+      const description = decode(p.html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? "");
+      expect(title.length, `${p.route} title "${title}"`).toBeLessThanOrEqual(60);
+      expect(description.length, `${p.route} description`).toBeGreaterThanOrEqual(120);
+      expect(description.length, `${p.route} description`).toBeLessThanOrEqual(160);
+    }
   });
 
   it("states the estimate disclaimer next to the calculator", () => {

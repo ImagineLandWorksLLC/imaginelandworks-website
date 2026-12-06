@@ -27,6 +27,12 @@ describe("buildLocalBusinessSchema", () => {
     expect(s.address.addressLocality).toBe(contact.address.city);
   });
 
+  it("gives a region page one AdministrativeArea and no City", () => {
+    const region = serviceCities.find((c) => c.region)!;
+    const s = buildLocalBusinessSchema({ city: region });
+    expect(s.areaServed).toEqual([{ "@type": "AdministrativeArea", name: region.name }]);
+  });
+
   it("only includes ratings when real reviews are passed", () => {
     expect("aggregateRating" in schema).toBe(false);
     const withReviews = buildLocalBusinessSchema({

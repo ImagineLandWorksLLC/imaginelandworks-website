@@ -16,8 +16,8 @@ export default defineConfig({
    },
    integrations: [
       mdx(),
-      // 404/500 are noindex error pages and should not be in the sitemap.
-      sitemap({ filter: (page) => !/[/](404|500)[/]?$/.test(page) }),
+      // Noindex pages (error pages, legal pages) must not be listed in the sitemap.
+      sitemap({ filter: (page) => !/[/](404|500|privacy|terms)[/]?$/.test(page) }),
       webmcp(),
    ],
    vite: {
