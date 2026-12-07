@@ -59,7 +59,7 @@ const radioCard =
 
         <section data-step="1" aria-labelledby="step-title-1">
           <h2 id="step-title-1" tabindex="-1" class="text-primary font-heading mb-2">1. What type of property is it?</h2>
-          <fieldset class="grid gap-3 mt-4">
+          <fieldset class="grid gap-3 mt-4" aria-describedby="planner-propertyType-error">
             <legend class="sr-only">Property type</legend>
             {propertyTypeOptions.map((o) => (
               <label class={radioCard}>
@@ -68,12 +68,12 @@ const radioCard =
               </label>
             ))}
           </fieldset>
-          <p class="text-error text-sm mt-3 min-h-5" role="alert" data-error-for="propertyType"></p>
+          <p id="planner-propertyType-error" class="text-error text-sm mt-3 min-h-5" role="alert" data-error-for="propertyType"></p>
         </section>
 
         <section data-step="2" aria-labelledby="step-title-2" class="mt-12">
           <h2 id="step-title-2" tabindex="-1" class="text-primary font-heading mb-2">2. What do you want to accomplish?</h2>
-          <fieldset class="grid gap-3 mt-4">
+          <fieldset class="grid gap-3 mt-4" aria-describedby="planner-outcome-error">
             <legend class="sr-only">Desired outcome</legend>
             {outcomeOptions.map((o) => (
               <label class={radioCard}>
@@ -82,7 +82,7 @@ const radioCard =
               </label>
             ))}
           </fieldset>
-          <p class="text-error text-sm mt-3 min-h-5" role="alert" data-error-for="outcome"></p>
+          <p id="planner-outcome-error" class="text-error text-sm mt-3 min-h-5" role="alert" data-error-for="outcome"></p>
         </section>
 
         <section data-step="3" aria-labelledby="step-title-3" class="mt-12">
@@ -150,7 +150,7 @@ const radioCard =
           <p class="text-xs text-base-content/70 mt-2 min-h-4" role="status" aria-live="polite" data-copy-status></p>
           <p class="text-xs text-base-content/70 mt-4">
             Recommendations are preliminary and are not a quote. Prefer to talk?
-            Call <a class="underline" href={`tel:+1${contact.phone.raw}`}>{contact.phone.display}</a>.
+            Call <a class="underline" href={contact.phone.tel}>{contact.phone.display}</a>.
           </p>
         </section>
 
@@ -162,8 +162,8 @@ const radioCard =
 
       <noscript>
         <p class="text-center text-base-content/70 mt-6">
-          The planner needs JavaScript to give recommendations. You can browse our
-          <a class="underline" href="/services/">services</a> or
+          The planner needs JavaScript to give recommendations. You can browse our{" "}
+          <a class="underline" href="/services/">services</a> or{" "}
           <a class="underline" href="/book/">request a free quote</a> directly.
         </p>
       </noscript>
@@ -186,6 +186,7 @@ const radioCard =
   } from "@utils/planner";
   import type { Outcome, PlannerAnswers, PropertyType, StepErrors } from "@utils/planner";
   import { buildQuoteSummary, saveQuoteSummary } from "@utils/quoteSummary";
+  import { formatAcreage } from "@utils/estimate";
 
   const STORAGE_KEY = "ilw:planner";
   const root = document.querySelector<HTMLElement>("[data-planner]");
@@ -273,10 +274,20 @@ const radioCard =
     }
 
     // ── Rendering ────────────────────────────────────────────────────────────
-    function showErrors(errors: StepErrors) {
+    /** Show errors, mark the fields invalid, and return the first invalid control (in page order). */
+    function showErrors(errors: StepErrors): HTMLElement | null {
+      let first: HTMLElement | null = null;
       root!.querySelectorAll<HTMLElement>("[data-error-for]").forEach((el) => {
-        el.textContent = errors[el.dataset.errorFor as keyof PlannerAnswers] ?? "";
+        const name = el.dataset.errorFor as keyof PlannerAnswers;
+        const message = errors[name] ?? "";
+        el.textContent = message;
+        form.querySelectorAll<HTMLElement>(`[name="${name}"]`).forEach((field) => {
+          if (message) field.setAttribute("aria-invalid", "true");
+          else field.removeAttribute("aria-invalid");
+        });
+        if (message && !first) first = form.querySelector<HTMLElement>(`[name="${name}"]`);
       });
+      return first;
     }
 
     const serviceTitle = (slug: string) => services.find((s) => s.anchor === slug)?.title ?? slug;
@@ -339,7 +350,7 @@ const radioCard =
         services: recommendations.map((r) => serviceTitle(r.slug)),
         propertyType: labelFor(propertyTypeOptions, answers.propertyType),
         outcome: labelFor(outcomeOptions, answers.outcome),
-        acreage: answers.acres !== undefined ? `${answers.acres} acres` : undefined,
+        acreage: answers.acres !== undefined ? formatAcreage(answers.acres) : undefined,
         vegetation: labelFor(vegetationOptions, answers.vegetation),
         terrain: labelFor(terrainOptions, answers.terrain),
         access: labelFor(accessOptions, answers.access),
@@ -369,11 +380,13 @@ const radioCard =
     }
 
     function move(result: { step: number; errors: StepErrors }) {
-      showErrors(result.errors);
+      const firstInvalid = showErrors(result.errors);
       const changed = result.step !== step;
       step = result.step;
       furthest = Math.max(furthest, step);
       render(changed);
+      // Blocked by a validation error: take the user to the field that needs fixing.
+      if (!changed && firstInvalid) firstInvalid.focus();
     }
 
     // ── Events ───────────────────────────────────────────────────────────────

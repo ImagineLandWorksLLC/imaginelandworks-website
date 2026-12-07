@@ -29,11 +29,11 @@ const pins = cities
     "aspect-square lg:aspect-auto lg:h-full lg:min-h-96",
     className,
   ]}
-  aria-label="Interactive map of Imagine Land Works service area in Polk County, FL"
-  role="application"
+  aria-label="Map of the Imagine Land Works service area in Polk County, FL"
+  role="region"
 >
-  <!-- Shown while JS loads -->
-  <div class="w-full h-full min-h-80 bg-base-200 flex items-center justify-center text-base-content/70 text-sm">
+  <!-- Shown while JS loads; replaced by an error message if the map cannot load -->
+  <div data-map-status class="w-full h-full min-h-80 bg-base-200 flex items-center justify-center text-center p-6 text-base-content/70 text-sm">
     Loading map…
   </div>
 </div>
@@ -44,7 +44,12 @@ const pins = cities
   // Defer loading Leaflet/MapLibre (and the map init) until the map is near the
   // viewport, so they don't ship on pages/scroll positions where it's never seen.
   const start = (el: HTMLElement) =>
-    initServiceMap(el, JSON.parse(el.dataset.pins ?? "[]") as MapPin[]);
+    initServiceMap(el, JSON.parse(el.dataset.pins ?? "[]") as MapPin[]).catch(() => {
+      // Leave the page usable: every city is also listed as a text link next to the map.
+      const status = el.querySelector<HTMLElement>("[data-map-status]");
+      if (status) status.textContent = "The map couldn't load. Every city we serve is listed beside the map.";
+      delete el.dataset.leafletInit;
+    });
 
   document.querySelectorAll<HTMLElement>("[data-service-map]").forEach((el) => {
     if (!("IntersectionObserver" in window)) {

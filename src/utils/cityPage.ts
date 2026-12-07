@@ -34,3 +34,31 @@ export function citySeo(city: Pick<ServiceCity, "name" | "county" | "region">) {
     description: `Land clearing, excavation & site prep in ${where}. Locally owned and fully insured. Free estimates from Imagine Land Works.`,
   };
 }
+
+/** Great-circle distance in miles between two lat/lng points. */
+export function distanceMiles(a: { lat: number; lng: number }, b: { lat: number; lng: number }): number {
+  const R = 3958.8;
+  const rad = (d: number) => (d * Math.PI) / 180;
+  const dLat = rad(b.lat - a.lat);
+  const dLng = rad(b.lng - a.lng);
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(dLng / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(h));
+}
+
+/**
+ * The closest other service-area cities (by map coordinates), for "nearby areas" links.
+ * Regions (e.g. "Central Florida") are never included, and a region page gets none.
+ */
+export function nearbyCities<T extends Pick<ServiceCity, "slug" | "lat" | "lng" | "region">>(
+  city: T,
+  cities: T[],
+  count = 3,
+): T[] {
+  if (city.region) return [];
+  return cities
+    .filter((c) => c.slug !== city.slug && !c.region)
+    .map((c) => ({ c, d: distanceMiles(city, c) }))
+    .sort((x, y) => x.d - y.d)
+    .slice(0, count)
+    .map(({ c }) => c);
+}

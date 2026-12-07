@@ -1,69 +1,151 @@
 # Owner decisions and assets still needed
 
-Items the code deliberately does **not** guess at. Each is currently handled conservatively.
+Only items that are still open. Each one is handled conservatively in the code until the owner supplies it, so
+nothing on the site guesses. For each: **what's needed**, **why it matters**, and **what it unlocks**.
 
-## Pricing (see [src/data/estimator.ts](../src/data/estimator.ts))
+Settled already (do not ask again):
+- business name: Imagine Land Works, LLC;
+- insured, not licensed: the site never says "licensed";
+- the Lakeland address is mailing-only;
+- Lake Wales is served;
+- the three reviews are genuine;
+- estimates are always free;
+- all photos are the owner's own work;
+- the logo is owned by the business;
+- the AI hero image is kept;
+- Microsoft 365 is used for email;
+- Jobber is owner-only with 2FA on;
+- there is no marketing email;
+- Cloudflare has only the proxy and Web Analytics on.
 
-| Item | Current behavior |
-|---|---|
-| Land clearing, forestry mulching, bush hogging rates | Shown ($4,500–$8,000, $1,500–$3,000, $200–$600 per acre, with minimums). The code comments describe these as owner-confirmed. **Please re-confirm.** |
-| Lawn care, site preparation, tree work | Benchmark numbers exist in the config but are **not shown**. Visitors see "Request a custom estimate". Provide approved rates, then set `pricingStatus: "approved"`. |
-| Excavation, demolition, pond cleaning | Always "Request a custom estimate". |
-| Multipliers for vegetation density, terrain, access, debris hauling; minimum charges | None approved. These inputs are listed as price factors and added to the quote summary but do **not** change the number. |
-| Old service-page ranges (land clearing $1,500–$4,000, demolition, excavation) | Removed. They were marked `TODO(client)` and conflicted with the calculator. |
+## 1. Google Business Profile and review link
 
-## Projects and photos
+- **Needed:**
+  - The profile's public review URL. In the Business Profile, "Read reviews" / "Get more reviews" gives a `g.page` link
+    (or a Maps link with the place ID).
+  - In the profile itself, confirm the business is set up as a service-area business: street address hidden, service
+    areas listed, and hours matching the site (Mon–Fri 7–6, Sat 8–3, Sun closed).
+- **Why:**
+  - "Read more reviews" currently uses a `share.google` short link (`contact.ts`).
+  - `GOOGLE_REVIEWS_URL` in `reviews.ts` is a Google *search* URL whose query is misspelled ("landwork").
+  - A profile that shows the mailing address as a storefront contradicts the site.
+- **Unlocks:**
+  - Replace both links with the canonical review URL.
+  - A "Leave us a review" link.
+  - Consistent name, address and phone (NAP) between Google and the site's structured data, which is now a
+    service-area business with no street address and no rating markup.
 
-- Verified details, photo permission, and customer testimonial approval for each case study.
-- Real before/after pairs (none exist yet; the slider only appears for explicit pairs).
-- Photos for land clearing, site preparation, bush hogging, excavation, mulching, tree work, and pond cleaning
-  (only demolition and lawn care have photos).
-- Which equipment may be listed for each job.
+## 2. Original service photographs
 
-## Existing site claims to verify (not changed)
+- **Needed:**
+  - Real photos for land clearing, site preparation, bush hogging, excavation, forestry mulching, tree work and pond
+    cleaning. Today only concrete removal and lawn care have photos.
+  - Before/after pairs taken from the same spot.
+- **Why:** The service pages show "Photo coming soon" placeholders. Real work photos are the strongest trust signal
+  for a contractor and help image search.
+- **Unlocks:**
+  - `galleryPhotos` and `beforeAfterPhotos` in `serviceSections.ts`. The photos go in
+    `src/assets/images/services/<service>/` and are optimized automatically.
+  - The `/gallery/` filters.
+  - The before/after sliders.
 
-- Homepage metrics in [metrics.ts](../src/data/metrics.ts): "200+ Projects Completed", "1+ Years in Business",
-  "100% Client Satisfaction". `contact.ts` says the company was founded in 2026.
-- "Licensed & insured" was changed to "insured" on 2026-12-07: insurance is confirmed, but no license is on record.
-  The demolition page now covers concrete and debris removal only; don't add structure demolition back without
-  the owner's sign-off.
-- Bush hogging page: "Recurring acreage maintenance programs available."
-- Lake Wales was added to `serviceArea.ts` on 2026-12-07 (owner confirmed it is served).
-- Review markup (`aggregateRating`) on the home page uses the site's own reviews; Google may ignore self-serving
-  review markup for LocalBusiness. (This markup was never actually published until the home page moved from
-  `index.mdx` to `index.astro`. It is kept: at worst Google ignores it.)
+## 3. Verified project case studies
 
-## City page content (see [src/data/serviceArea.ts](../src/data/serviceArea.ts))
+- **Needed:** for two or three real jobs:
+  - location, what the customer needed, site conditions, work done, equipment used, duration, results, photos;
+  - the customer's permission to show it;
+  - optionally, a testimonial with permission.
+- **Why:** The case-study system is built and fully hidden while empty. See [ADDING-PROJECTS.md](./ADDING-PROJECTS.md).
+- **Unlocks:**
+  - Project pages under `/projects/<slug>/`.
+  - "Project Case Studies" on `/gallery/` and on the matching service pages.
 
-City pages share most of their wording, so search engines may treat them as near-duplicates. Each city can take
-optional, owner-supplied fields that render only when set. Please provide them for each city (Lakeland, Auburndale,
-Winter Haven, Bartow, Polk City, Mulberry, Plant City, Haines City; Central Florida is a regional page):
+## 4. Pricing approvals
 
-| Field | What to provide |
-|---|---|
-| `travelNote` | Drive time or distance from the Lakeland shop |
-| `localIntro` | One or two paragraphs on local conditions: lot sizes, soil, typical properties, growth areas |
-| `typicalJobs` | Three to five kinds of jobs common in that city |
-| `featuredServices` | Service anchors from `services.ts` to list first (e.g. `land-clearing`, `bush-hogging`) |
+- **Needed:**
+  - Re-confirm the land clearing ($4,500–$8,000/acre), forestry mulching ($1,500–$3,000/acre) and bush hogging
+    ($200–$600/acre) rates and their minimum charges.
+  - Approved rates, or a decision to stay quote-only, for lawn care, site preparation and tree work.
+- **Why:** Only approved rates are ever shown as dollars (`estimator.ts`, `pricingStatus`). Everything else shows
+  "Request a custom estimate".
+- **Unlocks:** Dollar ranges in the calculator and on those service pages.
+- **Unchanged until approved:**
+  - Excavation, concrete removal and pond cleaning stay quote-only.
+  - Vegetation, terrain and access multipliers are not applied.
 
-Do not fill these with generic copy; local, specific detail is the point.
+## 5. Service limits
 
-## Maintenance plans (`/maintenance-plans/`)
+- **Needed:** nothing now. This item records the current limits:
+  - The demolition page (`/services/demolition/`) covers **concrete and debris removal only**: slabs, driveways,
+    patios, footings.
+  - Building or structure demolition is not advertised. Don't add it back without the owner's and attorney's
+    sign-off.
+  - Excavation does not include underground utility work.
+- **Unlocks:** Changing either limit is an owner and attorney decision.
 
-- Scope is **lawn maintenance only**. Frequencies (weekly, every two weeks, seasonal), minimum visit counts, seasonal
-  scope, and any contract or billing terms are not listed until approved.
-- Acreage/bush-hogging and commercial grounds maintenance are not offered on this page until confirmed.
+## 6. Jobber test submission and notifications
 
-## Jobber and operations
+- **Needed:** the owner (or someone with Jobber access) runs the checklist in [JOBBER.md](./JOBBER.md):
+  - submit one test request on the live `/book/`, on desktop and on a phone;
+  - confirm it arrives in Jobber, the owner is notified, and whether the requester gets an acknowledgement;
+  - delete the test afterwards.
+- **Also check:** whether Jobber sends any automatic texts (visit reminders, quote follow-ups, review requests). These
+  are under Settings → Client Communications / Automations.
+- **Why:**
+  - The form is a third-party embed, so the site can't see submissions.
+  - Automated texts affect the Privacy Policy and Florida telemarketing rules.
+- **Unlocks:** Confidence that inquiries arrive, and an accurate Privacy Policy section on communications.
 
-- A live test submission and notification/acknowledgement setup (see [JOBBER.md](./JOBBER.md)) — **PENDING**.
+## 7. City-specific knowledge
 
-## Content
+- **Needed:** for each city, the owner's own knowledge:
+  - `travelNote`: drive time or distance from Lakeland;
+  - `localIntro`: one or two paragraphs on local conditions, lot sizes and typical properties;
+  - `typicalJobs`: three to five common jobs;
+  - `featuredServices`: services to list first.
+- **Cities:** Lakeland, Auburndale, Winter Haven, Bartow, Polk City, Mulberry, Plant City, Haines City, Lake Wales.
+  Central Florida is a regional page.
+- **Why:** City pages share most of their wording, so search engines may treat them as near-duplicates. These fields
+  render only when set (`serviceArea.ts`), and generic filler would defeat the purpose.
+- **Unlocks:** Genuinely local city pages. Each page already links its three nearest service areas.
 
-- Fact-check the 6 backlog articles in [content-backlog.md](./content-backlog.md) and the existing permits article
-  against county/state sources before publishing or relying on them.
+## 8. Homepage metrics
+
+- **Needed:**
+  - Confirm "200+ Projects Completed" and "1+ Years in Business" from Jobber records (the business was founded in
+    2026).
+  - Say how "100% Client Satisfaction" was measured, or approve replacing it.
+- **Why:** These are objective advertising claims and need records behind them.
+- **Unlocks:** Keeping the claims, or replacing them in `metrics.ts`.
+
+## 9. Analytics and conversion tracking
+
+- **Needed:** a decision on whether to measure inquiries (for example calls and estimate-button clicks), and with
+  which tool.
+- **Why:**
+  - Today only Cloudflare's cookieless page views exist.
+  - Key buttons carry `data-cta` attributes, and `src/utils/track.ts` raises an `ilw:cta` event, but nothing is sent
+    anywhere.
+  - Any analytics tool (including Google Analytics) needs a Privacy Policy update, an attorney review and possibly a
+    consent banner before it goes live.
+- **Unlocks:** Forwarding `ilw:cta` events to the approved tool, in one place.
+
+## 10. Resource articles
+
+- **Needed:** fact-checking of the six draft articles in `src/data/resourceDrafts.ts`. Every `[VERIFY: …]` note must be
+  resolved, especially on permits, Sunshine 811, tree rules and licensing lookups.
+  - The contractor-hiring article's licensing paragraph also needs the owner's and attorney's review.
+- **Why:** Drafts are never built, and a test blocks publishing any article that still contains `[VERIFY`.
+- **Unlocks:** Six more articles for search and internal linking.
+
+## 11. Maintenance plans (`/maintenance-plans/`)
+
+- **Needed:** approved frequencies, minimum visit counts, seasonal scope and contract or billing terms for lawn
+  maintenance; and whether acreage, bush-hogging or commercial maintenance plans are offered.
+- **Why:** The page lists none of these until they are approved.
+- **Unlocks:** A complete plans page.
 
 ## Optional product decisions
 
-- Expose the estimate calculator as a WebMCP tool (currently only built-in WebMCP tools exist).
+- Expose the estimate calculator as a WebMCP tool (currently only the built-in WebMCP tools exist).
 - Keep or relax the AI-crawler blocks in `public/robots.txt`.

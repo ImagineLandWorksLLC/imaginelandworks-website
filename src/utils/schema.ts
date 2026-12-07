@@ -1,4 +1,3 @@
-import type { Review } from "@data/reviews";
 import { contact } from "@data/contact";
 import { serviceCities } from "@data/serviceArea";
 import type { ServiceCity } from "@data/serviceArea";
@@ -35,41 +34,14 @@ export function buildBreadcrumbSchema(items: BreadcrumbItem[]) {
   };
 }
 
-/** Build a Schema.org AggregateRating from real review data. Returns null if there are no reviews to aggregate. */
-export function buildAggregateRating(reviews: Review[]) {
-  if (reviews.length === 0) return null;
-
-  const ratingValue = Number(
-    (reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length).toFixed(1)
-  );
-
-  return {
-    "@type": "AggregateRating",
-    ratingValue,
-    reviewCount: reviews.length,
-    bestRating: 5,
-    worstRating: 1,
-  };
-}
-
-/** Build an array of Schema.org Review objects from real review data. */
-export function buildReviewSchema(reviews: Review[]) {
-  return reviews.map((r) => ({
-    "@type": "Review",
-    author: { "@type": "Person", name: r.name },
-    reviewRating: { "@type": "Rating", ratingValue: r.rating, bestRating: 5, worstRating: 1 },
-    reviewBody: r.text,
-  }));
-}
-
 /** Stable @id so every page's LocalBusiness node refers to the same entity. */
 export const BUSINESS_ID = `${SITE_URL}/#business`;
 
 const BUSINESS_DESCRIPTION =
   "Imagine Land Works provides professional land clearing, excavation, site preparation, concrete removal, and more across Lakeland and Polk County, FL.";
 
-// Approximate coordinates of the Lakeland shop (matches the address in contact.ts).
-const BUSINESS_GEO = { latitude: 27.9887, longitude: -81.962 };
+/** Logo for structured data (a 512px copy; the full-size PNG is over 1 MB). */
+export const LOGO_URL = `${SITE_URL}/images/ImagineLandWorks-512.png`;
 
 /**
  * Build the LocalBusiness node. NAP, hours, and social links come from contact.ts,
@@ -77,12 +49,14 @@ const BUSINESS_GEO = { latitude: 27.9887, longitude: -81.962 };
  *
  * Pass `city` on a city page to limit areaServed to that city (and its county).
  * A region page (`city.region`) gets a single AdministrativeArea instead.
- * The business address and geo always stay the Lakeland shop: we do not claim an
- * office in other cities.
+ *
+ * This is a service-area business: the Lakeland address is mailing-only, so the node gives
+ * city/state/ZIP without a street address or map coordinates, and areaServed carries the
+ * coverage. There is deliberately no aggregateRating/review markup: ratings drawn from the
+ * site's own testimonials are self-serving and not eligible for review rich results.
  */
-export function buildLocalBusinessSchema(opts: { reviews?: Review[]; city?: ServiceCity } = {}) {
-  const { reviews = [], city } = opts;
-  const rating = buildAggregateRating(reviews);
+export function buildLocalBusinessSchema(opts: { city?: ServiceCity } = {}) {
+  const { city } = opts;
 
   const areaServed = city?.region
     ? [{ "@type": "AdministrativeArea", name: city.name }]
@@ -106,29 +80,21 @@ export function buildLocalBusinessSchema(opts: { reviews?: Review[]; city?: Serv
     url: `${SITE_URL}/`,
     telephone: `+1${contact.phone.raw}`,
     email: contact.email,
-    image: `${SITE_URL}/images/ImagineLandWorks.png`,
+    image: LOGO_URL,
+    logo: LOGO_URL,
     description: BUSINESS_DESCRIPTION,
     foundingDate: String(contact.founding),
     address: {
       "@type": "PostalAddress",
-      streetAddress: contact.address.street,
       addressLocality: contact.address.city,
       addressRegion: contact.address.state,
       postalCode: contact.address.zip,
       addressCountry: "US",
     },
-    geo: { "@type": "GeoCoordinates", ...BUSINESS_GEO },
-    openingHoursSpecification: [
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-        opens: "07:00",
-        closes: "18:00",
-      },
-      { "@type": "OpeningHoursSpecification", dayOfWeek: "Saturday", opens: "08:00", closes: "15:00" },
-    ],
+    openingHoursSpecification: contact.hours.flatMap((h) =>
+      h.schema ? [{ "@type": "OpeningHoursSpecification", ...h.schema }] : []
+    ),
     areaServed,
     sameAs: contact.social.map((s) => s.href),
-    ...(rating && { aggregateRating: rating, review: buildReviewSchema(reviews) }),
   };
 }

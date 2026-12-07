@@ -66,3 +66,21 @@ describe("resource data", () => {
     expect(formatResourceDate("2026-01-15")).toBe("January 15, 2026");
   });
 });
+
+describe("article drafts", () => {
+  it("never publishes an article that still has an unverified claim", () => {
+    for (const r of getPublishedResources(resources)) {
+      const text = JSON.stringify(r);
+      expect(text, r.slug).not.toContain("[VERIFY");
+    }
+  });
+
+  it("keeps drafts ready for the SEO limits once they are verified", () => {
+    for (const r of resources.filter((r) => r.draft)) {
+      expect(r.seoTitle.length, r.slug).toBeLessThanOrEqual(39);
+      expect(r.seoDescription.length, r.slug).toBeGreaterThanOrEqual(120);
+      expect(r.seoDescription.length, r.slug).toBeLessThanOrEqual(160);
+    }
+  });
+});
+

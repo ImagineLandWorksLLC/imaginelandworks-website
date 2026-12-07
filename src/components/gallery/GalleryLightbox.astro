@@ -1,8 +1,9 @@
 ---
 ---
 
-<dialog id="gallery-lightbox" class="modal">
+<dialog id="gallery-lightbox" class="modal" aria-labelledby="lightbox-title">
   <div class="modal-box max-w-4xl w-11/12 bg-base-100 p-6">
+    <h2 id="lightbox-title" class="sr-only">Photo viewer</h2>
     <form method="dialog">
       <button class="btn btn-sm btn-circle btn-ghost absolute right-3 top-3" aria-label="Close">
         &#10005;
@@ -32,9 +33,13 @@
     </div>
 
     <p id="lightbox-caption" class="text-center text-base-content/70 text-sm mt-4"></p>
+    <!-- Position, announced when the photo changes -->
+    <p id="lightbox-counter" class="text-center text-base-content/70 text-xs mt-1" aria-live="polite"></p>
   </div>
 
+  <!-- Click outside to close. Hidden from the tab order and screen readers: the labeled
+       Close button and the Escape key already close the dialog. -->
   <form method="dialog" class="modal-backdrop">
-    <button>close</button>
+    <button tabindex="-1" aria-hidden="true">Close</button>
   </form>
 </dialog>

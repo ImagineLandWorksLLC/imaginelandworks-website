@@ -71,6 +71,20 @@ const breadcrumbSchema = buildBreadcrumbSchema([
         ))}
       </dl>
 
+      {project.goals && (
+        <div>
+          <h2 class="text-primary font-heading mb-3">What the Customer Needed</h2>
+          <p class="text-base-content/80 text-lg leading-relaxed">{project.goals}</p>
+        </div>
+      )}
+
+      {project.siteConditions && (
+        <div>
+          <h2 class="text-primary font-heading mb-3">Site Conditions</h2>
+          <p class="text-base-content/80 text-lg leading-relaxed">{project.siteConditions}</p>
+        </div>
+      )}
+
       {project.challenge && (
         <div>
           <h2 class="text-primary font-heading mb-3">The Challenge</h2>

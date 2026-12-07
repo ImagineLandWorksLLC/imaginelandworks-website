@@ -15,6 +15,11 @@ const navLinks = [
 ];
 
 const phoneSvg = iconFromDef(faPhone, "size-3.5");
+const phoneSvgLg = iconFromDef(faPhone, "size-5");
+
+// Mark the current section for assistive tech (Home only matches exactly).
+const path = Astro.url.pathname;
+const isCurrent = (href: string) => (href === "/" ? path === "/" : path.startsWith(href));
 ---
 
 <nav class="navbar bg-base-100 shadow-sm px-4 lg:px-8">
@@ -31,30 +36,42 @@ const phoneSvg = iconFromDef(faPhone, "size-3.5");
   <div class="navbar-center hidden lg:flex">
     <ul class="menu menu-horizontal px-1">
       {navLinks.map(({ href, label }) => (
-        <li><a href={href}>{label}</a></li>
+        <li><a href={href} aria-current={isCurrent(href) ? "page" : undefined}>{label}</a></li>
       ))}
     </ul>
   </div>
 
-  <!-- Desktop: phone + CTA | Mobile: hamburger -->
+  <!-- Desktop: phone + CTA | Mobile: call button + hamburger -->
   <div class="navbar-end">
 
     <div class="hidden lg:flex items-center gap-4">
       <a
-        href={`tel:${contact.phone.raw}`}
+        href={contact.phone.tel}
         class="flex items-center gap-2 text-sm font-medium text-base-content/75 hover:text-base-content transition-colors"
+        data-cta="call"
       >
         <Fragment set:html={phoneSvg} />
         {contact.phone.display}
       </a>
-      <a href="/book/" class="btn btn-primary btn-sm">Get a Quote</a>
+      <a href="/book/" class="btn btn-primary btn-sm" data-cta="estimate">Get a Quote</a>
     </div>
+
+    <a
+      href={contact.phone.tel}
+      class="btn btn-ghost btn-square lg:hidden text-primary"
+      aria-label={`Call ${contact.phone.display}`}
+      data-cta="call"
+    >
+      <Fragment set:html={phoneSvgLg} />
+    </a>
 
     <button
       id="menu-btn"
+      type="button"
       class="btn btn-ghost lg:hidden"
       aria-label="Open menu"
       aria-expanded="false"
+      aria-controls="mobile-menu"
     >
       <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h8m-8 6h16" />
@@ -70,22 +87,23 @@ const phoneSvg = iconFromDef(faPhone, "size-3.5");
 
     <ul class="menu w-full">
       {navLinks.map(({ href, label }) => (
-        <li><a href={href}>{label}</a></li>
+        <li><a href={href} aria-current={isCurrent(href) ? "page" : undefined}>{label}</a></li>
       ))}
     </ul>
 
     <div class="divider my-0"></div>
 
     <a
-      href={`tel:${contact.phone.raw}`}
+      href={contact.phone.tel}
       class="flex items-center gap-2 px-4 py-2 text-sm font-medium text-base-content/75 hover:text-base-content transition-colors"
+      data-cta="call"
     >
       <Fragment set:html={phoneSvg} />
       {contact.phone.display}
     </a>
 
     <div class="px-4 pt-2 pb-1">
-      <a href="/book/" class="btn btn-primary btn-sm w-full">Get a Quote</a>
+      <a href="/book/" class="btn btn-primary w-full" data-cta="estimate">Get a Quote</a>
     </div>
 
   </div>
@@ -95,9 +113,20 @@ const phoneSvg = iconFromDef(faPhone, "size-3.5");
   const btn = document.getElementById("menu-btn");
   const menu = document.getElementById("mobile-menu");
 
-  btn?.addEventListener("click", () => {
-    const isOpen = !menu?.classList.contains("hidden");
-    menu?.classList.toggle("hidden", isOpen);
-    btn.setAttribute("aria-expanded", String(!isOpen));
+  function setOpen(open: boolean) {
+    if (!btn || !menu) return;
+    menu.classList.toggle("hidden", !open);
+    btn.setAttribute("aria-expanded", String(open));
+    btn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  }
+
+  btn?.addEventListener("click", () => setOpen(menu?.classList.contains("hidden") ?? false));
+
+  // Escape closes the menu and returns focus to the toggle.
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && menu && !menu.classList.contains("hidden")) {
+      setOpen(false);
+      btn?.focus();
+    }
   });
 </script>

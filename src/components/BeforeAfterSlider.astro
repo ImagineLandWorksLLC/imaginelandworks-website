@@ -68,8 +68,9 @@ const placeholderIcon = `
       min="0"
       max="100"
       value="50"
+      aria-valuetext="50% before photo shown"
       class="ba-range absolute inset-0 w-full h-full m-0"
-      aria-label={`Drag to compare before and after${caption ? `: ${caption}` : ""}`}
+      aria-label={`Compare before and after photos${caption ? `: ${caption}` : ""}`}
     />
   </div>
 ) : (
@@ -167,6 +168,7 @@ const placeholderIcon = `
     const update = (val: number) => {
       before.style.clipPath = `inset(0 ${100 - val}% 0 0)`;
       handle.style.left = `${val}%`;
+      range.setAttribute("aria-valuetext", `${val}% before photo shown`);
     };
 
     range.addEventListener("input", () => update(Number(range.value)));

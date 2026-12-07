@@ -1,5 +1,9 @@
 # Resource article backlog (outlines only — NOT published)
 
+> **Status (2026-12-07):** all six outlines are now written as unpublished drafts in
+> `src/data/resourceDrafts.ts`. Resolve every `[VERIFY: …]` note there before publishing; the outlines below remain
+> the source brief.
+
 These are outlines to draft, review, and publish as `draft: true` articles (see [ADDING-ARTICLES.md](./ADDING-ARTICLES.md)).
 Items marked **VERIFY** must be checked against an authoritative source (Polk County, the City of Lakeland,
 FDACS/Florida Forest Service, SWFWMD, or the relevant agency) before any claim is written as fact. Do not add prices

@@ -95,7 +95,7 @@ All site content is driven by TypeScript data files in `src/data/`:
 | `estimator.ts` | Calculator rates and `pricingStatus` (only `approved` rates are ever shown as dollars; also feeds service-page price ranges) |
 | `projectOptions.ts` | Shared vegetation/terrain/access options for the calculator and planner |
 | `projects.ts` | Verified project case studies (ships empty; see `docs/ADDING-PROJECTS.md`) |
-| `resources.ts` | Resource articles (`category`, `draft`); see `docs/ADDING-ARTICLES.md` |
+| `resources.ts` | Resource articles (`category`, `draft`); see `docs/ADDING-ARTICLES.md`. Unverified drafts live in `resourceDrafts.ts` with `[VERIFY: …]` notes; a test blocks publishing any article that still has one |
 
 ### Structured data (JSON-LD)
 
@@ -103,6 +103,7 @@ All site content is driven by TypeScript data files in `src/data/`:
 - **Utility:** `src/utils/schema.ts` — exports `buildBreadcrumbSchema()`, `buildLocalBusinessSchema()` (the single LocalBusiness definition; do not hand-write copies), and `SITE_URL`.
 - **Where schemas live:** `buildLocalBusinessSchema()` is used in `src/pages/index.astro`, `src/pages/book.astro`, `services/[slug].astro`, and `service-area/[city].astro`; other schemas are inline in `src/pages/index.astro`, `src/pages/book.astro`, `src/pages/services/[slug].astro`, `src/pages/service-area/index.astro`, `src/pages/service-area/[city].astro`.
 - **MDX pitfall:** an `.mdx` page with a frontmatter `layout:` does not pass named slots to its layout, so `slot="head"` content is silently dropped (`tests/mdxHeadSlot.test.ts` guards this). For breadcrumbs on such a page use the `breadcrumb:` frontmatter field (`DefaultLayout` renders the JSON-LD); for anything else, use an `.astro` page.
+- **LocalBusiness is a service-area business:** the Lakeland address is mailing-only, so the node has city/state/ZIP but no `streetAddress` or `geo`; hours come from `contact.hours[].schema`. There is deliberately no `aggregateRating`/`review` markup (self-serving reviews aren't eligible). Build tests enforce both.
 - **Titles:** `SEO.astro` appends ` | Imagine Land Works`, so hand-written titles omit the brand and stay ≤ 39 characters. A build test enforces titles ≤ 60 and descriptions 120–160 characters on indexable pages.
 
 ### Do NOT edit these files
@@ -149,6 +150,17 @@ Service and project photos live in `src/assets/images/{services,projects}/` and 
 `docs/ADDING-PROJECTS.md`, `docs/ADDING-ARTICLES.md`, `docs/JOBBER.md`, `docs/OWNER-DECISIONS.md`, `docs/content-backlog.md`.
 
 `docs/compliance/` (legal audit and attorney notes) is local-only and gitignored: never commit it or copy its contents into tracked files. The privacy, terms and accessibility pages must describe what the site actually does: a new third-party service needs an entry in `src/data/legal.ts` and in `privacy.mdx` (tests enforce both). Never write "licensed" in site copy unless a license number is on record (a test enforces this). After changing a browser-side dependency or font, run `node scripts/generate-third-party-notices.mjs`.
+
+### Conversion UI
+
+- Phone links always use `contact.phone.tel` (E.164; a build test enforces one format).
+- `MobileActionBar.astro` (sticky Call / Free Estimate, below `lg`) is rendered by `DefaultLayout`; `/book/` uses `BookingLayout` and has none.
+- Key CTAs carry `data-cta="call|estimate|book-fallback"`; `src/utils/track.ts` raises an `ilw:cta` DOM event and sends nothing. Any analytics tool needs an owner decision and a Privacy Policy update first.
+- The estimate calculator has a Simple view (default: size presets) and a Detailed view (exact slider plus site details). ZIP never affects or blocks the price.
+
+### Brand icons
+
+`public/favicon.svg` (~2 MB) and `public/images/ImagineLandWorks.png` (~1.2 MB) are sources only. `node scripts/generate-icons.mjs` builds the linked favicons, the 512px structured-data logo and the footer logo (`src/assets/images/logo-full.png`); rerun it after changing either source.
 
 ### Client-side scripts
 

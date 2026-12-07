@@ -19,7 +19,21 @@ Do not add a project unless every statement on it is confirmed by the owner:
 - [ ] A testimonial is included only with the customer's written OK (`approved: true`). Otherwise omit it.
 - [ ] Location is city/county level only. No street addresses.
 
-Leave optional fields (`challenge`, `equipment`, `duration`, `results`, `testimonial`) out if you can't verify them.
+Leave optional fields (`goals`, `siteConditions`, `challenge`, `equipment`, `duration`, `results`,
+`testimonial`) out if you can't verify them. Each renders only when set:
+
+| Field | Shown as |
+|---|---|
+| `city`, `county` | Location |
+| `goals` | What the Customer Needed |
+| `siteConditions` | Site Conditions (before work started) |
+| `challenge` | The Challenge |
+| `scope`, `deliverables` | Scope of Work, What We Delivered |
+| `equipment` | Equipment Used (only equipment verified for this job) |
+| `duration` | Timeline |
+| `results` | Results |
+| `beforeAfter` | Before/after slider (genuinely matching pairs only) |
+| `category`, `services` | Related Services links |
 If a job lacks enough verified detail, keep its photos in the regular gallery (`galleryPhotos` in `serviceSections.ts`)
 instead of creating a case study.
 

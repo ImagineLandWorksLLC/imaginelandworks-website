@@ -1,4 +1,5 @@
 import type { FAQ } from "@data/faqs";
+import { resourceDrafts } from "@data/resourceDrafts";
 
 export interface ResourceSection {
   heading?: string;
@@ -200,4 +201,6 @@ export const resources: Resource[] = [
     ],
     relatedServiceSlugs: ["site-preparation", "land-clearing", "excavation"],
   },
+  // Unpublished drafts (draft: true) awaiting fact-checking; see resourceDrafts.ts.
+  ...resourceDrafts,
 ];

@@ -29,7 +29,7 @@ import { contact } from "@data/contact";
         Something broke on our end. Give it a moment and try again, or reach us
         directly at{" "}
         <a
-          href={`tel:+1${contact.phone.raw}`}
+          href={contact.phone.tel}
           class="text-primary font-heading hover:text-accent transition-colors"
           >{contact.phone.display}</a
         >.

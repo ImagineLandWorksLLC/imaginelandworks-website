@@ -52,6 +52,7 @@ const placeholderIcon = `
             <button
               type="button"
               class="overflow-hidden rounded-2xl cursor-zoom-in group relative"
+              aria-haspopup="dialog"
               data-gallery-tile
               data-category={item.category}
               data-full={full.src}
@@ -100,6 +101,9 @@ const placeholderIcon = `
   const dialog = document.getElementById("gallery-lightbox") as HTMLDialogElement | null;
   const stage = document.getElementById("lightbox-stage");
   const caption = document.getElementById("lightbox-caption");
+  const counter = document.getElementById("lightbox-counter");
+  const prevBtn = document.getElementById("lightbox-prev");
+  const nextBtn = document.getElementById("lightbox-next");
   const tiles = Array.from(document.querySelectorAll<HTMLElement>("[data-gallery-tile]"));
   const filter = document.querySelector<HTMLElement>("[data-gallery-filter]");
   const empty = document.querySelector<HTMLElement>("[data-gallery-empty]");
@@ -119,6 +123,10 @@ const placeholderIcon = `
     img.className = "max-h-[65vh] rounded-lg object-contain mx-auto";
     stage.replaceChildren(img);
     if (caption) caption.textContent = t.dataset.caption ?? "";
+    if (counter) counter.textContent = list.length > 1 ? `Photo ${current + 1} of ${list.length}` : "";
+    // Nothing to step through with a single photo.
+    if (prevBtn) prevBtn.hidden = list.length < 2;
+    if (nextBtn) nextBtn.hidden = list.length < 2;
   }
 
   tiles.forEach((tile) => {
@@ -129,8 +137,8 @@ const placeholderIcon = `
     });
   });
 
-  document.getElementById("lightbox-prev")?.addEventListener("click", () => render(current - 1));
-  document.getElementById("lightbox-next")?.addEventListener("click", () => render(current + 1));
+  prevBtn?.addEventListener("click", () => render(current - 1));
+  nextBtn?.addEventListener("click", () => render(current + 1));
   dialog?.addEventListener("keydown", (e) => {
     if (e.key === "ArrowLeft") render(current - 1);
     if (e.key === "ArrowRight") render(current + 1);

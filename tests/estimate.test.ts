@@ -1,6 +1,14 @@
 import { describe, expect, it } from "vitest";
 import { estimateServices, getEstimateService } from "@data/estimator";
-import { calculateEstimate, describeResult, ESTIMATE_DISCLAIMER } from "@utils/estimate";
+import {
+  ACREAGE_PRESETS,
+  calculateEstimate,
+  describeResult,
+  ESTIMATE_DISCLAIMER,
+  formatAcreage,
+  formatMoney,
+  validateEstimateInput,
+} from "@utils/estimate";
 
 const svc = (slug: string) => getEstimateService(slug)!;
 
@@ -53,7 +61,9 @@ describe("calculateEstimate", () => {
   });
 
   it("validates ZIP codes", () => {
-    expect(calculateEstimate(svc("mulching"), { acres: 1, zip: "1234" }).kind).toBe("invalid");
+    // A half-typed or malformed ZIP is reported but never hides the price (ZIP doesn't affect it).
+    expect(validateEstimateInput(svc("mulching"), { acres: 1, zip: "1234" })).toHaveProperty("zip");
+    expect(calculateEstimate(svc("mulching"), { acres: 1, zip: "1234" }).kind).toBe("range");
     expect(calculateEstimate(svc("mulching"), { acres: 1, zip: "33811" }).kind).toBe("range");
     expect(calculateEstimate(svc("mulching"), { acres: 1, zip: "" }).kind).toBe("range");
   });
@@ -89,5 +99,41 @@ describe("calculateEstimate", () => {
 
   it("states the estimate is not a quote", () => {
     expect(ESTIMATE_DISCLAIMER).toMatch(/not a final quote/);
+  });
+});
+
+describe("formatting", () => {
+  it("formats acreage without trailing zeros and with the right plural", () => {
+    expect(formatAcreage(1)).toBe("1 acre");
+    expect(formatAcreage(0.5)).toBe("0.5 acres");
+    expect(formatAcreage(0.25)).toBe("0.25 acres");
+    expect(formatAcreage(2)).toBe("2 acres");
+  });
+
+  it("rounds money to whole dollars with separators", () => {
+    expect(formatMoney(4500)).toBe("$4,500");
+    expect(formatMoney(1234.6)).toBe("$1,235");
+  });
+
+  it("words the minimum-size error with a proper acreage", () => {
+    const r = calculateEstimate(svc("land-clearing"), { acres: 0.1 });
+    expect(r.kind).toBe("invalid");
+    expect(describeResult(r).note).toContain("0.25 acres");
+  });
+});
+
+describe("simple-mode presets", () => {
+  it("stay within every acreage service's online range", () => {
+    for (const service of estimateServices.filter((s) => s.usesAcreage)) {
+      for (const acres of ACREAGE_PRESETS) {
+        expect(acres).toBeGreaterThanOrEqual(service.minAcres);
+        expect(acres).toBeLessThanOrEqual(service.maxAcres);
+      }
+    }
+  });
+
+  it("routes 'more than the largest size' to a custom estimate", () => {
+    const max = svc("land-clearing").maxAcres;
+    expect(calculateEstimate(svc("land-clearing"), { acres: max + 0.25 }).kind).toBe("custom");
   });
 });

@@ -28,7 +28,7 @@ import { buildLocalBusinessSchema } from "@utils/schema";
 // This page is .astro (not .mdx with a frontmatter `layout:`) because frontmatter
 // layouts do not receive named slots: a slot="head" block there is silently dropped.
 
-const localBusinessSchema = buildLocalBusinessSchema({ reviews });
+const localBusinessSchema = buildLocalBusinessSchema();
 
 const faqSchema = {
   "@context": "https://schema.org",

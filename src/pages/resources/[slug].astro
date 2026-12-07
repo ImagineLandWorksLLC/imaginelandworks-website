@@ -9,7 +9,9 @@ import { resources, resourceCategoryLabels } from "@data/resources";
 import { formatResourceDate, getPublishedResources, getRelatedResources } from "@utils/resources";
 import { serviceSections } from "@data/serviceSections";
 import { contact } from "@data/contact";
-import { buildBreadcrumbSchema, SITE_URL } from "@utils/schema";
+import { buildBreadcrumbSchema, LOGO_URL, SITE_URL } from "@utils/schema";
+import { getImage } from "astro:assets";
+import ogDefaultSrc from "@assets/images/og-default.png";
 
 export function getStaticPaths() {
   return getPublishedResources(resources).map((resource) => ({
@@ -19,17 +21,19 @@ export function getStaticPaths() {
 }
 
 const { resource } = Astro.props;
+const ogImage = await getImage({ src: ogDefaultSrc, width: 1200, height: 630, format: "png" });
 
 const articleSchema = {
   "@context": "https://schema.org",
   "@type": "Article",
   headline: resource.title,
   description: resource.seoDescription,
+  image: new URL(ogImage.src, SITE_URL).href,
   author: { "@type": "Organization", name: "Imagine Land Works" },
   publisher: {
     "@type": "Organization",
     name: "Imagine Land Works",
-    logo: { "@type": "ImageObject", url: `${SITE_URL}/images/ImagineLandWorks.png` },
+    logo: { "@type": "ImageObject", url: LOGO_URL },
   },
   datePublished: resource.publishDate,
   dateModified: resource.updatedDate ?? resource.publishDate,

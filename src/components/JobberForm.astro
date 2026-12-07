@@ -5,31 +5,46 @@ const { clienthubId, formUrl, workRequestUrl } = contact.jobber;
 ---
 
 <div class="w-full" data-jobber-form data-clienthub-id={clienthubId} data-form-url={formUrl}>
+  <!-- Jobber's frame grows to roughly its final height in steps; reserving that space up front
+       keeps the content below from jumping (layout shift). The reservation is dropped if the
+       fallback shows. Measured: about 960px on phones, about 890px on tablets. -->
+  <div class="relative w-full min-h-[60rem] sm:min-h-[56rem]" data-jobber-stage>
   <div id={clienthubId} class="w-full"></div>
-  <div class="jobber-form-placeholder bg-base-200 rounded-xl p-6 text-center animate-pulse motion-reduce:animate-none" role="status">
-    <p class="text-base-content/70 text-sm">Loading estimate form…</p>
+  <div class="jobber-form-placeholder absolute inset-x-0 top-0 bg-base-200 rounded-xl p-6 text-center" role="status">
+    <!-- Only the skeleton bars pulse: an animated opacity on the text itself fails contrast. -->
+    <div class="space-y-3 mb-4 animate-pulse motion-reduce:animate-none" aria-hidden="true">
+      <div class="h-10 rounded-lg bg-base-300"></div>
+      <div class="h-10 rounded-lg bg-base-300"></div>
+      <div class="h-24 rounded-lg bg-base-300"></div>
+    </div>
+    <p class="text-base-content/80 text-sm">Loading estimate form…</p>
+  </div>
   </div>
   <div class="jobber-form-fallback hidden bg-base-200 rounded-xl p-6 text-center mt-4" role="status" data-jobber-fallback>
     <p class="text-base-content/70 mb-4">
       The form is taking a while to load. You can open it in its own tab instead.
     </p>
-    <a href={workRequestUrl} target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-      Open Estimate Request Form
+    <a href={workRequestUrl} target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-cta="book-fallback">
+      Open Estimate Request Form<span class="sr-only"> (opens in a new tab)</span>
     </a>
   </div>
   <p class="text-center text-sm text-base-content/70 mt-4" data-collection-notice>
     This form is provided by Jobber, a third-party service that may set its own cookies. The
-    details you enter are sent to Jobber so we can respond to your request. See our
+    details you enter are sent to Jobber so we can respond to your request. See our{" "}
     <a href="/privacy/" class="underline hover:text-primary">Privacy Policy</a>.
   </p>
   <p class="text-center text-sm text-base-content/70 mt-4">
-    Having trouble with the form?
-    <a href={workRequestUrl} target="_blank" rel="noopener noreferrer" class="underline hover:text-primary">
+    Having trouble with the form?{" "}
+    <a href={workRequestUrl} target="_blank" rel="noopener noreferrer" class="underline hover:text-primary" data-cta="book-fallback">
       Open it in a new tab<span class="sr-only"> (opens in a new tab)</span>
-    </a>
-    or call <a href={`tel:+1${contact.phone.raw}`} class="underline hover:text-primary">{contact.phone.display}</a>.
+    </a>{" "}
+    or call <a href={contact.phone.tel} class="underline hover:text-primary" data-cta="call">{contact.phone.display}</a>.
   </p>
   <noscript>
+    <style is:inline>
+      [data-jobber-stage] { min-height: 0; }
+      .jobber-form-placeholder { display: none; }
+    </style>
     <div class="bg-base-200 rounded-xl p-6 text-center">
       <p class="text-base-content/70 mb-4">
         JavaScript is required to load the estimate form.
@@ -40,7 +55,7 @@ const { clienthubId, formUrl, workRequestUrl } = contact.jobber;
         rel="noopener noreferrer"
         class="btn btn-primary"
       >
-        Open Estimate Request Form
+        Open Estimate Request Form<span class="sr-only"> (opens in a new tab)</span>
       </a>
     </div>
   </noscript>
@@ -62,20 +77,43 @@ const { clienthubId, formUrl, workRequestUrl } = contact.jobber;
     script.setAttribute("clienthub_id", clienthubId);
     script.setAttribute("form_url", formUrl);
     script.async = true;
-    const showFallback = () => container.querySelector(".jobber-form-fallback")?.classList.remove("hidden");
+    const removePlaceholder = () => container.querySelector(".jobber-form-placeholder")?.remove();
+    const showFallback = () => {
+      removePlaceholder();
+      const stage = container.querySelector<HTMLElement>("[data-jobber-stage]");
+      stage?.classList.remove("min-h-[60rem]", "sm:min-h-[56rem]");
+      container.querySelector(".jobber-form-fallback")?.classList.remove("hidden");
+    };
     // The form renders inside Jobber's own embed and its internal state is not visible to this
-    // page, so we only react to what we can observe: the script failing, or not loading in time.
+    // page, so we only react to what we can observe: the script failing or not loading in time,
+    // or the script loading but never producing the form frame.
     let loaded = false;
     const timer = window.setTimeout(() => { if (!loaded) showFallback(); }, 12000);
     script.onerror = () => {
       window.clearTimeout(timer);
-      container.querySelector(".jobber-form-placeholder")?.remove();
       showFallback();
     };
     script.onload = () => {
       loaded = true;
       window.clearTimeout(timer);
-      container.querySelector(".jobber-form-placeholder")?.remove();
+      removePlaceholder();
+      // Jobber's frame has no title, and screen readers announce frames by it: add one as soon
+      // as the frame appears.
+      const titleFrame = () => {
+        const frame = container.querySelector("iframe");
+        if (frame && !frame.title) frame.title = "Estimate request form";
+        return frame;
+      };
+      if (!titleFrame()) {
+        const watcher = new MutationObserver(() => {
+          if (titleFrame()) watcher.disconnect();
+        });
+        watcher.observe(container, { childList: true, subtree: true });
+        window.setTimeout(() => {
+          watcher.disconnect();
+          if (!titleFrame()) showFallback();
+        }, 10000);
+      }
     };
     document.body.appendChild(script);
   }

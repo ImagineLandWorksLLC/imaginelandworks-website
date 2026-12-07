@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { services } from "@data/services";
 import { serviceCities } from "@data/serviceArea";
-import { citySeo, orderServicesForCity } from "@utils/cityPage";
+import { citySeo, distanceMiles, nearbyCities, orderServicesForCity } from "@utils/cityPage";
 
 describe("orderServicesForCity", () => {
   it("keeps the usual order when a city features nothing", () => {
@@ -38,5 +38,29 @@ describe("citySeo", () => {
   it("does not add a state suffix to a region", () => {
     const region = serviceCities.find((c) => c.region)!;
     expect(citySeo(region).title).not.toMatch(/, FL/);
+  });
+});
+
+describe("nearbyCities", () => {
+  const find = (slug: string) => serviceCities.find((c) => c.slug === slug)!;
+
+  it("measures distance in miles", () => {
+    // Lakeland to Winter Haven is roughly 15 miles in a straight line.
+    const d = distanceMiles(find("lakeland"), find("winter-haven"));
+    expect(d).toBeGreaterThan(10);
+    expect(d).toBeLessThan(20);
+  });
+
+  it("returns the closest other cities, never itself or a region", () => {
+    for (const city of serviceCities.filter((c) => !c.region)) {
+      const near = nearbyCities(city, serviceCities);
+      expect(near).toHaveLength(3);
+      expect(near.map((c) => c.slug)).not.toContain(city.slug);
+      expect(near.some((c) => c.region)).toBe(false);
+    }
+  });
+
+  it("gives a region page no nearby cities", () => {
+    expect(nearbyCities(serviceCities.find((c) => c.region)!, serviceCities)).toEqual([]);
   });
 });

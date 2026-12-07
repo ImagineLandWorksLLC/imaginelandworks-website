@@ -5,9 +5,12 @@ interface Props {
   unit: string;
   note: string;
   serviceName: string;
+  /** Owner-approved minimum project charge range, if one applies. */
+  minimum?: { low: number; high: number };
+  ctaHref?: string;
 }
 
-const { low, high, unit, note, serviceName } = Astro.props;
+const { low, high, unit, note, serviceName, minimum, ctaHref = "/book/" } = Astro.props;
 
 const format = (n: number) => `$${n.toLocaleString("en-US")}`;
 ---
@@ -22,6 +25,15 @@ const format = (n: number) => `$${n.toLocaleString("en-US")}`;
       {format(low)}&ndash;{format(high)}{" "}
       <span class="text-lg text-base-content/70 font-body">{unit}</span>
     </p>
+    {minimum && (
+      <p class="text-base-content/80 mt-2">
+        Minimum project charge: {format(minimum.low)}&ndash;{format(minimum.high)}
+      </p>
+    )}
     <p class="text-base-content/70 text-sm max-w-xl mx-auto mt-4">{note}</p>
+    <div class="flex flex-col sm:flex-row gap-3 justify-center mt-8">
+      <a href={ctaHref} class="btn btn-primary btn-lg" data-cta="estimate">Request a Free Estimate</a>
+      <a href="/#estimate" class="btn btn-outline btn-primary btn-lg">Try the Estimate Calculator</a>
+    </div>
   </div>
 </section>
