@@ -15,7 +15,7 @@ export const legalContact = {
 /**
  * Legal document versions. `effective` is shown on the page; set it to the publication date when a
  * revision goes live. `pending-approval` means the text was revised to match the site's actual
- * practices but has not yet been approved by the owner and an attorney (docs/compliance/LEGAL_REVIEW.md).
+ * practices but has not yet been approved by the owner and an attorney.
  */
 export type LegalDocStatus = "approved" | "pending-approval";
 

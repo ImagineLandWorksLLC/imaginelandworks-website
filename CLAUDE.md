@@ -148,7 +148,7 @@ Service and project photos live in `src/assets/images/{services,projects}/` and 
 
 `docs/ADDING-PROJECTS.md`, `docs/ADDING-ARTICLES.md`, `docs/JOBBER.md`, `docs/OWNER-DECISIONS.md`, `docs/content-backlog.md`.
 
-`docs/compliance/` holds the privacy/legal audit and `MAINTENANCE_CHECKLIST.md`. The privacy, terms and accessibility pages must describe what the site actually does: a new third-party service needs an entry in `src/data/legal.ts` and in `privacy.mdx` (tests enforce both). Never write "licensed" in site copy unless a license number is on record (a test enforces this). After changing a browser-side dependency or font, run `node scripts/generate-third-party-notices.mjs`.
+`docs/compliance/` (legal audit and attorney notes) is local-only and gitignored: never commit it or copy its contents into tracked files. The privacy, terms and accessibility pages must describe what the site actually does: a new third-party service needs an entry in `src/data/legal.ts` and in `privacy.mdx` (tests enforce both). Never write "licensed" in site copy unless a license number is on record (a test enforces this). After changing a browser-side dependency or font, run `node scripts/generate-third-party-notices.mjs`.
 
 ### Client-side scripts
 

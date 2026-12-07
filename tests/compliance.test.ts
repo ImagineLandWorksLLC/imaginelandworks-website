@@ -1,5 +1,5 @@
 /**
- * Privacy and licensing guardrails (see docs/compliance/). The build-output checks read dist/,
+ * Privacy and licensing guardrails. The build-output checks read dist/,
  * so run `npm run build` first; they are skipped when dist/ is missing.
  */
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
@@ -40,7 +40,7 @@ const assets = files
   .map((f) => ({ file: f, text: readFileSync(f, "utf8") }));
 
 // Third-party analytics, advertising and session-replay signatures. Adding any of these needs an
-// owner decision, a privacy-policy update and a consent mechanism first (docs/compliance/COOKIE_INVENTORY.md).
+// owner decision, a privacy-policy update and a consent mechanism first.
 const TRACKERS = [
   /googletagmanager\.com/,
   /google-analytics\.com/,
@@ -145,7 +145,7 @@ describe.skipIf(!hasDist)("build output: privacy guardrails", () => {
     // Strip scripts and styles first so third-party code and license comments don't count.
     const visible = (html: string) => html.replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, "");
     const hits = pages.filter((p) => /\blicensed\b/i.test(visible(p.html))).map((p) => p.route);
-    expect(hits, "see docs/compliance/AUDIT_REPORT.md ADV-01").toEqual([]);
+    expect(hits, "no contractor license is on record").toEqual([]);
   });
 
   it("publishes the third-party notices file", () => {

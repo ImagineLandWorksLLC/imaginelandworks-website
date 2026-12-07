@@ -25,11 +25,10 @@ Items the code deliberately does **not** guess at. Each is currently handled con
 - Homepage metrics in [metrics.ts](../src/data/metrics.ts): "200+ Projects Completed", "1+ Years in Business",
   "100% Client Satisfaction". `contact.ts` says the company was founded in 2026.
 - "Licensed & insured" was changed to "insured" on 2026-12-07: insurance is confirmed, but no license is on record.
-  Demolition of buildings is still advertised and needs a Florida contractor license; confirm who performs it
-  (see `docs/compliance/AUDIT_REPORT.md` ADV-01).
+  The demolition page now covers concrete and debris removal only; don't add structure demolition back without
+  the owner's sign-off.
 - Bush hogging page: "Recurring acreage maintenance programs available."
-- `/book/` page copy lists **Lake Wales** among served areas, but it is not in `serviceArea.ts`. Structured data now
-  uses `serviceArea.ts` only. Decide whether to add Lake Wales or remove it from the copy.
+- Lake Wales was added to `serviceArea.ts` on 2026-12-07 (owner confirmed it is served).
 - Review markup (`aggregateRating`) on the home page uses the site's own reviews; Google may ignore self-serving
   review markup for LocalBusiness. (This markup was never actually published until the home page moved from
   `index.mdx` to `index.astro`. It is kept: at worst Google ignores it.)
