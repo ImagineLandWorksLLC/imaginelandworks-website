@@ -22,3 +22,6 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# internal legal/compliance paperwork: kept local, never committed
+docs/compliance/

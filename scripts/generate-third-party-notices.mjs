@@ -11,7 +11,7 @@ import { fileURLToPath } from "node:url";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
-// Packages whose code or assets end up in the browser (see docs/compliance/ASSET_LICENSES.md).
+// Packages whose code or assets end up in the browser.
 export const SHIPPED_PACKAGES = [
   { name: "leaflet", why: "Service-area map (bundled JavaScript and CSS)" },
   { name: "maplibre-gl", why: "Vector map rendering (bundled JavaScript, CSS and web worker)" },
