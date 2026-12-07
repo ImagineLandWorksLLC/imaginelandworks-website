@@ -69,7 +69,7 @@ export function validateEstimateInput(
     if (a === undefined || !Number.isFinite(a) || a <= 0) {
       errors.acres = "Enter the approximate size of your property in acres.";
     } else if (a < service.minAcres) {
-      errors.acres = `The smallest size we can estimate online is ${service.minAcres} acre.`;
+      errors.acres = `The smallest size we can estimate online is ${formatAcreage(service.minAcres)}.`;
     }
   }
   if (input.zip !== undefined && input.zip !== "" && !ZIP_RE.test(input.zip.trim())) {
@@ -81,10 +81,12 @@ export function validateEstimateInput(
 /**
  * Pure pricing function. Never returns a $0 or NaN range: services without
  * approved pricing, and jobs outside the supported size, return `custom`.
+ * The ZIP code never changes the price, so a missing or half-typed ZIP never blocks a result;
+ * `validateEstimateInput` still reports a malformed ZIP for the form to show.
  */
 export function calculateEstimate(service: EstimateService, input: EstimateInput): EstimateResult {
-  const errors = validateEstimateInput(service, input);
-  if (Object.keys(errors).length > 0) return { kind: "invalid", errors };
+  const { zip: _zip, ...priced } = validateEstimateInput(service, input);
+  if (Object.keys(priced).length > 0) return { kind: "invalid", errors: priced };
 
   const factors = describeFactors(input);
 
@@ -125,9 +127,14 @@ export function calculateEstimate(service: EstimateService, input: EstimateInput
 
 export const formatMoney = (n: number) => `$${Math.round(n).toLocaleString("en-US")}`;
 
+/** "1 acre", "0.5 acres", "2.25 acres" (no trailing zeros). */
 export function formatAcreage(a: number): string {
-  return `${a % 1 === 0 ? a : a.toFixed(2)} acre${a === 1 ? "" : "s"}`;
+  const n = Number(a.toFixed(2));
+  return `${n} acre${n === 1 ? "" : "s"}`;
 }
+
+/** Simple-mode size choices (acres). The last entry means "more than the largest online size". */
+export const ACREAGE_PRESETS = [0.25, 0.5, 1, 2, 5, 10] as const;
 
 /** Display text for a result, shared by the server-rendered and client-updated views. */
 export function describeResult(result: EstimateResult): { headline: string; note: string } {

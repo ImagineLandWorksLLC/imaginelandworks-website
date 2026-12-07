@@ -20,7 +20,7 @@ export interface ServiceCity {
   typicalJobs?: string[];
   /** Service anchors (from services.ts) to list first on this city's page. */
   featuredServices?: string[];
-  /** Drive time or distance from the Lakeland shop, e.g. "About 20 minutes from our Lakeland shop". */
+  /** Owner-supplied drive time or distance from Lakeland, e.g. "About 20 minutes from Lakeland". */
   travelNote?: string;
 }
 

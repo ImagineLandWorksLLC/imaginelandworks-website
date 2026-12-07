@@ -2,6 +2,7 @@
 import type { EstimateService } from "@data/estimator";
 import { accessOptions, terrainOptions, vegetationOptions } from "@data/projectOptions";
 import {
+  ACREAGE_PRESETS,
   calculateEstimate,
   describeResult,
   ESTIMATE_DISCLAIMER,
@@ -20,6 +21,12 @@ const { services, ctaHref = "/book/" } = Astro.props;
 const initialService = services.find((s) => s.pricingStatus === "approved") ?? services[0];
 const initialAcres = 1;
 const initial = describeResult(calculateEstimate(initialService, { acres: initialAcres }));
+
+// The slider goes one step past the largest online size; that last step means "more than".
+const maxAcres = Math.max(...services.filter((s) => s.usesAcreage).map((s) => s.maxAcres));
+const sliderStep = 0.25;
+const overMax = maxAcres + sliderStep;
+const presetLabel = (a: number) => (a === 0.25 ? "¼ acre" : a === 0.5 ? "½ acre" : formatAcreage(a));
 ---
 
 <section class="bg-base-200 py-20" id="estimate" data-estimate-calculator>
@@ -30,14 +37,26 @@ const initial = describeResult(calculateEstimate(initialService, { acres: initia
       </p>
       <h2 class="text-primary font-heading leading-tight">Get a Ballpark Estimate</h2>
       <p class="text-base-content/70 mt-3">
-        Pick a service and your approximate acreage for a rough planning range in seconds.
+        Pick a service and roughly how much land it covers for a planning range in seconds.
         No forms, no obligation.
       </p>
     </div>
 
-    <div class="max-w-2xl mx-auto bg-base-100 rounded-2xl border border-base-300 shadow-md p-8 md:p-10">
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-8">
+    <div class="max-w-2xl mx-auto bg-base-100 rounded-2xl border border-base-300 shadow-md p-6 sm:p-8 md:p-10">
+      <!-- Mode switch: Simple (default) or Detailed. Works with JS only; without JS the static sample shows. -->
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-8" data-js-only hidden>
+        <p id="est-mode-label" class="text-sm text-base-content/70">Calculator view</p>
+        <div class="join" role="group" aria-labelledby="est-mode-label">
+          <button type="button" class="btn btn-sm join-item btn-primary" data-mode="simple" aria-pressed="true">
+            Simple
+          </button>
+          <button type="button" class="btn btn-sm join-item btn-outline btn-primary" data-mode="detailed" aria-pressed="false">
+            Detailed
+          </button>
+        </div>
+      </div>
 
+      <div class="grid grid-cols-1 gap-8">
         <div>
           <label for="est-service" class="block font-heading text-primary text-sm uppercase tracking-widest mb-3">
             Service
@@ -49,7 +68,31 @@ const initial = describeResult(calculateEstimate(initialService, { acres: initia
           </select>
         </div>
 
-        <div id="est-acreage-field">
+        <!-- Simple mode: pick a rough size -->
+        <fieldset id="est-size-simple" data-acreage-field>
+          <legend class="block font-heading text-primary text-sm uppercase tracking-widest mb-3">
+            About how much land?
+          </legend>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            {ACREAGE_PRESETS.map((a) => (
+              <label class="btn btn-outline btn-sm h-auto min-h-10 py-2 normal-case has-[:checked]:bg-primary has-[:checked]:border-primary has-[:checked]:text-primary-content has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2">
+                <input type="radio" name="est-size" value={a} class="sr-only" checked={a === initialAcres} />
+                {presetLabel(a)}
+              </label>
+            ))}
+            <label class="btn btn-outline btn-sm h-auto min-h-10 py-2 normal-case col-span-2 has-[:checked]:bg-primary has-[:checked]:border-primary has-[:checked]:text-primary-content has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2">
+              <input type="radio" name="est-size" value={overMax} class="sr-only" />
+              More than {maxAcres} acres
+            </label>
+          </div>
+          <p class="text-xs text-base-content/70 mt-3">
+            Not sure? One acre is 43,560 square feet, about 209 by 209 feet. Your property survey or
+            the county property appraiser's site lists your lot size.
+          </p>
+        </fieldset>
+
+        <!-- Detailed mode: exact size -->
+        <div id="est-size-detailed" data-acreage-field hidden>
           <label for="est-acreage" class="flex items-baseline justify-between font-heading text-primary text-sm uppercase tracking-widest mb-3">
             <span>Lot Size</span>
             <span id="est-acreage-value" class="text-secondary normal-case tracking-normal">{formatAcreage(initialAcres)}</span>
@@ -58,49 +101,48 @@ const initial = describeResult(calculateEstimate(initialService, { acres: initia
             id="est-acreage"
             type="range"
             min="0.25"
-            max="10"
-            step="0.25"
+            max={overMax}
+            step={sliderStep}
             value={initialAcres}
+            aria-valuetext={formatAcreage(initialAcres)}
             class="range range-secondary w-full"
           />
           <div class="flex justify-between text-xs text-base-content/70 mt-1">
             <span>&frac14; acre</span>
-            <span>10 acres</span>
+            <span>More than {maxAcres} acres</span>
           </div>
         </div>
-
       </div>
 
-      <details class="mt-8 rounded-xl border border-base-300 p-4" id="est-details">
-        <summary class="cursor-pointer font-heading text-primary text-sm uppercase tracking-widest">
-          Add site details (optional)
-        </summary>
-        <p class="text-base-content/70 text-sm mt-3">
-          These don't change the range above. They help us understand your project and are
-          included in the summary you can send with your quote request.
+      <!-- Detailed mode: site details -->
+      <div id="est-details" class="mt-8 rounded-xl border border-base-300 p-4" hidden>
+        <p class="font-heading text-primary text-sm uppercase tracking-widest">Site details (optional)</p>
+        <p class="text-base-content/70 text-sm mt-2">
+          These don't change the range. They help us understand your project and are included in the
+          summary you can send with your quote request.
         </p>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 mt-4">
-          <label class="form-control">
-            <span class="text-sm mb-1 block">Vegetation</span>
+          <div>
+            <label for="est-vegetation" class="text-sm mb-1 block">Vegetation</label>
             <select id="est-vegetation" class="select select-bordered select-sm w-full">
               <option value="">Not sure</option>
               {vegetationOptions.map((o) => <option value={o.value}>{o.label}</option>)}
             </select>
-          </label>
-          <label class="form-control">
-            <span class="text-sm mb-1 block">Terrain</span>
+          </div>
+          <div>
+            <label for="est-terrain" class="text-sm mb-1 block">Terrain</label>
             <select id="est-terrain" class="select select-bordered select-sm w-full">
               <option value="">Not sure</option>
               {terrainOptions.map((o) => <option value={o.value}>{o.label}</option>)}
             </select>
-          </label>
-          <label class="form-control">
-            <span class="text-sm mb-1 block">Equipment access</span>
+          </div>
+          <div>
+            <label for="est-access" class="text-sm mb-1 block">Equipment access</label>
             <select id="est-access" class="select select-bordered select-sm w-full">
               <option value="">Not sure</option>
               {accessOptions.map((o) => <option value={o.value}>{o.label}</option>)}
             </select>
-          </label>
+          </div>
           <div>
             <label for="est-zip" class="text-sm mb-1 block">Property ZIP code</label>
             <input
@@ -109,6 +151,7 @@ const initial = describeResult(calculateEstimate(initialService, { acres: initia
               inputmode="numeric"
               autocomplete="postal-code"
               maxlength="5"
+              pattern="[0-9]{5}"
               placeholder="33811"
               class="input input-bordered input-sm w-full"
               aria-describedby="est-zip-status"
@@ -120,16 +163,16 @@ const initial = describeResult(calculateEstimate(initialService, { acres: initia
           <input id="est-haul" type="checkbox" class="checkbox checkbox-sm checkbox-secondary" />
           <span class="text-sm">I need debris hauled away</span>
         </label>
-      </details>
+      </div>
 
       <div class="text-center border-t border-base-300 mt-8 pt-8">
         <p class="text-base-content/70 text-sm uppercase tracking-widest font-heading mb-2">
           Estimated Range
         </p>
-        <div role="status" aria-live="polite" aria-atomic="true">
-          <p id="est-result" class="font-heading text-4xl md:text-5xl text-primary">{initial.headline}</p>
-          <p id="est-note" class="text-base-content/70 text-sm max-w-md mx-auto mt-3">{initial.note}</p>
-        </div>
+        <p id="est-result" class="font-heading text-primary text-4xl md:text-5xl">{initial.headline}</p>
+        <p id="est-note" class="text-base-content/70 text-sm max-w-md mx-auto mt-3">{initial.note}</p>
+        <!-- Screen-reader announcement, debounced so dragging the slider doesn't announce every step -->
+        <p id="est-announce" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
 
         <div id="est-factors-wrap" class="text-left max-w-md mx-auto mt-6">
           <p class="font-heading text-primary text-xs uppercase tracking-widest mb-2">Factors that affect your price</p>
@@ -141,7 +184,7 @@ const initial = describeResult(calculateEstimate(initialService, { acres: initia
         <p class="text-base-content/70 text-xs max-w-md mx-auto mt-6">{ESTIMATE_DISCLAIMER}</p>
 
         <div class="flex flex-col sm:flex-row gap-3 justify-center mt-6">
-          <a id="est-cta" href={ctaHref} class="btn btn-primary btn-lg">Get an Exact Quote</a>
+          <a id="est-cta" href={ctaHref} class="btn btn-primary btn-lg" data-cta="estimate">Get an Exact Quote</a>
           <button id="est-copy" type="button" class="btn btn-outline btn-primary btn-lg" hidden>Copy summary</button>
         </div>
         <p id="est-copy-status" class="text-xs text-base-content/70 mt-2 min-h-4" role="status" aria-live="polite"></p>
@@ -167,11 +210,15 @@ const initial = describeResult(calculateEstimate(initialService, { acres: initia
   import { checkZip } from "@utils/zip";
   import type { Access, Terrain, Vegetation } from "@data/projectOptions";
 
+  type Mode = "simple" | "detailed";
+
   const root = document.querySelector<HTMLElement>("[data-estimate-calculator]");
   if (root) {
     const $ = <T extends HTMLElement>(id: string) => root.querySelector<T>(`#${id}`)!;
     const serviceSelect = $<HTMLSelectElement>("est-service");
-    const acreageField = $("est-acreage-field");
+    const sizeSimple = $("est-size-simple");
+    const sizeDetailed = $("est-size-detailed");
+    const details = $("est-details");
     const acreageInput = $<HTMLInputElement>("est-acreage");
     const acreageValue = $("est-acreage-value");
     const vegetation = $<HTMLSelectElement>("est-vegetation");
@@ -182,12 +229,27 @@ const initial = describeResult(calculateEstimate(initialService, { acres: initia
     const zipStatus = $("est-zip-status");
     const result = $("est-result");
     const note = $("est-note");
+    const announce = $("est-announce");
     const factorsList = $("est-factors");
     const exclusionsList = $("est-exclusions");
     const exclusionsTitle = $("est-exclusions-title");
     const cta = $<HTMLAnchorElement>("est-cta");
     const copyBtn = $<HTMLButtonElement>("est-copy");
     const copyStatus = $("est-copy-status");
+    const presetRadios = [...root.querySelectorAll<HTMLInputElement>('input[name="est-size"]')];
+    const modeButtons = [...root.querySelectorAll<HTMLButtonElement>("[data-mode]")];
+    const sliderMax = Number(acreageInput.max);
+    const onlineMax = sliderMax - Number(acreageInput.step);
+
+    root.querySelectorAll<HTMLElement>("[data-js-only]").forEach((el) => (el.hidden = false));
+
+    let mode: Mode = "simple";
+    let acres = Number(acreageInput.value);
+    let touched = false;
+    let summary = "";
+    let announceTimer: number | undefined;
+
+    const acreageText = (a: number) => (a > onlineMax ? `More than ${onlineMax} acres` : formatAcreage(a));
 
     const fill = (list: HTMLElement, items: string[]) =>
       list.replaceChildren(
@@ -198,42 +260,76 @@ const initial = describeResult(calculateEstimate(initialService, { acres: initia
         }),
       );
 
-    const readInput = (): EstimateInput => ({
-      acres: Number(acreageInput.value),
-      vegetation: (vegetation.value || undefined) as Vegetation | undefined,
-      terrain: (terrain.value || undefined) as Terrain | undefined,
-      access: (access.value || undefined) as Access | undefined,
-      haulDebris: haul.checked || undefined,
-      zip: zip.value.trim() || undefined,
-    });
+    /** Simple mode ignores the site-detail fields entirely, even if they were filled in earlier. */
+    const readInput = (): EstimateInput => {
+      if (mode === "simple") return { acres };
+      const zipValue = zip.value.trim();
+      return {
+        acres,
+        vegetation: (vegetation.value || undefined) as Vegetation | undefined,
+        terrain: (terrain.value || undefined) as Terrain | undefined,
+        access: (access.value || undefined) as Access | undefined,
+        haulDebris: haul.checked || undefined,
+        zip: zipValue || undefined,
+      };
+    };
 
-    let summary = "";
+    function syncSizeControls() {
+      acreageInput.value = String(acres);
+      acreageInput.setAttribute("aria-valuetext", acreageText(acres));
+      acreageValue.textContent = acreageText(acres);
+      presetRadios.forEach((r) => (r.checked = Number(r.value) === acres));
+    }
 
-    function update() {
+    function setMode(next: Mode) {
+      mode = next;
+      if (mode === "simple") {
+        // Snap to the nearest preset so the chosen size stays visible.
+        const values = presetRadios.map((r) => Number(r.value));
+        acres = values.reduce((best, v) => (Math.abs(v - acres) < Math.abs(best - acres) ? v : best), values[0]);
+      }
+      modeButtons.forEach((b) => {
+        const on = b.dataset.mode === mode;
+        b.setAttribute("aria-pressed", String(on));
+        b.classList.toggle("btn-outline", !on);
+      });
+      update();
+    }
+
+    function update(announceNow = false) {
       const service = getEstimateService(serviceSelect.value) ?? estimateServices[0];
       const input = readInput();
-      acreageValue.textContent = formatAcreage(input.acres ?? 0);
-      acreageField.classList.toggle("hidden", !service.usesAcreage);
+      syncSizeControls();
+      sizeSimple.hidden = mode !== "simple" || !service.usesAcreage;
+      sizeDetailed.hidden = mode !== "detailed" || !service.usesAcreage;
+      details.hidden = mode !== "detailed";
 
       const est = calculateEstimate(service, service.usesAcreage ? input : { ...input, acres: service.minAcres });
       const text = describeResult(est);
       result.textContent = text.headline;
+      result.className =
+        "font-heading text-primary " + (est.kind === "range" ? "text-4xl md:text-5xl" : "text-2xl md:text-3xl");
       note.textContent = text.note;
-      result.classList.toggle("text-3xl", est.kind !== "range");
       fill(factorsList, est.kind === "invalid" ? [] : est.factors);
       fill(exclusionsList, est.kind === "range" ? est.exclusions : []);
       exclusionsTitle.classList.toggle("hidden", est.kind !== "range");
 
-      // ZIP feedback reuses the ZIP checker's rules.
+      window.clearTimeout(announceTimer);
+      if (touched) {
+        const message = `${text.headline}. ${text.note}`;
+        announceTimer = window.setTimeout(() => (announce.textContent = message), announceNow ? 0 : 700);
+      }
+
+      // ZIP feedback reuses the ZIP checker's rules. Only a complete entry gets a verdict.
       zipStatus.textContent = "";
       zipStatus.className = "text-xs mt-1 min-h-4";
-      if (input.zip) {
+      zip.removeAttribute("aria-invalid");
+      if (mode === "detailed" && input.zip && input.zip.length === 5) {
         const z = checkZip(input.zip, serviceZips);
         if (z.kind === "invalid") {
-          if (input.zip.length === 5) {
-            zipStatus.textContent = "Enter a valid 5-digit ZIP code.";
-            zipStatus.classList.add("text-error");
-          }
+          zipStatus.textContent = "Enter a valid 5-digit ZIP code.";
+          zipStatus.classList.add("text-error");
+          zip.setAttribute("aria-invalid", "true");
         } else if (z.kind === "served") {
           zipStatus.textContent = `✓ We serve ${z.cityName}.`;
           zipStatus.classList.add("text-secondary");
@@ -247,7 +343,7 @@ const initial = describeResult(calculateEstimate(initialService, { acres: initia
       summary = buildQuoteSummary({
         source: "estimate-calculator",
         services: [service.label],
-        acreage: service.usesAcreage && input.acres ? formatAcreage(input.acres) : undefined,
+        acreage: service.usesAcreage && input.acres ? acreageText(input.acres) : undefined,
         vegetation: labelFor(vegetationOptions, input.vegetation),
         terrain: labelFor(terrainOptions, input.terrain),
         access: labelFor(accessOptions, input.access),
@@ -256,12 +352,54 @@ const initial = describeResult(calculateEstimate(initialService, { acres: initia
         estimateRange:
           est.kind === "range" ? `${formatMoney(est.low)}–${formatMoney(est.high)}` : undefined,
       });
-      copyBtn.hidden = false;
+      copyBtn.hidden = !touched;
     }
 
-    root.addEventListener("input", update);
-    root.addEventListener("change", update);
-    cta.addEventListener("click", () => saveQuoteSummary(summary));
+    const markTouched = () => {
+      touched = true;
+    };
+
+    serviceSelect.addEventListener("change", () => {
+      markTouched();
+      update(true);
+    });
+    presetRadios.forEach((r) =>
+      r.addEventListener("change", () => {
+        markTouched();
+        acres = Number(r.value);
+        update(true);
+      }),
+    );
+    acreageInput.addEventListener("input", () => {
+      markTouched();
+      acres = Number(acreageInput.value);
+      update();
+    });
+    acreageInput.addEventListener("change", () => update(true));
+    zip.addEventListener("input", () => {
+      // Digits only; the field is optional and never affects the price.
+      const digits = zip.value.replace(/\D/g, "").slice(0, 5);
+      if (digits !== zip.value) zip.value = digits;
+      markTouched();
+      update();
+    });
+    [vegetation, terrain, access, haul].forEach((el) =>
+      el.addEventListener("change", () => {
+        markTouched();
+        update();
+      }),
+    );
+    modeButtons.forEach((b) =>
+      b.addEventListener("click", () => {
+        if (b.dataset.mode !== mode) setMode(b.dataset.mode as Mode);
+      }),
+    );
+
+    // Only hand a summary to /book/ when the visitor actually used the calculator;
+    // the untouched default is a sample, not their project.
+    cta.addEventListener("click", () => {
+      if (touched) saveQuoteSummary(summary);
+    });
     copyBtn.addEventListener("click", async () => {
       try {
         await navigator.clipboard.writeText(summary);

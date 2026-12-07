@@ -12,7 +12,7 @@ import { reviews } from "@data/reviews";
 import { contact, getSocialHref } from "@data/contact";
 import { defaultValueProps } from "@data/valueProps";
 import { buildBreadcrumbSchema, buildLocalBusinessSchema, SITE_URL } from "@utils/schema";
-import { citySeo, orderServicesForCity } from "@utils/cityPage";
+import { citySeo, nearbyCities, orderServicesForCity } from "@utils/cityPage";
 
 export function getStaticPaths() {
   return serviceCities.map((city) => ({
@@ -28,6 +28,7 @@ const coverageLabel = city.county ? `all of ${city.county}` : "all of Central Fl
 const placeLabel = city.region ? city.name : `${city.name}, FL`;
 const cityServices = orderServicesForCity(services, city);
 const hasLocalContent = Boolean(city.localIntro || city.typicalJobs?.length);
+const nearby = nearbyCities(city, serviceCities);
 
 const pageUrl = `${SITE_URL}/service-area/${city.slug}/`;
 
@@ -72,7 +73,7 @@ const breadcrumbSchema = buildBreadcrumbSchema([
       )}
       <div class="flex flex-wrap gap-4">
         <a href="/book/" class="btn btn-primary btn-lg">Request a Free Estimate</a>
-        <a href={`tel:${contact.phone.raw}`} class="btn btn-outline btn-lg">
+        <a href={contact.phone.tel} class="btn btn-outline btn-lg">
           Call {contact.phone.display}
         </a>
       </div>
@@ -96,6 +97,25 @@ const breadcrumbSchema = buildBreadcrumbSchema([
         ) : null}
       </div>
     </section>
+  )}
+
+  {nearby.length > 0 && (
+    <nav aria-labelledby="nearby-title" class="bg-base-100 border-b border-base-300 py-8">
+      <div class="container mx-auto px-6 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6">
+        <h2 id="nearby-title" class="font-heading text-primary text-base uppercase tracking-widest m-0">
+          Nearby service areas
+        </h2>
+        <ul class="flex flex-wrap gap-2">
+          {nearby.map((c) => (
+            <li>
+              <a href={`/service-area/${c.slug}/`} class="btn btn-sm btn-outline btn-primary">
+                {c.name}, FL
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </nav>
   )}
 
   <!-- Services (city's featured services first) -->

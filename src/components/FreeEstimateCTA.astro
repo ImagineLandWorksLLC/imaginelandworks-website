@@ -16,6 +16,9 @@ const { headline, subheadline, body, ctaLabel, ctaHref, phone, phoneLabel } =
   Astro.props;
 
 const phoneSvg = iconFromDef(faPhone, "size-5 shrink-0");
+// E.164 dial string (assumes a US number when 10 digits are given).
+const digits = phone.replace(/\D/g, "");
+const telHref = `tel:+${digits.length === 10 ? `1${digits}` : digits}`;
 ---
 
 <section class="bg-accent py-20">
@@ -37,13 +40,14 @@ const phoneSvg = iconFromDef(faPhone, "size-5 shrink-0");
 
       <!-- Actions -->
       <div class="flex flex-col items-start lg:items-end gap-5 shrink-0">
-        <a href={ctaHref} class="btn btn-primary btn-lg shadow-lg">
+        <a href={ctaHref} class="btn btn-primary btn-lg shadow-lg" data-cta="estimate">
           {ctaLabel}
         </a>
 
         <!-- Phone box -->
         <a
-          href={`tel:${phone.replace(/\D/g, "")}`}
+          href={telHref}
+          data-cta="call"
           class="flex items-center gap-3 bg-black/10 border border-accent-content/20
                  rounded-xl px-5 py-4 text-accent-content hover:bg-black/20
                  transition-colors duration-200 no-underline"

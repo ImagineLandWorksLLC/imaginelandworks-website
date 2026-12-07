@@ -21,17 +21,35 @@ function webglSupported(): boolean {
 }
 
 /**
+ * Add a stylesheet at runtime and wait for it. The map CSS is imported as a URL (`?url`) rather
+ * than as a CSS module: Astro hoists CSS imported from a page script, even dynamically, into
+ * render-blocking `<link>` tags on every page with a map, which delayed first paint.
+ */
+function loadStylesheet(href: string): Promise<void> {
+  return new Promise((resolve, reject) => {
+    if (document.querySelector(`link[rel="stylesheet"][href="${href}"]`)) return resolve();
+    const link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = href;
+    link.onload = () => resolve();
+    link.onerror = () => reject(new Error(`Failed to load ${href}`));
+    document.head.appendChild(link);
+  });
+}
+
+/**
  * Builds the service-area map inside `el`. Leaflet and MapLibre are bundled
  * with the site and imported on demand, so nothing loads from a third-party CDN
  * and nothing is fetched until the map is near the viewport.
  */
 export async function initServiceMap(el: HTMLElement, pins: MapPin[]): Promise<void> {
   if (el.dataset.leafletInit) return;
+  if (pins.length === 0) throw new Error("No map pins to show");
   el.dataset.leafletInit = "1";
 
   const [L] = await Promise.all([
     import("leaflet"),
-    import("leaflet/dist/leaflet.css"),
+    import("leaflet/dist/leaflet.css?url").then((m) => loadStylesheet(m.default)),
   ]);
 
   el.innerHTML = ""; // clear placeholder
@@ -55,7 +73,7 @@ export async function initServiceMap(el: HTMLElement, pins: MapPin[]): Promise<v
         // MapLibre locates its worker by filename at runtime, which Vite can't
         // see, so import the URL explicitly to get the file emitted and served.
         import("maplibre-gl/dist/maplibre-gl-worker.mjs?url"),
-        import("maplibre-gl/dist/maplibre-gl.css"),
+        import("maplibre-gl/dist/maplibre-gl.css?url").then((m) => loadStylesheet(m.default)),
       ]);
       setWorkerUrl(workerUrl);
       maplibreGL({
@@ -76,7 +94,7 @@ export async function initServiceMap(el: HTMLElement, pins: MapPin[]): Promise<v
   }
 
   // Service-area shaded circle (~80-mile radius from the primary city)
-  const home = pins.find((p) => p.primary) ?? pins[0];
+  const home = pins.find((p) => p.primary) ?? pins[0]!;
   L.circle([home.lat, home.lng], {
     radius: 130_000, // metres ≈ 80 miles
     color: "#2a7a99",

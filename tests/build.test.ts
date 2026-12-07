@@ -113,6 +113,30 @@ describe.skipIf(!hasDist)("build output", () => {
     expect(types).toContain("FAQPage");
   });
 
+  it("describes a service-area business without review markup or a street address", () => {
+    for (const p of content) {
+      expect(p.html, p.route).not.toContain('"aggregateRating"');
+      expect(p.html, p.route).not.toContain(`"streetAddress":"${contact.address.street}"`);
+    }
+  });
+
+  it("uses one E.164 format for every phone link", () => {
+    for (const p of pages) {
+      for (const [, href] of p.html.matchAll(/href="(tel:[^"]*)"/g)) expect(href, p.route).toBe(contact.phone.tel);
+    }
+  });
+
+  it("shows the mobile call/estimate bar on regular pages but not on /book/", () => {
+    for (const route of ["/", "/services/land-clearing/", "/service-area/lakeland/", "/contact/"]) {
+      expect(page(route), route).toContain('aria-label="Quick contact"');
+    }
+    expect(page("/book/")).not.toContain('aria-label="Quick contact"');
+  });
+
+  it("does not link the 2 MB source favicon", () => {
+    expect(page("/")).not.toContain('href="/favicon.svg"');
+  });
+
   it("adds breadcrumb structured data to top-level pages", () => {
     for (const route of ["/about/", "/book/", "/contact/", "/services/"]) {
       expect(page(route), route).toContain('"@type":"BreadcrumbList"');

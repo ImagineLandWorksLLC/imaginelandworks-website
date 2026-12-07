@@ -40,7 +40,7 @@ const breadcrumbSchema = buildBreadcrumbSchema([
       </p>
       <div class="flex flex-wrap gap-4">
         <a href="/book/" class="btn btn-primary btn-lg">Request a Free Estimate</a>
-        <a href={`tel:${contact.phone.raw}`} class="btn btn-outline btn-lg">
+        <a href={contact.phone.tel} class="btn btn-outline btn-lg">
           Call {contact.phone.display}
         </a>
       </div>

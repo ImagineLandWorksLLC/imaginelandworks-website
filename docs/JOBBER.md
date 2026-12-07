@@ -11,10 +11,16 @@ the request record, and notifications.
   successfully submitted it (cross-origin), and it does not try to.
 - Fallbacks (all use `contact.jobber.workRequestUrl`):
   - A permanent "Open it in a new tab" link under the form, plus the phone number.
-  - A prominent "Open Estimate Request Form" button if the embed script **errors** or has not loaded after 12 seconds.
-    This only *adds* a link; it never hides the embed.
+  - A prominent "Open Estimate Request Form" button if the embed script **errors**, has not loaded after 12 seconds,
+    or loads but produces no form frame within 10 more seconds. It replaces the loading placeholder and only *adds*
+    a link; it never hides the embed.
   - A `<noscript>` button for visitors without JavaScript.
-- The CSP in `netlify.toml` already allows the Jobber script, stylesheet, and frame origins.
+- The CSP in `netlify.toml` already allows the Jobber script, stylesheet, and frame origins. `/book/` preconnects to
+  both Jobber origins (`BookingLayout.astro`).
+- Jobber's iframe has no `title`, so the component adds "Estimate request form" as soon as the frame appears.
+- On phones, `/book/` shows the form right after the page heading (the rest of the page follows it).
+- Messages in the browser console on `/book/` (report-only CSP warnings, a blocked geolocation request, a storage
+  access refusal) come from inside Jobber's frame, not from this site.
 
 ## Project summary handoff
 

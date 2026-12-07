@@ -11,6 +11,9 @@ const { title, description, image, canonical, noindex } = props;
 ---
 
 <BaseLayout title={title} description={description} image={image} canonical={canonical} noindex={noindex}>
+  <!-- Warm up the Jobber form's origins (both already allowed by the CSP in netlify.toml). -->
+  <link slot="head" rel="preconnect" href="https://d3ey4dbjkt2f6s.cloudfront.net" crossorigin />
+  <link slot="head" rel="preconnect" href="https://clienthub.getjobber.com" />
   <div class="flex flex-col min-h-screen">
     <header>
       <Navbar />

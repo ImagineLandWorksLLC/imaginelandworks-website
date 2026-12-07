@@ -78,7 +78,7 @@ function brandIconSvg(key: keyof typeof brandIcons, cls = "size-5") {
             <!-- Phone -->
             <li class="py-5 first:pt-0">
               <a
-                href={`tel:${contact.phone.raw}`}
+                href={contact.phone.tel}
                 class="flex items-center gap-4 group no-underline"
               >
                 <span class="shrink-0 w-11 h-11 rounded-xl bg-primary/10 text-primary flex items-center justify-center group-hover:bg-primary group-hover:text-primary-content transition-colors duration-200">
@@ -178,7 +178,7 @@ function brandIconSvg(key: keyof typeof brandIcons, cls = "size-5") {
 
             <!-- Call Now -->
             <a
-              href={`tel:${contact.phone.raw}`}
+              href={contact.phone.tel}
               class="btn btn-secondary btn-lg w-full gap-2.5 shadow-sm"
             >
               <Fragment set:html={iconSvg(faPhone, "size-5")} />
@@ -200,8 +200,9 @@ function brandIconSvg(key: keyof typeof brandIcons, cls = "size-5") {
               target="_blank"
               rel="noopener noreferrer"
               class="btn btn-lg w-full border border-primary-content/30 bg-primary-content/10 text-primary-content hover:bg-primary-content/20 hover:border-primary-content/50 gap-2.5 shadow-sm"
+              data-cta="book-fallback"
             >
-              Book a Job
+              Book a Job<span class="sr-only"> (opens in a new tab)</span>
             </a>
 
             <!-- Text Us -->

@@ -33,12 +33,21 @@ describe("buildLocalBusinessSchema", () => {
     expect(s.areaServed).toEqual([{ "@type": "AdministrativeArea", name: region.name }]);
   });
 
-  it("only includes ratings when real reviews are passed", () => {
-    expect("aggregateRating" in schema).toBe(false);
-    const withReviews = buildLocalBusinessSchema({
-      reviews: [{ name: "A", rating: 5, text: "Great" }],
-    });
-    expect(withReviews).toHaveProperty("aggregateRating.reviewCount", 1);
+  it("emits no self-serving review or rating markup", () => {
+    expect(schema).not.toHaveProperty("aggregateRating");
+    expect(schema).not.toHaveProperty("review");
+  });
+
+  it("describes a service-area business: no street address or map pin", () => {
+    expect(schema.address).not.toHaveProperty("streetAddress");
+    expect(schema).not.toHaveProperty("geo");
+    expect(schema.address.addressRegion).toBe(contact.address.state);
+  });
+
+  it("takes opening hours from contact.ts", () => {
+    const open = contact.hours.filter((h) => h.schema);
+    expect(schema.openingHoursSpecification).toHaveLength(open.length);
+    expect(schema.openingHoursSpecification[0]).toMatchObject(open[0].schema!);
   });
 
   it("makes no unverified price claims", () => {

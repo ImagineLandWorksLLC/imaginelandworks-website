@@ -47,13 +47,18 @@ function starsHtml(rating: number, large = false): string {
   }).join("");
 }
 
+/** Escape text for use inside an HTML string (review data is static, but never trust it raw). */
+function esc(value: string): string {
+  return value.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
+}
+
 /** Reviewer source attribution — avoids the 4× repeated source/link branch in the template. */
 function reviewerAttribution(r: Review, textClass: string, linkClass: string): string {
   if (!r.source) return "";
-  if (r.link) {
-    return `<a href="${r.link}" target="_blank" rel="noopener noreferrer" class="${linkClass}">${r.source}</a>`;
+  if (r.link && /^https:\/\//.test(r.link)) {
+    return `<a href="${esc(r.link)}" target="_blank" rel="noopener noreferrer" class="${linkClass}">${esc(r.source)}<span class="sr-only"> (opens in a new tab)</span></a>`;
   }
-  return `<p class="${textClass}">${r.source}</p>`;
+  return `<p class="${textClass}">${esc(r.source)}</p>`;
 }
 ---
 
@@ -159,7 +164,7 @@ function reviewerAttribution(r: Review, textClass: string, linkClass: string): s
           <Fragment set:html={reviewerAttribution(
             reviews[0],
             "text-primary-content/80 text-sm uppercase tracking-widest",
-            "text-primary-content/80 hover:text-accent text-sm uppercase tracking-widest transition-colors"
+            "text-primary-content/80 hover:text-primary-content hover:underline text-sm uppercase tracking-widest transition-colors"
           )} />
         </div>
 
@@ -184,7 +189,7 @@ function reviewerAttribution(r: Review, textClass: string, linkClass: string): s
                 <Fragment set:html={reviewerAttribution(
                   r,
                   "text-primary-content/80 text-xs uppercase tracking-widest mt-0.5",
-                  "text-primary-content/80 hover:text-accent text-xs uppercase tracking-widest mt-0.5 transition-colors"
+                  "text-primary-content/80 hover:text-primary-content hover:underline text-xs uppercase tracking-widest mt-0.5 transition-colors"
                 )} />
               </div>
             </div>
@@ -236,14 +241,14 @@ function reviewerAttribution(r: Review, textClass: string, linkClass: string): s
         <div class="flex flex-col gap-4 max-w-sm">
           {reviews.slice(0, 2).map((r) => (
             <div class="space-y-1">
-              <div class="flex items-center gap-1 text-accent">
+              <div role="img" class="flex items-center gap-1 text-accent" aria-label={`${r.rating} out of 5 stars`}>
                 <Fragment set:html={starsHtml(r.rating)} />
               </div>
               <p class="text-base-content/70 text-sm italic leading-snug">
                 "{r.text}"
               </p>
               {r.link
-                ? <a href={r.link} target="_blank" rel="noopener noreferrer" class="text-primary hover:text-accent font-heading text-sm transition-colors">{r.name}</a>
+                ? <a href={r.link} target="_blank" rel="noopener noreferrer" class="text-primary hover:underline font-heading text-sm transition-colors">{r.name}<span class="sr-only"> (opens in a new tab)</span></a>
                 : <p class="text-primary font-heading text-sm">{r.name}</p>
               }
             </div>

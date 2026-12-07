@@ -39,6 +39,7 @@ const pricing =
         low: estimate.ratePerAcreLow,
         high: estimate.ratePerAcreHigh,
         unit: "per acre",
+        minimum: estimate.minLow > 0 ? { low: estimate.minLow, high: estimate.minHigh } : undefined,
         note: `Planning range for typical Central Florida jobs, with a minimum project charge. Not a quote: actual pricing depends on vegetation, terrain, access, and debris removal. Request a free estimate for an exact number.`,
       }
     : null;

@@ -36,6 +36,10 @@ export interface Project {
   city?: string;
   county?: string;
   description: string;
+  /** What the customer needed (e.g. "Clear a 2-acre homesite for a new build"). */
+  goals?: string;
+  /** What the site looked like before work started (vegetation, terrain, access, debris). */
+  siteConditions?: string;
   challenge?: string;
   scope: string[];
   deliverables: string[];

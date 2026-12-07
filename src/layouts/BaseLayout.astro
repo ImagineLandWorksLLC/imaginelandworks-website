@@ -14,8 +14,10 @@ const { title, description, image, canonical, noindex, ogType, publishedTime, mo
     <meta name="viewport" content="width=device-width" />
     <meta name="theme-color" content="#90C5D6" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#181919" media="(prefers-color-scheme: dark)" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" />
+    <!-- Small generated icons (scripts/generate-icons.mjs); the source favicon.svg is ~2 MB, so it is not linked. -->
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta name="generator" content={Astro.generator} />
     <!-- Font preloads — woff2 only, must come before CSS to avoid FOUT -->
@@ -49,6 +51,9 @@ const { title, description, image, canonical, noindex, ogType, publishedTime, mo
     <slot />
 
     <script>
+      import { initCtaTracking } from "@utils/track";
+      initCtaTracking();
+
       const revealItems = document.querySelectorAll("[data-reveal]");
 
       if ("IntersectionObserver" in window && revealItems.length) {
