@@ -26,7 +26,7 @@ export const equipmentList: EquipmentItem[] = [
   {
     name: "Excavator",
     icon: "hammer",
-    use: "Heavy-duty digging and demolition for foundations, ponds, and large-scale site work.",
+    use: "Heavy-duty digging and concrete breaking for foundations, ponds, and large-scale site work.",
   },
   {
     name: "Bulldozer",

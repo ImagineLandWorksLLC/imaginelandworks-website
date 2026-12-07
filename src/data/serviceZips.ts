@@ -44,4 +44,8 @@ export const serviceZips: ZipEntry[] = [
   // Haines City
   { zip: "33844", citySlug: "haines-city", cityName: "Haines City" },
   { zip: "33845", citySlug: "haines-city", cityName: "Haines City" },
+  // Lake Wales
+  { zip: "33853", citySlug: "lake-wales", cityName: "Lake Wales" },
+  { zip: "33859", citySlug: "lake-wales", cityName: "Lake Wales" },
+  { zip: "33898", citySlug: "lake-wales", cityName: "Lake Wales" },
 ];

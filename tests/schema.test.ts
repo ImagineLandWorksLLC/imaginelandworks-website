@@ -15,7 +15,7 @@ describe("buildLocalBusinessSchema", () => {
 
   it("lists only configured service-area cities", () => {
     const names = (schema.areaServed as { name: string }[]).map((a) => a.name);
-    expect(names).not.toContain("Lake Wales");
+    expect(names).not.toContain("Kissimmee");
     expect(names).not.toContain("Central Florida");
     for (const c of serviceCities.filter((c) => c.showOnMap !== false)) expect(names).toContain(c.name);
   });

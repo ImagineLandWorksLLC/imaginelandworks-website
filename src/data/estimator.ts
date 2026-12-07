@@ -133,7 +133,7 @@ export const estimateServices: EstimateService[] = [
   },
   {
     slug: "demolition",
-    label: "Demolition",
+    label: "Concrete & Debris Removal",
     pricingStatus: "quote-only",
     usesAcreage: false,
     minAcres: 0.25,
@@ -142,7 +142,7 @@ export const estimateServices: EstimateService[] = [
     ratePerAcreHigh: 0,
     minLow: 0,
     minHigh: 0,
-    customReason: "Demolition depends on the structure, materials, and disposal requirements.",
+    customReason: "Concrete removal depends on the thickness, area, access, and disposal requirements.",
   },
   {
     slug: "pond-cleaning",

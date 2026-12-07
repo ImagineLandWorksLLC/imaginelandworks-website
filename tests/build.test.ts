@@ -102,8 +102,8 @@ describe.skipIf(!hasDist)("build output", () => {
   });
 
   it("does not list unserved cities in structured data", () => {
-    expect(page("/book/")).not.toContain("Lake Wales, FL");
-    expect(page("/")).not.toMatch(/"name":"Lake Wales"/);
+    expect(page("/book/")).not.toContain("Kissimmee, FL");
+    expect(page("/")).not.toMatch(/"name":"Kissimmee"/);
   });
 
   it("publishes the home page LocalBusiness and FAQPage structured data", () => {
