@@ -22,9 +22,9 @@ export const services: Service[] = [
     anchor: "tree-work",
   },
   {
-    title: "Demolition",
+    title: "Concrete & Debris Removal",
     description:
-      "Safe and efficient demolition of structures, concrete slabs, and outbuildings, followed by full debris removal.",
+      "Breaking out and removing concrete slabs, driveways, patios and footings, followed by full debris hauling.",
     icon: "hammer",
     anchor: "demolition",
   },

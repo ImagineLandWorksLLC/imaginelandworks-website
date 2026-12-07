@@ -21,7 +21,7 @@
   --color-secondary-content: #FFFFFF;
 
   /* Accent (Warm Earth Brown) */
-  --color-accent: #856342;
+  --color-accent: #946E49;
   --color-accent-content: #FFFFFF;
 
   /* Status colors */
@@ -31,7 +31,7 @@
   --color-success: #4FAF4F;
   --color-success-content: #FFFFFF;
 
-  --color-warning: #856342;
+  --color-warning: #946E49;
   --color-warning-content: #FFFFFF;
 
   --color-error: #B33A3A;
@@ -44,6 +44,17 @@
    is too close to --color-primary's luminance to stay readable on top of it. */
 .text-secondary-on-dark {
   color: #5DBF5D;
+}
+
+/* Darker earth brown for small accent-colored text on light or accent-tinted
+   backgrounds. --color-accent (#946E49) passes 4.5:1 with white text on top of it,
+   but not as small text on base-200 or bg-accent/10; this shade does (about 4.8:1+). */
+:root {
+  --color-accent-strong: #856342;
+}
+
+.text-accent-strong {
+  color: var(--color-accent-strong);
 }
 
 /* Scroll-reveal: BaseLayout's IntersectionObserver toggles .in-view on [data-reveal]

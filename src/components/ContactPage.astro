@@ -156,7 +156,7 @@ function brandIconSvg(key: keyof typeof brandIcons, cls = "size-5") {
               <Fragment set:html={iconSvg(faTriangleExclamation, "size-4")} />
             </span>
             <p class="text-sm text-base-content/80 mb-0 leading-relaxed">
-              <span class="font-semibold text-accent">Emergency services available.</span>
+              <span class="font-semibold text-accent-strong">Emergency services available.</span>
               Call us any time for urgent land clearing needs, we'll respond as fast as we can.
             </p>
           </div>
@@ -250,21 +250,17 @@ function brandIconSvg(key: keyof typeof brandIcons, cls = "size-5") {
       </div>
     </div>
 
-    <!-- Location: a link-out instead of an embedded Google Map, so no Google content loads
-         unless the visitor chooses to open it (the embed was also blocked by the CSP frame-src). -->
+    <!-- Mailing address only (owner confirmed 2026-12-07): customers are not received here,
+         so no map or directions link. -->
     <div class="max-w-5xl mx-auto mt-8">
-      <div class="rounded-2xl border border-base-300 bg-base-200 p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-        <p class="text-base-content/80 text-center sm:text-left">
+      <div class="rounded-2xl border border-base-300 bg-base-200 p-6 text-center sm:text-left">
+        <p class="font-semibold text-primary mb-1">Mailing address</p>
+        <p class="text-base-content/80 mb-1">
           {contact.address.street}, {contact.address.city}, {contact.address.state} {contact.address.zip}
         </p>
-        <a
-          href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${contact.address.street}, ${contact.address.city}, ${contact.address.state} ${contact.address.zip}`)}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn btn-primary"
-        >
-          Open in Google Maps<span class="sr-only"> (opens in a new tab)</span>
-        </a>
+        <p class="text-sm text-base-content/70 mb-0">
+          For mail only. We don't receive visitors here. We come to you for estimates and work.
+        </p>
       </div>
     </div>
 

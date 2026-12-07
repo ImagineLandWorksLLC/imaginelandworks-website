@@ -66,7 +66,7 @@ export function buildReviewSchema(reviews: Review[]) {
 export const BUSINESS_ID = `${SITE_URL}/#business`;
 
 const BUSINESS_DESCRIPTION =
-  "Imagine Land Works provides professional land clearing, excavation, site preparation, demolition, and more across Lakeland and Polk County, FL.";
+  "Imagine Land Works provides professional land clearing, excavation, site preparation, concrete removal, and more across Lakeland and Polk County, FL.";
 
 // Approximate coordinates of the Lakeland shop (matches the address in contact.ts).
 const BUSINESS_GEO = { latitude: 27.9887, longitude: -81.962 };

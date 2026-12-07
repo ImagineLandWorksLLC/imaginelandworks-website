@@ -21,7 +21,7 @@ export const outcomeOptions = [
   { value: "improve-drainage", label: "Improve drainage" },
   { value: "clean-up", label: "Clean up an existing property" },
   { value: "maintain-acreage", label: "Maintain acreage" },
-  { value: "remove-structure", label: "Remove an old structure" },
+  { value: "remove-structure", label: "Remove old concrete or debris" },
 ] as const;
 
 export type PropertyType = (typeof propertyTypeOptions)[number]["value"];
@@ -195,7 +195,7 @@ export const RULES: Rule[] = [
     id: "structure",
     when: (a) => a.outcome === "remove-structure",
     suggest: [
-      { slug: "demolition", confidence: "likely", reason: "You want a structure removed." },
+      { slug: "demolition", confidence: "likely", reason: "Old slabs, driveways, footings and debris need to be broken out and hauled away." },
       { slug: "excavation", confidence: "possible", reason: "Slabs and foundations may need to be removed or the ground leveled afterward." },
       { slug: "land-clearing", confidence: "possible", reason: "Overgrowth around the structure may need to be cleared for access." },
     ],

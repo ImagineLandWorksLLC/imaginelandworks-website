@@ -59,7 +59,7 @@ export const serviceCities: ServiceCity[] = [
     lat: 27.8967,
     lng: -81.8432,
     blurb:
-      "Bartow's mix of historic neighborhoods and expanding development corridors keeps our crews busy year-round. We provide land clearing, demolition, and excavation services throughout Bartow and the surrounding Polk County communities.",
+      "Bartow's mix of historic neighborhoods and expanding development corridors keeps our crews busy year-round. We provide land clearing, concrete removal, and excavation services throughout Bartow and the surrounding Polk County communities.",
   },
   {
     name: "Polk City",
@@ -96,6 +96,15 @@ export const serviceCities: ServiceCity[] = [
     lng: -81.6273,
     blurb:
       "Haines City sits at the heart of Polk County's development boom. Imagine Land Works supports builders, investors, and property owners throughout the Haines City area with land clearing, lot grading, stump removal, and full site preparation services.",
+  },
+  {
+    name: "Lake Wales",
+    slug: "lake-wales",
+    county: "Polk County",
+    lat: 27.9014,
+    lng: -81.5859,
+    blurb:
+      "Imagine Land Works serves property owners, builders and investors in Lake Wales and the surrounding east Polk County area with land clearing, forestry mulching, site preparation and excavation services.",
   },
   {
     name: "Central Florida",
