@@ -25,6 +25,19 @@ const hours: HoursEntry[] = [
   { days: "Sunday", hours: null },
 ];
 
+/**
+ * The business's Google Business Profile: the single source for every Google link on the site
+ * (testimonial sources, "Read more reviews" buttons, structured-data `sameAs`).
+ *
+ * The CID is the decimal form of the profile's own Maps ID (0xe1d83edc80b1a7dd), taken from the
+ * review link the owner supplied; the URL was checked to open the "Imagine Land Works, LLC" Maps
+ * listing with its reviews. Owner to-do: add the Business Profile's "Ask for reviews" link
+ * (g.page/r/…/review) as `writeReviewUrl` once supplied (docs/OWNER-DECISIONS.md).
+ */
+export const googleBusiness = {
+  profileUrl: "https://www.google.com/maps?cid=16273826370276141021",
+} as const;
+
 const social: SocialLink[] = [
   {
     key: "facebook",
@@ -44,7 +57,7 @@ const social: SocialLink[] = [
   {
     key: "google",
     label: "Google Business",
-    href: "https://share.google/7OuoO8mwQ3tU3beW9",
+    href: googleBusiness.profileUrl,
   },
 ];
 
