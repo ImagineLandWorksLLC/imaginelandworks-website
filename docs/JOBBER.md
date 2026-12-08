@@ -10,15 +10,23 @@ the request record, and notifications.
 - The form renders inside Jobber's own embed. This site **cannot** read its fields or tell whether the visitor
   successfully submitted it (cross-origin), and it does not try to.
 - Fallbacks (all use `contact.jobber.workRequestUrl`):
-  - A permanent "Open it in a new tab" link under the form, plus the phone number.
-  - A prominent "Open Estimate Request Form" button if the embed script **errors**, has not loaded after 12 seconds,
-    or loads but produces no form frame within 10 more seconds. It replaces the loading placeholder and only *adds*
-    a link; it never hides the embed.
+  - A permanent "Form not working? Open it in a new tab or call …" line **above** the form. It never depends on
+    the embed, so it also covers an error shown *inside* Jobber's frame, which this page cannot detect.
+  - A prominent box with "Open Estimate Request Form" and "Call …" buttons if the embed script **errors**, has not
+    loaded after 12 seconds, shows Jobber's own error message (`.jobber-flash--error`, e.g. "Form is currently
+    unavailable") in place of the form, or loads but produces no form frame within 10 more seconds. It replaces the
+    loading placeholder, drops the reserved form height, and only *adds* links; it never hides the embed.
   - A `<noscript>` button for visitors without JavaScript.
 - The CSP in `netlify.toml` already allows the Jobber script, stylesheet, and frame origins. `/book/` preconnects to
   both Jobber origins (`BookingLayout.astro`).
 - Jobber's iframe has no `title`, so the component adds "Estimate request form" as soon as the frame appears.
 - On phones, `/book/` shows the form right after the page heading (the rest of the page follows it).
+- The form area reserves about the frame's final height (60rem on phones, 56rem from `sm`, 57.5rem from `lg`) so the page does not
+  jump while Jobber's frame grows.
+- **Automated browsers:** Jobber's servers (behind Cloudflare) refuse requests from browsers that identify as
+  `HeadlessChrome`, so headless test tools see a CORS error and "Form is currently unavailable" on desktop, on the
+  live site too. With a normal Chrome user agent the same request succeeds and the form loads. When testing the
+  form with Playwright/Lighthouse, set a regular user agent; this is not a problem for real visitors.
 - Messages in the browser console on `/book/` (report-only CSP warnings, a blocked geolocation request, a storage
   access refusal) come from inside Jobber's frame, not from this site.
 
