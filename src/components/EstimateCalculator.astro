@@ -63,7 +63,7 @@ const initial = describeResult(calculateEstimate(initialService, { acres: initia
             value={initialAcres}
             class="range range-secondary w-full"
           />
-          <div class="flex justify-between text-xs text-base-content/40 mt-1">
+          <div class="flex justify-between text-xs text-base-content/70 mt-1">
             <span>&frac14; acre</span>
             <span>10 acres</span>
           </div>
@@ -75,7 +75,7 @@ const initial = describeResult(calculateEstimate(initialService, { acres: initia
         <summary class="cursor-pointer font-heading text-primary text-sm uppercase tracking-widest">
           Add site details (optional)
         </summary>
-        <p class="text-base-content/60 text-sm mt-3">
+        <p class="text-base-content/70 text-sm mt-3">
           These don't change the range above. They help us understand your project and are
           included in the summary you can send with your quote request.
         </p>
@@ -123,12 +123,12 @@ const initial = describeResult(calculateEstimate(initialService, { acres: initia
       </details>
 
       <div class="text-center border-t border-base-300 mt-8 pt-8">
-        <p class="text-base-content/60 text-sm uppercase tracking-widest font-heading mb-2">
+        <p class="text-base-content/70 text-sm uppercase tracking-widest font-heading mb-2">
           Estimated Range
         </p>
         <div role="status" aria-live="polite" aria-atomic="true">
           <p id="est-result" class="font-heading text-4xl md:text-5xl text-primary">{initial.headline}</p>
-          <p id="est-note" class="text-base-content/60 text-sm max-w-md mx-auto mt-3">{initial.note}</p>
+          <p id="est-note" class="text-base-content/70 text-sm max-w-md mx-auto mt-3">{initial.note}</p>
         </div>
 
         <div id="est-factors-wrap" class="text-left max-w-md mx-auto mt-6">
@@ -138,13 +138,13 @@ const initial = describeResult(calculateEstimate(initialService, { acres: initia
           <ul id="est-exclusions" class="list-disc pl-5 text-sm text-base-content/70 space-y-1"></ul>
         </div>
 
-        <p class="text-base-content/50 text-xs max-w-md mx-auto mt-6">{ESTIMATE_DISCLAIMER}</p>
+        <p class="text-base-content/70 text-xs max-w-md mx-auto mt-6">{ESTIMATE_DISCLAIMER}</p>
 
         <div class="flex flex-col sm:flex-row gap-3 justify-center mt-6">
           <a id="est-cta" href={ctaHref} class="btn btn-primary btn-lg">Get an Exact Quote</a>
           <button id="est-copy" type="button" class="btn btn-outline btn-primary btn-lg" hidden>Copy summary</button>
         </div>
-        <p id="est-copy-status" class="text-xs text-base-content/60 mt-2 min-h-4" role="status" aria-live="polite"></p>
+        <p id="est-copy-status" class="text-xs text-base-content/70 mt-2 min-h-4" role="status" aria-live="polite"></p>
       </div>
     </div>
 

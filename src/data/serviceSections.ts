@@ -117,7 +117,7 @@ export const serviceSections: ServiceSectionData[] = [
       "Full-service land clearing from brush removal to stump grinding, leaving your property clean and build-ready.",
     seoTitle: "Land Clearing in Lakeland, FL",
     seoDescription:
-      "Land clearing in Lakeland, FL. Imagine Land Works removes trees, brush, and stumps, leaving your property build-ready. Licensed & insured. Free estimates.",
+      "Land clearing in Lakeland, FL. Imagine Land Works removes trees, brush, and stumps, leaving your property build-ready. Fully insured. Free estimates.",
     processSteps: [
       {
         title: "Site Walk & Quote",
@@ -247,7 +247,7 @@ export const serviceSections: ServiceSectionData[] = [
       "Safe, controlled teardown of structures, slabs, and outbuildings, with complete debris removal included.",
     seoTitle: "Demolition Services in Lakeland, FL",
     seoDescription:
-      "Licensed demolition contractor in Lakeland, FL. Residential and commercial structure teardown, slab removal, and full debris hauling. Free estimates.",
+      "Insured demolition services in Lakeland, FL. Residential and commercial structure teardown, slab removal, and full debris hauling. Free estimates.",
     processSteps: [
       {
         title: "Utility Verification",
@@ -385,7 +385,7 @@ export const serviceSections: ServiceSectionData[] = [
       "Precision digging for foundations, utilities, ponds, and drainage, with professional equipment and on-schedule results.",
     seoTitle: "Excavation Contractor in Lakeland, FL",
     seoDescription:
-      "Professional excavation services in Lakeland, FL. Foundation digging, utility trenching, pond excavation, and drainage work. Licensed & insured. Free estimates.",
+      "Professional excavation services in Lakeland, FL. Foundation digging, utility trenching, pond excavation, and drainage work. Fully insured. Free estimates.",
     processSteps: [
       {
         title: "Dig Plan Review",
@@ -432,22 +432,22 @@ export const serviceSections: ServiceSectionData[] = [
     eyebrow: "Nature-Friendly Land Management",
     title: "Mulching",
     description:
-      "Forestry mulching is one of the most efficient and environmentally responsible ways to clear land. Rather than hauling material away, our mulching equipment grinds vegetation in place, turning trees, brush, and underbrush into a natural ground cover that suppresses weeds and protects the soil. It's faster, cleaner, and better for the land than traditional clearing methods.",
+      "Forestry mulching is one of the most efficient ways to clear land. Rather than hauling material away, our mulching equipment grinds vegetation in place, turning trees, brush, and underbrush into a natural ground cover that suppresses weeds and protects the soil. There are no burn piles and no debris to haul away.",
     capabilities: [
       "Forestry mulching with track-driven mulcher equipment",
       "Underbrush and invasive species removal",
       "Firebreak creation along property perimeters",
       "Selective clearing that preserves desirable trees",
       "Erosion control through in-place mulch layer",
-      "No burn piles, eco-friendly and compliant with local ordinances",
+      "No burn piles and no hauling of cleared material",
     ],
     cta: "Request a Mulching Estimate",
     imagePlaceholder: "Insert mulching service image here",
     shortDescription:
-      "Forestry mulching grinds vegetation in place, faster, cleaner, and more eco-friendly than traditional clearing.",
+      "Forestry mulching grinds vegetation in place, leaving a protective mulch layer with no burn piles and nothing to haul.",
     seoTitle: "Forestry Mulching in Lakeland, FL",
     seoDescription:
-      "Professional forestry mulching in Lakeland, FL. Eco-friendly land clearing that grinds brush and trees in place, no burn piles, no hauling. Free estimates.",
+      "Professional forestry mulching in Lakeland, FL. We clear land by grinding brush and trees in place: no burn piles, no hauling. Free estimates.",
     processSteps: [
       {
         title: "Property Walkthrough",
@@ -509,7 +509,7 @@ export const serviceSections: ServiceSectionData[] = [
       "Tree removal, trimming, stump grinding, and storm cleanup, keeping your property safe and your trees healthy.",
     seoTitle: "Tree Removal in Lakeland, FL",
     seoDescription:
-      "Professional tree removal, trimming, and stump grinding in Lakeland, FL. Storm cleanup and hazardous tree takedown. Licensed & insured. Free estimates.",
+      "Professional tree removal, trimming, and stump grinding in Lakeland, FL. Storm cleanup and hazardous tree takedown. Fully insured. Free estimates.",
     processSteps: [
       {
         title: "Tree Assessment",

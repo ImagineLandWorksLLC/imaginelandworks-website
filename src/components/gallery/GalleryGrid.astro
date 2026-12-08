@@ -72,10 +72,10 @@ const placeholderIcon = `
             <div class="overflow-hidden rounded-2xl" data-gallery-tile data-category={item.category} data-placeholder>
               <div class="w-full aspect-4/3 bg-base-200 border-2 border-dashed border-base-content/10 flex flex-col items-center justify-center gap-3">
                 <Fragment set:html={placeholderIcon} />
-                <p class="font-heading text-sm uppercase tracking-wider text-base-content/30">
+                <p class="font-heading text-sm uppercase tracking-wider text-base-content/70">
                   {item.caption ?? "Gallery Photo"}
                 </p>
-                <p class="text-xs text-base-content/25">Coming soon</p>
+                <p class="text-xs text-base-content/70">Coming soon</p>
               </div>
             </div>
           )
@@ -91,7 +91,7 @@ const placeholderIcon = `
       ))}
     </div>
 
-    <p class="text-center text-base-content/60 mt-8 hidden" data-gallery-empty>No projects match that filter yet.</p>
+    <p class="text-center text-base-content/70 mt-8 hidden" data-gallery-empty>No projects match that filter yet.</p>
 
   </div>
 </section>

@@ -87,7 +87,7 @@ const radioCard =
 
         <section data-step="3" aria-labelledby="step-title-3" class="mt-12">
           <h2 id="step-title-3" tabindex="-1" class="text-primary font-heading mb-2">3. Tell us about the property</h2>
-          <p class="text-base-content/60 text-sm">Everything here is optional. Skip anything you're unsure about.</p>
+          <p class="text-base-content/70 text-sm">Everything here is optional. Skip anything you're unsure about.</p>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 mt-5">
             <div>
               <label for="planner-acres" class="text-sm mb-1 block">Approximate acreage</label>
@@ -123,7 +123,7 @@ const radioCard =
             <div class="sm:col-span-2">
               <label for="planner-notes" class="text-sm mb-1 block">Anything else we should know?</label>
               <textarea id="planner-notes" name="notes" rows="3" maxlength="300" class="textarea textarea-bordered w-full" aria-describedby="planner-notes-hint"></textarea>
-              <p id="planner-notes-hint" class="text-xs text-base-content/50 mt-1">
+              <p id="planner-notes-hint" class="text-xs text-base-content/70 mt-1">
                 Please don't include names, phone numbers, or emails here.
               </p>
             </div>
@@ -133,7 +133,7 @@ const radioCard =
         <section data-step="4" aria-labelledby="step-title-4" class="mt-12">
           <h2 id="step-title-4" tabindex="-1" class="text-primary font-heading mb-2">4. Services that may fit</h2>
           <div data-results aria-live="polite">
-            <p class="text-base-content/60 text-sm">Complete the steps above to see recommendations.</p>
+            <p class="text-base-content/70 text-sm">Complete the steps above to see recommendations.</p>
           </div>
         </section>
 
@@ -147,8 +147,8 @@ const radioCard =
             <a href="/book/" class="btn btn-primary btn-lg" data-quote-cta>Request a Free Quote</a>
             <button type="button" class="btn btn-outline btn-primary btn-lg" data-copy>Copy summary</button>
           </div>
-          <p class="text-xs text-base-content/60 mt-2 min-h-4" role="status" aria-live="polite" data-copy-status></p>
-          <p class="text-xs text-base-content/50 mt-4">
+          <p class="text-xs text-base-content/70 mt-2 min-h-4" role="status" aria-live="polite" data-copy-status></p>
+          <p class="text-xs text-base-content/70 mt-4">
             Recommendations are preliminary and are not a quote. Prefer to talk?
             Call <a class="underline" href={`tel:+1${contact.phone.raw}`}>{contact.phone.display}</a>.
           </p>
