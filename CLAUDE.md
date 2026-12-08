@@ -42,7 +42,10 @@ layout: "@layouts/DefaultLayout.astro"
 
 - **Tailwind CSS v4** loaded via `@tailwindcss/vite` plugin (not PostCSS).
 - **DaisyUI v5** loaded via `@plugin "daisyui"` in `src/assets/css/app.css`.
-- Custom DaisyUI theme `imagine-landworks` is defined in `app.css` — always use its semantic tokens (`--color-primary`, `--color-secondary`, `--color-accent`, etc.) rather than hardcoded colors.
+- Custom DaisyUI theme `imagine-landworks` is defined in `app.css` — always use its semantic tokens (`--color-primary`, `--color-secondary`, `--color-accent`, etc.) rather than hardcoded colors. Extra tokens (`accent-text`, `accent-hover`, `secondary-on-dark`, `font-heading`, `font-body`) live in the `@theme` block; there is no `tailwind.config.ts` (Tailwind v4 would ignore it).
+- Palette roles: **primary** forest green (headings, dark bands), **accent** logo orange for the main action only (`btn-accent`, dark text) plus small highlights, **accent-text** for orange text on light backgrounds (plain `text-accent` fails contrast there), **secondary** green for eyebrows and icons. `tests/contrast.test.ts` checks every pairing; run it after changing a color.
+- CTA hierarchy: one orange "Get a Free Estimate" (`/book/`) per block, then outline Call / Text us, then text links. Section intros use `SectionHeader.astro` (eyebrow, heading level 2 or 3, optional intro).
+- Scroll reveal is progressive: add `data-reveal`; `src/utils/reveal.ts` hides only below-the-fold elements, and never without JS or under reduced motion.
 - Fonts are self-hosted in `public/fonts/`: **Oswald 700** (headings, `font-heading`) and **Poppins 400** (body, `font-body`).
 
 ### Path aliases (tsconfig.json)
@@ -88,7 +91,7 @@ All site content is driven by TypeScript data files in `src/data/`:
 | `serviceZips.ts` | ZIP → city-page map for the ZIP checker (`src/utils/zip.ts`; 33x/34x fall back to "likely") |
 | `gallery.ts`, `equipment.ts` | Gallery photos/before-afters and equipment cards (photos optional until real ones exist) |
 | `faqs.ts` | FAQ accordion on home and service pages |
-| `reviews.ts` | Testimonials carousel |
+| `reviews.ts` | Testimonials section |
 | `metrics.ts` | "By the Numbers" statistics |
 | `valueProps.ts` | Value proposition cards |
 | `processSteps.ts` | "How It Works" steps |
@@ -155,7 +158,8 @@ Service and project photos live in `src/assets/images/{services,projects}/` and 
 
 - Phone links always use `contact.phone.tel` (E.164; a build test enforces one format).
 - `MobileActionBar.astro` (sticky Call / Free Estimate, below `lg`) is rendered by `DefaultLayout`; `/book/` uses `BookingLayout` and has none.
-- Key CTAs carry `data-cta="call|estimate|book-fallback"`; `src/utils/track.ts` raises an `ilw:cta` DOM event and sends nothing. Any analytics tool needs an owner decision and a Privacy Policy update first.
+- Text links use `textUsHref` from `src/utils/textHandoff.ts` (built from `contact.phone.tel`). "Text this to us" buttons (`TextHandoffButton.astro`, on the calculator, planner and `/book/` summary) build an `sms:` link with the summary only when clicked, copy it too, and never send it anywhere else; see `docs/JOBBER.md`.
+- Key CTAs carry `data-cta="call|text|estimate|book-fallback"`; `src/utils/track.ts` raises an `ilw:cta` DOM event and sends nothing. Any analytics tool needs an owner decision and a Privacy Policy update first.
 - The estimate calculator has a Simple view (default: service + lot-size slider) and a Detailed view (the same slider plus site details). The slider's last step means "more than the largest size" and returns a custom estimate. ZIP never affects or blocks the price.
 
 ### Brand icons

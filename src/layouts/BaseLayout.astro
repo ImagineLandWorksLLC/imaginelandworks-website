@@ -11,9 +11,9 @@ const { title, description, image, canonical, noindex, ogType, publishedTime, mo
 <html lang="en" data-theme="imagine-landworks">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
-    <meta name="theme-color" content="#90C5D6" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#181919" media="(prefers-color-scheme: dark)" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Browser UI tint: the brand forest green (--color-primary). The site has no dark mode. -->
+    <meta name="theme-color" content="#1F3D2B" />
     <!-- Small generated icons (scripts/generate-icons.mjs); the source favicon.svg is ~2 MB, so it is not linked. -->
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
@@ -54,24 +54,8 @@ const { title, description, image, canonical, noindex, ogType, publishedTime, mo
       import { initCtaTracking } from "@utils/track";
       initCtaTracking();
 
-      const revealItems = document.querySelectorAll("[data-reveal]");
-
-      if ("IntersectionObserver" in window && revealItems.length) {
-        const observer = new IntersectionObserver(
-          (entries, obs) => {
-            for (const entry of entries) {
-              if (entry.isIntersecting) {
-                entry.target.classList.add("in-view");
-                obs.unobserve(entry.target);
-              }
-            }
-          },
-          { rootMargin: "0px 0px -10% 0px", threshold: 0.1 }
-        );
-        revealItems.forEach((el) => observer.observe(el));
-      } else {
-        revealItems.forEach((el) => el.classList.add("in-view"));
-      }
+      import { initReveal } from "@utils/reveal";
+      initReveal();
     </script>
   </body>
 </html>

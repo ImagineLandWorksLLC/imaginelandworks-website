@@ -1,6 +1,13 @@
 ---
+// One service on the /services/ overview. With a real photo: copy beside the image.
+// Without one: a text-first row (copy plus a forest panel listing the capabilities),
+// never a placeholder box. Photos resolve through resolveServiceImage(), so subfolder
+// paths such as "demolition/gallery/job-2.jpg" work.
 import { Image } from "astro:assets";
 import type { ServiceSectionData } from "@data/serviceSections";
+import { services } from "@data/services";
+import { iconSvg } from "@utils/icons";
+import { resolveServiceImage } from "@utils/images";
 
 interface Props {
   section: ServiceSectionData;
@@ -9,104 +16,92 @@ interface Props {
 
 const { section, reversed = false } = Astro.props;
 
-// Eagerly load all service images so we can resolve by filename at build time
-const serviceImages = import.meta.glob<{ default: ImageMetadata }>(
-  "/src/assets/images/services/*.{jpg,jpeg,png,webp}",
-  { eager: true }
-);
-
-const imageKey = section.image
-  ? `/src/assets/images/services/${section.image}`
-  : null;
-const imageData = imageKey ? serviceImages[imageKey]?.default ?? null : null;
+const imageData = resolveServiceImage(section.image);
+const icon = services.find((s) => s.anchor === section.anchor)?.icon;
 ---
 
 <section
   id={section.anchor}
-  class:list={[
-    "py-20 scroll-mt-20",
-    reversed ? "bg-base-200" : "bg-base-100",
-  ]}
+  class:list={["py-16 md:py-24", reversed ? "bg-base-200" : "bg-base-100"]}
 >
   <div class="container mx-auto px-6">
     <div
       class:list={[
-        "flex flex-col items-center gap-12 lg:gap-20",
+        "flex flex-col gap-10 lg:gap-16",
+        imageData ? "lg:items-center" : "lg:items-stretch",
         reversed ? "lg:flex-row-reverse" : "lg:flex-row",
       ]}
     >
-
       <!-- Copy -->
-      <div class="flex-1 space-y-6">
-        <p class="text-secondary font-heading text-xl uppercase tracking-widest">
+      <div class="flex-1 min-w-0" data-reveal>
+        <p class="eyebrow mb-3 flex items-center gap-3">
+          <span class="h-0.5 w-8 rounded-full bg-accent" aria-hidden="true"></span>
           {section.eyebrow}
         </p>
-        <h2 class="text-primary font-heading leading-tight">
-          {section.title}
-        </h2>
-        <p class="text-base-content/70 text-lg leading-relaxed">
-          {section.description}
-        </p>
+        <h2 class="text-primary leading-tight">{section.title}</h2>
+        <p class="text-base-content/75 text-lg leading-relaxed">{section.description}</p>
 
-        <ul class="space-y-3">
-          {section.capabilities.map((item) => (
-            <li class="flex items-start gap-3 text-base-content/80">
-              <span class="mt-1.5 size-2 rounded-full bg-secondary shrink-0"></span>
-              {item}
-            </li>
-          ))}
-        </ul>
+        {imageData && (
+          <ul class="space-y-3 mb-8">
+            {section.capabilities.map((item) => (
+              <li class="flex items-start gap-3 text-base-content/85">
+                <span class="mt-2 size-2 rounded-full bg-secondary shrink-0" aria-hidden="true"></span>
+                {item}
+              </li>
+            ))}
+          </ul>
+        )}
 
-        <div class="flex flex-wrap items-center gap-4 mt-2">
-          <a href="/book/" class="btn btn-primary btn-lg max-w-full h-auto min-h-12 py-3 whitespace-normal text-center" data-cta="estimate">
+        <div class="flex flex-wrap items-center gap-3 mt-6">
+          <a
+            href="/book/"
+            class="btn btn-accent btn-lg max-w-full h-auto min-h-12 py-3 whitespace-normal text-center"
+            data-cta="estimate"
+          >
             {section.cta}
           </a>
           <a
             href={`/services/${section.anchor}/`}
-            class="btn btn-outline btn-lg max-w-full h-auto min-h-12 py-3 whitespace-normal text-center"
-            aria-label={`View Service Details: ${section.title}`}
+            class="btn btn-outline btn-primary btn-lg max-w-full h-auto min-h-12 py-3 whitespace-normal text-center"
+            aria-label={`View service details: ${section.title}`}
           >
             View Service Details
           </a>
         </div>
       </div>
 
-      <!-- Service image -->
-      <div class="flex-1 w-full">
+      <!-- Photo, or the capabilities panel when there is no photo yet -->
+      <div class="flex-1 w-full min-w-0" data-reveal>
         {imageData ? (
           <Image
             src={imageData}
-            alt={`${section.title} services in Lakeland, FL — Imagine Land Works`}
-            class="w-full rounded-2xl object-cover aspect-3/2"
+            alt={`${section.title} work by Imagine Land Works in the Lakeland, FL area`}
+            class="w-full rounded-box object-cover aspect-3/2 shadow-sm"
             loading="lazy"
             widths={[480, 768, 1024]}
             sizes="(max-width: 1024px) 100vw, 50vw"
           />
         ) : (
-          <div
-            class:list={[
-              "border-2 border-dashed border-base-300 rounded-2xl",
-              "flex flex-col items-center justify-center gap-3",
-              "min-h-80 text-base-content/70 text-sm text-center p-8",
-              reversed ? "bg-base-300" : "bg-base-200",
-            ]}
-          >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 24 24"
-              fill="currentColor"
-              class="size-12 text-base-content/20"
-            >
-              <path d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909M3 21h18M3 10.5h18M3 6.75l9-4.5 9 4.5" />
-            </svg>
-            <p class="font-heading text-base text-base-content/70 uppercase tracking-wider">
-              Image Placeholder
-            </p>
-            <p class="text-xs">{section.imagePlaceholder}</p>
+          <div class="h-full rounded-box bg-primary text-primary-content p-7 md:p-9 flex flex-col">
+            <div class="flex items-center gap-4 mb-6">
+              {icon && (
+                <span class="flex size-12 items-center justify-center rounded-field bg-primary-content/10 text-accent shrink-0">
+                  <Fragment set:html={iconSvg(icon, "size-6")} />
+                </span>
+              )}
+              <h3 class="eyebrow on-dark text-base mb-0">What's included</h3>
+            </div>
+            <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+              {section.capabilities.map((item) => (
+                <li class="flex items-start gap-3 text-primary-content/90 leading-snug">
+                  <span class="mt-1.5 size-2 rounded-full bg-accent shrink-0" aria-hidden="true"></span>
+                  {item}
+                </li>
+              ))}
+            </ul>
           </div>
         )}
       </div>
-
     </div>
   </div>
 </section>

@@ -25,9 +25,9 @@ const breadcrumbSchema = buildBreadcrumbSchema([
   <Schema slot="head" schema={breadcrumbSchema} />
 
   <!-- Hero -->
-  <section class="bg-base-100 py-20">
+  <section class="bg-base-100 py-16 md:py-24">
     <div class="container mx-auto px-6 max-w-4xl">
-      <p class="text-secondary font-heading text-xl uppercase tracking-widest mb-3">
+      <p class="eyebrow mb-3">
         Where We Work
       </p>
       <h1 class="text-primary font-heading leading-tight mb-6">
@@ -39,8 +39,8 @@ const breadcrumbSchema = buildBreadcrumbSchema([
         and more to residential and commercial customers across central Florida.
       </p>
       <div class="flex flex-wrap gap-4">
-        <a href="/book/" class="btn btn-primary btn-lg">Request a Free Estimate</a>
-        <a href={contact.phone.tel} class="btn btn-outline btn-lg">
+        <a href="/book/" class="btn btn-accent btn-lg" data-cta="estimate">Get a Free Estimate</a>
+        <a href={contact.phone.tel} class="btn btn-outline btn-primary btn-lg" data-cta="call">
           Call {contact.phone.display}
         </a>
       </div>
@@ -50,10 +50,10 @@ const breadcrumbSchema = buildBreadcrumbSchema([
   <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Service Area" }]} />
 
   <!-- City cards -->
-  <section class="bg-base-200 py-20">
+  <section class="bg-base-200 py-16 md:py-24">
     <div class="container mx-auto px-6">
       <div class="text-center mb-12">
-        <p class="text-secondary font-heading text-xl uppercase tracking-widest mb-2">
+        <p class="eyebrow mb-2">
           Cities We Serve
         </p>
         <h2 class="text-primary font-heading leading-tight">
@@ -68,10 +68,10 @@ const breadcrumbSchema = buildBreadcrumbSchema([
         {serviceCities.map((city) => (
           <a
             href={`/service-area/${city.slug}/`}
-            class="card bg-base-100 shadow-sm border border-base-300 rounded-2xl hover:shadow-md hover:border-primary/30 transition-all duration-200 no-underline group"
+            class="card bg-base-100 shadow-sm border border-base-300 rounded-box hover:shadow-sm hover:border-primary/30 transition-all duration-200 no-underline group"
           >
             <div class="card-body p-6 gap-3">
-              <div class="flex items-center gap-2 text-accent">
+              <div class="flex items-center gap-2 text-accent-text">
                 <Fragment set:html={pinSvg} />
                 <span class="font-heading text-primary text-lg group-hover:text-secondary transition-colors duration-200">
                   {city.name}
@@ -85,7 +85,7 @@ const breadcrumbSchema = buildBreadcrumbSchema([
               <p class="text-sm text-base-content/70 leading-relaxed line-clamp-3 mb-0">
                 {city.blurb}
               </p>
-              <span class="text-sm font-medium text-primary group-hover:text-secondary transition-colors duration-200 mt-auto">
+              <span class="text-sm text-primary group-hover:text-secondary transition-colors duration-200 mt-auto">
                 See services &rarr;
               </span>
             </div>
@@ -96,10 +96,10 @@ const breadcrumbSchema = buildBreadcrumbSchema([
   </section>
 
   <!-- Interactive service area map -->
-  <section class="bg-base-100 py-20">
+  <section class="bg-base-100 py-16 md:py-24">
     <div class="container mx-auto px-6 max-w-4xl">
       <div class="text-center mb-8">
-        <p class="text-secondary font-heading text-xl uppercase tracking-widest mb-2">Coverage Map</p>
+        <p class="eyebrow mb-2">Coverage Map</p>
         <h2 class="text-primary font-heading leading-tight">Our Service Area</h2>
         <p class="text-base-content/70 mt-3">
           Click any pin to see services available in that city.
@@ -114,7 +114,7 @@ const breadcrumbSchema = buildBreadcrumbSchema([
     headline="Not Sure If We Cover Your Area?"
     subheadline="Just Ask — We'll Tell You Straight."
     body="Our crews are based in Lakeland and regularly travel throughout Polk County and into Hillsborough, Highlands, and Hardee counties. If you're in central Florida, there's a good chance we can help."
-    ctaLabel="Request a Free Estimate"
+    ctaLabel="Get a Free Estimate"
     ctaHref="/book/"
     phone={contact.phone.display}
     phoneLabel="Call Us Today"

@@ -1,6 +1,11 @@
 ---
+// Closing estimate band on most pages: forest green, the orange estimate button
+// (primary), then call and text (secondary). Phone and text links come from
+// src/data/contact.ts, never from the display string.
 import { faPhone } from "@fortawesome/free-solid-svg-icons";
-import { iconFromDef } from "@utils/icons";
+import { iconFromDef, iconSvg } from "@utils/icons";
+import { contact } from "@data/contact";
+import { textUsHref } from "@utils/textHandoff";
 
 interface Props {
   headline: string;
@@ -8,59 +13,57 @@ interface Props {
   body: string;
   ctaLabel: string;
   ctaHref: string;
-  phone: string;
+  /** Kept for existing callers; the number shown always comes from contact.ts. */
+  phone?: string;
   phoneLabel: string;
 }
 
-const { headline, subheadline, body, ctaLabel, ctaHref, phone, phoneLabel } =
-  Astro.props;
+const { headline, subheadline, body, ctaLabel, ctaHref, phoneLabel } = Astro.props;
 
 const phoneSvg = iconFromDef(faPhone, "size-5 shrink-0");
-// E.164 dial string (assumes a US number when 10 digits are given).
-const digits = phone.replace(/\D/g, "");
-const telHref = `tel:+${digits.length === 10 ? `1${digits}` : digits}`;
 ---
 
-<section class="bg-accent py-20">
-  <div class="container mx-auto px-6">
-    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-12">
+<section class="relative overflow-hidden bg-primary text-primary-content py-16 md:py-24">
+  <!-- Subtle contour texture: decorative only -->
+  <svg class="pointer-events-none absolute -right-24 -top-24 size-128 text-primary-content/6" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true">
+    <circle cx="100" cy="100" r="30" /><circle cx="100" cy="100" r="48" /><circle cx="100" cy="100" r="66" />
+    <circle cx="100" cy="100" r="84" /><circle cx="100" cy="100" r="99" />
+  </svg>
+
+  <div class="container relative mx-auto px-6">
+    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-10 lg:gap-16" data-reveal>
 
       <!-- Copy -->
-      <div class="flex-1 max-w-2xl space-y-5">
-        <p class="text-accent-content font-heading text-xl uppercase tracking-widest">
+      <div class="flex-1 max-w-2xl">
+        <p class="eyebrow on-dark mb-3 flex items-center gap-3">
+          <span class="h-0.5 w-8 rounded-full bg-accent" aria-hidden="true"></span>
           {subheadline}
         </p>
-        <h2 class="text-accent-content font-heading leading-tight">
-          {headline}
-        </h2>
-        <p class="text-accent-content text-lg leading-relaxed">
-          {body}
-        </p>
+        <h2 class="text-primary-content leading-tight">{headline}</h2>
+        <p class="text-primary-content/85 text-lg leading-relaxed mb-0">{body}</p>
       </div>
 
       <!-- Actions -->
-      <div class="flex flex-col items-start lg:items-end gap-5 shrink-0">
-        <a href={ctaHref} class="btn btn-primary btn-lg shadow-lg" data-cta="estimate">
-          {ctaLabel}
-        </a>
+      <div class="flex flex-col items-stretch sm:items-start lg:items-stretch gap-4 shrink-0 w-full sm:w-auto lg:min-w-80">
+        <a href={ctaHref} class="btn btn-accent btn-lg" data-cta="estimate">{ctaLabel}</a>
 
-        <!-- Phone box -->
         <a
-          href={telHref}
+          href={contact.phone.tel}
           data-cta="call"
-          class="flex items-center gap-3 bg-black/10 border border-accent-content/20
-                 rounded-xl px-5 py-4 text-accent-content hover:bg-black/20
-                 transition-colors duration-200 no-underline"
+          class="flex items-center gap-4 rounded-box border border-primary-content/20 bg-primary-content/5 px-5 py-4 hover:bg-primary-content/10 transition-colors"
         >
-          <span class="text-accent-content">
+          <span class="flex size-10 items-center justify-center rounded-full bg-accent text-accent-content shrink-0">
             <Fragment set:html={phoneSvg} />
           </span>
-          <div class="flex flex-col leading-tight">
-            <span class="text-accent-content text-xs uppercase tracking-wider">
-              {phoneLabel}
-            </span>
-            <span class="font-heading text-2xl">{phone}</span>
-          </div>
+          <span class="flex flex-col leading-tight">
+            <span class="text-primary-content/80 text-xs uppercase tracking-wider">{phoneLabel}</span>
+            <span class="font-heading text-2xl tracking-wide">{contact.phone.display}</span>
+          </span>
+        </a>
+
+        <a href={textUsHref} data-cta="text" class="inline-flex items-center gap-2 text-sm text-primary-content/85 hover:text-primary-content underline-offset-4 hover:underline self-start lg:self-center">
+          <Fragment set:html={iconSvg("sms", "size-4")} />
+          Prefer to text? Message us at {contact.phone.display}
         </a>
       </div>
 

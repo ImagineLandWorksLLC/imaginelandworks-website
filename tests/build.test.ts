@@ -246,5 +246,28 @@ describe.skipIf(!hasDist)("build output", () => {
     const fallback = book.match(/data-jobber-fallback[\s\S]*?<\/div>\s*<\/div>/)?.[0] ?? "";
     expect(fallback).toContain(contact.jobber.workRequestUrl);
     expect(fallback).toContain(`href="${contact.phone.tel}"`);
+    expect(fallback).toContain(`href="sms:${contact.phone.tel.replace(/^tel:/, "")}"`);
+  });
+
+  it("never shows placeholder or coming-soon tiles", () => {
+    for (const p of pages) {
+      expect(p.html, p.route).not.toMatch(/Image Placeholder|Coming soon|Insert [^<]{0,40}image here/i);
+    }
+  });
+
+  it("sends service-area links to the service-area pages, not the booking form", () => {
+    for (const p of pages) {
+      for (const [, href, label] of p.html.matchAll(/<a\b[^>]*href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/g)) {
+        const text = label.replace(/<[^>]+>/g, " ");
+        if (/service area|areas we serve|serve your area/i.test(text)) expect(href, `${p.route}: ${text.trim()}`).not.toMatch(/^\/book\//);
+      }
+    }
+  });
+
+  it("builds every text-us link from the one business number, with no body in the markup", () => {
+    const number = contact.phone.tel.replace(/^tel:/, "");
+    for (const p of pages) {
+      for (const [, href] of p.html.matchAll(/href="(sms:[^"]*)"/g)) expect(href, p.route).toBe(`sms:${number}`);
+    }
   });
 });

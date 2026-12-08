@@ -1,8 +1,11 @@
 ---
-// Written as a component (not raw HTML in index.mdx) because MDX drops the
-// `class` attribute on a bare <p>, which left this banner unstyled.
+// One-line pointer to the project planner. Rendered inside the estimate calculator's
+// section (EstimateCalculator `plannerHint` prop), so it needs no background of its own.
+// A component (not raw HTML in an .mdx page) because MDX drops `class` on a bare <p>.
 ---
 
-<div class="bg-base-200 px-6 pb-12 -mt-8">
-  <p class="mx-auto max-w-2xl text-center text-base-content/70">Not sure what you need? <a href="/plan-your-project/" class="underline text-primary font-semibold">Plan your project</a> and see which services may fit.</p>
-</div>
+<p class="mx-auto max-w-2xl text-center text-base-content/75 mt-8 mb-0">
+  Not sure what you need?
+  <a href="/plan-your-project/" class="link link-hover text-secondary font-heading uppercase tracking-wider text-sm">Plan your project</a>
+  and see which services may fit.
+</p>

@@ -1,5 +1,87 @@
 import { describe, expect, it } from "vitest";
-import { buildQuoteSummary, clearQuoteSummary, loadQuoteSummary, saveQuoteSummary } from "@utils/quoteSummary";
+import {
+  buildQuoteSummary,
+  buildSmsHref,
+  clearQuoteSummary,
+  fitSummaryForText,
+  loadQuoteSummary,
+  saveQuoteSummary,
+  TEXT_GREETING,
+  TEXT_MAX_CHARS,
+  TEXT_MORE,
+} from "@utils/quoteSummary";
+import { contact } from "@data/contact";
+
+const full = buildQuoteSummary({
+  source: "project-planner",
+  services: ["Land Clearing", "Site Preparation"],
+  propertyType: "Vacant residential lot",
+  outcome: "Build a home",
+  acreage: "2.5 acres",
+  vegetation: "Heavy brush and trees",
+  terrain: "Some low, wet spots",
+  access: "Narrow gate",
+  haulDebris: true,
+  zip: "33811",
+  notes: "Gate code & corner stake #4 — call first. ".repeat(10),
+  estimateRange: "$11,250–$20,000",
+});
+
+describe("text-message handoff: fitSummaryForText", () => {
+  it("starts with the greeting and keeps a short summary intact", () => {
+    const s = buildQuoteSummary({ source: "estimate-calculator", services: ["Bush Hogging"], acreage: "1 acre" });
+    const body = fitSummaryForText(s);
+    expect(body.startsWith(TEXT_GREETING)).toBe(true);
+    expect(body).toContain(s);
+    expect(body).not.toContain(TEXT_MORE);
+  });
+
+  it("never exceeds the cap, at the default and at tight limits", () => {
+    for (const max of [TEXT_MAX_CHARS, 400, 250, 180]) {
+      expect(fitSummaryForText(full, max).length).toBeLessThanOrEqual(max);
+    }
+  });
+
+  it("keeps services, size, ZIP and range; shortens notes first, then drops low-priority lines", () => {
+    const body = fitSummaryForText(full, 400);
+    for (const kept of ["Land Clearing, Site Preparation", "2.5 acres", "33811", "$11,250–$20,000"]) {
+      expect(body).toContain(kept);
+    }
+    expect(body).toContain(TEXT_MORE);
+    // Access is the first detail to go; property type is the last.
+    const tight = fitSummaryForText(full, 330);
+    expect(tight).not.toContain("Access:");
+    expect(tight).toContain("Approximate size: 2.5 acres");
+  });
+
+  it("handles an empty summary and blank notes", () => {
+    expect(fitSummaryForText("")).toBe(TEXT_GREETING);
+    const s = buildQuoteSummary({ source: "project-planner", services: ["Pond Cleaning"], notes: "   " });
+    expect(fitSummaryForText(s)).not.toContain("Notes");
+  });
+});
+
+describe("text-message handoff: buildSmsHref", () => {
+  it("uses the E.164 business number from contact.ts", () => {
+    expect(buildSmsHref(contact.phone.tel)).toBe(`sms:${contact.phone.tel.replace("tel:", "")}`);
+    expect(contact.phone.tel).toMatch(/^tel:\+1\d{10}$/);
+  });
+
+  it("percent-encodes line breaks, &, #, +, accents and emoji", () => {
+    const body = "Line 1\nA & B #4 + more é 🌲";
+    const href = buildSmsHref(contact.phone.tel, body);
+    expect(href).toMatch(/^sms:\+1\d{10}\?&body=/);
+    const encoded = href.split("?&body=")[1];
+    expect(encoded).not.toMatch(/[\n&#+ ]/);
+    expect(encoded).toContain("%0A");
+    expect(decodeURIComponent(encoded)).toBe(body);
+  });
+
+  it("rejects anything that is not an E.164 number", () => {
+    expect(() => buildSmsHref("8136909943")).toThrow();
+    expect(() => buildSmsHref("tel:+1")).toThrow();
+  });
+});
 
 describe("quote summary", () => {
   it("includes the details provided and labels the range as not a quote", () => {

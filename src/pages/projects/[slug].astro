@@ -46,7 +46,7 @@ const breadcrumbSchema = buildBreadcrumbSchema([
 
   <section class="bg-base-100 py-16">
     <div class="container mx-auto px-6 max-w-4xl text-center">
-      <p class="text-secondary font-heading text-xl uppercase tracking-widest mb-2">{service?.title}</p>
+      <p class="eyebrow mb-2">{service?.title}</p>
       <h1 class="text-primary font-heading leading-tight">{project.title}</h1>
       <p class="text-base-content/70 text-lg leading-relaxed mt-4">{project.description}</p>
     </div>
@@ -64,7 +64,7 @@ const breadcrumbSchema = buildBreadcrumbSchema([
     <div class="container mx-auto px-6 max-w-4xl space-y-12">
       <dl class="grid grid-cols-1 sm:grid-cols-3 gap-4">
         {details.map((d) => (
-          <div class="bg-base-200 rounded-xl p-5">
+          <div class="bg-base-200 rounded-box p-5">
             <dt class="text-xs uppercase tracking-widest text-base-content/70">{d.label}</dt>
             <dd class="font-heading text-primary text-lg mt-1">{d.value}</dd>
           </div>
@@ -141,7 +141,7 @@ const breadcrumbSchema = buildBreadcrumbSchema([
                   width={1000}
                   widths={[500, 1000]}
                   sizes="(min-width: 768px) 440px, 100vw"
-                  class="w-full aspect-4/3 object-cover rounded-2xl"
+                  class="w-full aspect-4/3 object-cover rounded-box"
                   loading="lazy"
                 />
               ) : null;
@@ -151,7 +151,7 @@ const breadcrumbSchema = buildBreadcrumbSchema([
       )}
 
       {project.testimonial && (
-        <figure class="bg-base-200 rounded-2xl p-8">
+        <figure class="bg-base-200 rounded-box p-8">
           <blockquote class="text-lg leading-relaxed text-base-content/80">“{project.testimonial.quote}”</blockquote>
           <figcaption class="mt-4 font-heading text-primary">{project.testimonial.attribution}</figcaption>
         </figure>

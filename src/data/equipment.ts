@@ -10,7 +10,7 @@ export interface EquipmentItem {
 export const equipmentList: EquipmentItem[] = [
   {
     name: "Skid Steer",
-    icon: "gears",
+    icon: "tractor",
     use: "Compact, agile power for brush clearing, grading, and material handling in tight spaces.",
   },
   {
@@ -25,12 +25,12 @@ export const equipmentList: EquipmentItem[] = [
   },
   {
     name: "Excavator",
-    icon: "hammer",
+    icon: "mound",
     use: "Heavy-duty digging and concrete breaking for foundations, ponds, and large-scale site work.",
   },
   {
     name: "Bulldozer",
-    icon: "tractor",
+    icon: "snowplow",
     use: "Pushes and grades large volumes of soil and debris to level a site fast.",
   },
   {

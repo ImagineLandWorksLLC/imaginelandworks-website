@@ -104,9 +104,9 @@ const breadcrumbSchema = buildBreadcrumbSchema([
   />
 
   <!-- What's Included -->
-  <section class="bg-base-100 py-20">
+  <section class="bg-base-100 py-16 md:py-24">
     <div class="container mx-auto px-6 max-w-3xl">
-      <p class="text-secondary font-heading text-xl uppercase tracking-widest mb-2">
+      <p class="eyebrow mb-2">
         What's Included
       </p>
       <h2 class="text-primary font-heading mb-8">{service.title} Service</h2>
@@ -152,7 +152,7 @@ const breadcrumbSchema = buildBreadcrumbSchema([
   {service.anchor === "lawn-care" && (
     <section class="bg-base-100 py-10">
       <p class="text-center text-lg text-base-content/80 px-6">
-        Looking for ongoing service? See our <a href="/maintenance-plans/" class="underline text-primary font-semibold">lawn maintenance plans</a>.
+        Looking for ongoing service? See our <a href="/maintenance-plans/" class="underline text-primary font-bold">lawn maintenance plans</a>.
       </p>
     </section>
   )}
@@ -168,8 +168,8 @@ const breadcrumbSchema = buildBreadcrumbSchema([
 
   <ServiceArea
     cities={serviceCities}
-    ctaLabel="See If We Service Your Area"
-    ctaHref="/book/"
+    ctaLabel="See All Areas We Serve"
+    ctaHref="/service-area/"
   />
 
   {service.faqs.length > 0 && (
@@ -185,7 +185,7 @@ const breadcrumbSchema = buildBreadcrumbSchema([
     headline={`Get a Free ${service.title} Estimate`}
     subheadline="No Obligation. No Guesswork."
     body={`Ready to get started? We'll assess your property and give you a straight, honest estimate for your ${service.title.toLowerCase()} project, fast. Serving Central Florida and surrounding areas.`}
-    ctaLabel="Request a Free Estimate"
+    ctaLabel="Get a Free Estimate"
     ctaHref="/book/"
     phone={contact.phone.display}
     phoneLabel="Call Us Today"

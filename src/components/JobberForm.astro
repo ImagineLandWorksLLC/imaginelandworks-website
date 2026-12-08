@@ -1,5 +1,6 @@
 ---
 import { contact } from "@data/contact";
+import { textUsHref } from "@utils/textHandoff";
 
 const { clienthubId, formUrl, workRequestUrl } = contact.jobber;
 ---
@@ -11,34 +12,37 @@ const { clienthubId, formUrl, workRequestUrl } = contact.jobber;
     Form not working?{" "}
     <a href={workRequestUrl} target="_blank" rel="noopener noreferrer" class="underline hover:text-primary" data-cta="book-fallback">
       Open it in a new tab<span class="sr-only"> (opens in a new tab)</span>
-    </a>{" "}
-    or call <a href={contact.phone.tel} class="underline hover:text-primary whitespace-nowrap" data-cta="call">{contact.phone.display}</a>.
+    </a>, call <a href={contact.phone.tel} class="underline hover:text-primary whitespace-nowrap" data-cta="call">{contact.phone.display}</a>,
+    or <a href={textUsHref} class="underline hover:text-primary" data-cta="text">text us</a>.
   </p>
   <!-- Jobber's frame grows to roughly its final height in steps; reserving that space up front
        keeps the content below from jumping (layout shift). The reservation is dropped if the
        fallback shows. Measured: about 960px on phones, 890px on tablets, 916px on desktop. -->
   <div class="relative w-full min-h-[60rem] sm:min-h-[56rem] lg:min-h-[57.5rem]" data-jobber-stage>
   <div id={clienthubId} class="w-full"></div>
-  <div class="jobber-form-placeholder absolute inset-x-0 top-0 bg-base-200 rounded-xl p-6 text-center" role="status">
+  <div class="jobber-form-placeholder absolute inset-x-0 top-0 bg-base-200 rounded-box p-6 text-center" role="status">
     <!-- Only the skeleton bars pulse: an animated opacity on the text itself fails contrast. -->
     <div class="space-y-3 mb-4 animate-pulse motion-reduce:animate-none" aria-hidden="true">
-      <div class="h-10 rounded-lg bg-base-300"></div>
-      <div class="h-10 rounded-lg bg-base-300"></div>
-      <div class="h-24 rounded-lg bg-base-300"></div>
+      <div class="h-10 rounded-field bg-base-300"></div>
+      <div class="h-10 rounded-field bg-base-300"></div>
+      <div class="h-24 rounded-field bg-base-300"></div>
     </div>
     <p class="text-base-content/80 text-sm">Loading estimate form…</p>
   </div>
   </div>
-  <div class="jobber-form-fallback hidden bg-base-200 rounded-xl p-6 text-center mt-4" role="status" data-jobber-fallback>
+  <div class="jobber-form-fallback hidden bg-base-200 rounded-box p-6 text-center mt-4" role="status" data-jobber-fallback>
     <p class="text-base-content/80 mb-4">
-      The form isn't loading right now. Open it in its own tab or give us a call.
+      The form isn't loading right now. Open it in its own tab, or call or text us.
     </p>
     <div class="flex flex-wrap justify-center gap-3">
-      <a href={workRequestUrl} target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-cta="book-fallback">
+      <a href={workRequestUrl} target="_blank" rel="noopener noreferrer" class="btn btn-accent" data-cta="book-fallback">
         Open Estimate Request Form<span class="sr-only"> (opens in a new tab)</span>
       </a>
-      <a href={contact.phone.tel} class="btn btn-outline" data-cta="call">
+      <a href={contact.phone.tel} class="btn btn-outline btn-primary" data-cta="call">
         Call {contact.phone.display}
+      </a>
+      <a href={textUsHref} class="btn btn-outline btn-primary" data-cta="text">
+        Text us
       </a>
     </div>
   </div>
@@ -52,7 +56,7 @@ const { clienthubId, formUrl, workRequestUrl } = contact.jobber;
       [data-jobber-stage] { min-height: 0; }
       .jobber-form-placeholder { display: none; }
     </style>
-    <div class="bg-base-200 rounded-xl p-6 text-center">
+    <div class="bg-base-200 rounded-box p-6 text-center">
       <p class="text-base-content/70 mb-4">
         JavaScript is required to load the estimate form.
       </p>
@@ -60,7 +64,7 @@ const { clienthubId, formUrl, workRequestUrl } = contact.jobber;
         href={workRequestUrl}
         target="_blank"
         rel="noopener noreferrer"
-        class="btn btn-primary"
+        class="btn btn-accent"
       >
         Open Estimate Request Form<span class="sr-only"> (opens in a new tab)</span>
       </a>

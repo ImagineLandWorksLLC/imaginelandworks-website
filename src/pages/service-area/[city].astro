@@ -46,7 +46,7 @@ const breadcrumbSchema = buildBreadcrumbSchema([
   <Schema slot="head" schema={breadcrumbSchema} />
 
   <!-- Hero -->
-  <section class="bg-base-100 py-20">
+  <section class="bg-base-100 py-16 md:py-24">
     <div class="container mx-auto px-6 max-w-4xl">
       <!-- Breadcrumb -->
       <nav aria-label="Breadcrumb" class="mb-8">
@@ -59,7 +59,7 @@ const breadcrumbSchema = buildBreadcrumbSchema([
         </ol>
       </nav>
 
-      <p class="text-secondary font-heading text-xl uppercase tracking-widest mb-3">
+      <p class="eyebrow mb-3">
         {city.region ? "Regional Service" : city.county ? `${city.county}, FL` : "Florida"}
       </p>
       <h1 class="text-primary font-heading leading-tight mb-6">
@@ -72,8 +72,8 @@ const breadcrumbSchema = buildBreadcrumbSchema([
         <p class="text-base-content/70 text-sm uppercase tracking-wide -mt-4 mb-8">{city.travelNote}</p>
       )}
       <div class="flex flex-wrap gap-4">
-        <a href="/book/" class="btn btn-primary btn-lg">Request a Free Estimate</a>
-        <a href={contact.phone.tel} class="btn btn-outline btn-lg">
+        <a href="/book/" class="btn btn-accent btn-lg" data-cta="estimate">Get a Free Estimate</a>
+        <a href={contact.phone.tel} class="btn btn-outline btn-primary btn-lg" data-cta="call">
           Call {contact.phone.display}
         </a>
       </div>
@@ -144,7 +144,7 @@ const breadcrumbSchema = buildBreadcrumbSchema([
     headline={`Get a Free Estimate in ${city.name}`}
     subheadline="No Obligation. No Guesswork."
     body={`Whether you need land cleared, a site prepped, or old concrete removed in ${city.name}, we'll give you a straight, honest estimate fast. Serving ${city.name} and ${coverageLabel}.`}
-    ctaLabel="Request a Free Estimate"
+    ctaLabel="Get a Free Estimate"
     ctaHref="/book/"
     phone={contact.phone.display}
     phoneLabel="Call Us Today"

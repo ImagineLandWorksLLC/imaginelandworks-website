@@ -2,6 +2,7 @@
 import { faStar, faStarHalfStroke, faQuoteLeft } from "@fortawesome/free-solid-svg-icons";
 import { iconFromDef } from "@utils/icons";
 import type { Review } from "@data/reviews";
+import SectionHeader from "@components/SectionHeader.astro";
 
 export type TestimonialLayout = "grid" | "featured" | "badge";
 
@@ -63,12 +64,12 @@ function reviewerAttribution(r: Review, textClass: string, linkClass: string): s
 ---
 
 {layout === "grid" && (
-  <section class="bg-base-200 py-20">
+  <section class="bg-base-200 py-16 md:py-24">
     <div class="container mx-auto px-6">
 
       <!-- Header -->
       <div class="text-center mb-14">
-        <p class="text-secondary font-heading text-xl uppercase tracking-widest mb-2">
+        <p class="eyebrow mb-2">
           What Clients Say
         </p>
         <h2 class="text-primary font-heading">Real Work. Real Results.</h2>
@@ -77,11 +78,11 @@ function reviewerAttribution(r: Review, textClass: string, linkClass: string): s
       <!-- Cards -->
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {reviews.map((r) => (
-          <div class="card bg-base-100 shadow-md border border-base-300 rounded-xl">
+          <div class="card bg-base-100 shadow-sm border border-base-300 rounded-box">
             <div class="card-body p-8 gap-5">
 
               <!-- Quote mark -->
-              <span class="text-accent/30">
+              <span class="text-accent-text/40">
                 <Fragment set:html={quoteLeft} />
               </span>
 
@@ -93,7 +94,7 @@ function reviewerAttribution(r: Review, textClass: string, linkClass: string): s
               <!-- Stars -->
               <div
                 role="img"
-                class="flex items-center gap-0.5 text-accent"
+                class="flex items-center gap-0.5 text-accent-text"
                 aria-label={`${r.rating} out of 5 stars`}
               >
                 <Fragment set:html={starsHtml(r.rating)} />
@@ -106,7 +107,7 @@ function reviewerAttribution(r: Review, textClass: string, linkClass: string): s
                   <Fragment set:html={reviewerAttribution(
                     r,
                     "text-base-content/70 text-xs uppercase tracking-wider mt-0.5",
-                    "text-base-content/70 hover:text-accent text-xs uppercase tracking-wider mt-0.5 transition-colors"
+                    "text-base-content/70 hover:text-accent-text text-xs uppercase tracking-wider mt-0.5 transition-colors"
                   )} />
                 </div>
               </div>
@@ -130,12 +131,12 @@ function reviewerAttribution(r: Review, textClass: string, linkClass: string): s
 )}
 
 {layout === "featured" && reviews.length > 0 && (
-  <section class="bg-primary py-20">
+  <section class="bg-primary text-primary-content py-16 md:py-24">
     <div class="container mx-auto px-6">
-      <h2 class="sr-only">What Our Clients Say</h2>
+      <SectionHeader eyebrow="What Clients Say" title="Real Work. Real Results." align="center" tone="dark" />
 
       <!-- Featured review -->
-      <div class="max-w-3xl mx-auto text-center space-y-8">
+      <div class="max-w-3xl mx-auto text-center space-y-8" data-reveal>
 
         <!-- Quote mark -->
         <span class="text-primary-content/20 flex justify-center">
@@ -143,7 +144,7 @@ function reviewerAttribution(r: Review, textClass: string, linkClass: string): s
         </span>
 
         <!-- Review text -->
-        <blockquote class="font-heading text-primary-content text-2xl md:text-3xl leading-snug">
+        <blockquote class="font-heading text-primary-content text-2xl md:text-[1.9rem] leading-snug tracking-wide">
           "{reviews[0].text}"
         </blockquote>
 
@@ -174,7 +175,7 @@ function reviewerAttribution(r: Review, textClass: string, linkClass: string): s
       {reviews.length > 1 && (
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-3xl mx-auto mt-14">
           {reviews.slice(1).map((r) => (
-            <div class="bg-primary-content/10 border border-primary-content/15 rounded-xl p-7 space-y-4">
+            <div class="bg-primary-content/10 border border-primary-content/15 rounded-box p-7 space-y-4">
               <span class="text-primary-content/25">
                 <Fragment set:html={quoteLeftMd} />
               </span>
@@ -200,7 +201,7 @@ function reviewerAttribution(r: Review, textClass: string, linkClass: string): s
       <!-- CTA -->
       {ctaLabel && ctaHref && (
         <div class="text-center mt-12">
-          <a href={ctaHref} class="btn btn-secondary btn-lg">
+          <a href={ctaHref} class="btn btn-outline btn-lg border-primary-content/60 text-primary-content hover:bg-primary-content hover:text-primary hover:border-primary-content">
             {ctaLabel}
           </a>
         </div>
@@ -222,7 +223,7 @@ function reviewerAttribution(r: Review, textClass: string, linkClass: string): s
           </p>
           <div
             role="img"
-            class="flex items-center gap-0.5 text-accent"
+            class="flex items-center gap-0.5 text-accent-text"
             aria-label={`${averageRating ?? 5} out of 5 stars`}
           >
             <Fragment set:html={starsHtml(averageRating ?? 5, true)} />
@@ -241,7 +242,7 @@ function reviewerAttribution(r: Review, textClass: string, linkClass: string): s
         <div class="flex flex-col gap-4 max-w-sm">
           {reviews.slice(0, 2).map((r) => (
             <div class="space-y-1">
-              <div role="img" class="flex items-center gap-1 text-accent" aria-label={`${r.rating} out of 5 stars`}>
+              <div role="img" class="flex items-center gap-1 text-accent-text" aria-label={`${r.rating} out of 5 stars`}>
                 <Fragment set:html={starsHtml(r.rating)} />
               </div>
               <p class="text-base-content/70 text-sm italic leading-snug">

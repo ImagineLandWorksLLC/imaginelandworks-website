@@ -1,75 +1,99 @@
 @import "tailwindcss";
-@plugin "daisyui";
+/* Only the custom theme below ships; DaisyUI's stock light/dark themes are not used. */
+@plugin "daisyui" {
+  themes: false;
+}
 
+/* -------------------------------------------------------
+   BRAND THEME
+   Colours sampled from the logo (src/assets/images/logo-full.png):
+   orange #EC7827, green #1A8A43, black #010101.
+   Roles:
+   - primary   deep forest: headings, dark bands, footer, secondary buttons
+   - secondary logo green, darkened to pass 4.5:1 as text: eyebrows, links, checks
+   - accent    logo orange: the primary call to action ("Get a Free Estimate") and a
+               few highlights. Its label is near-black, never white (white is ~2.8:1).
+               On light surfaces use text-accent-text for orange text and icons.
+   tests/contrast.test.ts checks every pair; change a value there first.
+   ------------------------------------------------------- */
 @plugin "daisyui/theme" {
   name: "imagine-landworks";
   default: true;
   color-scheme: light;
 
-  /* Base colors */
-  --color-base-100: #FFFFFF; /* Pure white */
-  --color-base-200: #F5F5F5; /* Soft gray */
-  --color-base-300: #E8E8E8; /* Light gray */
-  --color-base-content: #2A2A2A; /* Charcoal text */
+  /* Warm neutrals: paper, sand and stone rather than cold greys */
+  --color-base-100: #FFFFFF;
+  --color-base-200: #F6F3EE;
+  --color-base-300: #E9E3D9;
+  --color-base-content: #1F1F1F;
 
-  /* Primary (Deep Forest Green) */
+  /* Deep forest */
   --color-primary: #1F3D2B;
   --color-primary-content: #FFFFFF;
 
-  /* Secondary (Fresh Leaf Green) */
-  --color-secondary: #2E7D32;
+  /* Logo green, darkened for text contrast */
+  --color-secondary: #157037;
   --color-secondary-content: #FFFFFF;
 
-  /* Accent (Warm Earth Brown) */
-  --color-accent: #946E49;
-  --color-accent-content: #FFFFFF;
+  /* Logo orange, with logo-black text */
+  --color-accent: #EC7827;
+  --color-accent-content: #141414;
 
-  /* Status colors */
-  --color-info: #4FAF4F;
+  /* Neutral (DaisyUI default is fine for chips and tooltips) */
+  --color-neutral: #1F1F1F;
+  --color-neutral-content: #FFFFFF;
+
+  /* Status colours: distinct from the brand roles, all AA with their content colour */
+  --color-info: #1F5F8B;
   --color-info-content: #FFFFFF;
-
-  --color-success: #4FAF4F;
+  --color-success: #157037;
   --color-success-content: #FFFFFF;
-
-  --color-warning: #946E49;
-  --color-warning-content: #FFFFFF;
-
+  --color-warning: #F2B33D;
+  --color-warning-content: #141414;
   --color-error: #B33A3A;
   --color-error-content: #FFFFFF;
 
+  /* Shape and depth: one radius family for cards, fields and chips */
+  --radius-box: 1rem;
+  --radius-field: 0.5rem;
+  --radius-selector: 0.5rem;
+  --size-field: 0.25rem;
+  --size-selector: 0.25rem;
+  --border: 1px;
+  --depth: 1;
+  --noise: 0;
 }
 
-/* Brighter leaf green for text-secondary usage on dark (primary) backgrounds —
-   --color-secondary itself is tuned dark enough to pass 4.5:1 on white, which
-   is too close to --color-primary's luminance to stay readable on top of it. */
-.text-secondary-on-dark {
-  color: #5DBF5D;
+/* Extra brand tokens. Defined in @theme so Tailwind generates utilities for them
+   (text-accent-text, bg-accent-hover, text-secondary-on-dark, font-heading, font-body). */
+@theme {
+  /* Burnt orange for orange text and icons on white and warm surfaces (bright orange fails there) */
+  --color-accent-text: #9A4A0E;
+  /* The orange button's hover fill (DaisyUI mixes 7% black into --color-accent) */
+  --color-accent-hover: #DC6E22;
+  /* Bright logo green for eyebrows and headings on the forest band */
+  --color-secondary-on-dark: #6CCB8A;
+
+  --font-heading: "Oswald", "Arial Narrow", sans-serif;
+  --font-body: "Poppins", system-ui, sans-serif;
 }
 
-/* Darker earth brown for small accent-colored text on light or accent-tinted
-   backgrounds. --color-accent (#946E49) passes 4.5:1 with white text on top of it,
-   but not as small text on base-200 or bg-accent/10; this shade does (about 4.8:1+). */
-:root {
-  --color-accent-strong: #856342;
-}
-
-.text-accent-strong {
-  color: var(--color-accent-strong);
-}
-
-/* Scroll-reveal: BaseLayout's IntersectionObserver toggles .in-view on [data-reveal]
-   elements. Fully inert under prefers-reduced-motion — elements simply never leave
-   their normal visible state. */
+/* -------------------------------------------------------
+   SCROLL REVEAL (progressive enhancement)
+   BaseLayout's script marks only below-the-fold [data-reveal] elements with
+   .reveal-pending, then adds .in-view as they scroll in. Without JavaScript, if the
+   script fails, or with reduced motion, nothing is ever hidden.
+   ------------------------------------------------------- */
 @media (prefers-reduced-motion: no-preference) {
-  [data-reveal] {
+  [data-reveal].reveal-pending {
     opacity: 0;
-    transform: translateY(20px);
-    transition: opacity 0.4s ease-out, transform 0.4s ease-out;
+    transform: translateY(16px);
+    transition: opacity 0.5s ease-out, transform 0.5s ease-out;
   }
 
-  [data-reveal].in-view {
+  [data-reveal].reveal-pending.in-view {
     opacity: 1;
-    transform: translateY(0);
+    transform: none;
   }
 }
 
@@ -100,17 +124,22 @@
    BASE TYPOGRAPHY
    ------------------------------------------------------- */
 @layer base {
+  html {
+    /* Anchor targets clear the sticky header (NavBar sets --header-h). */
+    scroll-padding-top: calc(var(--header-h, 4rem) + 0.75rem);
+  }
+
   body {
-    font-family: 'Poppins', sans-serif;
+    font-family: var(--font-body);
     font-weight: 400;
     line-height: 1.6;
-    color: var(--fallback-bc, #1f1f1f);
+    color: var(--color-base-content);
   }
 
   h1, h2, h3, h4, h5 {
-    font-family: 'Oswald', sans-serif;
+    font-family: var(--font-heading);
     font-weight: 700;
-    line-height: 1.2;
+    line-height: 1.15;
     margin: 0 0 0.5em;
     /* Last resort for a single word wider than a small phone; normal wrapping is unaffected. */
     overflow-wrap: break-word;
@@ -119,7 +148,7 @@
   /* Full size from ~396px up; scales down on the smallest phones so long words such as
      "Maintenance" don't push the page sideways at 320–360px. */
   h1 { font-size: clamp(2.5rem, 17vw, 4.210rem); }
-  h2 { font-size: 3.158rem; }
+  h2 { font-size: clamp(2.25rem, 9vw, 3.158rem); }
   h3 { font-size: 2.369rem; }
   h4 { font-size: 1.777rem; }
   h5 { font-size: 1.333rem; }
@@ -131,6 +160,34 @@
   small {
     font-size: 0.750rem;
   }
+
+  /* One visible focus style site-wide: forest on light, orange on dark bands. */
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+  :where(.bg-primary, .bg-neutral) :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline-color: var(--color-accent);
+  }
+}
+
+/* -------------------------------------------------------
+   SHARED PATTERNS
+   ------------------------------------------------------- */
+@layer components {
+  /* Eyebrow label above section headings (SectionHeader and a few one-offs). */
+  .eyebrow {
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    line-height: 1.4;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-secondary);
+  }
+  .bg-primary .eyebrow,
+  .eyebrow.on-dark {
+    color: var(--color-secondary-on-dark);
+  }
 }
 
 /* -------------------------------------------------------
@@ -141,4 +198,3 @@
     font-size: 90%;
   }
 }
-

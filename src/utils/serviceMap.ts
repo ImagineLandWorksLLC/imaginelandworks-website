@@ -93,15 +93,23 @@ export async function initServiceMap(el: HTMLElement, pins: MapPin[]): Promise<v
     }).addTo(map);
   }
 
+  // Brand colours come from the theme tokens in src/assets/css/app.css, so the map
+  // follows any palette change. The fallbacks match the current token values.
+  const css = getComputedStyle(document.documentElement);
+  const token = (name: string, fallback: string) => css.getPropertyValue(name).trim() || fallback;
+  const forest = token("--color-primary", "#1F3D2B");
+  const green = token("--color-secondary", "#157037");
+  const orange = token("--color-accent", "#EC7827");
+
   // Service-area shaded circle (~80-mile radius from the primary city)
   const home = pins.find((p) => p.primary) ?? pins[0]!;
   L.circle([home.lat, home.lng], {
     radius: 130_000, // metres ≈ 80 miles
-    color: "#2a7a99",
+    color: green,
     weight: 2,
     dashArray: "8 5",
-    fillColor: "#2a7a99",
-    fillOpacity: 0.07,
+    fillColor: green,
+    fillOpacity: 0.08,
   }).addTo(map);
 
   // City markers
@@ -111,7 +119,7 @@ export async function initServiceMap(el: HTMLElement, pins: MapPin[]): Promise<v
     // pixels apart, so their targets overlap and axe reports target-size; the criterion's
     // "equivalent" exception applies because every city is also a text link beside each map.
     const hit = 24;
-    const bg = pin.primary ? "#e8952a" : "#2a7a99";
+    const bg = pin.primary ? orange : forest;
     const icon = L.divIcon({
       html: `<div style="width:${hit}px;height:${hit}px;display:flex;align-items:center;justify-content:center;">
           <div style="
@@ -133,9 +141,9 @@ export async function initServiceMap(el: HTMLElement, pins: MapPin[]): Promise<v
     }).addTo(map);
     marker.bindPopup(
       `<div style="font-family:sans-serif;min-width:130px;">
-          <strong style="color:#2a7a99;">${pin.name}</strong><br>
+          <strong style="color:${forest};">${pin.name}</strong><br>
           <a href="/service-area/${pin.slug}/"
-             style="font-size:12px;color:#2a7a99;text-decoration:underline;">
+             style="font-size:12px;color:${green};text-decoration:underline;">
             View services →
           </a>
         </div>`,

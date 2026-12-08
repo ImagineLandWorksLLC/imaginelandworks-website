@@ -1,4 +1,8 @@
 ---
+// Site header. The layouts wrap this in <header class="sticky top-0">, so it stays in view;
+// after the visitor scrolls, it gains a shadow and tightens (see the script below).
+// The mobile menu lives inside the <nav> landmark and works without JavaScript
+// (the <noscript> style shows it as a plain link list).
 import { Image } from "astro:assets";
 import { faPhone } from "@fortawesome/free-solid-svg-icons";
 import { iconFromDef } from "@utils/icons";
@@ -22,111 +26,170 @@ const path = Astro.url.pathname;
 const isCurrent = (href: string) => (href === "/" ? path === "/" : path.startsWith(href));
 ---
 
-<nav class="navbar bg-base-100 shadow-sm px-4 lg:px-8">
+<nav
+  id="site-nav"
+  aria-label="Main"
+  class="relative bg-base-100/95 backdrop-blur border-b border-base-300/70 transition-shadow duration-200"
+>
+  <div class="container mx-auto flex items-center gap-4 px-4 lg:px-6 h-16 lg:h-20 transition-[height] duration-200 nav-bar">
 
-  <!-- Logo -->
-  <div class="navbar-start">
-    <a href="/" class="btn btn-ghost flex items-center gap-2">
-       <Image src={logoSrc} alt="Imagine Land Works logo" width={464} height={76} class="h-10 w-auto py-2" loading="eager" />
-       <span class="font-body text-base leading-tight">land works</span>
+    <!-- Logo lockup: the orange IMAGINE wordmark over LAND WORKS, as in the full logo -->
+    <a href="/" class="flex flex-col items-stretch shrink-0 rounded-field py-1">
+      <!-- The image alt names the whole lockup; the LAND WORKS text below is hidden from AT -->
+      <Image
+        src={logoSrc}
+        alt="Imagine Land Works"
+        width={464}
+        height={76}
+        class="h-6 lg:h-7 w-auto"
+        loading="eager"
+      />
+      <span
+        aria-hidden="true"
+        class="font-heading text-[0.7rem] lg:text-[0.8rem] leading-none text-base-content tracking-[0.42em] mt-1 text-center pl-[0.42em]"
+      >
+        LAND WORKS
+      </span>
     </a>
-  </div>
 
-  <!-- Desktop: centered nav links -->
-  <div class="navbar-center hidden lg:flex">
-    <ul class="menu menu-horizontal px-1">
+    <!-- Desktop links -->
+    <ul class="hidden lg:flex items-center gap-1 mx-auto">
       {navLinks.map(({ href, label }) => (
-        <li><a href={href} aria-current={isCurrent(href) ? "page" : undefined} class="focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">{label}</a></li>
+        <li>
+          <a
+            href={href}
+            aria-current={isCurrent(href) ? "page" : undefined}
+            class="nav-link relative block px-3 py-2 rounded-field text-[0.95rem] text-base-content/80 hover:text-primary transition-colors"
+          >
+            {label}
+          </a>
+        </li>
       ))}
     </ul>
-  </div>
 
-  <!-- Desktop: phone + CTA | Mobile: call button + hamburger -->
-  <div class="navbar-end">
-
-    <div class="hidden lg:flex items-center gap-4">
+    <!-- Desktop: phone + primary CTA -->
+    <div class="hidden lg:flex items-center gap-5 ml-auto lg:ml-0">
       <a
         href={contact.phone.tel}
-        class="flex items-center gap-2 text-sm font-medium text-base-content/75 hover:text-base-content transition-colors"
+        class="hidden xl:flex items-center gap-2 text-[0.95rem] text-primary hover:text-secondary transition-colors whitespace-nowrap"
         data-cta="call"
       >
         <Fragment set:html={phoneSvg} />
         {contact.phone.display}
       </a>
-      <a href="/book/" class="btn btn-primary btn-sm" data-cta="estimate">Get a Quote</a>
+      <a href="/book/" class="btn btn-accent" data-cta="estimate">Get a Free Estimate</a>
     </div>
 
-    <a
-      href={contact.phone.tel}
-      class="btn btn-ghost btn-square lg:hidden text-primary"
-      aria-label={`Call ${contact.phone.display}`}
-      data-cta="call"
-    >
-      <Fragment set:html={phoneSvgLg} />
-    </a>
+    <!-- Mobile: call + menu toggle (44px targets) -->
+    <div class="flex lg:hidden items-center gap-1 ml-auto">
+      <a
+        href={contact.phone.tel}
+        class="btn btn-ghost btn-square size-[44px] text-primary"
+        aria-label={`Call ${contact.phone.display}`}
+        data-cta="call"
+      >
+        <Fragment set:html={phoneSvgLg} />
+      </a>
+      <button
+        id="menu-btn"
+        type="button"
+        class="btn btn-ghost btn-square size-[44px]"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        hidden
+      >
+        <svg class="size-6 menu-icon-open" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        <svg class="size-6 menu-icon-close hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+    </div>
+  </div>
 
-    <button
-      id="menu-btn"
-      type="button"
-      class="btn btn-ghost lg:hidden"
-      aria-label="Open menu"
-      aria-expanded="false"
-      aria-controls="mobile-menu"
-    >
-      <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h8m-8 6h16" />
-      </svg>
-    </button>
-
+  <!-- Mobile menu: collapsed by the script; shown as a plain list when JavaScript is off -->
+  <div id="mobile-menu" class="mobile-menu lg:hidden border-t border-base-300 bg-base-100">
+    <div class="container mx-auto px-4 pt-2 pb-5">
+      <ul class="flex flex-col">
+        {navLinks.map(({ href, label }) => (
+          <li>
+            <a
+              href={href}
+              aria-current={isCurrent(href) ? "page" : undefined}
+              class="flex items-center min-h-[48px] px-3 rounded-field text-lg font-heading tracking-wide uppercase text-primary hover:bg-base-200 aria-[current=page]:bg-base-200"
+            >
+              {label}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <div class="grid grid-cols-2 gap-2 mt-4">
+        <a href={contact.phone.tel} class="btn btn-outline btn-primary min-h-[44px] min-w-0 px-2" data-cta="call">
+          <Fragment set:html={phoneSvg} />
+          Call
+        </a>
+        <a href="/book/" class="btn btn-accent min-h-[44px] min-w-0 px-2" data-cta="estimate">Free Estimate</a>
+      </div>
+    </div>
   </div>
 </nav>
 
-<!-- Mobile dropdown -->
-<div id="mobile-menu" class="hidden lg:hidden bg-base-100 border-t border-base-200 shadow-md">
-  <div class="flex flex-col p-4 gap-1">
+<noscript>
+  <style>
+    @media (max-width: 1023.98px) { #mobile-menu { display: block !important; } }
+  </style>
+</noscript>
 
-    <ul class="menu w-full">
-      {navLinks.map(({ href, label }) => (
-        <li><a href={href} aria-current={isCurrent(href) ? "page" : undefined} class="focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">{label}</a></li>
-      ))}
-    </ul>
-
-    <div class="divider my-0"></div>
-
-    <a
-      href={contact.phone.tel}
-      class="flex items-center gap-2 px-4 py-2 text-sm font-medium text-base-content/75 hover:text-base-content transition-colors"
-      data-cta="call"
-    >
-      <Fragment set:html={phoneSvg} />
-      {contact.phone.display}
-    </a>
-
-    <div class="px-4 pt-2 pb-1">
-      <a href="/book/" class="btn btn-primary w-full" data-cta="estimate">Get a Quote</a>
-    </div>
-
-  </div>
-</div>
-
-<script>
-  const btn = document.getElementById("menu-btn");
-  const menu = document.getElementById("mobile-menu");
-
-  function setOpen(open: boolean) {
-    if (!btn || !menu) return;
-    menu.classList.toggle("hidden", !open);
-    btn.setAttribute("aria-expanded", String(open));
-    btn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+<style>
+  /* Current page: a short orange rule under the desktop link */
+  .nav-link[aria-current="page"] {
+    color: var(--color-primary);
+  }
+  .nav-link[aria-current="page"]::after {
+    content: "";
+    position: absolute;
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: 0.1rem;
+    height: 3px;
+    border-radius: 2px;
+    background: var(--color-accent);
   }
 
-  btn?.addEventListener("click", () => setOpen(menu?.classList.contains("hidden") ?? false));
-
-  // Escape closes the menu and returns focus to the toggle.
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && menu && !menu.classList.contains("hidden")) {
-      setOpen(false);
-      btn?.focus();
+  /* Scrolled state: shadow + slightly shorter bar on desktop */
+  :global(header.is-scrolled) #site-nav {
+    box-shadow: 0 6px 20px -12px rgb(0 0 0 / 0.35);
+  }
+  @media (min-width: 1024px) {
+    :global(header.is-scrolled) .nav-bar {
+      height: 4rem;
     }
-  });
+  }
+
+  /* Mobile menu: closed by default (no layout shift when the script loads); the
+     <noscript> style above shows it as a plain list when JavaScript is off */
+  .mobile-menu:not(.is-open) {
+    display: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .mobile-menu.is-open {
+      animation: menu-in 180ms ease-out;
+    }
+  }
+  @keyframes menu-in {
+    from { opacity: 0; transform: translateY(-6px); }
+    to   { opacity: 1; transform: none; }
+  }
+  /* Long menus on short screens scroll inside the header rather than off-screen */
+  .mobile-menu.is-open {
+    max-height: calc(100dvh - var(--header-h, 4rem));
+    overflow-y: auto;
+  }
+</style>
+
+<script>
+  import { initSiteNav } from "@utils/siteNav";
+  initSiteNav();
 </script>

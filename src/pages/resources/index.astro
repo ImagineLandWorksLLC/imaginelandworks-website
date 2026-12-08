@@ -23,7 +23,7 @@ const breadcrumbSchema = buildBreadcrumbSchema([
 
   <section class="bg-base-100 py-16">
     <div class="container mx-auto px-6 text-center max-w-4xl">
-      <p class="text-secondary font-heading text-xl uppercase tracking-widest mb-2">
+      <p class="eyebrow mb-2">
         Guides &amp; Resources
       </p>
       <h1 class="text-primary font-heading leading-tight">
@@ -42,13 +42,13 @@ const breadcrumbSchema = buildBreadcrumbSchema([
     ]}
   />
 
-  <section class="bg-base-200 py-20">
+  <section class="bg-base-200 py-16 md:py-24">
     <div class="container mx-auto px-6">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
         {getPublishedResources(resources).map((resource) => (
           <a
             href={`/resources/${resource.slug}/`}
-            class="card bg-base-100 shadow-md rounded-xl hover:shadow-xl transition-shadow duration-200 group no-underline"
+            class="card bg-base-100 shadow-sm rounded-box hover:shadow-lg transition-shadow duration-200 group no-underline"
           >
             <div class="card-body gap-3 p-7">
               <p class="text-secondary font-heading text-xs uppercase tracking-widest">
@@ -61,7 +61,7 @@ const breadcrumbSchema = buildBreadcrumbSchema([
                 {resource.shortDescription}
               </p>
               <time class="text-xs text-base-content/70" datetime={resource.publishDate}>{formatResourceDate(resource.publishDate)}</time>
-              <span class="text-primary text-sm font-medium mt-2">
+              <span class="text-primary text-sm mt-2">
                 Read more &rarr;
               </span>
             </div>
@@ -75,7 +75,7 @@ const breadcrumbSchema = buildBreadcrumbSchema([
     headline="Ready to Start Your Project?"
     subheadline="No Obligation. No Guesswork."
     body="Now that you know the costs and the process, let's talk specifics. Get a straight, honest estimate for your property, fast."
-    ctaLabel="Request a Free Estimate"
+    ctaLabel="Get a Free Estimate"
     ctaHref="/book/"
     phone={contact.phone.display}
     phoneLabel="Call Us Today"

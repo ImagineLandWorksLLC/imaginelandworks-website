@@ -1,4 +1,6 @@
 ---
+import { contact } from "@data/contact";
+
 interface Props {
   eyebrow: string;
   title: string;
@@ -16,7 +18,7 @@ const {
 } = Astro.props;
 ---
 
-<section class="bg-primary text-primary-content py-20 lg:py-28 relative overflow-hidden">
+<section class="bg-primary text-primary-content py-16 md:py-24 lg:py-28 relative overflow-hidden">
 
   <!-- Decorative rings -->
   <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
@@ -26,17 +28,26 @@ const {
   </div>
 
   <div class="container mx-auto px-6 relative z-10 max-w-3xl">
-    <p class="text-secondary-on-dark font-heading text-xl uppercase tracking-widest mb-4">
+    <p class="eyebrow on-dark mb-4">
       {eyebrow}
     </p>
     <h1 class="text-primary-content font-heading leading-tight mb-6">
       {title}
     </h1>
-    <p class="text-primary-content/75 text-lg leading-relaxed mb-10 max-w-2xl">
+    <p class="text-primary-content/85 text-lg leading-relaxed mb-10 max-w-2xl">
       {shortDescription}
     </p>
-    <a href={ctaHref} class="btn btn-secondary btn-lg shadow-lg">
-      {ctaLabel}
-    </a>
+    <div class="flex flex-wrap gap-3">
+      <a href={ctaHref} class="btn btn-accent btn-lg" data-cta="estimate">
+        {ctaLabel}
+      </a>
+      <a
+        href={contact.phone.tel}
+        class="btn btn-lg btn-outline border-primary-content/60 text-primary-content hover:bg-primary-content hover:text-primary hover:border-primary-content"
+        data-cta="call"
+      >
+        Call {contact.phone.display}
+      </a>
+    </div>
   </div>
 </section>

@@ -1,4 +1,7 @@
 ---
+// "By the Numbers". The numbers render as plain server HTML and are not animated:
+// they are still awaiting owner verification (docs/OWNER-DECISIONS.md §8), and a
+// count-up would also have shipped "0" to search engines and no-JS visitors.
 import type { Metric } from "@data/metrics";
 import { iconSvg } from "@utils/icons";
 
@@ -8,128 +11,46 @@ interface Props {
 }
 
 const { metrics, heading } = Astro.props;
-
-// Split each stat into a numeric part (to animate) and its prefix/suffix (e.g. "200+" -> 200, "+")
-const parseStat = (stat: string) => {
-  const match = stat.match(/^(\D*)([\d,]+(?:\.\d+)?)(.*)$/);
-  if (!match) return { prefix: "", target: null, suffix: "", raw: stat };
-  const [, prefix, numStr, suffix] = match;
-  return { prefix, target: Number(numStr.replace(/,/g, "")), suffix, raw: stat };
-};
 ---
 
-<section class="bg-base-100 py-20">
+<section class="bg-base-100 py-16 md:py-24">
   <div class="container mx-auto px-6">
-    {
-      heading && (
-        <div class="text-center mb-14">
-          <p class="text-secondary font-heading text-xl uppercase tracking-widest mb-2">
-            {heading}
-          </p>
-          <div class="w-12 h-0.5 bg-accent mx-auto mt-3" />
-        </div>
-      )
-    }
+    {heading && (
+      <p class="eyebrow mb-10 md:mb-12 flex items-center justify-center gap-3">
+        <span class="h-0.5 w-8 rounded-full bg-accent" aria-hidden="true"></span>
+        {heading}
+        <span class="h-0.5 w-8 rounded-full bg-accent" aria-hidden="true"></span>
+      </p>
+    )}
 
-    <div
+    <dl
       class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3
-                divide-y sm:divide-y-0 divide-base-300
-                sm:[&>*:nth-child(odd)]:border-r sm:[&>*:nth-child(odd)]:border-base-300
-                lg:[&>*:nth-child(odd)]:border-r-0
-                lg:divide-x lg:divide-base-300"
+             divide-y sm:divide-y-0 divide-base-300
+             sm:[&>*:nth-child(odd)]:border-r sm:[&>*:nth-child(odd)]:border-base-300
+             lg:[&>*:nth-child(odd)]:border-r-0
+             lg:divide-x lg:divide-base-300"
+      data-reveal
     >
-      {
-        metrics.map((m) => {
-          const { prefix, target, suffix, raw } = parseStat(m.stat);
-          return (
-          <div class="flex flex-col items-center text-center px-8 py-10 gap-3">
-            {m.icon && (
-              <span class="text-accent">
-                <Fragment set:html={iconSvg(m.icon)} />
-              </span>
-            )}
-
-            <p
-              class="font-heading text-primary leading-none"
-              style="font-size: clamp(3rem, 6vw, 4rem);"
-            >
-              {target !== null ? (
-                <span class="metric-counter" data-target={target} data-prefix={prefix} data-suffix={suffix}>
-                  {prefix}0{suffix}
-                </span>
-              ) : (
-                raw
-              )}
-            </p>
-
-            <p class="font-heading text-secondary text-sm uppercase tracking-widest leading-tight">
-              {m.label}
-            </p>
-
-            {m.description && (
-              <p class="text-base-content/70 text-xs leading-relaxed max-w-45">
-                {m.description}
-              </p>
-            )}
-          </div>
-          );
-        })
-      }
-    </div>
+      {metrics.map((m) => (
+        <div class="flex flex-col items-center text-center px-8 py-10 gap-3">
+          {m.icon && (
+            <span class="text-secondary" aria-hidden="true">
+              <Fragment set:html={iconSvg(m.icon)} />
+            </span>
+          )}
+          <dt class="order-2 font-heading text-secondary text-sm uppercase tracking-widest leading-tight">
+            {m.label}
+          </dt>
+          <dd class="order-1 font-heading text-primary leading-none text-5xl md:text-6xl">
+            {m.stat}
+          </dd>
+          {m.description && (
+            <dd class="order-3 text-base-content/75 text-sm leading-relaxed max-w-56">
+              {m.description}
+            </dd>
+          )}
+        </div>
+      ))}
+    </dl>
   </div>
 </section>
-
-<script>
-  function initCounters() {
-    const counters = document.querySelectorAll<HTMLElement>(".metric-counter");
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    const animate = (el: HTMLElement) => {
-      if (el.dataset.counted) return;
-      el.dataset.counted = "1";
-
-      const target = Number(el.dataset.target);
-      const prefix = el.dataset.prefix ?? "";
-      const suffix = el.dataset.suffix ?? "";
-
-      if (reduceMotion || !Number.isFinite(target)) {
-        el.textContent = `${prefix}${target}${suffix}`;
-        return;
-      }
-
-      const duration = 1200;
-      const start = performance.now();
-
-      const tick = (now: number) => {
-        const elapsed = Math.min((now - start) / duration, 1);
-        const eased = 1 - Math.pow(1 - elapsed, 3);
-        const value = Math.round(target * eased);
-        el.textContent = `${prefix}${value}${suffix}`;
-        if (elapsed < 1) requestAnimationFrame(tick);
-      };
-
-      requestAnimationFrame(tick);
-    };
-
-    if (!("IntersectionObserver" in window)) {
-      counters.forEach(animate);
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries, obs) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            animate(entry.target as HTMLElement);
-            obs.unobserve(entry.target);
-          }
-        }
-      },
-      { threshold: 0.5 }
-    );
-
-    counters.forEach((el) => observer.observe(el));
-  }
-
-  initCounters();
-</script>

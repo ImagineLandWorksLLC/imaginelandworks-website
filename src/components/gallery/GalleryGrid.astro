@@ -14,7 +14,7 @@ const { items, categories = [] } = Astro.props;
 
 // Only single photos open in the lightbox — before/after tiles are already
 // fully interactive (drag-to-compare) directly in the grid.
-const tiles = await Promise.all(
+const resolvedTiles = await Promise.all(
   items.map(async (item) => {
     if (item.kind !== "photo") return { item, meta: undefined, full: undefined };
     const meta = resolveServiceImage(item.photo.src);
@@ -22,15 +22,11 @@ const tiles = await Promise.all(
     return { item, meta, full };
   }),
 );
-
-const placeholderIcon = `
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-12 text-base-content/20" aria-hidden="true">
-    <path fill-rule="evenodd" d="M1.5 6a2.25 2.25 0 012.25-2.25h16.5A2.25 2.25 0 0122.5 6v12a2.25 2.25 0 01-2.25 2.25H3.75A2.25 2.25 0 011.5 18V6zM3 16.06V18c0 .414.336.75.75.75h16.5A.75.75 0 0021 18v-1.94l-2.69-2.689a1.5 1.5 0 00-2.12 0l-.88.879.97.97a.75.75 0 11-1.06 1.06l-5.16-5.159a1.5 1.5 0 00-2.12 0L3 16.061zm10.125-7.81a1.125 1.125 0 112.25 0 1.125 1.125 0 01-2.25 0z" clip-rule="evenodd" />
-  </svg>
-`;
+// A photo whose file can't be resolved is dropped rather than shown as an empty tile.
+const tiles = resolvedTiles.filter(({ item, meta, full }) => item.kind !== "photo" || (meta && full));
 ---
 
-<section class="bg-base-100 py-20">
+<section class="bg-base-100 py-16 md:py-24">
   <div class="container mx-auto px-6">
 
     {categories.length > 1 && (
@@ -47,40 +43,33 @@ const placeholderIcon = `
 
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
       {tiles.map(({ item, meta, full }) => (
-        item.kind === "photo" ? (
-          meta && full ? (
-            <button
-              type="button"
-              class="overflow-hidden rounded-2xl cursor-zoom-in group relative"
-              aria-haspopup="dialog"
-              data-gallery-tile
-              data-category={item.category}
-              data-full={full.src}
-              data-alt={item.photo.alt}
-              data-caption={item.caption ?? ""}
-            >
-              <Image
-                src={meta}
-                alt={item.photo.alt}
-                width={1000}
-                widths={[400, 700, 1000]}
-                sizes="(min-width: 1024px) 380px, (min-width: 640px) 45vw, 100vw"
-                class="w-full aspect-4/3 object-cover group-hover:scale-105 motion-reduce:transform-none transition-transform duration-300"
-                loading="lazy"
-              />
-            </button>
-          ) : (
-            <div class="overflow-hidden rounded-2xl" data-gallery-tile data-category={item.category} data-placeholder>
-              <div class="w-full aspect-4/3 bg-base-200 border-2 border-dashed border-base-content/10 flex flex-col items-center justify-center gap-3">
-                <Fragment set:html={placeholderIcon} />
-                <p class="font-heading text-sm uppercase tracking-wider text-base-content/70">
-                  {item.caption ?? "Gallery Photo"}
-                </p>
-                <p class="text-xs text-base-content/70">Coming soon</p>
-              </div>
-            </div>
-          )
-        ) : (
+        item.kind === "photo" && meta && full ? (
+          <button
+            type="button"
+            class="overflow-hidden rounded-box cursor-zoom-in group relative bg-base-300"
+            aria-haspopup="dialog"
+            data-gallery-tile
+            data-category={item.category}
+            data-full={full.src}
+            data-alt={item.photo.alt}
+            data-caption={item.caption ?? ""}
+          >
+            <Image
+              src={meta}
+              alt={item.photo.alt}
+              width={1000}
+              widths={[400, 700, 1000]}
+              sizes="(min-width: 1024px) 380px, (min-width: 640px) 45vw, 100vw"
+              class="w-full aspect-4/3 object-cover group-hover:scale-105 motion-reduce:transform-none transition-transform duration-300"
+              loading="lazy"
+            />
+            {item.caption && (
+              <span class="absolute left-3 bottom-3 rounded-field bg-primary/85 text-primary-content text-xs font-heading uppercase tracking-wider px-2.5 py-1">
+                {item.caption}
+              </span>
+            )}
+          </button>
+        ) : item.kind !== "photo" ? (
           <div class="sm:col-span-2 lg:col-span-1" data-gallery-tile data-category={item.category}>
             <BeforeAfterSlider
               before={item.before}
@@ -88,7 +77,7 @@ const placeholderIcon = `
               caption={item.caption}
             />
           </div>
-        )
+        ) : null
       ))}
     </div>
 
@@ -149,10 +138,8 @@ const placeholderIcon = `
     let shown = 0;
     tiles.forEach((tile) => {
       const match = slug === "all" || tile.dataset.category === slug;
-      // Placeholder ("coming soon") tiles only appear under "All".
-      const hide = !match || (slug !== "all" && "placeholder" in tile.dataset);
-      tile.hidden = hide;
-      if (!hide) shown++;
+      tile.hidden = !match;
+      if (match) shown++;
     });
     empty?.classList.toggle("hidden", shown > 0);
   }

@@ -17,10 +17,10 @@ const phoneSvg = iconFromDef(faPhone, "size-4");
 >
   <!-- min-w-0: buttons never wrap, so let them shrink into their columns on 320px screens. -->
   <div class="grid grid-cols-2 gap-2 max-w-md mx-auto">
-    <a href={contact.phone.tel} class="btn btn-outline btn-primary min-w-0 px-2" data-cta="call">
+    <a href={contact.phone.tel} class="btn btn-outline btn-primary min-h-[44px] min-w-0 px-2" data-cta="call">
       <Fragment set:html={phoneSvg} />
       Call Now
     </a>
-    <a href="/book/" class="btn btn-primary min-w-0 px-2" data-cta="estimate">Free Estimate</a>
+    <a href="/book/" class="btn btn-accent min-h-[44px] min-w-0 px-2" data-cta="estimate">Free Estimate</a>
   </div>
 </nav>

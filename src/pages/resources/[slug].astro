@@ -77,7 +77,7 @@ const faqSchema = resource.faqs && resource.faqs.length > 0
 
   <section class="bg-base-100 py-16">
     <div class="container mx-auto px-6 max-w-3xl">
-      <p class="text-secondary font-heading text-xl uppercase tracking-widest mb-2">
+      <p class="eyebrow mb-2">
         {resourceCategoryLabels[resource.category]}
       </p>
       <h1 class="text-primary font-heading leading-tight">
@@ -102,7 +102,7 @@ const faqSchema = resource.faqs && resource.faqs.length > 0
     ]}
   />
 
-  <section class="bg-base-100 py-20">
+  <section class="bg-base-100 py-16 md:py-24">
     <div class="container mx-auto px-6 max-w-3xl space-y-8">
       {resource.body.map((section) => (
         <div class="space-y-4">
@@ -124,7 +124,7 @@ const faqSchema = resource.faqs && resource.faqs.length > 0
         <ul class="grid gap-4">
           {related.map((r) => (
             <li>
-              <a href={`/resources/${r.slug}/`} class="block rounded-xl bg-base-100 p-5 shadow-sm hover:shadow-md no-underline">
+              <a href={`/resources/${r.slug}/`} class="block rounded-box bg-base-100 p-5 shadow-sm hover:shadow-sm no-underline">
                 <span class="text-secondary font-heading text-xs uppercase tracking-widest">{resourceCategoryLabels[r.category]}</span>
                 <span class="block font-heading text-primary text-lg mt-1">{r.title}</span>
                 <span class="block text-sm text-base-content/70 mt-1">{r.shortDescription}</span>
@@ -151,7 +151,7 @@ const faqSchema = resource.faqs && resource.faqs.length > 0
     headline="Get a Free Estimate for Your Property"
     subheadline="No Obligation. No Guesswork."
     body="Ready to find out what your land actually needs? We'll assess your property and give you a straight, honest estimate, fast."
-    ctaLabel="Request a Free Estimate"
+    ctaLabel="Get a Free Estimate"
     ctaHref="/book/"
     phone={contact.phone.display}
     phoneLabel="Call Us Today"

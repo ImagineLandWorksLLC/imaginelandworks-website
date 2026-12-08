@@ -12,7 +12,9 @@ Settled already (do not ask again):
 - estimates are always free;
 - all photos are the owner's own work;
 - the logo is owned by the business;
-- the AI hero image is kept;
+- the home hero uses a real company photo (`owner-photo.png`), replacing the AI image (owner decision, 2026-12-07);
+- logo orange is the action color; Jobber stays the main way to ask for an estimate, with "text us" as the
+  alternative (2026-12-07);
 - Microsoft 365 is used for email;
 - Jobber is owner-only with 2FA on;
 - there is no marketing email;
@@ -47,8 +49,12 @@ and a Google search URL whose query was misspelled ("landwork").
   - Real photos for land clearing, site preparation, bush hogging, excavation, forestry mulching, tree work and pond
     cleaning. Today only concrete removal and lawn care have photos.
   - Before/after pairs taken from the same spot.
-- **Why:** The service pages show "Photo coming soon" placeholders. Real work photos are the strongest trust signal
-  for a contractor and help image search.
+- **Why:** Services without photos now use a text-first layout, and empty galleries are hidden (a build test blocks
+  "coming soon" tiles). Real work photos are the strongest trust signal for a contractor and help image search.
+  The most useful first: land clearing and forestry mulching (machine at work, before/after), then excavation
+  and site preparation. Landscape orientation, at least 1600 px wide.
+- **Also wanted:** a wider, higher-resolution version of the hero photo (the current one is 1170 px wide, so the
+  desktop hero shows it on the right two-thirds only), and photos of the machines for the equipment cards.
 - **Unlocks:**
   - `galleryPhotos` and `beforeAfterPhotos` in `serviceSections.ts`. The photos go in
     `src/assets/images/services/<service>/` and are optimized automatically.
@@ -150,6 +156,33 @@ and a Google search URL whose query was misspelled ("landwork").
   maintenance; and whether acreage, bush-hogging or commercial maintenance plans are offered.
 - **Why:** The page lists none of these until they are approved.
 - **Unlocks:** A complete plans page.
+
+## 12. Privacy wording for "Text this to us" (blocks deploying the text feature)
+
+- **Needed:** approval, ideally with the attorney, of this change to `src/pages/privacy.mdx` (line 63). It has
+  **not** been made.
+  - Now: "…is not sent to us unless you choose to include it in the estimate form."
+  - Proposed: "…is not sent to us unless you choose to include it in the estimate form or send it to us yourself
+    in a text message from your phone."
+- **Why:** The new button lets a visitor put their project summary in a text message draft. The policy should say
+  so before it goes live.
+- **Unlocks:** Deploying the brand-refresh branch with the text button.
+
+## 13. Claims to confirm from the brand refresh
+
+The redesign added no new claims. These existing ones were noticed and left unchanged:
+
+- **Equipment:** "The Iron We Run" and "Here's what shows up to your job site" imply the machines are owned. If any
+  are rented, approve softer wording (for example "The equipment we run").
+- **Coverage:** `/service-area/` says crews travel "into Hillsborough, Highlands, and Hardee counties", but no city
+  pages exist there. Confirm, or approve narrowing the sentence.
+- **Emergencies:** the contact page says "Emergency services available. Call us any time", while hours show Sunday
+  closed. Confirm after-hours availability, or approve removing "any time".
+- **Follow-up time:** `/book/` promises a call or email "within one business day". Confirm this is the practice
+  (it depends on the Jobber notifications in item 6).
+- **Insurance:** "insured" appears only where it already was. Confirm the policy is current before it is used more
+  widely (for example in the hero).
+- **About page:** optionally give the owner's name and a short story next to the hero photo.
 
 ## Optional product decisions
 

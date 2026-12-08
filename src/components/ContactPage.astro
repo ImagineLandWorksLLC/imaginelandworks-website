@@ -9,12 +9,8 @@ import {
   faCommentDots,
 } from "@fortawesome/free-solid-svg-icons";
 import { contact } from "@data/contact";
-
-function iconSvg(icon: typeof faPhone, cls = "size-5") {
-  const [w, h, , , path] = icon.icon;
-  const d = Array.isArray(path) ? path.join(" ") : path;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" fill="currentColor" class="${cls}" aria-hidden="true"><path d="${d}" /></svg>`;
-}
+import { iconFromDef as iconSvg } from "@utils/icons";
+import { textUsHref } from "@utils/textHandoff";
 
 // Inline brand icon paths (fill="currentColor" compatible)
 const brandIcons = {
@@ -56,7 +52,7 @@ function brandIconSvg(key: keyof typeof brandIcons, cls = "size-5") {
 
     <!-- Page header -->
     <div class="text-center mb-12">
-      <p class="text-secondary font-heading text-xl uppercase tracking-widest mb-2">Reach Out</p>
+      <p class="eyebrow mb-2">Reach Out</p>
       <h1 class="text-primary font-heading">Contact Us</h1>
       <p class="text-base-content/70 max-w-xl mx-auto mt-2 mb-0">
         Have a project in mind or questions about our services? We're here to help.
@@ -68,7 +64,7 @@ function brandIconSvg(key: keyof typeof brandIcons, cls = "size-5") {
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-5xl mx-auto">
 
       <!-- ─── LEFT: Contact Details ─────────────────────────────── -->
-      <div class="card bg-base-100 shadow-md rounded-xl">
+      <div class="card bg-base-100 shadow-sm rounded-box">
         <div class="card-body p-8 gap-0">
 
           <h2 class="font-heading text-primary text-2xl mb-6">Get in Touch</h2>
@@ -81,7 +77,7 @@ function brandIconSvg(key: keyof typeof brandIcons, cls = "size-5") {
                 href={contact.phone.tel}
                 class="flex items-center gap-4 group no-underline"
               >
-                <span class="shrink-0 w-11 h-11 rounded-xl bg-primary/10 text-primary flex items-center justify-center group-hover:bg-primary group-hover:text-primary-content transition-colors duration-200">
+                <span class="shrink-0 w-11 h-11 rounded-box bg-primary/10 text-primary flex items-center justify-center group-hover:bg-primary group-hover:text-primary-content transition-colors duration-200">
                   <Fragment set:html={iconSvg(faPhone)} />
                 </span>
                 <div class="min-w-0">
@@ -100,7 +96,7 @@ function brandIconSvg(key: keyof typeof brandIcons, cls = "size-5") {
                 href={`mailto:${contact.email}`}
                 class="flex items-center gap-4 group no-underline"
               >
-                <span class="shrink-0 w-11 h-11 rounded-xl bg-primary/10 text-primary flex items-center justify-center group-hover:bg-primary group-hover:text-primary-content transition-colors duration-200">
+                <span class="shrink-0 w-11 h-11 rounded-box bg-primary/10 text-primary flex items-center justify-center group-hover:bg-primary group-hover:text-primary-content transition-colors duration-200">
                   <Fragment set:html={iconSvg(faEnvelope)} />
                 </span>
                 <div class="min-w-0">
@@ -115,7 +111,7 @@ function brandIconSvg(key: keyof typeof brandIcons, cls = "size-5") {
             <!-- Service Area -->
             <li class="py-5">
               <div class="flex items-start gap-4">
-                <span class="shrink-0 w-11 h-11 rounded-xl bg-primary/10 text-primary flex items-center justify-center">
+                <span class="shrink-0 w-11 h-11 rounded-box bg-primary/10 text-primary flex items-center justify-center">
                   <Fragment set:html={iconSvg(faLocationDot)} />
                 </span>
                 <div>
@@ -129,7 +125,7 @@ function brandIconSvg(key: keyof typeof brandIcons, cls = "size-5") {
             <!-- Hours -->
             <li class="py-5">
               <div class="flex items-start gap-4">
-                <span class="shrink-0 w-11 h-11 rounded-xl bg-primary/10 text-primary flex items-center justify-center">
+                <span class="shrink-0 w-11 h-11 rounded-box bg-primary/10 text-primary flex items-center justify-center">
                   <Fragment set:html={iconSvg(faClock)} />
                 </span>
                 <div class="w-full">
@@ -138,7 +134,7 @@ function brandIconSvg(key: keyof typeof brandIcons, cls = "size-5") {
                     {contact.hours.map(({ days, hours }) => (
                       <div class="flex justify-between gap-4 text-sm">
                         <span class="text-base-content/70">{days}</span>
-                        <span class={`font-medium ${hours ? "text-base-content" : "text-base-content/70"}`}>
+                        <span class={`${hours ? "text-base-content" : "text-base-content/70"}`}>
                           {hours ?? "Closed"}
                         </span>
                       </div>
@@ -151,12 +147,12 @@ function brandIconSvg(key: keyof typeof brandIcons, cls = "size-5") {
           </ul>
 
           <!-- Emergency note -->
-          <div class="flex items-start gap-3 bg-accent/10 border border-accent/25 rounded-xl px-4 py-3.5 mt-2">
-            <span class="shrink-0 text-accent mt-0.5">
+          <div class="flex items-start gap-3 bg-accent/10 border border-accent/25 rounded-box px-4 py-3.5 mt-2">
+            <span class="shrink-0 text-accent-text mt-0.5">
               <Fragment set:html={iconSvg(faTriangleExclamation, "size-4")} />
             </span>
             <p class="text-sm text-base-content/80 mb-0 leading-relaxed">
-              <span class="font-semibold text-accent-strong">Emergency services available.</span>
+              <span class="font-bold text-accent-text">Emergency services available.</span>
               Call us any time for urgent land clearing needs, we'll respond as fast as we can.
             </p>
           </div>
@@ -168,57 +164,56 @@ function brandIconSvg(key: keyof typeof brandIcons, cls = "size-5") {
       <div class="flex flex-col gap-6">
 
         <!-- Quick Actions -->
-        <div class="card bg-primary text-primary-content shadow-md rounded-xl">
+        <div class="card bg-primary text-primary-content shadow-sm rounded-box">
           <div class="card-body p-8 gap-4">
 
             <div class="mb-2">
               <h2 class="font-heading text-primary-content text-2xl mb-1">Take Action</h2>
-              <p class="text-primary-content/60 text-sm mb-0">Get your project started today.</p>
+              <p class="text-primary-content/80 text-sm mb-0">Get your project started today.</p>
             </div>
 
-            <!-- Call Now -->
-            <a
-              href={contact.phone.tel}
-              class="btn btn-secondary btn-lg w-full gap-2.5 shadow-sm"
-            >
-              <Fragment set:html={iconSvg(faPhone, "size-5")} />
-              Call Now
-            </a>
-
-            <!-- Request a Free Estimate -->
-            <a
-              href="/book/"
-              class="btn btn-accent btn-lg w-full gap-2.5 shadow-sm"
-            >
+            <!-- 1. Primary: the estimate request form -->
+            <a href="/book/" class="btn btn-accent btn-lg w-full gap-2.5" data-cta="estimate">
               <Fragment set:html={iconSvg(faCalendarCheck, "size-5")} />
-              Request a Free Estimate
+              Get a Free Estimate
             </a>
 
-            <!-- Book a Job (Jobber) -->
+            <!-- 2. Call or text -->
+            <div class="grid grid-cols-2 gap-3">
+              <a
+                href={contact.phone.tel}
+                class="btn btn-lg btn-outline border-primary-content/50 text-primary-content hover:bg-primary-content hover:text-primary hover:border-primary-content gap-2"
+                data-cta="call"
+              >
+                <Fragment set:html={iconSvg(faPhone, "size-4")} />
+                Call
+              </a>
+              <a
+                href={textUsHref}
+                class="btn btn-lg btn-outline border-primary-content/50 text-primary-content hover:bg-primary-content hover:text-primary hover:border-primary-content gap-2"
+                data-cta="text"
+              >
+                <Fragment set:html={iconSvg(faCommentDots, "size-4")} />
+                Text
+              </a>
+            </div>
+
+            <!-- 3. The same Jobber form on Jobber's own page, for anyone whose browser blocks the embed -->
             <a
               href={contact.jobber.workRequestUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="btn btn-lg w-full border border-primary-content/30 bg-primary-content/10 text-primary-content hover:bg-primary-content/20 hover:border-primary-content/50 gap-2.5 shadow-sm"
+              class="link link-hover text-sm text-primary-content/85 text-center mt-1"
               data-cta="book-fallback"
             >
-              Book a Job<span class="sr-only"> (opens in a new tab)</span>
-            </a>
-
-            <!-- Text Us -->
-            <a
-              href={`sms:${contact.phone.raw}`}
-              class="btn btn-ghost btn-lg w-full text-primary-content/70 hover:text-primary-content hover:bg-primary-content/10 gap-2.5"
-            >
-              <Fragment set:html={iconSvg(faCommentDots, "size-5")} />
-              Text Us
+              Open the booking form on Jobber<span class="sr-only"> (opens in a new tab)</span>
             </a>
 
           </div>
         </div>
 
         <!-- Social Links -->
-        <div class="card bg-base-100 shadow-md rounded-xl">
+        <div class="card bg-base-100 shadow-sm rounded-box">
           <div class="card-body p-8 gap-5">
 
             <div>
@@ -232,13 +227,13 @@ function brandIconSvg(key: keyof typeof brandIcons, cls = "size-5") {
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="flex items-center gap-3 rounded-xl border border-base-300 px-4 py-3 hover:border-primary/40 hover:bg-primary/5 transition-all duration-200 no-underline group"
+                  class="flex items-center gap-3 rounded-box border border-base-300 px-4 py-3 hover:border-primary/40 hover:bg-primary/5 transition-all duration-200 no-underline group"
                   aria-label={`${label} — opens in a new tab`}
                 >
                   <span class="shrink-0 text-base-content/70 group-hover:text-primary transition-colors duration-200">
                     <Fragment set:html={brandIconSvg(key)} />
                   </span>
-                  <span class="text-sm font-medium text-base-content/70 group-hover:text-primary transition-colors duration-200 truncate">
+                  <span class="text-sm text-base-content/70 group-hover:text-primary transition-colors duration-200 truncate">
                     {label}
                   </span>
                 </a>
@@ -254,8 +249,8 @@ function brandIconSvg(key: keyof typeof brandIcons, cls = "size-5") {
     <!-- Mailing address only (owner confirmed 2026-12-07): customers are not received here,
          so no map or directions link. -->
     <div class="max-w-5xl mx-auto mt-8">
-      <div class="rounded-2xl border border-base-300 bg-base-200 p-6 text-center sm:text-left">
-        <p class="font-semibold text-primary mb-1">Mailing address</p>
+      <div class="rounded-box border border-base-300 bg-base-200 p-6 text-center sm:text-left">
+        <p class="font-bold text-primary mb-1">Mailing address</p>
         <p class="text-base-content/80 mb-1">
           {contact.address.street}, {contact.address.city}, {contact.address.state} {contact.address.zip}
         </p>
