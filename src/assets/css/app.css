@@ -112,9 +112,13 @@
     font-weight: 700;
     line-height: 1.2;
     margin: 0 0 0.5em;
+    /* Last resort for a single word wider than a small phone; normal wrapping is unaffected. */
+    overflow-wrap: break-word;
   }
 
-  h1 { font-size: 4.210rem; }
+  /* Full size from ~396px up; scales down on the smallest phones so long words such as
+     "Maintenance" don't push the page sideways at 320–360px. */
+  h1 { font-size: clamp(2.5rem, 17vw, 4.210rem); }
   h2 { font-size: 3.158rem; }
   h3 { font-size: 2.369rem; }
   h4 { font-size: 1.777rem; }

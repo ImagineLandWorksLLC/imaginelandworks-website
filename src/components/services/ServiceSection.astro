@@ -58,12 +58,12 @@ const imageData = imageKey ? serviceImages[imageKey]?.default ?? null : null;
         </ul>
 
         <div class="flex flex-wrap items-center gap-4 mt-2">
-          <a href="/book/" class="btn btn-primary btn-lg" data-cta="estimate">
+          <a href="/book/" class="btn btn-primary btn-lg max-w-full h-auto min-h-12 py-3 whitespace-normal text-center" data-cta="estimate">
             {section.cta}
           </a>
           <a
             href={`/services/${section.anchor}/`}
-            class="btn btn-outline btn-lg"
+            class="btn btn-outline btn-lg max-w-full h-auto min-h-12 py-3 whitespace-normal text-center"
             aria-label={`View Service Details: ${section.title}`}
           >
             View Service Details

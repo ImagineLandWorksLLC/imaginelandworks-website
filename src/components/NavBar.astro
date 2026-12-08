@@ -36,7 +36,7 @@ const isCurrent = (href: string) => (href === "/" ? path === "/" : path.startsWi
   <div class="navbar-center hidden lg:flex">
     <ul class="menu menu-horizontal px-1">
       {navLinks.map(({ href, label }) => (
-        <li><a href={href} aria-current={isCurrent(href) ? "page" : undefined}>{label}</a></li>
+        <li><a href={href} aria-current={isCurrent(href) ? "page" : undefined} class="focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">{label}</a></li>
       ))}
     </ul>
   </div>
@@ -87,7 +87,7 @@ const isCurrent = (href: string) => (href === "/" ? path === "/" : path.startsWi
 
     <ul class="menu w-full">
       {navLinks.map(({ href, label }) => (
-        <li><a href={href} aria-current={isCurrent(href) ? "page" : undefined}>{label}</a></li>
+        <li><a href={href} aria-current={isCurrent(href) ? "page" : undefined} class="focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">{label}</a></li>
       ))}
     </ul>
 

@@ -15,11 +15,12 @@ const phoneSvg = iconFromDef(faPhone, "size-4");
   aria-label="Quick contact"
   class="lg:hidden fixed inset-x-0 bottom-0 z-40 bg-base-100/95 backdrop-blur border-t border-base-300 shadow-[0_-2px_10px_rgba(0,0,0,0.08)] px-3 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]"
 >
+  <!-- min-w-0: buttons never wrap, so let them shrink into their columns on 320px screens. -->
   <div class="grid grid-cols-2 gap-2 max-w-md mx-auto">
-    <a href={contact.phone.tel} class="btn btn-outline btn-primary" data-cta="call">
+    <a href={contact.phone.tel} class="btn btn-outline btn-primary min-w-0 px-2" data-cta="call">
       <Fragment set:html={phoneSvg} />
       Call Now
     </a>
-    <a href="/book/" class="btn btn-primary" data-cta="estimate">Free Estimate</a>
+    <a href="/book/" class="btn btn-primary min-w-0 px-2" data-cta="estimate">Free Estimate</a>
   </div>
 </nav>
