@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { estimateServices, getEstimateService } from "@data/estimator";
 import {
-  ACREAGE_PRESETS,
   calculateEstimate,
   describeResult,
   ESTIMATE_DISCLAIMER,
@@ -122,16 +121,7 @@ describe("formatting", () => {
   });
 });
 
-describe("simple-mode presets", () => {
-  it("stay within every acreage service's online range", () => {
-    for (const service of estimateServices.filter((s) => s.usesAcreage)) {
-      for (const acres of ACREAGE_PRESETS) {
-        expect(acres).toBeGreaterThanOrEqual(service.minAcres);
-        expect(acres).toBeLessThanOrEqual(service.maxAcres);
-      }
-    }
-  });
-
+describe("acreage slider", () => {
   it("routes 'more than the largest size' to a custom estimate", () => {
     const max = svc("land-clearing").maxAcres;
     expect(calculateEstimate(svc("land-clearing"), { acres: max + 0.25 }).kind).toBe("custom");
