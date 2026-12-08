@@ -156,7 +156,7 @@ Service and project photos live in `src/assets/images/{services,projects}/` and 
 - Phone links always use `contact.phone.tel` (E.164; a build test enforces one format).
 - `MobileActionBar.astro` (sticky Call / Free Estimate, below `lg`) is rendered by `DefaultLayout`; `/book/` uses `BookingLayout` and has none.
 - Key CTAs carry `data-cta="call|estimate|book-fallback"`; `src/utils/track.ts` raises an `ilw:cta` DOM event and sends nothing. Any analytics tool needs an owner decision and a Privacy Policy update first.
-- The estimate calculator has a Simple view (default: size presets) and a Detailed view (exact slider plus site details). ZIP never affects or blocks the price.
+- The estimate calculator has a Simple view (default: service + lot-size slider) and a Detailed view (the same slider plus site details). The slider's last step means "more than the largest size" and returns a custom estimate. ZIP never affects or blocks the price.
 
 ### Brand icons
 

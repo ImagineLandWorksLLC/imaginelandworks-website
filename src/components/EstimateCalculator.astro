@@ -2,7 +2,6 @@
 import type { EstimateService } from "@data/estimator";
 import { accessOptions, terrainOptions, vegetationOptions } from "@data/projectOptions";
 import {
-  ACREAGE_PRESETS,
   calculateEstimate,
   describeResult,
   ESTIMATE_DISCLAIMER,
@@ -26,7 +25,6 @@ const initial = describeResult(calculateEstimate(initialService, { acres: initia
 const maxAcres = Math.max(...services.filter((s) => s.usesAcreage).map((s) => s.maxAcres));
 const sliderStep = 0.25;
 const overMax = maxAcres + sliderStep;
-const presetLabel = (a: number) => (a === 0.25 ? "¼ acre" : a === 0.5 ? "½ acre" : formatAcreage(a));
 ---
 
 <section class="bg-base-200 py-20" id="estimate" data-estimate-calculator>
@@ -68,31 +66,8 @@ const presetLabel = (a: number) => (a === 0.25 ? "¼ acre" : a === 0.5 ? "½ acr
           </select>
         </div>
 
-        <!-- Simple mode: pick a rough size -->
-        <fieldset id="est-size-simple" data-acreage-field>
-          <legend class="block font-heading text-primary text-sm uppercase tracking-widest mb-3">
-            About how much land?
-          </legend>
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-            {ACREAGE_PRESETS.map((a) => (
-              <label class="btn btn-outline btn-sm h-auto min-h-10 py-2 normal-case has-[:checked]:bg-primary has-[:checked]:border-primary has-[:checked]:text-primary-content has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2">
-                <input type="radio" name="est-size" value={a} class="sr-only" checked={a === initialAcres} />
-                {presetLabel(a)}
-              </label>
-            ))}
-            <label class="btn btn-outline btn-sm h-auto min-h-10 py-2 normal-case col-span-2 has-[:checked]:bg-primary has-[:checked]:border-primary has-[:checked]:text-primary-content has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2">
-              <input type="radio" name="est-size" value={overMax} class="sr-only" />
-              More than {maxAcres} acres
-            </label>
-          </div>
-          <p class="text-xs text-base-content/70 mt-3">
-            Not sure? One acre is 43,560 square feet, about 209 by 209 feet. Your property survey or
-            the county property appraiser's site lists your lot size.
-          </p>
-        </fieldset>
-
-        <!-- Detailed mode: exact size -->
-        <div id="est-size-detailed" data-acreage-field hidden>
+        <!-- Lot size: the same slider in both views -->
+        <div id="est-size" data-acreage-field>
           <label for="est-acreage" class="flex items-baseline justify-between font-heading text-primary text-sm uppercase tracking-widest mb-3">
             <span>Lot Size</span>
             <span id="est-acreage-value" class="text-secondary normal-case tracking-normal">{formatAcreage(initialAcres)}</span>
@@ -111,6 +86,10 @@ const presetLabel = (a: number) => (a === 0.25 ? "¼ acre" : a === 0.5 ? "½ acr
             <span>&frac14; acre</span>
             <span>More than {maxAcres} acres</span>
           </div>
+          <p class="text-xs text-base-content/70 mt-3">
+            Not sure? One acre is 43,560 square feet, about 209 by 209 feet. Your property survey or
+            the county property appraiser's site lists your lot size.
+          </p>
         </div>
       </div>
 
@@ -216,8 +195,7 @@ const presetLabel = (a: number) => (a === 0.25 ? "¼ acre" : a === 0.5 ? "½ acr
   if (root) {
     const $ = <T extends HTMLElement>(id: string) => root.querySelector<T>(`#${id}`)!;
     const serviceSelect = $<HTMLSelectElement>("est-service");
-    const sizeSimple = $("est-size-simple");
-    const sizeDetailed = $("est-size-detailed");
+    const sizeField = $("est-size");
     const details = $("est-details");
     const acreageInput = $<HTMLInputElement>("est-acreage");
     const acreageValue = $("est-acreage-value");
@@ -236,7 +214,6 @@ const presetLabel = (a: number) => (a === 0.25 ? "¼ acre" : a === 0.5 ? "½ acr
     const cta = $<HTMLAnchorElement>("est-cta");
     const copyBtn = $<HTMLButtonElement>("est-copy");
     const copyStatus = $("est-copy-status");
-    const presetRadios = [...root.querySelectorAll<HTMLInputElement>('input[name="est-size"]')];
     const modeButtons = [...root.querySelectorAll<HTMLButtonElement>("[data-mode]")];
     const sliderMax = Number(acreageInput.max);
     const onlineMax = sliderMax - Number(acreageInput.step);
@@ -278,16 +255,10 @@ const presetLabel = (a: number) => (a === 0.25 ? "¼ acre" : a === 0.5 ? "½ acr
       acreageInput.value = String(acres);
       acreageInput.setAttribute("aria-valuetext", acreageText(acres));
       acreageValue.textContent = acreageText(acres);
-      presetRadios.forEach((r) => (r.checked = Number(r.value) === acres));
     }
 
     function setMode(next: Mode) {
       mode = next;
-      if (mode === "simple") {
-        // Snap to the nearest preset so the chosen size stays visible.
-        const values = presetRadios.map((r) => Number(r.value));
-        acres = values.reduce((best, v) => (Math.abs(v - acres) < Math.abs(best - acres) ? v : best), values[0]);
-      }
       modeButtons.forEach((b) => {
         const on = b.dataset.mode === mode;
         b.setAttribute("aria-pressed", String(on));
@@ -300,8 +271,7 @@ const presetLabel = (a: number) => (a === 0.25 ? "¼ acre" : a === 0.5 ? "½ acr
       const service = getEstimateService(serviceSelect.value) ?? estimateServices[0];
       const input = readInput();
       syncSizeControls();
-      sizeSimple.hidden = mode !== "simple" || !service.usesAcreage;
-      sizeDetailed.hidden = mode !== "detailed" || !service.usesAcreage;
+      sizeField.hidden = !service.usesAcreage;
       details.hidden = mode !== "detailed";
 
       const est = calculateEstimate(service, service.usesAcreage ? input : { ...input, acres: service.minAcres });
@@ -363,13 +333,6 @@ const presetLabel = (a: number) => (a === 0.25 ? "¼ acre" : a === 0.5 ? "½ acr
       markTouched();
       update(true);
     });
-    presetRadios.forEach((r) =>
-      r.addEventListener("change", () => {
-        markTouched();
-        acres = Number(r.value);
-        update(true);
-      }),
-    );
     acreageInput.addEventListener("input", () => {
       markTouched();
       acres = Number(acreageInput.value);

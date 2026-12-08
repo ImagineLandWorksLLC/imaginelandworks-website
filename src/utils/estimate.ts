@@ -133,9 +133,6 @@ export function formatAcreage(a: number): string {
   return `${n} acre${n === 1 ? "" : "s"}`;
 }
 
-/** Simple-mode size choices (acres). The last entry means "more than the largest online size". */
-export const ACREAGE_PRESETS = [0.25, 0.5, 1, 2, 5, 10] as const;
-
 /** Display text for a result, shared by the server-rendered and client-updated views. */
 export function describeResult(result: EstimateResult): { headline: string; note: string } {
   switch (result.kind) {
