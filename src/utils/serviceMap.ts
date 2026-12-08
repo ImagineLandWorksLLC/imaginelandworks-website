@@ -89,7 +89,10 @@ export async function initServiceMap(el: HTMLElement, pins: MapPin[]): Promise<v
   // City markers
   pins.forEach((pin) => {
     const size = pin.primary ? 16 : 11;
-    const hit = 24; // minimum touch target size (WCAG 2.5.8)
+    // Minimum touch target size (WCAG 2.5.8). At the default zoom the Polk County pins sit a few
+    // pixels apart, so their targets overlap and axe reports target-size; the criterion's
+    // "equivalent" exception applies because every city is also a text link beside each map.
+    const hit = 24;
     const bg = pin.primary ? "#e8952a" : "#2a7a99";
     const icon = L.divIcon({
       html: `<div style="width:${hit}px;height:${hit}px;display:flex;align-items:center;justify-content:center;">

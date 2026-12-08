@@ -17,8 +17,8 @@ export const faqs: FAQ[] = [
     answer: "Absolutely. We work on everything from small backyard cleanups to full property clearing.",
   },
   {
-    question: "Are you licensed and insured?",
-    answer: "Yes, Imagine Land Works is fully licensed and insured for all services we provide.",
+    question: "Are you insured?",
+    answer: "Yes, Imagine Land Works is fully insured.",
   },
   {
     question: "How quickly can you start?",

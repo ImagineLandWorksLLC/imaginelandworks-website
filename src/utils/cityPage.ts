@@ -25,12 +25,12 @@ export function citySeo(city: Pick<ServiceCity, "name" | "county" | "region">) {
   if (city.region) {
     return {
       title: `Land Clearing Across ${city.name}`,
-      description: `Land clearing, excavation & site prep across ${city.name}, beyond our core Polk County cities. Licensed & insured. Call to see if we can reach your project.`,
+      description: `Land clearing, excavation & site prep across ${city.name}, beyond our core Polk County cities. Fully insured. Call to see if we can reach your project.`,
     };
   }
   const where = city.county ? `${city.name}, ${city.county}, FL` : `${city.name}, FL`;
   return {
     title: `Land Clearing in ${city.name}, FL`,
-    description: `Land clearing, excavation & site prep in ${where}. Locally owned, licensed & insured. Free estimates from Imagine Land Works.`,
+    description: `Land clearing, excavation & site prep in ${where}. Locally owned and fully insured. Free estimates from Imagine Land Works.`,
   };
 }

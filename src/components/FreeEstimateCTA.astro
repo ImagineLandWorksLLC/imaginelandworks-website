@@ -24,13 +24,13 @@ const phoneSvg = iconFromDef(faPhone, "size-5 shrink-0");
 
       <!-- Copy -->
       <div class="flex-1 max-w-2xl space-y-5">
-        <p class="text-accent-content/70 font-heading text-xl uppercase tracking-widest">
+        <p class="text-accent-content/90 font-heading text-xl uppercase tracking-widest">
           {subheadline}
         </p>
         <h2 class="text-accent-content font-heading leading-tight">
           {headline}
         </h2>
-        <p class="text-accent-content/80 text-lg leading-relaxed">
+        <p class="text-accent-content/90 text-lg leading-relaxed">
           {body}
         </p>
       </div>
@@ -44,15 +44,15 @@ const phoneSvg = iconFromDef(faPhone, "size-5 shrink-0");
         <!-- Phone box -->
         <a
           href={`tel:${phone.replace(/\D/g, "")}`}
-          class="flex items-center gap-3 bg-accent-content/10 border border-accent-content/20
-                 rounded-xl px-5 py-4 text-accent-content hover:bg-accent-content/20
+          class="flex items-center gap-3 bg-black/10 border border-accent-content/20
+                 rounded-xl px-5 py-4 text-accent-content hover:bg-black/20
                  transition-colors duration-200 no-underline"
         >
           <span class="text-accent-content">
             <Fragment set:html={phoneSvg} />
           </span>
           <div class="flex flex-col leading-tight">
-            <span class="text-accent-content/60 text-xs uppercase tracking-wider">
+            <span class="text-accent-content text-xs uppercase tracking-wider">
               {phoneLabel}
             </span>
             <span class="font-heading text-2xl">{phone}</span>

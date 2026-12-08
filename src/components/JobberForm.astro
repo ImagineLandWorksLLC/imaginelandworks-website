@@ -7,7 +7,7 @@ const { clienthubId, formUrl, workRequestUrl } = contact.jobber;
 <div class="w-full" data-jobber-form data-clienthub-id={clienthubId} data-form-url={formUrl}>
   <div id={clienthubId} class="w-full"></div>
   <div class="jobber-form-placeholder bg-base-200 rounded-xl p-6 text-center animate-pulse motion-reduce:animate-none" role="status">
-    <p class="text-base-content/50 text-sm">Loading estimate form…</p>
+    <p class="text-base-content/70 text-sm">Loading estimate form…</p>
   </div>
   <div class="jobber-form-fallback hidden bg-base-200 rounded-xl p-6 text-center mt-4" role="status" data-jobber-fallback>
     <p class="text-base-content/70 mb-4">
@@ -17,7 +17,12 @@ const { clienthubId, formUrl, workRequestUrl } = contact.jobber;
       Open Estimate Request Form
     </a>
   </div>
-  <p class="text-center text-sm text-base-content/60 mt-4">
+  <p class="text-center text-sm text-base-content/70 mt-4" data-collection-notice>
+    This form is provided by Jobber, a third-party service that may set its own cookies. The
+    details you enter are sent to Jobber so we can respond to your request. See our
+    <a href="/privacy/" class="underline hover:text-primary">Privacy Policy</a>.
+  </p>
+  <p class="text-center text-sm text-base-content/70 mt-4">
     Having trouble with the form?
     <a href={workRequestUrl} target="_blank" rel="noopener noreferrer" class="underline hover:text-primary">
       Open it in a new tab<span class="sr-only"> (opens in a new tab)</span>

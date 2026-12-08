@@ -100,8 +100,8 @@ function reviewerAttribution(r: Review, textClass: string, linkClass: string): s
                   <p class="font-heading text-primary text-base leading-tight">{r.name}</p>
                   <Fragment set:html={reviewerAttribution(
                     r,
-                    "text-base-content/40 text-xs uppercase tracking-wider mt-0.5",
-                    "text-base-content/40 hover:text-accent text-xs uppercase tracking-wider mt-0.5 transition-colors"
+                    "text-base-content/70 text-xs uppercase tracking-wider mt-0.5",
+                    "text-base-content/70 hover:text-accent text-xs uppercase tracking-wider mt-0.5 transition-colors"
                   )} />
                 </div>
               </div>
@@ -223,7 +223,7 @@ function reviewerAttribution(r: Review, textClass: string, linkClass: string): s
             <Fragment set:html={starsHtml(averageRating ?? 5, true)} />
           </div>
           {totalReviews && (
-            <p class="text-base-content/50 text-xs uppercase tracking-widest">
+            <p class="text-base-content/70 text-xs uppercase tracking-widest">
               Based on {totalReviews} reviews
             </p>
           )}
