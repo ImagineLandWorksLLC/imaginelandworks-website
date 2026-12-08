@@ -5,10 +5,19 @@ const { clienthubId, formUrl, workRequestUrl } = contact.jobber;
 ---
 
 <div class="w-full" data-jobber-form data-clienthub-id={clienthubId} data-form-url={formUrl}>
+  <!-- Always visible, above the form: an error inside Jobber's cross-origin frame can't be
+       detected by this page, so the alternatives must never depend on the frame. -->
+  <p class="text-center text-sm text-base-content/80 mb-4" data-booking-alternatives>
+    Form not working?{" "}
+    <a href={workRequestUrl} target="_blank" rel="noopener noreferrer" class="underline hover:text-primary" data-cta="book-fallback">
+      Open it in a new tab<span class="sr-only"> (opens in a new tab)</span>
+    </a>{" "}
+    or call <a href={contact.phone.tel} class="underline hover:text-primary whitespace-nowrap" data-cta="call">{contact.phone.display}</a>.
+  </p>
   <!-- Jobber's frame grows to roughly its final height in steps; reserving that space up front
        keeps the content below from jumping (layout shift). The reservation is dropped if the
-       fallback shows. Measured: about 960px on phones, about 890px on tablets. -->
-  <div class="relative w-full min-h-[60rem] sm:min-h-[56rem]" data-jobber-stage>
+       fallback shows. Measured: about 960px on phones, 890px on tablets, 916px on desktop. -->
+  <div class="relative w-full min-h-[60rem] sm:min-h-[56rem] lg:min-h-[57.5rem]" data-jobber-stage>
   <div id={clienthubId} class="w-full"></div>
   <div class="jobber-form-placeholder absolute inset-x-0 top-0 bg-base-200 rounded-xl p-6 text-center" role="status">
     <!-- Only the skeleton bars pulse: an animated opacity on the text itself fails contrast. -->
@@ -21,24 +30,22 @@ const { clienthubId, formUrl, workRequestUrl } = contact.jobber;
   </div>
   </div>
   <div class="jobber-form-fallback hidden bg-base-200 rounded-xl p-6 text-center mt-4" role="status" data-jobber-fallback>
-    <p class="text-base-content/70 mb-4">
-      The form is taking a while to load. You can open it in its own tab instead.
+    <p class="text-base-content/80 mb-4">
+      The form isn't loading right now. Open it in its own tab or give us a call.
     </p>
-    <a href={workRequestUrl} target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-cta="book-fallback">
-      Open Estimate Request Form<span class="sr-only"> (opens in a new tab)</span>
-    </a>
+    <div class="flex flex-wrap justify-center gap-3">
+      <a href={workRequestUrl} target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-cta="book-fallback">
+        Open Estimate Request Form<span class="sr-only"> (opens in a new tab)</span>
+      </a>
+      <a href={contact.phone.tel} class="btn btn-outline" data-cta="call">
+        Call {contact.phone.display}
+      </a>
+    </div>
   </div>
   <p class="text-center text-sm text-base-content/70 mt-4" data-collection-notice>
     This form is provided by Jobber, a third-party service that may set its own cookies. The
     details you enter are sent to Jobber so we can respond to your request. See our{" "}
     <a href="/privacy/" class="underline hover:text-primary">Privacy Policy</a>.
-  </p>
-  <p class="text-center text-sm text-base-content/70 mt-4">
-    Having trouble with the form?{" "}
-    <a href={workRequestUrl} target="_blank" rel="noopener noreferrer" class="underline hover:text-primary" data-cta="book-fallback">
-      Open it in a new tab<span class="sr-only"> (opens in a new tab)</span>
-    </a>{" "}
-    or call <a href={contact.phone.tel} class="underline hover:text-primary" data-cta="call">{contact.phone.display}</a>.
   </p>
   <noscript>
     <style is:inline>
@@ -81,12 +88,14 @@ const { clienthubId, formUrl, workRequestUrl } = contact.jobber;
     const showFallback = () => {
       removePlaceholder();
       const stage = container.querySelector<HTMLElement>("[data-jobber-stage]");
-      stage?.classList.remove("min-h-[60rem]", "sm:min-h-[56rem]");
+      stage?.classList.remove("min-h-[60rem]", "sm:min-h-[56rem]", "lg:min-h-[57.5rem]");
       container.querySelector(".jobber-form-fallback")?.classList.remove("hidden");
     };
     // The form renders inside Jobber's own embed and its internal state is not visible to this
     // page, so we only react to what we can observe: the script failing or not loading in time,
-    // or the script loading but never producing the form frame.
+    // the script showing its own error message in place of the form (e.g. "Form is currently
+    // unavailable" when Jobber's servers refuse the request), or no form frame appearing.
+    const jobberShowsError = () => container.querySelector(".jobber-flash--error") !== null;
     let loaded = false;
     const timer = window.setTimeout(() => { if (!loaded) showFallback(); }, 12000);
     script.onerror = () => {
@@ -104,9 +113,16 @@ const { clienthubId, formUrl, workRequestUrl } = contact.jobber;
         if (frame && !frame.title) frame.title = "Estimate request form";
         return frame;
       };
-      if (!titleFrame()) {
+      if (jobberShowsError()) {
+        showFallback();
+      } else if (!titleFrame()) {
         const watcher = new MutationObserver(() => {
-          if (titleFrame()) watcher.disconnect();
+          if (jobberShowsError()) {
+            watcher.disconnect();
+            showFallback();
+          } else if (titleFrame()) {
+            watcher.disconnect();
+          }
         });
         watcher.observe(container, { childList: true, subtree: true });
         window.setTimeout(() => {
