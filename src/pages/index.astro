@@ -11,7 +11,6 @@ import ServiceArea from "@components/ServiceArea.astro";
 import FreeEstimateCTA from "@components/FreeEstimateCTA.astro";
 import FAQSection from "@components/FAQSection.astro";
 import EstimateCalculator from "@components/EstimateCalculator.astro";
-import PlannerHint from "@components/PlannerHint.astro";
 import EquipmentShowcase from "@components/EquipmentShowcase.astro";
 import { services } from "@data/services";
 import { reviews } from "@data/reviews";
@@ -55,14 +54,13 @@ const faqSchema = {
     kicker="Land Clearing & Excavation in Lakeland, FL"
     title="Landworks Done Right"
     description="Imagine Land Works delivers professional land clearing, excavation, site preparation, and more across Central Florida. Built on reliability, done with care."
-    buttonText="Request an Estimate"
+    buttonText="Get a Free Estimate"
     buttonHref="/book/"
-    imageAlt="Imagine Land Works excavator on a job site"
+    imageAlt="Imagine Land Works owner on a CAT 259D3 compact track loader"
+    trustPoints={["Free estimates", "Based in Lakeland", "Serving Polk County & Central Florida"]}
   />
-  <ServicesOverview services={services} />
-  <EstimateCalculator services={estimateServices} ctaHref="/book/" />
-
-  <PlannerHint />
+  <ServicesOverview services={services} featuredFirst />
+  <EstimateCalculator services={estimateServices} ctaHref="/book/" plannerHint />
   <ValueProps items={defaultValueProps} />
   <Testimonials
     layout="featured"
@@ -75,7 +73,7 @@ const faqSchema = {
     headline="Get Your Free Land Clearing Estimate"
     subheadline="No Obligation. No Guesswork."
     body="Whether you're prepping a lot, clearing brush, or planning a full excavation project, we'll give you a straight, honest estimate, fast. Serving Central Florida and surrounding areas."
-    ctaLabel="Request a Free Estimate"
+    ctaLabel="Get a Free Estimate"
     ctaHref="/book/"
     phone={contact.phone.display}
     phoneLabel="Call Us Today"
@@ -83,9 +81,9 @@ const faqSchema = {
   <KeyMetrics metrics={metrics} heading="By the Numbers" />
   <ServiceArea
     cities={serviceCities}
-    ctaLabel="See If We Service Your Area"
-    ctaHref="/book/"
+    ctaLabel="See All Areas We Serve"
+    ctaHref="/service-area/"
   />
-  <FAQSection faqs={faqs} />
   <EquipmentShowcase equipment={equipmentList} />
+  <FAQSection faqs={faqs} background="base-200" />
 </DefaultLayout>

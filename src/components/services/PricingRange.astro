@@ -15,9 +15,9 @@ const { low, high, unit, note, serviceName, minimum, ctaHref = "/book/" } = Astr
 const format = (n: number) => `$${n.toLocaleString("en-US")}`;
 ---
 
-<section class="bg-base-200 py-20">
+<section class="bg-base-200 py-16 md:py-24">
   <div class="container mx-auto px-6 max-w-3xl text-center">
-    <p class="text-secondary font-heading text-xl uppercase tracking-widest mb-2">
+    <p class="eyebrow mb-2">
       Estimated Pricing
     </p>
     <h2 class="text-primary font-heading mb-6">What {serviceName} Typically Costs</h2>
@@ -32,7 +32,7 @@ const format = (n: number) => `$${n.toLocaleString("en-US")}`;
     )}
     <p class="text-base-content/70 text-sm max-w-xl mx-auto mt-4">{note}</p>
     <div class="flex flex-col sm:flex-row gap-3 justify-center mt-8">
-      <a href={ctaHref} class="btn btn-primary btn-lg" data-cta="estimate">Request a Free Estimate</a>
+      <a href={ctaHref} class="btn btn-accent btn-lg" data-cta="estimate">Get a Free Estimate</a>
       <a href="/#estimate" class="btn btn-outline btn-primary btn-lg">Try the Estimate Calculator</a>
     </div>
   </div>

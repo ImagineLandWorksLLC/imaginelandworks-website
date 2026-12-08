@@ -7,13 +7,18 @@ import {
   ESTIMATE_DISCLAIMER,
   formatAcreage,
 } from "@utils/estimate";
+import SectionHeader from "@components/SectionHeader.astro";
+import TextHandoffButton from "@components/TextHandoffButton.astro";
+import PlannerHint from "@components/PlannerHint.astro";
 
 interface Props {
   services: EstimateService[];
   ctaHref?: string;
+  /** Show the one-line "Plan your project" pointer under the calculator. */
+  plannerHint?: boolean;
 }
 
-const { services, ctaHref = "/book/" } = Astro.props;
+const { services, ctaHref = "/book/", plannerHint = false } = Astro.props;
 
 // Server-render the default state with the same function the browser uses, so
 // the page never shows a placeholder like "$0–$0", even without JavaScript.
@@ -27,20 +32,16 @@ const sliderStep = 0.25;
 const overMax = maxAcres + sliderStep;
 ---
 
-<section class="bg-base-200 py-20" id="estimate" data-estimate-calculator>
+<section class="bg-base-200 py-16 md:py-24" id="estimate" data-estimate-calculator>
   <div class="container mx-auto px-6">
-    <div class="max-w-2xl mx-auto text-center mb-10">
-      <p class="text-secondary font-heading text-xl uppercase tracking-widest mb-2">
-        What Will It Cost?
-      </p>
-      <h2 class="text-primary font-heading leading-tight">Get a Ballpark Estimate</h2>
-      <p class="text-base-content/70 mt-3">
-        Pick a service and roughly how much land it covers for a planning range in seconds.
-        No forms, no obligation.
-      </p>
-    </div>
+    <SectionHeader
+      eyebrow="What Will It Cost?"
+      title="Get a Ballpark Estimate"
+      intro="Pick a service and roughly how much land it covers for a planning range in seconds. No forms, no obligation."
+      align="center"
+    />
 
-    <div class="max-w-2xl mx-auto bg-base-100 rounded-2xl border border-base-300 shadow-md p-6 sm:p-8 md:p-10">
+    <div class="max-w-2xl mx-auto bg-base-100 rounded-box border border-base-300 shadow-sm p-6 sm:p-8 md:p-10">
       <!-- Mode switch: Simple (default) or Detailed. Works with JS only; without JS the static sample shows. -->
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-8" data-js-only hidden>
         <p id="est-mode-label" class="text-sm text-base-content/70">Calculator view</p>
@@ -94,7 +95,7 @@ const overMax = maxAcres + sliderStep;
       </div>
 
       <!-- Detailed mode: site details -->
-      <div id="est-details" class="mt-8 rounded-xl border border-base-300 p-4" hidden>
+      <div id="est-details" class="mt-8 rounded-box border border-base-300 p-4" hidden>
         <p class="font-heading text-primary text-sm uppercase tracking-widest">Site details (optional)</p>
         <p class="text-base-content/70 text-sm mt-2">
           These don't change the range. They help us understand your project and are included in the
@@ -162,13 +163,17 @@ const overMax = maxAcres + sliderStep;
 
         <p class="text-base-content/70 text-xs max-w-md mx-auto mt-6">{ESTIMATE_DISCLAIMER}</p>
 
-        <div class="flex flex-col sm:flex-row gap-3 justify-center mt-6">
-          <a id="est-cta" href={ctaHref} class="btn btn-primary btn-lg" data-cta="estimate">Get an Exact Quote</a>
-          <button id="est-copy" type="button" class="btn btn-outline btn-primary btn-lg" hidden>Copy summary</button>
+        <!-- Next steps: the Jobber request form first, then text, then copy -->
+        <div class="mt-8 flex flex-col items-center gap-4">
+          <a id="est-cta" href={ctaHref} class="btn btn-accent btn-lg w-full sm:w-auto" data-cta="estimate">Get a Free Estimate</a>
+          <TextHandoffButton id="est-text" class="flex flex-col items-center text-center" />
+          <button id="est-copy" type="button" class="btn btn-ghost btn-sm text-primary" hidden>Copy summary</button>
         </div>
         <p id="est-copy-status" class="text-xs text-base-content/70 mt-2 min-h-4" role="status" aria-live="polite"></p>
       </div>
     </div>
+
+    {plannerHint && <PlannerHint />}
 
     <noscript>
       <p class="text-center text-base-content/70 max-w-md mx-auto mt-6">
@@ -186,6 +191,7 @@ const overMax = maxAcres + sliderStep;
   import { calculateEstimate, describeResult, formatAcreage, formatMoney } from "@utils/estimate";
   import type { EstimateInput } from "@utils/estimate";
   import { buildQuoteSummary, saveQuoteSummary } from "@utils/quoteSummary";
+  import { wireTextHandoff } from "@utils/textHandoff";
   import { checkZip } from "@utils/zip";
   import type { Access, Terrain, Vegetation } from "@data/projectOptions";
 
@@ -372,6 +378,18 @@ const overMax = maxAcres + sliderStep;
       }
       saveQuoteSummary(summary);
     });
+    // Text the summary (secondary to the form). The untouched default is a sample, so it
+    // sends just the greeting; once the visitor has used the calculator, it sends their details.
+    const textBtn = root.querySelector<HTMLButtonElement>("#est-text");
+    if (textBtn) {
+      wireTextHandoff(textBtn, {
+        getSummary: () => {
+          if (!touched) return null;
+          saveQuoteSummary(summary);
+          return summary;
+        },
+      });
+    }
     update();
   }
 </script>

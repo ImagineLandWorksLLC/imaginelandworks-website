@@ -1,6 +1,10 @@
 ---
+// Equipment cards. Icons until real photos exist; a photo set as `image` in
+// src/data/equipment.ts resolves from src/assets/images/equipment/ through astro:assets.
+import { Image } from "astro:assets";
 import type { EquipmentItem } from "@data/equipment";
 import { iconSvg } from "@utils/icons";
+import SectionHeader from "@components/SectionHeader.astro";
 
 interface Props {
   equipment: EquipmentItem[];
@@ -8,42 +12,48 @@ interface Props {
 }
 
 const { equipment, heading = "The Iron We Run" } = Astro.props;
+
+const photos = import.meta.glob<{ default: ImageMetadata }>(
+  "/src/assets/images/equipment/*.{jpg,jpeg,png,webp}",
+  { eager: true },
+);
+const photoFor = (file?: string) => (file ? photos[`/src/assets/images/equipment/${file}`]?.default : undefined);
 ---
 
-<section class="bg-base-100 py-20" id="equipment">
+<section class="bg-base-100 py-16 md:py-24" id="equipment">
   <div class="container mx-auto px-6">
+    <SectionHeader
+      eyebrow="Our Equipment"
+      title={heading}
+      intro="Professional-grade machines, run by experienced operators. Here's what shows up to your job site."
+    />
 
-    <div class="text-center mb-14">
-      <p class="text-secondary font-heading text-xl uppercase tracking-widest mb-2">
-        Our Equipment
-      </p>
-      <h2 class="text-primary font-heading leading-tight">{heading}</h2>
-      <p class="text-base-content/70 max-w-xl mx-auto mt-3">
-        Professional-grade machines, run by experienced operators. Here's what
-        shows up to your job site.
-      </p>
-    </div>
-
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
-      {equipment.map((item) => (
-        <div class="group relative bg-base-200 border border-base-300 rounded-2xl p-6 flex flex-col items-center text-center gap-3 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:border-secondary/40">
-          {item.image ? (
-            <img
-              src={item.image}
-              alt={item.name}
-              class="w-16 h-16 rounded-full object-cover shadow-md transition-transform duration-300 group-hover:scale-110"
-              loading="lazy"
-            />
-          ) : (
-            <div class="w-16 h-16 rounded-full bg-primary text-primary-content flex items-center justify-center shadow-md transition-transform duration-300 group-hover:scale-110">
-              <Fragment set:html={iconSvg(item.icon, "size-7")} />
+    <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" role="list" data-reveal>
+      {equipment.map((item) => {
+        const photo = photoFor(item.image);
+        return (
+          <li class="flex items-start gap-5 rounded-box border border-base-300 bg-base-100 p-5 md:p-6 transition-colors duration-200 hover:border-primary/40 hover:bg-base-200">
+            {photo ? (
+              <Image
+                src={photo}
+                alt={item.name}
+                width={128}
+                height={128}
+                class="size-16 rounded-field object-cover shrink-0"
+                loading="lazy"
+              />
+            ) : (
+              <span class="flex size-14 items-center justify-center rounded-field bg-primary text-primary-content shrink-0" aria-hidden="true">
+                <Fragment set:html={iconSvg(item.icon, "size-7")} />
+              </span>
+            )}
+            <div class="min-w-0">
+              <h3 class="text-xl text-primary uppercase tracking-wide mb-1">{item.name}</h3>
+              <p class="text-base-content/75 text-sm leading-relaxed mb-0">{item.use}</p>
             </div>
-          )}
-          <h3 class="font-heading text-primary uppercase text-lg">{item.name}</h3>
-          <p class="text-base-content/70 text-sm leading-relaxed">{item.use}</p>
-        </div>
-      ))}
-    </div>
-
+          </li>
+        );
+      })}
+    </ul>
   </div>
 </section>

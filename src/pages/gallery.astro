@@ -18,22 +18,14 @@ const seoDescription =
 
 // Built from each service's photos so any photo added to a service page
 // automatically shows up here too — no separate list to keep in sync.
+// Services without photos are simply not shown (no placeholder tiles).
 const galleryItems: GalleryItem[] = serviceSections.flatMap((service) => {
-  const items: GalleryItem[] = service.galleryPhotos?.length
-    ? service.galleryPhotos.map((photo): GalleryItem => ({
-        kind: "photo",
-        photo,
-        caption: service.title,
-        category: service.anchor,
-      }))
-    : [
-        {
-          kind: "photo",
-          photo: { alt: `${service.title} project in Lakeland, FL` },
-          caption: service.title,
-          category: service.anchor,
-        },
-      ];
+  const items: GalleryItem[] = (service.galleryPhotos ?? []).map((photo): GalleryItem => ({
+    kind: "photo",
+    photo,
+    caption: service.title,
+    category: service.anchor,
+  }));
 
   if (service.beforeAfterPhotos) {
     const [before1, after1, before2, after2] = service.beforeAfterPhotos;
@@ -61,14 +53,14 @@ const breadcrumbSchema = buildBreadcrumbSchema([
 
   <section class="bg-base-100 py-16">
     <div class="container mx-auto px-6 text-center max-w-4xl">
-      <p class="text-secondary font-heading text-xl uppercase tracking-widest mb-2">
+      <p class="eyebrow mb-2">
         Our Work
       </p>
       <h1 class="text-primary font-heading leading-tight">
         Project Gallery
       </h1>
-      <p class="text-base-content/70 text-lg leading-relaxed max-w-2xl mx-auto mt-4">
-        A look at land clearing, excavation, concrete removal, and site preparation projects across Lakeland and Polk County, FL.
+      <p class="text-base-content/75 text-lg leading-relaxed max-w-2xl mx-auto mt-4">
+        Photos from recent jobs around Lakeland and Polk County, FL. We add new work as projects wrap up.
       </p>
     </div>
   </section>
@@ -98,7 +90,7 @@ const breadcrumbSchema = buildBreadcrumbSchema([
     headline="Ready to Start Your Own Project?"
     subheadline="No Obligation. No Guesswork."
     body="Whatever your land clearing, excavation, or site prep project looks like, we'll give you a straight, honest estimate, fast."
-    ctaLabel="Request a Free Estimate"
+    ctaLabel="Get a Free Estimate"
     ctaHref="/book/"
     phone={contact.phone.display}
     phoneLabel="Call Us Today"

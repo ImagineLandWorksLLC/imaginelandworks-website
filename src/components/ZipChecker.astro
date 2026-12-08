@@ -9,7 +9,7 @@ interface Props {
 const { zips, ctaHref = "/book/" } = Astro.props;
 ---
 
-<div class="bg-base-100 rounded-xl border border-base-300 p-6">
+<div class="bg-base-100 rounded-box border border-base-300 p-6">
   <p class="font-heading text-primary text-sm uppercase tracking-widest mb-3">
     Check Your ZIP Code
   </p>
@@ -47,14 +47,14 @@ const { zips, ctaHref = "/book/" } = Astro.props;
     const match = zips.find((z) => z.zip === zip);
 
     if (match) {
-      result.innerHTML = `<span class="text-secondary font-semibold">✓ Yes, we serve ${match.cityName}.</span>
+      result.innerHTML = `<span class="text-secondary font-bold">✓ Yes, we serve ${match.cityName}.</span>
         <a href="/service-area/${match.citySlug}/" class="underline hover:text-primary ml-1">View local services →</a>`;
       return;
     }
 
     const prefix = zip.slice(0, 2);
     if (prefix === "33" || prefix === "34") {
-      result.innerHTML = `<span class="text-primary font-semibold">You're likely in our service area.</span>
+      result.innerHTML = `<span class="text-primary font-bold">You're likely in our service area.</span>
         <a href="${ctaHref}" class="underline hover:text-primary ml-1">Request an estimate →</a>`;
       return;
     }

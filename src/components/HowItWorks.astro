@@ -1,6 +1,7 @@
 ---
 import type { ProcessStep } from "@data/processSteps";
 import { iconSvg } from "@utils/icons";
+import SectionHeader from "@components/SectionHeader.astro";
 
 interface Props {
   steps: ProcessStep[];
@@ -11,22 +12,14 @@ const { steps } = Astro.props;
 const trackerSvg = iconSvg("tractor", "size-4");
 ---
 
-<section class="bg-base-200 py-20">
+<section class="bg-base-200 py-16 md:py-24">
   <div class="container mx-auto px-6">
 
-    <!-- Section header -->
-    <div class="text-center mb-16">
-      <p class="text-secondary font-heading text-xl uppercase tracking-widest mb-2">
-        Our Process
-      </p>
-      <h2 class="text-primary font-heading leading-tight">
-        From Walk-Through to Ready.
-      </h2>
-      <p class="text-base-content/70 max-w-xl mx-auto mt-3">
-        Four steps. No surprises. Every job runs the same clean process,
-        so you always know what's happening and what comes next.
-      </p>
-    </div>
+    <SectionHeader
+      eyebrow="Our Process"
+      title="From Walk-Through to Ready."
+      intro="Four steps. No surprises. Every job runs the same clean process, so you always know what's happening and what comes next."
+    />
 
     <!-- Steps -->
     <div class="relative" id="hiw-track">
@@ -53,7 +46,7 @@ const trackerSvg = iconSvg("tractor", "size-4");
             <!-- Icon circle -->
             <div
               class="hiw-icon w-20 h-20 rounded-full bg-primary flex items-center justify-center
-                     text-primary-content mb-6 ring-4 ring-base-100 shadow-md"
+                     text-primary-content mb-6 ring-4 ring-base-100 shadow-sm"
             >
               <Fragment set:html={iconSvg(step.icon, "size-8")} />
             </div>
@@ -64,7 +57,7 @@ const trackerSvg = iconSvg("tractor", "size-4");
             </span>
 
             <!-- Title -->
-            <h3 class="font-heading text-primary uppercase mb-3">
+            <h3 class="text-2xl text-primary uppercase mb-3">
               {step.title}
             </h3>
 
@@ -82,7 +75,7 @@ const trackerSvg = iconSvg("tractor", "size-4");
     <!-- Divider rule with accent -->
     <div class="flex items-center gap-4 mt-16 max-w-xs mx-auto">
       <div class="flex-1 h-px bg-base-300"></div>
-      <span class="text-accent-strong font-heading text-sm uppercase tracking-widest whitespace-nowrap">
+      <span class="text-accent-text font-heading text-sm uppercase tracking-widest whitespace-nowrap">
         Landworks Done Right
       </span>
       <div class="flex-1 h-px bg-base-300"></div>
@@ -98,7 +91,7 @@ const trackerSvg = iconSvg("tractor", "size-4");
 
   .hiw-step.is-active .hiw-icon {
     transform: scale(1.08);
-    box-shadow: 0 0 0 4px var(--color-secondary, #2e7d32);
+    box-shadow: 0 0 0 4px var(--color-secondary);
   }
 
   #hiw-fill {
@@ -111,12 +104,12 @@ const trackerSvg = iconSvg("tractor", "size-4");
     width: 32px;
     height: 32px;
     border-radius: 9999px;
-    background: var(--color-secondary, #2e7d32);
-    color: var(--color-secondary-content, #fff);
+    background: var(--color-secondary);
+    color: var(--color-secondary-content);
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+    box-shadow: 0 2px 8px rgb(0 0 0 / 0.25);
     transform: translate(-50%, -50%);
     transition: left 0.6s ease-out;
   }

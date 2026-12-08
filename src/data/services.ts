@@ -40,14 +40,14 @@ export const services: Service[] = [
     title: "Land Clearing",
     description:
       "Full removal of trees, brush, and vegetation to prepare your property for construction, farming, or development.",
-    icon: "fire",
+    icon: "mountain-sun",
     anchor: "land-clearing",
     featured: true,
   },
   {
-    title: "Mulching",
+    title: "Forestry Mulching",
     description:
-      "Professional mulching services to suppress weeds, retain moisture, and enhance the health and appearance of your landscape.",
+      "Forestry mulching grinds vegetation in place, leaving a protective mulch layer with no burn piles and nothing to haul.",
     icon: "leaf",
     anchor: "mulching",
   },

@@ -11,11 +11,8 @@ import {
   faMapPin,
 } from "@fortawesome/free-solid-svg-icons";
 
-function iconSvg(icon: typeof faTractor, cls = "size-8") {
-  const [w, h, , , path] = icon.icon;
-  const d = Array.isArray(path) ? path.join(" ") : path;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" fill="currentColor" class="${cls}" aria-hidden="true"><path d="${d}" /></svg>`;
-}
+import { iconFromDef as iconSvg } from "@utils/icons";
+import SectionHeader from "@components/SectionHeader.astro";
 
 const values = [
   {
@@ -53,28 +50,28 @@ const values = [
 
   <!-- Decorative contour rings -->
   <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-    <div class="absolute -bottom-32 -left-32 w-[500px] h-[500px] rounded-full border border-primary-content/10"></div>
-    <div class="absolute -bottom-20 -left-20 w-[380px] h-[380px] rounded-full border border-primary-content/8"></div>
-    <div class="absolute -top-40 -right-40 w-[600px] h-[600px] rounded-full border border-primary-content/8"></div>
-    <div class="absolute -top-24 -right-24 w-[440px] h-[440px] rounded-full border border-primary-content/10"></div>
+    <div class="absolute -bottom-32 -left-32 size-125 rounded-full border border-primary-content/10"></div>
+    <div class="absolute -bottom-20 -left-20 size-95 rounded-full border border-primary-content/8"></div>
+    <div class="absolute -top-40 -right-40 size-150 rounded-full border border-primary-content/8"></div>
+    <div class="absolute -top-24 -right-24 size-110 rounded-full border border-primary-content/10"></div>
     <!-- Faint silhouette accent bar -->
     <div class="absolute bottom-0 left-0 right-0 h-1 bg-accent/40"></div>
   </div>
 
   <div class="container mx-auto px-6 relative z-10 text-center max-w-3xl">
-    <p class="text-secondary-on-dark font-heading text-xl uppercase tracking-widest mb-4">
+    <p class="eyebrow on-dark mb-4">
       About Imagine Land Works
     </p>
     <h1 class="text-primary-content font-heading leading-tight mb-6">
       Built on Integrity.<br />Driven by Results.
     </h1>
-    <p class="text-primary-content/75 text-lg leading-relaxed mb-10">
+    <p class="text-primary-content/85 text-lg leading-relaxed mb-10">
       We transform overgrown, raw land into cleared, graded, and ready-to-build
       spaces, delivering professional land clearing, site preparation, and
       excavation for homeowners, builders, and landowners across Central Florida.
     </p>
-    <a href="/book/" class="btn btn-secondary btn-lg shadow-lg">
-      Request a Quote
+    <a href="/book/" class="btn btn-accent btn-lg" data-cta="estimate">
+      Get a Free Estimate
     </a>
   </div>
 </section>
@@ -82,7 +79,7 @@ const values = [
 <!-- ───────────────────────────────────────────────
      2. COMPANY STORY
      ─────────────────────────────────────────────── -->
-<section class="bg-base-100 py-20 lg:py-28">
+<section class="bg-base-100 py-16 md:py-24 lg:py-28">
   <div class="container mx-auto px-6">
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center max-w-6xl mx-auto">
 
@@ -91,19 +88,19 @@ const values = [
         <Image
           src={ownerPhoto}
           alt="Owner of Imagine Land Works standing on a CAT skid steer track loader"
-          class="w-full aspect-[4/3] rounded-2xl object-cover shadow-md"
+          class="w-full aspect-[4/3] rounded-box object-cover shadow-sm"
           widths={[400, 600, 900]}
           sizes="(min-width: 1024px) 50vw, 100vw"
         />
         <!-- Accent corner decoration -->
-        <div class="absolute -bottom-4 -right-4 w-24 h-24 rounded-2xl bg-accent/15 -z-10"></div>
-        <div class="absolute -top-4 -left-4 w-16 h-16 rounded-xl bg-secondary/10 -z-10"></div>
+        <div class="absolute -bottom-4 -right-4 w-24 h-24 rounded-box bg-accent/15 -z-10"></div>
+        <div class="absolute -top-4 -left-4 w-16 h-16 rounded-box bg-secondary/10 -z-10"></div>
       </div>
 
       <!-- Story copy -->
       <div class="space-y-6">
         <div>
-          <p class="text-secondary font-heading text-xl uppercase tracking-widest mb-2">Our Story</p>
+          <p class="eyebrow mb-2">Our Story</p>
           <h2 class="text-primary font-heading leading-tight">
             A Company Built<br />for This Land
           </h2>
@@ -139,7 +136,7 @@ const values = [
 
 
         <div class="flex gap-4 pt-2 flex-wrap">
-          <a href="/book/" class="btn btn-primary btn-lg">Request a Free Estimate</a>
+          <a href="/book/" class="btn btn-accent btn-lg" data-cta="estimate">Get a Free Estimate</a>
           <a href="/services/" class="btn btn-outline btn-primary btn-lg">View Our Services</a>
         </div>
       </div>
@@ -151,28 +148,20 @@ const values = [
 <!-- ───────────────────────────────────────────────
      3. MISSION, VISION & VALUES
      ─────────────────────────────────────────────── -->
-<section class="bg-base-200 py-20 lg:py-28">
+<section class="bg-base-200 py-16 md:py-24 lg:py-28">
   <div class="container mx-auto px-6">
 
     <!-- Section header -->
-    <div class="text-center mb-24 max-w-2xl mx-auto">
-      <p class="text-secondary font-heading text-xl uppercase tracking-widest mb-2">
-        What Drives Us
-      </p>
-      <h2 class="text-primary font-heading leading-tight">
-        Mission, Vision &amp; Values
-      </h2>
-      <div class="w-12 h-0.5 bg-accent mx-auto mt-4"></div>
-    </div>
+    <SectionHeader eyebrow="What Drives Us" title="Mission, Vision & Values" align="center" />
 
     <!-- Mission + Vision cards -->
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto mb-6">
 
       <!-- Mission -->
-      <div class="card bg-base-100 shadow-md rounded-2xl">
+      <div class="card bg-base-100 shadow-sm rounded-box">
         <div class="card-body p-8">
           <div class="flex items-center gap-4 mb-4">
-            <span class="w-14 h-14 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0">
+            <span class="w-14 h-14 rounded-box bg-primary/10 text-primary flex items-center justify-center shrink-0">
               <Fragment set:html={iconSvg(faTractor, "size-7")} />
             </span>
             <h3 class="font-heading text-primary text-2xl mb-0">Our Mission</h3>
@@ -187,10 +176,10 @@ const values = [
       </div>
 
       <!-- Vision -->
-      <div class="card bg-primary text-primary-content shadow-md rounded-2xl">
+      <div class="card bg-primary text-primary-content shadow-sm rounded-box">
         <div class="card-body p-8">
           <div class="flex items-center gap-4 mb-4">
-            <span class="w-14 h-14 rounded-xl bg-primary-content/15 text-primary-content flex items-center justify-center shrink-0">
+            <span class="w-14 h-14 rounded-box bg-primary-content/15 text-primary-content flex items-center justify-center shrink-0">
               <Fragment set:html={iconSvg(faMapPin, "size-7")} />
             </span>
             <h3 class="font-heading text-primary-content text-2xl mb-0">Our Vision</h3>
@@ -211,9 +200,9 @@ const values = [
       <h3 class="font-heading text-primary text-center text-2xl mb-8">Our Core Values</h3>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
         {values.map(({ icon, title, body }) => (
-          <div class="card bg-base-100 shadow-sm rounded-2xl hover:shadow-md transition-shadow duration-200">
+          <div class="card bg-base-100 shadow-sm rounded-box ">
             <div class="card-body p-6 text-center gap-3 items-center">
-              <span class="w-12 h-12 rounded-xl bg-accent/15 text-accent flex items-center justify-center shrink-0">
+              <span class="w-12 h-12 rounded-box bg-secondary/10 text-secondary flex items-center justify-center shrink-0">
                 <Fragment set:html={iconSvg(icon, "size-5")} />
               </span>
               <h4 class="font-heading text-primary text-lg mb-0">{title}</h4>
@@ -230,10 +219,14 @@ const values = [
 <!-- ───────────────────────────────────────────────
      4. CLOSING STATEMENT
      ─────────────────────────────────────────────── -->
-<section class="bg-base-100 py-32 lg:py-48">
-  <div class="container mx-auto px-6 text-center">
-    <p class="font-heading text-primary text-lg">
+<section class="bg-primary text-primary-content py-16 md:py-24">
+  <div class="container mx-auto px-6 text-center max-w-2xl" data-reveal>
+    <p class="font-heading uppercase tracking-wide text-3xl md:text-4xl leading-tight mb-8">
       Can you imagine the land works?
     </p>
+    <div class="flex flex-wrap justify-center gap-3">
+      <a href="/book/" class="btn btn-accent btn-lg" data-cta="estimate">Get a Free Estimate</a>
+      <a href="/services/" class="btn btn-lg btn-outline border-primary-content/60 text-primary-content hover:bg-primary-content hover:text-primary hover:border-primary-content">View Our Services</a>
+    </div>
   </div>
 </section>

@@ -23,7 +23,7 @@ const breadcrumbSchema = breadcrumb?.length
 <BaseLayout title={title} description={description} image={image} canonical={canonical} noindex={noindex} ogType={ogType} publishedTime={publishedTime} modifiedTime={modifiedTime}>
   <slot name="head" slot="head" />
   {breadcrumbSchema && <Schema slot="head" schema={breadcrumbSchema} />}
-  <header>
+  <header class="sticky top-0 z-50">
     <Navbar />
   </header>
   <main id="main-content">

@@ -1,0 +1,57 @@
+---
+// "Text this to us" button: the secondary action after an estimate or plan (Jobber is
+// primary). Markup only; the page script calls wireTextHandoff() from
+// src/utils/textHandoff.ts with a getSummary() for its own state, which reveals it.
+// Without JavaScript the button stays hidden and the plain "text us" link shows instead.
+import { contact } from "@data/contact";
+import { iconSvg } from "@utils/icons";
+import { TEXT_HANDOFF_HELP, textUsHref } from "@utils/textHandoff";
+
+interface Props {
+  id: string;
+  label?: string;
+  size?: "md" | "lg";
+  class?: string;
+}
+
+const { id, label = "Text this to us", size = "lg", class: className } = Astro.props;
+---
+
+<div class:list={["text-handoff", className]}>
+  <button
+    id={id}
+    type="button"
+    class:list={["btn btn-outline btn-primary w-full sm:w-auto", size === "lg" && "btn-lg"]}
+    data-text-handoff
+    data-cta="text"
+    aria-describedby={`${id}-help`}
+    hidden
+  >
+    <Fragment set:html={iconSvg("sms", "size-5")} />
+    {label}
+  </button>
+  <noscript>
+    <a
+      href={textUsHref}
+      class:list={["btn btn-outline btn-primary", size === "lg" && "btn-lg"]}
+      data-cta="text"
+    >
+      Text us at {contact.phone.display}
+    </a>
+  </noscript>
+  <p
+    id={`${id}-help`}
+    class="text-xs text-base-content/70 mt-2 max-w-sm"
+    data-text-handoff-help
+    hidden
+  >
+    {TEXT_HANDOFF_HELP}
+  </p>
+  <p
+    class="text-xs text-base-content/80 mt-1 min-h-4"
+    role="status"
+    aria-live="polite"
+    data-text-handoff-status
+  >
+  </p>
+</div>

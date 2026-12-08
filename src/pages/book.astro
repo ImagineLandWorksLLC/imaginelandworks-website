@@ -4,6 +4,7 @@ import JobberForm from "@components/JobberForm.astro";
 import QuoteSummaryCard from "@components/QuoteSummaryCard.astro";
 import Schema from "@components/Schema.astro";
 import { contact } from "@data/contact";
+import { textUsHref } from "@utils/textHandoff";
 import { services } from "@data/services";
 import { buildBreadcrumbSchema, buildLocalBusinessSchema, SITE_URL } from "@utils/schema";
 
@@ -43,11 +44,12 @@ const breadcrumbSchema = buildBreadcrumbSchema([
 
         <!-- Page header -->
         <div class="order-1 lg:order-none">
-          <p class="text-secondary font-heading text-sm uppercase tracking-widest mb-2">
+          <p class="eyebrow mb-3 flex items-center gap-3">
+            <span class="h-0.5 w-8 rounded-full bg-accent" aria-hidden="true"></span>
             Free Estimates · Fast Response
           </p>
-          <h1 class="text-primary font-heading text-5xl leading-tight mb-4">
-            Get a Free Quote
+          <h1 class="text-primary leading-tight mb-4">
+            Get a Free Estimate
           </h1>
           <p class="text-base-content/70 text-lg leading-relaxed">
             Serving Lakeland, Polk County, and surrounding Central Florida
@@ -76,12 +78,7 @@ const breadcrumbSchema = buildBreadcrumbSchema([
                       <path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z" />
                     </svg>
                   </span>
-                  <a
-                    href={`/services/#${service.anchor}`}
-                    class="hover:text-primary transition-colors duration-150"
-                  >
-                    {service.title}
-                  </a>
+                  <span>{service.title}</span>
                 </li>
               ))
             }
@@ -112,7 +109,7 @@ const breadcrumbSchema = buildBreadcrumbSchema([
                     {i + 1}
                   </span>
                   <div>
-                    <p class="font-semibold text-base-content leading-snug">
+                    <p class="font-bold text-base-content leading-snug">
                       {step.title}
                     </p>
                     <p class="text-base-content/70 text-sm mt-0.5">{step.body}</p>
@@ -124,18 +121,23 @@ const breadcrumbSchema = buildBreadcrumbSchema([
         </div>
 
         <!-- Call CTA card -->
-        <div class="order-3 lg:order-none bg-base-200 rounded-xl p-6 flex flex-col gap-1.5 border border-base-300">
+        <div class="order-3 lg:order-none bg-base-200 rounded-box p-6 flex flex-col gap-1.5 border border-base-300">
           <p class="font-heading text-primary text-xs uppercase tracking-widest">
             Prefer to call or text?
           </p>
           <a
             href={contact.phone.tel}
-            class="text-3xl font-heading text-primary hover:text-secondary transition-colors duration-150"
+            class="text-3xl font-heading tracking-wide text-primary hover:text-secondary transition-colors duration-150"
+            data-cta="call"
           >
             {contact.phone.display}
           </a>
-          <p class="text-base-content/70 text-sm">
-            Mon–Fri 7 AM–6 PM · Sat 8 AM–3 PM
+          <div class="flex flex-wrap gap-2 mt-2">
+            <a href={contact.phone.tel} class="btn btn-outline btn-primary btn-sm" data-cta="call">Call</a>
+            <a href={textUsHref} class="btn btn-outline btn-primary btn-sm" data-cta="text">Text us</a>
+          </div>
+          <p class="text-base-content/75 text-sm mt-2 mb-0">
+            {contact.hours.filter((h) => h.hours).map((h) => `${h.days} ${h.hours}`).join(" · ")}
           </p>
         </div>
 
@@ -151,9 +153,9 @@ const breadcrumbSchema = buildBreadcrumbSchema([
       </div>
 
       <!-- ─── Right: Form Column ─────────────────────────────────── -->
-      <div class="order-2 lg:order-none lg:sticky lg:top-6" id="request-form">
+      <div class="order-2 lg:order-none lg:sticky lg:top-[calc(var(--header-h,5rem)+1.5rem)]" id="request-form">
         <h2 class="sr-only" tabindex="-1" data-request-form-heading>Estimate request form</h2>
-        <div class="bg-base-100 rounded-2xl shadow-lg border border-base-300 p-2">
+        <div class="bg-base-100 rounded-box shadow-lg border border-base-300 p-2">
           <QuoteSummaryCard />
           <JobberForm />
         </div>

@@ -2,6 +2,7 @@
 import DefaultLayout from "@layouts/DefaultLayout.astro";
 import Breadcrumb from "@components/services/Breadcrumb.astro";
 import Schema from "@components/Schema.astro";
+import TextHandoffButton from "@components/TextHandoffButton.astro";
 import { contact } from "@data/contact";
 import { accessOptions, terrainOptions, vegetationOptions } from "@data/projectOptions";
 import { STEP_TITLES, outcomeOptions, propertyTypeOptions } from "@utils/planner";
@@ -17,7 +18,7 @@ const breadcrumbSchema = buildBreadcrumbSchema([
 ]);
 
 const radioCard =
-  "flex items-center gap-3 rounded-xl border border-base-300 bg-base-100 p-4 cursor-pointer has-checked:border-primary has-checked:bg-primary/5 has-focus-visible:outline-2 has-focus-visible:outline-offset-2";
+  "flex items-center gap-3 rounded-box border border-base-300 bg-base-100 p-4 cursor-pointer has-checked:border-primary has-checked:bg-primary/5 has-focus-visible:outline-2 has-focus-visible:outline-offset-2";
 ---
 
 <DefaultLayout title={title} description={description}>
@@ -25,7 +26,7 @@ const radioCard =
 
   <section class="bg-base-100 py-16">
     <div class="container mx-auto px-6 text-center max-w-3xl">
-      <p class="text-secondary font-heading text-xl uppercase tracking-widest mb-2">Project Planner</p>
+      <p class="eyebrow mb-2">Project Planner</p>
       <h1 class="text-primary font-heading leading-tight">Plan Your Land Project</h1>
       <p class="text-base-content/70 text-lg leading-relaxed mt-4">
         Answer a few questions to see which services may fit your property. You don't need to share
@@ -55,7 +56,7 @@ const radioCard =
         ))}
       </ol>
 
-      <form class="bg-base-100 rounded-2xl border border-base-300 shadow-md p-6 md:p-10" novalidate data-planner-form>
+      <form class="bg-base-100 rounded-box border border-base-300 shadow-sm p-6 md:p-10" novalidate data-planner-form>
 
         <section data-step="1" aria-labelledby="step-title-1">
           <h2 id="step-title-1" tabindex="-1" class="text-primary font-heading mb-2">1. What type of property is it?</h2>
@@ -139,14 +140,16 @@ const radioCard =
 
         <section data-step="5" aria-labelledby="step-title-5" class="mt-12">
           <h2 id="step-title-5" tabindex="-1" class="text-primary font-heading mb-2">5. Request a quote</h2>
-          <p class="text-base-content/70">
-            Here's a summary of your project. Copy it into the quote request so we start with the details.
+          <p class="text-base-content/75">
+            Here's a summary of your project. Request your free estimate and we'll have it ready on the
+            form page, or text it to us from your phone.
           </p>
-          <pre class="mt-4 whitespace-pre-wrap break-words text-sm bg-base-200 rounded-lg p-4 border border-base-300" data-summary></pre>
-          <div class="flex flex-col sm:flex-row gap-3 mt-5">
-            <a href="/book/" class="btn btn-primary btn-lg" data-quote-cta>Request a Free Quote</a>
-            <button type="button" class="btn btn-outline btn-primary btn-lg" data-copy>Copy summary</button>
+          <pre class="mt-4 whitespace-pre-wrap break-words text-sm bg-base-200 rounded-field p-4 border border-base-300" data-summary></pre>
+          <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-start gap-3 mt-5">
+            <a href="/book/" class="btn btn-accent btn-lg" data-quote-cta data-cta="estimate">Get a Free Estimate</a>
+            <TextHandoffButton id="planner-text" />
           </div>
+          <button type="button" class="btn btn-ghost btn-sm text-primary mt-2 -ml-3" data-copy>Copy summary</button>
           <p class="text-xs text-base-content/70 mt-2 min-h-4" role="status" aria-live="polite" data-copy-status></p>
           <p class="text-xs text-base-content/70 mt-4">
             Recommendations are preliminary and are not a quote. Prefer to talk?
@@ -186,6 +189,7 @@ const radioCard =
   } from "@utils/planner";
   import type { Outcome, PlannerAnswers, PropertyType, StepErrors } from "@utils/planner";
   import { buildQuoteSummary, saveQuoteSummary } from "@utils/quoteSummary";
+  import { wireTextHandoff } from "@utils/textHandoff";
   import { formatAcreage } from "@utils/estimate";
 
   const STORAGE_KEY = "ilw:planner";
@@ -307,7 +311,7 @@ const radioCard =
         list.className = "grid gap-4 mt-4";
         for (const rec of recommendations) {
           const li = document.createElement("li");
-          li.className = "rounded-xl border border-base-300 p-5";
+          li.className = "rounded-box border border-base-300 p-5";
 
           const head = document.createElement("div");
           head.className = "flex flex-wrap items-center gap-3";
@@ -409,6 +413,16 @@ const radioCard =
     });
 
     quoteCta.addEventListener("click", () => saveQuoteSummary(buildSummary()));
+    const textBtn = root.querySelector<HTMLButtonElement>("#planner-text");
+    if (textBtn) {
+      wireTextHandoff(textBtn, {
+        getSummary: () => {
+          const text = buildSummary();
+          saveQuoteSummary(text);
+          return text;
+        },
+      });
+    }
     copyBtn.addEventListener("click", async () => {
       const text = buildSummary();
       saveQuoteSummary(text);

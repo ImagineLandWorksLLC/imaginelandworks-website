@@ -23,7 +23,7 @@ const hasToc = tocHeadings.length > 0;
 
 <BaseLayout title={title} description={description} image={image} canonical={canonical} noindex={noindex}>
   <slot name="head" slot="head" />
-  <header>
+  <header class="sticky top-0 z-50">
     <Navbar />
   </header>
 
@@ -68,7 +68,8 @@ const hasToc = tocHeadings.length > 0;
     }, { passive: true });
 
     btn?.addEventListener("click", () => {
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
     });
 
     // TOC active section via IntersectionObserver
@@ -117,7 +118,8 @@ const hasToc = tocHeadings.length > 0;
   /* ---- TOC sidebar ---- */
   .toc-sidebar {
     position: sticky;
-    top: 2rem;
+    /* Below the sticky site header (NavBar publishes --header-h) */
+    top: calc(var(--header-h, 4rem) + 1.5rem);
     max-height: calc(100vh - 5rem);
     overflow-y: auto;
   }
@@ -132,7 +134,7 @@ const hasToc = tocHeadings.length > 0;
     font-weight: 700;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--color-accent-strong);
+    color: var(--color-accent-text);
     margin: 0 0 0.6rem 0.75rem;
   }
 
@@ -186,7 +188,7 @@ const hasToc = tocHeadings.length > 0;
     font-weight: 700;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--color-accent-strong);
+    color: var(--color-accent-text);
     border: 1px solid var(--color-accent);
     padding: 0.2em 0.65em;
     border-radius: 3px;

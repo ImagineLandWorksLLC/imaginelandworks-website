@@ -38,6 +38,30 @@ can paste it into the form. Jobber does not document a way to prefill the embedd
 into it. The summary contains project details only (no name, phone, or email), is never put in a URL, and is
 never sent to analytics.
 
+## Text handoff (secondary to the form)
+
+The calculator result, the planner's last step and the `/book/` summary card have a **Text this to us** button
+(`TextHandoffButton.astro`, wired by `src/utils/textHandoff.ts`). Jobber stays the main path; texting is for
+visitors who would rather not fill in a form.
+
+- On click, the summary is shortened to at most 700 characters (`fitSummaryForText`: notes are cut first, then
+  access, terrain, vegetation, debris, goal and property type; services, size, ZIP and any approved range are
+  kept) and placed in `sms:+1…?&body=…` (`buildSmsHref`, URL-encoded). The phone's messaging app opens with a draft;
+  **nothing is sent until the visitor presses send**.
+- The same text is copied to the clipboard at the same time, in case the messaging app ignores the body.
+- The link exists only for that click: it is not in the page, the address bar, history, an HTTP request or the
+  `ilw:cta` event (which carries only `{ type: "text", path }`).
+- Without JavaScript the button is replaced by a plain "Text us" link with no body.
+
+Expected behaviour (not yet confirmed on real devices, see the checklist below):
+
+| Platform | Expected |
+|---|---|
+| iPhone (Messages) | Opens a draft with the body filled in. |
+| Android (Google Messages, Samsung Messages) | Opens a draft with the body; a few third-party SMS apps ignore the body, so the visitor pastes the copied text. |
+| Mac with Messages | Opens Messages with the draft. |
+| Windows / desktop without a phone link | May do nothing or ask for an app; the status line shows the number to text and that the summary was copied. |
+
 ## Needs verification outside the repo (status: PENDING)
 
 None of these can be confirmed from the code. They have **not** been verified:
@@ -49,6 +73,8 @@ None of these can be confirmed from the code. They have **not** been verified:
       If not, enable it in Jobber rather than building a separate email system.
 - [ ] Open `/book/` on a phone and submit once to confirm the embed works on mobile.
 - [ ] Delete the test request in Jobber afterwards.
+- [ ] On an iPhone and an Android phone, use the calculator, tap **Text this to us**, and confirm the draft opens
+      addressed to the business number with the summary filled in. Cancel it, or send once to confirm it arrives.
 
 ## Browser/privacy notes
 
