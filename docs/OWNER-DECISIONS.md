@@ -157,16 +157,13 @@ and a Google search URL whose query was misspelled ("landwork").
 - **Why:** The page lists none of these until they are approved.
 - **Unlocks:** A complete plans page.
 
-## 12. Privacy wording for "Text this to us" (blocks deploying the text feature)
+## 12. Privacy wording for "Text this to us"
 
-- **Needed:** approval, ideally with the attorney, of this change to `src/pages/privacy.mdx` (line 63). It has
-  **not** been made.
-  - Now: "…is not sent to us unless you choose to include it in the estimate form."
-  - Proposed: "…is not sent to us unless you choose to include it in the estimate form or send it to us yourself
-    in a text message from your phone."
-- **Why:** The new button lets a visitor put their project summary in a text message draft. The policy should say
-  so before it goes live.
-- **Unlocks:** Deploying the brand-refresh branch with the text button.
+- **Done:** the owner approved this change to `src/pages/privacy.mdx` on 2026-12-07, and it is made: "…is not sent
+  to us unless you choose to include it in the estimate form or send it to us yourself in a text message from your
+  phone."
+- **Still open:** the privacy policy as a whole is `pending-approval` in `src/data/legal.ts` until the attorney
+  review is complete.
 
 ## 13. Claims to confirm from the brand refresh
 
