@@ -25,3 +25,11 @@ pnpm-debug.log*
 
 # internal legal/compliance paperwork: kept local, never committed
 docs/compliance/
+
+# local test and audit artifacts (Lighthouse temp profiles, reports, coverage)
+*lighthouse.*/
+.lighthouseci/
+lighthouse-report*
+test-results/
+playwright-report/
+coverage/
