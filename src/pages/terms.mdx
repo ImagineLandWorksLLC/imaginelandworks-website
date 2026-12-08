@@ -5,7 +5,7 @@ layout: "@layouts/LegalLayout.astro"
 noindex: true
 ---
 
-import { legalContact } from "@data/legal";
+import { legalContact, legalDocuments, formatLegalDate } from "@data/legal";
 
 # Terms of Service
 
@@ -14,7 +14,7 @@ import { legalContact } from "@data/legal";
 
 ---
 
-**Effective Date:** May 12, 2026
+**Effective Date:** {formatLegalDate(legalDocuments.terms.effective)}
 
 ---
 
@@ -33,6 +33,8 @@ Imagine Land Works provides **land‑work and outdoor services**, which may incl
 All service requests, scheduling, and job management are handled through **Jobber**, a third‑party service provider.
 
 The website is intended solely to provide information and facilitate initial contact regarding services.
+
+Information on the website, including price ranges and results from the project planner or estimate calculator, is general information and is not a quote or an offer. Prices and scope are set only in a written estimate or agreement with us.
 
 ---
 
@@ -84,22 +86,17 @@ We are not responsible for the practices or policies of Jobber or any other thir
 
 ---
 
-## 7. No Cookies or Tracking
+## 7. Privacy
 
-This website does **not** use:
-
-- Cookies
-- Tracking technologies
-- Analytics tools
-- Behavioral monitoring
-
-All information is provided voluntarily by users.
+How we handle information collected through the website, including information received by our service providers, is described in our [Privacy Policy](/privacy/).
 
 ---
 
 ## 8. Intellectual Property
 
-All content on this website, including text, images, branding, and design, is the property of Imagine Land Works unless otherwise stated.
+The website's text, our photographs, logo, and design belong to Imagine Land Works or are used with permission.
+
+Some material on the website belongs to others and is used under their licenses, including open-source software and fonts (see our [Open-Source Notices](/third-party-notices.txt)) and map data © OpenStreetMap contributors.
 
 You may not:
 

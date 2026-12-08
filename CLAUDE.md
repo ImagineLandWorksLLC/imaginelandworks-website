@@ -84,7 +84,7 @@ All site content is driven by TypeScript data files in `src/data/`:
 | `serviceSections.ts` | Full content for each service detail page |
 | `serviceArea.ts` | City list, lat/lng, map markers, city page generation |
 | `contact.ts` | Phone, email, address, social URLs used site-wide |
-| `legal.ts` | Separate copy of name/email/phone for privacy & terms pages — update alongside `contact.ts` |
+| `legal.ts` | `legalContact` for the privacy & terms pages (derived from `contact.ts`), document status; also the third-party provider registry (`tests/compliance.test.ts` fails on any third-party origin not listed there) |
 | `serviceZips.ts` | ZIP → city-page map for the ZIP checker (`src/utils/zip.ts`; 33x/34x fall back to "likely") |
 | `gallery.ts`, `equipment.ts` | Gallery photos/before-afters and equipment cards (photos optional until real ones exist) |
 | `faqs.ts` | FAQ accordion on home and service pages |
@@ -147,6 +147,8 @@ Service and project photos live in `src/assets/images/{services,projects}/` and 
 ### Extra docs
 
 `docs/ADDING-PROJECTS.md`, `docs/ADDING-ARTICLES.md`, `docs/JOBBER.md`, `docs/OWNER-DECISIONS.md`, `docs/content-backlog.md`.
+
+`docs/compliance/` holds the privacy/legal audit and `MAINTENANCE_CHECKLIST.md`. The privacy, terms and accessibility pages must describe what the site actually does: a new third-party service needs an entry in `src/data/legal.ts` and in `privacy.mdx` (tests enforce both). Never write "licensed" in site copy unless a license number is on record (a test enforces this). After changing a browser-side dependency or font, run `node scripts/generate-third-party-notices.mjs`.
 
 ### Client-side scripts
 
