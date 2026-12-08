@@ -1,32 +1,30 @@
 ---
 title: "Privacy Policy"
-description: "Read the Imagine Land Works privacy policy to learn how we collect, use, store, and protect your information when you visit our site or request an estimate."
+description: "Read the Imagine Land Works privacy policy to learn what information we collect, which service providers receive it, and the choices you have."
 layout: "@layouts/LegalLayout.astro"
 noindex: true
 ---
 
-import { legalContact } from "@data/legal";
+import { legalContact, legalDocuments, formatLegalDate } from "@data/legal";
 
 # Privacy Policy
 
-**{legalContact.name}**
+**{legalContact.legalName}**
 {legalContact.location}
 
-**Effective Date:** May 12, 2026
+**Effective Date:** {formatLegalDate(legalDocuments.privacy.effective)}
 
 ---
 
-## 1. Introduction
+## 1. About This Policy
 
-Imagine Land Works, LLC ("Company," "we," "our," or "us") respects your privacy and is committed to protecting the personal information you provide when using our website and services. This Privacy Policy outlines how we collect, use, and safeguard your information.
-
-By using our website, you agree to the terms of this Privacy Policy.
+{legalContact.legalName} ("Company," "we," "our," or "us") respects your privacy. This Privacy Policy explains what information we collect through our website, how we use it, who receives it, and the choices you have.
 
 ---
 
-## 2. Information We Collect
+## 2. Information You Provide
 
-We only collect information that you voluntarily provide to us. This may include:
+When you request an estimate or contact us, you may provide:
 
 - First and last name
 - Email address
@@ -38,23 +36,39 @@ We only collect information that you voluntarily provide to us. This may include
   - Project descriptions
   - Photos and supporting materials
 
----
+You provide this information through:
 
-## 3. How Information Is Collected
-
-Your information is collected through:
-
-- Direct email communication
-- Jobber forms (our service management platform)
-- Other voluntary submissions through the website
-
-We do not collect data automatically and do not use passive tracking methods.
+- **Our estimate request form**, which is provided by Jobber, the service we use to receive and manage requests (see Section 6)
+- **Email or phone**, if you contact us directly
 
 ---
 
-## 4. How We Use Your Information
+## 3. Information Collected Automatically
 
-We use the information you provide solely for business-related purposes, including:
+Like most websites, our website and the services that deliver it receive some technical information automatically when you visit:
+
+- **Request information.** Your IP address, browser type, the page requested, and the time of the request. Our hosting provider (Netlify) and our network and security provider (Cloudflare) receive this to deliver the website and protect it from abuse.
+- **Analytics.** We use Cloudflare Web Analytics to count page views and measure how quickly pages load. It does not use cookies and does not track you across other websites. We see only aggregate statistics.
+- **Map images.** Pages with our service-area map load map images from OpenFreeMap or, on some devices, CARTO. These providers receive your IP address and the area of the map being displayed.
+- **The estimate form.** When the form loads, Jobber receives your IP address, browser information, and the address and title of the page the form is on. The form itself also loads services chosen by Jobber, including Google reCAPTCHA (spam and abuse protection), Google Maps services, and Amplitude (usage analytics), which receive your IP address and browser information.
+
+---
+
+## 4. Cookies and Browser Storage
+
+Our own website code does **not** set cookies and does not use advertising pixels, social media tracking pixels, or session recording tools.
+
+The estimate form is an embedded Jobber page. When it loads, Jobber and the services it uses may set their own cookies, for example a Google reCAPTCHA cookie used to tell people from bots and Cloudflare security cookies on Jobber's domain. These cookies are set under those providers' policies, not ours. If you prefer not to load the form, you can call or email us instead.
+
+If you use our project planner or estimate tools, your answers are kept in your browser's session storage so they are not lost while you move between pages. This information stays on your device, is not sent to us unless you choose to include it in the estimate form, and is deleted when you close the browser tab.
+
+If we add cookies or similar technologies in the future, we will update this Privacy Policy first.
+
+---
+
+## 5. How We Use Your Information
+
+We use the information you provide for business purposes, including:
 
 - Communicating with you
 - Responding to inquiries
@@ -62,35 +76,32 @@ We use the information you provide solely for business-related purposes, includi
 - Scheduling services
 - Providing service-related updates and responses
 
+We use automatically collected information to operate, secure, and improve the website.
+
 We do not use your information for marketing beyond direct communication related to your inquiry or requested services.
 
 ---
 
-## 5. Communications
+## 6. Service Providers
+
+We share information only with service providers that help us operate the website and our business:
+
+| Provider | What it does | Information it receives |
+|---|---|---|
+| Jobber | Estimate request form; managing requests and jobs | What you enter in the form; technical information; the page the form is on |
+| Google (reCAPTCHA and Maps services) and Amplitude, through the Jobber form | Spam protection, maps services, and usage analytics for the form | Technical information, including IP address |
+| Netlify | Hosts the website | Request information |
+| Cloudflare | Delivers and protects the website; Cloudflare Web Analytics | Request information; pages visited |
+| OpenFreeMap and CARTO | Map images | IP address and map area |
+| Our email and phone service providers | Email and phone service | Messages you send us |
+
+Each provider handles information under its own privacy policy.
+
+---
+
+## 7. Communications
 
 By submitting your contact information, you consent to receiving communications from us related to your inquiry or services. You may opt out of non-essential communications at any time by replying "unsubscribe" or contacting us directly.
-
----
-
-## 6. Third-Party Services
-
-We use **Jobber** as our only third-party service provider to process and manage customer submissions and service requests.
-
-- Jobber processes your information securely on our behalf.
-- No other third parties collect, access, or process your personal information through our website.
-
----
-
-## 7. Cookies and Tracking Technologies
-
-Our website does **not** use:
-
-- Cookies
-- Analytics tools
-- Tracking technologies
-- Pixels or behavioral monitoring tools
-
-If we choose to implement cookies or similar technologies in the future, this Privacy Policy will be updated accordingly.
 
 ---
 
@@ -102,30 +113,31 @@ We retain your information only for as long as necessary to:
 - Provide requested services
 - Comply with legal or business obligations
 
-When your information is no longer needed, it will be securely deleted or discarded. You may request deletion of your data at any time by contacting us.
+When your information is no longer needed, it will be deleted or discarded. Service providers keep technical logs under their own retention periods.
 
 ---
 
 ## 9. Data Security
 
-We take reasonable and appropriate measures to protect your information, including:
+Our website is served only over encrypted HTTPS connections. The website itself has no database: requests you submit through the estimate form are stored in Jobber's systems.
 
-- SSL/HTTPS encryption for secure data transmission
-- Secure third-party processing through Jobber
-- Basic bot-prevention measures
-- No storage of personal data directly on our website servers
-
-While we strive to protect your information, no method of transmission over the internet is 100% secure.
+While we take reasonable measures to protect your information, no method of transmission or storage is completely secure.
 
 ---
 
 ## 10. No Sale of Personal Information
 
-We do **not** sell, rent, or trade your personal information to any third parties under any circumstances.
+We do **not** sell, rent, or trade your personal information, and we do not share it for targeted advertising.
 
 ---
 
-## 11. Children's Privacy
+## 11. Do Not Track and Global Privacy Control
+
+Our website does not track visitors across other websites, so it works the same way whether or not your browser sends a Do Not Track or Global Privacy Control signal.
+
+---
+
+## 12. Children's Privacy
 
 Our website and services are not directed toward children under the age of 13.
 
@@ -133,15 +145,15 @@ We do not knowingly collect or solicit personal information from children. If we
 
 ---
 
-## 12. External Links
+## 13. External Links
 
-Our website may contain links to external websites or social media platforms.
+Our website contains links to external websites and social media platforms, including Google Maps.
 
-We are not responsible for the privacy practices, content, or security of those third-party websites. We encourage you to review their privacy policies.
+We are not responsible for the privacy practices, content, or security of those websites. We encourage you to review their privacy policies.
 
 ---
 
-## 13. Your Rights
+## 14. Your Rights
 
 Depending on your location, you may have the right to:
 
@@ -153,20 +165,17 @@ To exercise any of these rights, please contact us using the information below.
 
 ---
 
-## 14. Changes to This Privacy Policy
+## 15. Changes to This Privacy Policy
 
-We may update this Privacy Policy from time to time to reflect changes in our practices or legal requirements. Any updates will be posted on this page with a revised effective date. Continued use of the website after changes indicates acceptance of the updated policy.
+We may update this Privacy Policy from time to time to reflect changes in our practices or legal requirements. Updates will be posted on this page with a revised effective date.
 
 ---
 
-## 15. Contact Information
+## 16. Contact Information
 
 If you have any questions about this Privacy Policy or how your information is handled, please contact us:
 
 **{legalContact.name}**
 {legalContact.location}
 Email: <a href={`mailto:${legalContact.email}`}>{legalContact.email}</a>
-
----
-
-**By using our website, you acknowledge that you have read and understand this Privacy Policy.**
+Phone: <a href={`tel:${legalContact.phone.e164}`}>{legalContact.phone.display}</a>
