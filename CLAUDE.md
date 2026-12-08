@@ -83,7 +83,7 @@ All site content is driven by TypeScript data files in `src/data/`:
 | `services.ts` | Service cards on home/services pages; slugs for `[slug].astro` |
 | `serviceSections.ts` | Full content for each service detail page |
 | `serviceArea.ts` | City list, lat/lng, map markers, city page generation |
-| `contact.ts` | Phone, email, address, social URLs used site-wide |
+| `contact.ts` | Phone, email, address, social URLs used site-wide; `googleBusiness.profileUrl` is the only Google link (reviews, CTAs, `sameAs`; a build test enforces it) |
 | `legal.ts` | `legalContact` for the privacy & terms pages (derived from `contact.ts`), document status; also the third-party provider registry (`tests/compliance.test.ts` fails on any third-party origin not listed there) |
 | `serviceZips.ts` | ZIP → city-page map for the ZIP checker (`src/utils/zip.ts`; 33x/34x fall back to "likely") |
 | `gallery.ts`, `equipment.ts` | Gallery photos/before-afters and equipment cards (photos optional until real ones exist) |

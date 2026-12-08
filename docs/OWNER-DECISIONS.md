@@ -20,18 +20,24 @@ Settled already (do not ask again):
 
 ## 1. Google Business Profile and review link
 
+Done in code: every Google link on the site (testimonial sources, "Read more reviews", structured-data `sameAs`)
+now uses one URL, `googleBusiness.profileUrl` in `contact.ts`: `https://www.google.com/maps?cid=16273826370276141021`.
+It is built from the profile ID that was already in the old review link (no new ID was looked up), and it was
+checked to open the "Imagine Land Works, LLC" Maps listing with its reviews. It replaces a `share.google` short link
+and a Google search URL whose query was misspelled ("landwork").
+
 - **Needed:**
-  - The profile's public review URL. In the Business Profile, "Read reviews" / "Get more reviews" gives a `g.page` link
-    (or a Maps link with the place ID).
+  - The profile's **"Ask for reviews"** link (Business Profile → "Read reviews" / "Get more reviews"; it looks like
+    `https://g.page/r/…/review`). This is the only link that opens the "write a review" box directly.
+  - Confirm the Maps link above is the right listing.
   - In the profile itself, confirm the business is set up as a service-area business: street address hidden, service
     areas listed, and hours matching the site (Mon–Fri 7–6, Sat 8–3, Sun closed).
 - **Why:**
-  - "Read more reviews" currently uses a `share.google` short link (`contact.ts`).
-  - `GOOGLE_REVIEWS_URL` in `reviews.ts` is a Google *search* URL whose query is misspelled ("landwork").
+  - A "Leave us a review" button needs the official review link; guessing one would risk sending customers to the
+    wrong place.
   - A profile that shows the mailing address as a storefront contradicts the site.
 - **Unlocks:**
-  - Replace both links with the canonical review URL.
-  - A "Leave us a review" link.
+  - A "Leave us a review" link (add it to `googleBusiness` as `writeReviewUrl`).
   - Consistent name, address and phone (NAP) between Google and the site's structured data, which is now a
     service-area business with no street address and no rating markup.
 
