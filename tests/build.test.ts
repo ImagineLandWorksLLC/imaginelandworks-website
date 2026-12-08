@@ -5,10 +5,11 @@
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 import { describe, expect, it } from "vitest";
-import { contact } from "@data/contact";
+import { contact, googleBusiness } from "@data/contact";
 import { projects } from "@data/projects";
 import { resources } from "@data/resources";
 import { serviceSections } from "@data/serviceSections";
+import { SITE_URL } from "@utils/schema";
 
 const DIST = join(process.cwd(), "dist");
 const hasDist = existsSync(DIST);
@@ -170,5 +171,80 @@ describe.skipIf(!hasDist)("build output", () => {
     const home = page("/");
     expect(home).toContain('href="/plan-your-project/"');
     expect(home).toContain('href="/maintenance-plans/"');
+  });
+  it("resolves every internal link and image to a built file", () => {
+    const exists = (path: string) => {
+      const clean = decodeURI(path.split(/[?#]/)[0]!);
+      return existsSync(join(DIST, clean.endsWith("/") ? clean + "index.html" : clean));
+    };
+    for (const p of pages) {
+      // Script bodies can hold URL templates (e.g. the ZIP checker's `/service-area/${slug}/`), not links.
+      const markup = p.html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, "");
+      const refs = [
+        ...[...markup.matchAll(/\s(?:href|src)="(\/(?!\/)[^"]*)"/g)].map((m) => m[1]!),
+        ...[...markup.matchAll(/\ssrcset="([^"]*)"/g)].flatMap((m) => m[1]!.split(",").map((c) => c.trim().split(/\s+/)[0]!)),
+      ].filter((r) => r.startsWith("/") && !r.startsWith("//"));
+      for (const ref of new Set(refs)) expect(exists(ref), `${p.route} -> ${ref}`).toBe(true);
+    }
+  });
+
+  it("lists only built, self-canonical pages in the sitemap", () => {
+    const xml = readFileSync(join(DIST, "sitemap-0.xml"), "utf8");
+    const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]!);
+    expect(locs.length).toBeGreaterThan(20);
+    for (const loc of locs) {
+      const route = loc.replace(SITE_URL, "");
+      const html = page(route);
+      expect(html, `${loc} is built`).not.toBe("");
+      expect(html, `${loc} canonical`).toContain(`<link rel="canonical" href="${loc}"`);
+      expect(html, `${loc} indexable`).not.toMatch(/<meta name="robots" content="noindex/);
+    }
+    expect(readFileSync(join(DIST, "robots.txt"), "utf8")).toContain(`Sitemap: ${SITE_URL}/sitemap-index.xml`);
+  });
+
+  it("points every indexable page's canonical at its own trailing-slash URL", () => {
+    for (const p of content) {
+      if (/<meta name="robots" content="noindex/.test(p.html)) continue;
+      expect(p.html, p.route).toContain(`<link rel="canonical" href="${SITE_URL}${p.route}"`);
+    }
+  });
+
+  it("emits structured data that parses and declares its schema.org type", () => {
+    for (const p of pages) {
+      for (const [, json] of p.html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+        const data = JSON.parse(json!) as Record<string, unknown>;
+        expect(data["@context"], p.route).toBe("https://schema.org");
+        expect(data["@type"] ?? data["@graph"], p.route).toBeTruthy();
+      }
+    }
+  });
+
+  it("keeps unpublished article drafts out of every built file", () => {
+    const drafts = resources.filter((r) => r.draft).map((r) => r.slug);
+    expect(drafts.length).toBeGreaterThan(0);
+    const textFiles = walk(DIST).filter((f) => /\.(html|xml|json|txt|md|js)$/.test(f));
+    for (const f of textFiles) {
+      const text = readFileSync(f, "utf8");
+      for (const slug of drafts) expect(text.includes(slug), `${relative(DIST, f)} mentions draft ${slug}`).toBe(false);
+    }
+  });
+
+  it("sends every Google link to the one verified Business Profile URL", () => {
+    for (const p of pages) {
+      expect(p.html, p.route).not.toMatch(/landwork\b/i);
+      for (const [, href] of p.html.matchAll(/href="(https:\/\/(?:www\.)?(?:google\.com|share\.google|g\.page|maps\.app\.goo\.gl)[^"]*)"/g)) {
+        expect(href, p.route).toBe(googleBusiness.profileUrl);
+      }
+    }
+  });
+
+  it("offers the new-tab form link and a phone link on /book/ even when the form fails", () => {
+    const book = page("/book/");
+    const alternatives = book.match(/data-booking-alternatives[\s\S]*?<\/p>/)?.[0] ?? "";
+    expect(alternatives).toContain(contact.jobber.workRequestUrl);
+    expect(alternatives).toContain(`href="${contact.phone.tel}"`);
+    const fallback = book.match(/data-jobber-fallback[\s\S]*?<\/div>\s*<\/div>/)?.[0] ?? "";
+    expect(fallback).toContain(contact.jobber.workRequestUrl);
+    expect(fallback).toContain(`href="${contact.phone.tel}"`);
   });
 });
