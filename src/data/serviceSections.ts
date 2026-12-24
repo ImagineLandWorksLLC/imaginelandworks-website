@@ -361,9 +361,9 @@ export const serviceSections: ServiceSectionData[] = [
     eyebrow: "Dig Deep, Build Right",
     title: "Excavation",
     description:
-      "Precise excavation is the foundation of every successful construction project. Imagine Land Works operates professional-grade excavation equipment to dig exactly where you need it, whether that's utility trenches, structural foundations, retention ponds, or drainage channels. We work efficiently and accurately to keep your project on schedule.",
+      "Precise excavation is the foundation of every successful construction project. Imagine Land Works operates professional-grade excavation equipment to dig exactly where you need it, whether that's structural foundations, trenches for your utility contractor, retention ponds, or drainage channels. We work efficiently and accurately to keep your project on schedule.",
     capabilities: [
-      "Trench digging to spec for water, sewer, electrical, and fiber runs",
+      "Trenches dug to spec, ready for your utility contractor's water, sewer, electrical, or fiber lines",
       "Deep digging for residential and commercial foundations",
       "Retention pond and drainage ditch excavation",
       "Underground access excavation for utility contractor installation",
@@ -373,10 +373,10 @@ export const serviceSections: ServiceSectionData[] = [
     cta: "Start Your Excavation Project",
     imagePlaceholder: "Insert excavation service image here",
     shortDescription:
-      "Precision digging for foundations, utilities, ponds, and drainage, with professional equipment and on-schedule results.",
+      "Precision digging for foundations, trenches, ponds, and drainage, with professional equipment and on-schedule results.",
     seoTitle: "Excavation Contractor in Lakeland, FL",
     seoDescription:
-      "Professional excavation services in Lakeland, FL. Foundation digging, utility trenching, pond excavation, and drainage work. Fully insured. Free estimates.",
+      "Professional excavation services in Lakeland, FL. Foundation digging, trench digging, pond excavation, and drainage work. Fully insured. Free estimates.",
     processSteps: [
       {
         title: "Dig Plan Review",
@@ -399,7 +399,7 @@ export const serviceSections: ServiceSectionData[] = [
       {
         question: "What types of excavation projects do you handle?",
         answer:
-          "We handle foundation digging, trench excavation for utility contractors (water, sewer, electric, fiber), retention pond excavation, drainage channel work, and grading cuts for residential and commercial projects of all sizes.",
+          "We handle foundation digging, trench excavation for utility contractors (water, sewer, electric, fiber), retention pond excavation, drainage channel work, and grading cuts for residential and commercial projects of all sizes. For utility lines, we dig the trench and your utility contractor installs the lines.",
       },
       {
         question: "Do you call 811 before digging?",
@@ -414,14 +414,14 @@ export const serviceSections: ServiceSectionData[] = [
       {
         question: "How deep can you excavate?",
         answer:
-          "Our equipment handles depths required for standard residential and commercial applications including foundations, deep utility runs, and drainage channels. Exact depth requirements are confirmed during your site review.",
+          "Our equipment handles depths required for standard residential and commercial applications including foundations, deep trenches, and drainage channels. Exact depth requirements are confirmed during your site review.",
       },
     ],
   },
   {
     anchor: "mulching",
     eyebrow: "Nature-Friendly Land Management",
-    title: "Mulching",
+    title: "Forestry Mulching",
     description:
       "Forestry mulching is one of the most efficient ways to clear land. Rather than hauling material away, our mulching equipment grinds vegetation in place, turning trees, brush, and underbrush into a natural ground cover that suppresses weeds and protects the soil. There are no burn piles and no debris to haul away.",
     capabilities: [

@@ -67,18 +67,6 @@ export const thirdPartyProviders: ThirdPartyProvider[] = [
     setsCookies: "no",
   },
   {
-    name: "CARTO",
-    origins: [
-      "https://a.basemaps.cartocdn.com",
-      "https://b.basemaps.cartocdn.com",
-      "https://c.basemaps.cartocdn.com",
-      "https://d.basemaps.cartocdn.com",
-    ],
-    purpose: "Fallback map tiles when WebGL is unavailable",
-    loads: "on-view",
-    setsCookies: "no",
-  },
-  {
     name: "Cloudflare Web Analytics",
     origins: ["https://static.cloudflareinsights.com"],
     purpose: "Cookieless page-view analytics, injected by the Cloudflare proxy",

@@ -6,8 +6,6 @@ export interface MapPin {
   primary: boolean;
 }
 
-const OSM_ATTRIBUTION =
-  '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
 const OPENFREEMAP_ATTRIBUTION =
   '<a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> &copy; <a href="https://openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> Data from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>';
 
@@ -62,8 +60,8 @@ export async function initServiceMap(el: HTMLElement, pins: MapPin[]): Promise<v
   });
 
   // OpenFreeMap "positron" vector style (open source, no API key) rendered
-  // through MapLibre GL. Falls back to CARTO raster tiles when WebGL or the
-  // MapLibre chunk is unavailable.
+  // through MapLibre GL. Without WebGL or the MapLibre
+  // chunk, the pins show on a plain background.
   let vectorLayerAdded = false;
   if (webglSupported()) {
     try {
@@ -82,15 +80,13 @@ export async function initServiceMap(el: HTMLElement, pins: MapPin[]): Promise<v
       } as Parameters<typeof maplibreGL>[0]).addTo(map);
       vectorLayerAdded = true;
     } catch {
-      // fall through to raster tiles
+      // fall through to the plain background
     }
   }
   if (!vectorLayerAdded) {
-    L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
-      attribution: `${OSM_ATTRIBUTION} &copy; <a href="https://carto.com/attributions">CARTO</a>`,
-      subdomains: "abcd",
-      maxZoom: 19,
-    }).addTo(map);
+    // No basemap: pins and the coverage circle on a plain background. Free raster tiles now need
+    // an API key (CARTO stamps "API KEY REQUIRED" on them), and every city is also a text link.
+    el.style.background = "var(--color-base-200)";
   }
 
   // Brand colours come from the theme tokens in src/assets/css/app.css, so the map
