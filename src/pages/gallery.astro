@@ -23,26 +23,22 @@ const galleryItems: GalleryItem[] = serviceSections.flatMap((service) => {
     category: service.anchor,
   }));
 
-  if (service.beforeAfterPhotos) {
-    const [before1, after1, before2, after2] = service.beforeAfterPhotos;
-    items.push(
-      { kind: "before-after", before: before1, after: after1, caption: `${service.title} — Before & After`, category: service.anchor },
-      { kind: "before-after", before: before2, after: after2, caption: `${service.title} — Before & After`, category: service.anchor },
-    );
+  for (const { before, after } of service.beforeAfterPhotos ?? []) {
+    items.push({ kind: "before-after", before, after, caption: `${service.title}: Before & After`, category: service.anchor });
   }
 
   return items;
 });
 
 const categories = serviceSections
-  .filter((s) => s.galleryPhotos?.length || s.beforeAfterPhotos)
+  .filter((s) => s.galleryPhotos?.length || s.beforeAfterPhotos?.length)
   .map((s) => ({ slug: s.anchor, label: s.title }));
 
 // Name only the kinds of work that have photos, so the title and description never promise
 // more than the page shows. They update as photos are added.
 const shown = new Intl.ListFormat("en-US").format(categories.map((c) => c.label.toLowerCase()));
 const seoTitle = "Project Photos in Lakeland, FL";
-const seoDescription = `Photos of ${shown} jobs by Imagine Land Works around Lakeland and Polk County, FL. New work is added as projects wrap up.`;
+const seoDescription = `Photos of ${shown} jobs around Lakeland, FL.`;
 
 const breadcrumbSchema = buildBreadcrumbSchema([
   { name: "Home",    item: `${SITE_URL}/` },

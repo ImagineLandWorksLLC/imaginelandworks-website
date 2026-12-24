@@ -48,15 +48,14 @@ and a Google search URL whose query was misspelled ("landwork").
 ## 2. Original service photographs
 
 - **Needed:**
-  - Real photos for land clearing, site preparation, bush hogging, excavation, forestry mulching, tree work and pond
-    cleaning. Today only concrete removal and lawn care have photos.
+  - Real photos for land clearing, bush hogging, excavation and tree work. Concrete removal, lawn care, site
+    preparation, forestry mulching and pond cleaning have them.
   - Before/after pairs taken from the same spot.
 - **Why:** Services without photos now use a text-first layout, and empty galleries are hidden (a build test blocks
   "coming soon" tiles). Real work photos are the strongest trust signal for a contractor and help image search.
-  The most useful first: land clearing and forestry mulching (machine at work, before/after), then excavation
-  and site preparation. Landscape orientation, at least 1600 px wide.
+  The most useful first: land clearing (machine at work, before/after), then excavation. Landscape orientation, at least 1600 px wide.
 - **Also wanted:** a wider, higher-resolution version of the hero photo (the current one is 1170 px wide, so the
-  desktop hero shows it on the right two-thirds only), and photos of the machines for the equipment cards.
+  desktop hero shows it on the right two-thirds only), and photos of the bulldozer and dump truck for the equipment cards.
 - **Unlocks:**
   - `galleryPhotos` and `beforeAfterPhotos` in `serviceSections.ts`. The photos go in
     `src/assets/images/services/<service>/` and are optimized automatically.

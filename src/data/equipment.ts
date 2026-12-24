@@ -11,21 +11,25 @@ export const equipmentList: EquipmentItem[] = [
   {
     name: "Skid Steer",
     icon: "tractor",
+    image: "skid-steer.jpg",
     use: "Compact, agile power for brush clearing, grading, and material handling in tight spaces.",
   },
   {
     name: "Forestry Mulcher",
     icon: "tree",
+    image: "forestry-mulcher.jpg",
     use: "Grinds trees and brush in place, turning vegetation into ground cover instantly, no hauling required.",
   },
   {
     name: "Mini Excavator",
     icon: "digging",
+    image: "mini-excavator.jpg",
     use: "Precision digging for trenches, footers, and drainage in yards a full-size excavator can't reach.",
   },
   {
     name: "Excavator",
     icon: "mound",
+    image: "excavator.jpg",
     use: "Heavy-duty digging and concrete breaking for foundations, ponds, and large-scale site work.",
   },
   {
