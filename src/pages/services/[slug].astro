@@ -136,7 +136,7 @@ const breadcrumbSchema = buildBreadcrumbSchema([
   />
 
   {service.beforeAfterPhotos && (
-    <BeforeAfterGrid photos={service.beforeAfterPhotos} serviceName={service.title} />
+    <BeforeAfterGrid pairs={service.beforeAfterPhotos} serviceName={service.title} />
   )}
 
   {relatedProjects.length > 0 && (
