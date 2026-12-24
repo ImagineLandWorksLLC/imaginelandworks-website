@@ -48,6 +48,8 @@ visitors who would rather not fill in a form.
   access, terrain, vegetation, debris, goal and property type; services, size, ZIP and any approved range are
   kept) and placed in `sms:+1…?&body=…` (`buildSmsHref`, URL-encoded). The phone's messaging app opens with a draft;
   **nothing is sent until the visitor presses send**.
+- The text has its own layout, separate from the summary shown on the page: a greeting, then short labels (Service,
+  Size, ZIP), site details, notes and the online estimate, with a blank line between groups and plain punctuation.
 - The same text is copied to the clipboard at the same time, in case the messaging app ignores the body.
 - The link exists only for that click: it is not in the page, the address bar, history, an HTTP request or the
   `ilw:cta` event (which carries only `{ type: "text", path }`).

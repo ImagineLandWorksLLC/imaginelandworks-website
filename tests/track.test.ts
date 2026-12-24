@@ -61,7 +61,7 @@ describe("CTA tracking payload", () => {
     // The summary only reaches the sms: link handed to the opener.
     expect(opened).toHaveLength(1);
     expect(opened[0]).toMatch(/^sms:\+1\d{10}\?&body=/);
-    expect(decodeURIComponent(opened[0])).toContain("ZIP code: 33811");
+    expect(decodeURIComponent(opened[0])).toContain("ZIP: 33811");
   });
 
   it("reveals the button only once wired, and reports when copying is not possible", async () => {
