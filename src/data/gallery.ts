@@ -6,4 +6,5 @@ export interface GalleryPhoto {
 
 export type GalleryItem =
   | { kind: "photo"; photo: GalleryPhoto; caption?: string; category?: string }
+  | { kind: "video"; src: string; poster: GalleryPhoto; caption?: string; category?: string }
   | { kind: "before-after"; before: GalleryPhoto; after: GalleryPhoto; caption?: string; category?: string };

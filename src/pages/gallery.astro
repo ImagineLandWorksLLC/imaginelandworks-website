@@ -23,6 +23,16 @@ const galleryItems: GalleryItem[] = serviceSections.flatMap((service) => {
     category: service.anchor,
   }));
 
+  for (const video of service.videos ?? []) {
+    items.push({
+      kind: "video",
+      src: video.src,
+      poster: { src: video.poster, alt: video.description },
+      caption: service.title,
+      category: service.anchor,
+    });
+  }
+
   for (const { before, after } of service.beforeAfterPhotos ?? []) {
     items.push({ kind: "before-after", before, after, caption: `${service.title}: Before & After`, category: service.anchor });
   }
@@ -58,7 +68,7 @@ const breadcrumbSchema = buildBreadcrumbSchema([
         Project Gallery
       </h1>
       <p class="text-base-content/75 text-lg leading-relaxed max-w-2xl mx-auto mt-4">
-        Photos from recent jobs around Lakeland and Polk County, FL. We add new work as projects wrap up.
+        Photos and videos from recent jobs around Lakeland and Polk County, FL. We add new work as projects wrap up.
       </p>
     </div>
   </section>

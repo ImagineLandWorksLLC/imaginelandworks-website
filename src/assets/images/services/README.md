@@ -30,6 +30,12 @@ horizon at about the same height so the slider lines up.
 - **Dimensions:** 800×600 px minimum (4:3 ratio matches the gallery grid cells)
 - **File size:** Originals up to a few MB are fine: Astro resizes and converts them to WebP at build time
 
+## Videos
+
+Short clips go in `src/assets/videos/<service>/` with a still frame in `<service-slug>/video-posters/`, listed under
+`videos` in `serviceSections.ts`. iPhone clips must be converted first: H.264 `.mp4`, 720 px wide, standard color
+(not HDR), no sound, `+faststart`, metadata removed, ideally under 4 MB. Nothing downloads until a visitor presses play.
+
 ## Wiring Up Photos
 
 After adding files, update `src/data/serviceSections.ts` for the relevant service:
