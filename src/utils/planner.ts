@@ -113,7 +113,7 @@ export const RULES: Rule[] = [
     suggest: [
       { slug: "land-clearing", confidence: "likely", reason: "Building sites usually need to be cleared first." },
       { slug: "site-preparation", confidence: "likely", reason: "Site preparation covers grading and getting the pad ready to build." },
-      { slug: "excavation", confidence: "possible", reason: "Excavation may be needed if your plans include digging, footings, or utilities." },
+      { slug: "excavation", confidence: "possible", reason: "Excavation may be needed if your plans include digging, footings, or trenches for utility lines." },
     ],
   },
 

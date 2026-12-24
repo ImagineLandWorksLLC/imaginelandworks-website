@@ -69,6 +69,12 @@ export function initSiteNav(doc: Document = document, win: Window = window): voi
     if (isOpen() && target && !menu.contains(target) && !btn.contains(target)) setOpen(false);
   });
 
+  // Tabbing out of the menu closes it, so focus never lands on content behind the overlay.
+  menu.addEventListener("focusout", (e) => {
+    const next = e.relatedTarget as Node | null;
+    if (isOpen() && next && !menu.contains(next) && !btn.contains(next)) setOpen(false);
+  });
+
   // Same-page links (e.g. /#estimate) don't navigate away, so close explicitly.
   menu.addEventListener("click", (e) => {
     if ((e.target as Element | null)?.closest("a[href]")) setOpen(false);

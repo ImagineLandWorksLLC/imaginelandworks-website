@@ -3,10 +3,9 @@ import type { ZipEntry } from "@data/serviceZips";
 
 interface Props {
   zips: ZipEntry[];
-  ctaHref?: string;
 }
 
-const { zips, ctaHref = "/book/" } = Astro.props;
+const { zips } = Astro.props;
 ---
 
 <div class="bg-base-100 rounded-box border border-base-300 p-6">
@@ -30,7 +29,7 @@ const { zips, ctaHref = "/book/" } = Astro.props;
   <div id="zip-checker-result" class="mt-3 text-sm min-h-6" role="status" aria-live="polite"></div>
 </div>
 
-<script define:vars={{ zips, ctaHref }}>
+<script define:vars={{ zips }}>
   const form = document.getElementById("zip-checker-form");
   const input = document.getElementById("zip-checker-input");
   const result = document.getElementById("zip-checker-result");
@@ -55,11 +54,11 @@ const { zips, ctaHref = "/book/" } = Astro.props;
     const prefix = zip.slice(0, 2);
     if (prefix === "33" || prefix === "34") {
       result.innerHTML = `<span class="text-primary font-bold">You're likely in our service area.</span>
-        <a href="${ctaHref}" class="underline hover:text-primary ml-1">Request an estimate →</a>`;
+        <a href="/book/" class="underline hover:text-primary ml-1">Request an estimate →</a>`;
       return;
     }
 
     result.innerHTML = `<span class="text-base-content/70">Not sure, but we may still be able to help.</span>
-      <a href="${ctaHref}" class="underline hover:text-primary ml-1">Contact us →</a>`;
+      <a href="/contact/" class="underline hover:text-primary ml-1">Contact us →</a>`;
   });
 </script>

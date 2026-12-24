@@ -31,7 +31,7 @@ export const services: Service[] = [
   {
     title: "Excavation",
     description:
-      "Precision digging for foundations, utilities, ponds, and drainage systems using professional-grade equipment.",
+      "Precision digging for foundations, trenches, ponds, and drainage systems using professional-grade equipment.",
     icon: "digging",
     anchor: "excavation",
     featured: true,

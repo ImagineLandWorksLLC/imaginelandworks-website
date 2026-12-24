@@ -174,6 +174,13 @@ describe.skipIf(!hasDist)("build output", () => {
     expect(text("index.html")).toMatch(/Not sure what you need\? Plan your project and see/);
   });
 
+  it("gives every indexable page its own title", () => {
+    const titles = pages
+      .filter((p) => !/name="robots"[^>]*noindex/.test(p.html))
+      .map((p) => p.html.match(/<title>([^<]*)/)?.[1]);
+    expect(titles.filter((t, i) => titles.indexOf(t) !== i)).toEqual([]);
+  });
+
   it("links the planner and maintenance pages from the footer", () => {
     const home = page("/");
     expect(home).toContain('href="/plan-your-project/"');

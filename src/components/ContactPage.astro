@@ -233,7 +233,7 @@ function brandIconSvg(key: keyof typeof brandIcons, cls = "size-5") {
                   <span class="shrink-0 text-base-content/70 group-hover:text-primary transition-colors duration-200">
                     <Fragment set:html={brandIconSvg(key)} />
                   </span>
-                  <span class="text-sm text-base-content/70 group-hover:text-primary transition-colors duration-200 truncate">
+                  <span class="text-sm text-base-content/70 group-hover:text-primary transition-colors duration-200 leading-tight min-w-0">
                     {label}
                   </span>
                 </a>

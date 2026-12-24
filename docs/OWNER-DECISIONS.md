@@ -94,7 +94,8 @@ and a Google search URL whose query was misspelled ("landwork").
     patios, footings.
   - Building or structure demolition is not advertised. Don't add it back without the owner's and attorney's
     sign-off.
-  - Excavation does not include underground utility work.
+  - Excavation does not include underground utility work: we dig the trench, and a utility contractor installs the
+    lines (owner confirmed 2026-12-24). Site copy must say so and never offer to run or connect utility lines.
 - **Unlocks:** Changing either limit is an owner and attorney decision.
 
 ## 6. Jobber test submission and notifications

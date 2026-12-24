@@ -22,6 +22,15 @@ describe("header scroll state", () => {
   });
 });
 
+describe("sticky header", () => {
+  it("keeps body taller than one screen, so the header is not released while scrolling", () => {
+    const src = readFileSync(resolve(__dirname, "../src/layouts/BaseLayout.astro"), "utf8");
+    const bodyRules = src.match(/body\s*\{[^}]*\}/g) ?? [];
+    expect(bodyRules.join()).toMatch(/min-height: 100%/);
+    expect(bodyRules.join()).not.toMatch(/(^|[^-])height: 100%/);
+  });
+});
+
 describe("countUpText", () => {
   it("starts at zero, keeps the suffix and ends on the exact original text", () => {
     expect(countUpText("200+", 0)).toBe("0+");
