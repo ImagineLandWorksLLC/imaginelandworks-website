@@ -36,18 +36,19 @@ After adding files, update `src/data/serviceSections.ts` for the relevant servic
 ```ts
 // Any number of general photos
 galleryPhotos: [
-  { src: "/land-clearing/gallery/job-1.jpg", alt: "Land clearing on a 2-acre lot in Lakeland" },
-  { src: "/land-clearing/gallery/job-2.jpg", alt: "Stump removal and brush clearing" },
+  { src: "land-clearing/gallery/job-1.jpg", alt: "Land clearing on a 2-acre lot in Lakeland" },
+  { src: "land-clearing/gallery/job-2.jpg", alt: "Stump removal and brush clearing" },
 ],
 
 // Exactly 4: before, after, before, after
 beforeAfterPhotos: [
-  { src: "/land-clearing/before-after/before-1.jpg", alt: "Overgrown lot before clearing",   label: "Before" },
-  { src: "/land-clearing/before-after/after-1.jpg",  alt: "Cleared lot ready for build",    label: "After"  },
-  { src: "/land-clearing/before-after/before-2.jpg", alt: "Dense brush on property edge",   label: "Before" },
-  { src: "/land-clearing/before-after/after-2.jpg",  alt: "Clean finish after clearing",    label: "After"  },
+  { src: "land-clearing/before-after/before-1.jpg", alt: "Overgrown lot before clearing",   label: "Before" },
+  { src: "land-clearing/before-after/after-1.jpg",  alt: "Cleared lot ready for build",    label: "After"  },
+  { src: "land-clearing/before-after/before-2.jpg", alt: "Dense brush on property edge",   label: "Before" },
+  { src: "land-clearing/before-after/after-2.jpg",  alt: "Clean finish after clearing",    label: "After"  },
 ],
 ```
 
-The gallery section appears on every service page (with placeholder tiles until photos are added).
+The gallery section only appears once `galleryPhotos` is populated for that service, and the photos also
+show on `/gallery/`. Paths have no leading slash; one with a slash will not be found.
 The before/after section only appears once `beforeAfterPhotos` is populated for that service.
