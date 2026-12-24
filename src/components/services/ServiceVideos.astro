@@ -1,0 +1,51 @@
+---
+// Short, silent job videos (src/data/serviceSections.ts `videos`). Nothing downloads until
+// the visitor presses play. The visible description is the text alternative.
+import { getImage } from "astro:assets";
+import type { ServiceVideo } from "@data/serviceSections";
+import SectionHeader from "@components/SectionHeader.astro";
+import { resolveServiceImage } from "@utils/images";
+import { resolveVideo } from "@utils/videos";
+
+interface Props {
+  videos: ServiceVideo[];
+}
+
+const resolved = await Promise.all(
+  Astro.props.videos.map(async (video) => {
+    const url = resolveVideo(video.src);
+    const still = resolveServiceImage(video.poster);
+    if (!url || !still) throw new Error(`Missing video or poster file for "${video.title}"`);
+    return { ...video, url, posterUrl: (await getImage({ src: still, width: 720, format: "webp" })).src };
+  }),
+);
+---
+
+<section class="bg-base-100 py-16 md:py-24">
+  <div class="container mx-auto px-6 lg:grid lg:grid-cols-[1fr_2fr] lg:gap-16">
+    <SectionHeader eyebrow="See It Done" title="Videos from the Job" />
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 max-w-3xl lg:justify-self-end">
+      {resolved.map((video) => (
+        <figure class="m-0">
+          <video
+            controls
+            playsinline
+            muted
+            preload="none"
+            poster={video.posterUrl}
+            width="720"
+            height="1280"
+            aria-label={video.title}
+            class="w-full h-auto aspect-9/16 rounded-box bg-base-300 object-cover"
+          >
+            <source src={video.url} type="video/mp4" />
+          </video>
+          <figcaption class="mt-4">
+            <h3 class="text-xl text-primary mb-1">{video.title}</h3>
+            <p class="text-base-content/75 text-sm leading-relaxed mb-0">{video.description}</p>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>

@@ -11,6 +11,16 @@ export interface BeforeAfterPair {
   after: ServicePhoto;
 }
 
+export interface ServiceVideo {
+  /** Path relative to src/assets/videos/ (a silent, web-ready .mp4). */
+  src: string;
+  /** Still frame, relative to src/assets/images/services/. */
+  poster: string;
+  title: string;
+  /** What happens in the video. Shown under it, and the text alternative for the silent clip. */
+  description: string;
+}
+
 export interface ServiceSectionData {
   anchor: string;
   eyebrow: string;
@@ -29,6 +39,8 @@ export interface ServiceSectionData {
   faqs: FAQ[];
   /** General service photos shown in the PhotoGallery section. Add as photos become available. */
   galleryPhotos?: ServicePhoto[];
+  /** Short job videos, shown on the service page and in the gallery. */
+  videos?: ServiceVideo[];
   /** Pairs for the BeforeAfterGrid slider. Both photos must show the same place. */
   beforeAfterPhotos?: BeforeAfterPair[];
 }
@@ -510,6 +522,7 @@ export const serviceSections: ServiceSectionData[] = [
       "Chip and haul away or leave mulch on-site",
     ],
     cta: "Get a Tree Work Quote",
+    image: "tree-work/gallery/job-1.jpg",
     imagePlaceholder: "Insert tree work service image here",
     shortDescription:
       "Tree removal, trimming, stump grinding, and storm cleanup, keeping your property safe and your trees healthy.",
@@ -534,6 +547,24 @@ export const serviceSections: ServiceSectionData[] = [
       },
     ],
     relatedServices: ["land-clearing", "mulching", "bush-hogging"],
+    galleryPhotos: [
+      { src: "tree-work/gallery/job-1.jpg", alt: "Crew member in a raised boom lift basket beside a tall tree being taken down in sections" },
+      { src: "tree-work/gallery/job-2.jpg", alt: "Crew member in a helmet standing in the basket of a green boom lift among mature trees" },
+    ],
+    videos: [
+      {
+        src: "tree-work/tree-removal.mp4",
+        poster: "tree-work/video-posters/tree-removal.jpg",
+        title: "Taking down a tall tree",
+        description: "From a boom lift, our crew cuts the top out of a tall tree and it drops to the ground below.",
+      },
+      {
+        src: "tree-work/chainsaw-cut.mp4",
+        poster: "tree-work/video-posters/chainsaw-cut.jpg",
+        title: "Cutting a limb up close",
+        description: "A crew member in a helmet and ear protection cuts through a large limb with a chainsaw, then the camera shows it on the ground.",
+      },
+    ],
     faqs: [
       {
         question: "Do I need a permit to remove trees in Lakeland, FL?",
