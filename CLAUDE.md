@@ -14,7 +14,9 @@ npm test          # Vitest: unit tests + build-output checks (run `npm run build
 npx vitest run tests/estimate.test.ts   # Run a single test file (add `-t "name"` for one test)
 ```
 
-Build-output tests in `tests/build.test.ts` read `dist/` and are skipped when it does not exist. Requires Node >=22.23.4 (also pinned in `netlify.toml`).
+Build-output tests in `tests/build.test.ts` and `tests/compliance.test.ts` read `dist/`. They are skipped when it does not exist and otherwise check whatever build is there, so rebuild after any change to `src/` before trusting them. CI (`.github/workflows/ci.yml`) runs lint, and build then test, on pull requests and pushes to `main`; a push to `main` deploys to production. Requires Node >=22.23.4 (also pinned in `netlify.toml`).
+
+Most of `src/` is not Prettier-formatted and four files fail to parse, so `npm run format` makes a large unrelated diff: format only the files you touch (`npx prettier --write <file>`), and expect `format:check` to fail. CI does not run it.
 
 ## Architecture
 
@@ -25,7 +27,7 @@ This is an **Astro 7** static site for Imagine Land Works (a Lakeland, FL land c
 ```
 BaseLayout.astro       ← <html> shell, loads global CSS, SEO component
   DefaultLayout.astro  ← NavBar + <main> slot + NavFooter (used by most pages)
-  BookingLayout.astro  ← NavBar + <main> slot (used by /book)
+  BookingLayout.astro  ← NavBar + <main> slot + NavFooter, Jobber preconnects, no mobile action bar (/book)
   LegalLayout.astro    ← NavBar + sticky TOC sidebar + back-to-top + NavFooter (privacy, terms)
 ```
 
@@ -37,6 +39,13 @@ description: "..."
 layout: "@layouts/DefaultLayout.astro"
 ---
 ```
+
+### Layout pitfalls
+
+- **Sticky header:** `<header>` is `sticky top-0 z-50`. `body` must keep `min-height: 100%`, not `height`, or the header releases after one screen. Anything with its own high z-indexes (Leaflet uses 400-1000) needs `isolate` on its container, or it covers the header.
+- **`--header-h`** is published by `src/utils/siteNav.ts` from `.nav-bar` only. Measuring the whole `<header>` feeds the open mobile menu's height back into its own limit and makes it bounce.
+- **`compressHTML: true`** in `astro.config.mjs` is deliberate: Astro 7's default drops the space around inline links and bold text on their own source line.
+- `tests/interactions.test.ts` guards the header and map rules by matching source text, so an equivalent refactor may need the test updated.
 
 ### Styling
 
@@ -72,11 +81,12 @@ FontAwesome icons (`@fortawesome/free-solid-svg-icons`) are used without a React
 
 ### External integrations
 
-- **Jobber** — booking/work-request form embedded via `JobberForm.astro`. The form is injected by a third-party script from `d3ey4dbjkt2f6s.cloudfront.net` using a `clienthub_id`. Used on the home page and `/book`.
+- **Jobber** — booking/work-request form embedded via `JobberForm.astro`. The form is injected by a third-party script from `d3ey4dbjkt2f6s.cloudfront.net` using a `clienthub_id`. Used only on `/book/`; other pages link there.
 - **Map** — `ServiceAreaMap.astro` calls `initServiceMap()` (`src/utils/serviceMap.ts`): Leaflet with an OpenFreeMap vector basemap (MapLibre GL via `@maplibre/maplibre-gl-leaflet`, no API key). Leaflet and MapLibre are bundled npm dependencies, dynamically imported when the map nears the viewport (no third-party CDN). Without WebGL the pins show on a plain background (free raster tiles need a key). The CSP in `netlify.toml` allows `tiles.openfreemap.org` and `worker-src 'self' blob:`.
-- **Sitemap** — generated automatically by `@astrojs/sitemap` at build time (404/500 filtered out); `site` is set to `https://imaginelandworks.com` in `astro.config.mjs`.
+- **Sitemap** — generated automatically by `@astrojs/sitemap` at build time (404, 500, privacy and terms filtered out; a new `noindex` page must be added to that filter); `site` is set to `https://imaginelandworks.com` in `astro.config.mjs`.
 - **IndexNow** — local Netlify build plugin `netlify/plugins/indexnow/` submits the URLs from the built sitemap after deploy.
 - **astro-webmcp** — Astro integration registered in `astro.config.mjs`.
+- **Cloudflare** — proxies the production site and injects Web Analytics at the edge, so that script is not in this repo or in `dist/`; it is still declared in `legal.ts`, the privacy policy and the CSP.
 - **CSP** — `netlify.toml` sets a strict Content-Security-Policy; any new third-party script, image, font, or fetch origin must be added there or it will be blocked in production.
 
 ### Data layer
@@ -106,7 +116,7 @@ All site content is driven by TypeScript data files in `src/data/`:
 
 - **Wrapper component:** `src/components/Schema.astro` — outputs a `<script type="application/ld+json">` block.
 - **Utility:** `src/utils/schema.ts` — exports `buildBreadcrumbSchema()`, `buildLocalBusinessSchema()` (the single LocalBusiness definition; do not hand-write copies), and `SITE_URL`.
-- **Where schemas live:** `buildLocalBusinessSchema()` is used in `src/pages/index.astro`, `src/pages/book.astro`, `services/[slug].astro`, and `service-area/[city].astro`; other schemas are inline in `src/pages/index.astro`, `src/pages/book.astro`, `src/pages/services/[slug].astro`, `src/pages/service-area/index.astro`, `src/pages/service-area/[city].astro`.
+- **Where schemas live:** inline in the `.astro` page that needs them, except frontmatter breadcrumbs, which `DefaultLayout` renders. `buildLocalBusinessSchema()` is used by the home, `/book/`, service and city pages.
 - **MDX pitfall:** an `.mdx` page with a frontmatter `layout:` does not pass named slots to its layout, so `slot="head"` content is silently dropped (`tests/mdxHeadSlot.test.ts` guards this). For breadcrumbs on such a page use the `breadcrumb:` frontmatter field (`DefaultLayout` renders the JSON-LD); for anything else, use an `.astro` page.
 - **LocalBusiness is a service-area business:** the Lakeland address is mailing-only, so the node has city/state/ZIP but no `streetAddress` or `geo`; hours come from `contact.hours[].schema`. There is deliberately no `aggregateRating`/`review` markup (self-serving reviews aren't eligible). Build tests enforce both.
 - **Titles:** `SEO.astro` appends ` | Imagine Land Works`, so hand-written titles omit the brand and stay ≤ 39 characters. A build test enforces titles ≤ 60 and descriptions 120–160 characters on indexable pages.
@@ -115,11 +125,9 @@ All site content is driven by TypeScript data files in `src/data/`:
 
 | Path | Reason |
 |---|---|
-| `src/env.d.ts` | Auto-generated by Astro; overwritten on next build |
 | `.astro/` | Auto-generated Astro type cache |
 | `dist/` | Production build output; regenerated by `npm run build` |
 | `node_modules/` | Package installs; managed by npm |
-| `public/sitemap-index.xml` | Generated by `@astrojs/sitemap` at build time |
 
 ### Quick-reference: which file to edit for common tasks
 
@@ -143,6 +151,7 @@ All site content is driven by TypeScript data files in `src/data/`:
 | `src/utils/estimate.ts` | `calculateEstimate()` — never returns a $0 range; unapproved/quote-only services return a custom-estimate result |
 | `src/utils/planner.ts` | Rule table + `recommendServices()` and step navigation for `/plan-your-project/` |
 | `src/utils/projects.ts` | `validateProject()`, `getPublishedProjects()` (throws on invalid published projects), `filterProjects()` |
+| `src/utils/cityPage.ts` | City page titles/descriptions, service order and nearby cities |
 | `src/utils/resources.ts` | Published/related article helpers |
 | `src/utils/quoteSummary.ts` | Builds the project summary kept in `sessionStorage` and shown on `/book/` (never in URLs or analytics) |
 
@@ -154,7 +163,7 @@ Service and project photos live in `src/assets/images/{services,projects}/` and 
 
 `docs/ADDING-PROJECTS.md`, `docs/ADDING-ARTICLES.md`, `docs/JOBBER.md`, `docs/OWNER-DECISIONS.md`, `docs/content-backlog.md`.
 
-`docs/compliance/` (legal audit and attorney notes) is local-only and gitignored: never commit it or copy its contents into tracked files. The privacy, terms and accessibility pages must describe what the site actually does: a new third-party service needs an entry in `src/data/legal.ts` and in `privacy.mdx` (tests enforce both). Never write "licensed" in site copy unless a license number is on record (a test enforces this). After changing a browser-side dependency or font, run `node scripts/generate-third-party-notices.mjs`.
+`docs/compliance/` (legal audit and attorney notes) is local-only and gitignored: never commit it or copy its contents into tracked files. The privacy, terms and accessibility pages must describe what the site actually does: a new third-party service needs an entry in `src/data/legal.ts` and in `privacy.mdx` (tests enforce both). When a legal page's text changes, set its `effective` date in `legal.ts` to the day it goes live; leave `status` at `pending-approval` until the owner and an attorney approve it. Never write "licensed" in site copy unless a license number is on record (a test enforces this). After changing a browser-side dependency or font, run `node scripts/generate-third-party-notices.mjs`.
 
 ### Conversion UI
 
