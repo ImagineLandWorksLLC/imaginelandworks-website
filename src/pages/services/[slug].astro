@@ -5,6 +5,7 @@ import Breadcrumb from "@components/services/Breadcrumb.astro";
 import ServiceProcess from "@components/services/ServiceProcess.astro";
 import BeforeAfterGrid from "@components/services/BeforeAfterGrid.astro";
 import PhotoGallery from "@components/services/PhotoGallery.astro";
+import ServiceVideos from "@components/services/ServiceVideos.astro";
 import RelatedServices from "@components/services/RelatedServices.astro";
 import ValueProps from "@components/ValueProps.astro";
 import Testimonials from "@components/Testimonials.astro";
@@ -134,6 +135,8 @@ const breadcrumbSchema = buildBreadcrumbSchema([
     ctaLabel="View Full Gallery"
     ctaHref="/gallery/"
   />
+
+  {service.videos && <ServiceVideos videos={service.videos} />}
 
   {service.beforeAfterPhotos && (
     <BeforeAfterGrid pairs={service.beforeAfterPhotos} serviceName={service.title} />

@@ -48,8 +48,7 @@ and a Google search URL whose query was misspelled ("landwork").
 ## 2. Original service photographs
 
 - **Needed:**
-  - Real photos for land clearing, bush hogging, excavation and tree work. Concrete removal, lawn care, site
-    preparation, forestry mulching and pond cleaning have them.
+  - Real photos for land clearing, bush hogging and excavation. The other six services have them.
   - Before/after pairs taken from the same spot.
 - **Why:** Services without photos now use a text-first layout, and empty galleries are hidden (a build test blocks
   "coming soon" tiles). Real work photos are the strongest trust signal for a contractor and help image search.
