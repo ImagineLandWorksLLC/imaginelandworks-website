@@ -60,12 +60,14 @@ const link = "text-primary-content/75 hover:text-primary-content transition-colo
 <!-- Forest footer. Pages should not end in a forest band, or the two would merge. -->
 <footer class="bg-primary text-primary-content border-t border-white/10 text-[15px] md:text-base">
 
-  <!-- Main grid -->
+  <!-- Main grid. Phones: one column. Small tablets: logo row, then links two across.
+       Tablets and small laptops: logo on the left, link groups stacked two by two beside it.
+       Wide screens: everything in one row. -->
   <div class="container mx-auto px-8 py-24 md:py-28">
-    <div class="grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-[1.4fr_1fr_1fr_1fr_1.9fr] lg:gap-12">
+    <div class="grid grid-cols-1 gap-12 sm:grid-cols-2 md:grid-cols-[12rem_1fr_auto] md:gap-x-10 lg:grid-cols-[16rem_1fr_1fr] lg:gap-x-16 xl:grid-cols-[1.4fr_1fr_1fr_1fr_1.9fr] xl:gap-x-12">
 
       <!-- Brand -->
-      <div class="sm:col-span-2 lg:col-span-4 xl:col-span-1 flex flex-col gap-8">
+      <div class="sm:col-span-2 md:col-span-1 md:row-span-2 xl:row-span-1 flex flex-col sm:flex-row sm:items-center md:flex-col md:items-start gap-8">
         <Image
           src={logo}
           alt="Imagine Land Works logo"
@@ -73,7 +75,7 @@ const link = "text-primary-content/75 hover:text-primary-content transition-colo
           sizes="256px"
           loading="lazy"
           decoding="async"
-          class="w-64 h-auto"
+          class="w-64 sm:w-48 lg:w-64 h-auto"
         />
         <p class="text-sm leading-relaxed text-primary-content/75 max-w-[28ch] mb-0">
           Professional land clearing and site preparation serving the region since {contact.founding}.
@@ -135,9 +137,9 @@ const link = "text-primary-content/75 hover:text-primary-content transition-colo
 
   <!-- Bottom bar -->
   <div class="border-t border-white/12">
-    <div class="container mx-auto px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+    <div class="container mx-auto px-8 py-5 flex flex-col lg:flex-row items-center justify-between gap-4">
 
-      <span class="text-xs text-primary-content/70 tracking-wide text-center sm:text-left">
+      <span class="text-xs text-primary-content/70 tracking-wide text-center lg:text-left">
         &copy; {year} {contact.legalName}
       </span>
 
