@@ -94,7 +94,7 @@
   [data-reveal].reveal-pending {
     opacity: 0;
     transform: translateY(16px);
-    transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
   }
 
   [data-reveal].reveal-pending.in-view {

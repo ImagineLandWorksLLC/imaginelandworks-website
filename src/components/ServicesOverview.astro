@@ -46,7 +46,7 @@ const ordered = featuredFirst
         <li>
           <a
             href={`/services/${service.anchor}/`}
-            class="service-card group relative flex h-full flex-col gap-4 rounded-box border border-base-300 bg-base-100 p-6 md:p-7 transition duration-200 hover:-translate-y-0.5 hover:shadow-lg hover:border-base-300 motion-reduce:transform-none"
+            class="service-card group relative flex h-full flex-col gap-4 rounded-box border border-base-300 bg-base-100 p-6 md:p-7 transition duration-400 hover:-translate-y-0.5 hover:shadow-lg hover:border-base-300 motion-reduce:transform-none"
           >
             <span
               class:list={[
@@ -63,7 +63,7 @@ const ordered = featuredFirst
               {service.description}
             </p>
 
-            <span class="mt-1 inline-flex items-center gap-2 font-heading uppercase tracking-wider text-sm text-secondary group-hover:gap-3 transition-[gap]">
+            <span class="mt-1 inline-flex items-center gap-2 font-heading uppercase tracking-wider text-sm text-secondary group-hover:gap-3 transition-[gap] duration-400">
               Learn more
               <Fragment set:html={iconSvg("arrow-right", "size-3.5")} />
             </span>
@@ -90,7 +90,7 @@ const ordered = featuredFirst
     background: var(--color-accent);
     transform: scaleX(0);
     transform-origin: left;
-    transition: transform 200ms ease-out;
+    transition: transform 400ms ease-out;
   }
   .service-card:hover::before,
   .service-card:focus-visible::before {

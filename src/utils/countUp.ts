@@ -3,7 +3,7 @@
  * The final value is already in the HTML. It only drops to zero when the number scrolls into
  * view, and stays untouched without IntersectionObserver or under reduced motion.
  */
-const DURATION_MS = 1200;
+const DURATION_MS = 2000;
 
 /** "200+" at 0.5 progress (eased) gives "175+". Text without a number is returned unchanged. */
 export function countUpText(stat: string, progress: number): string {

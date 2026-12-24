@@ -86,7 +86,7 @@ const trackerSvg = iconSvg("tractor", "size-4");
 
 <style>
   .hiw-icon {
-    transition: transform 0.4s ease-out, box-shadow 0.4s ease-out;
+    transition: transform 0.6s ease-out, box-shadow 0.6s ease-out;
   }
 
   .hiw-step.is-active .hiw-icon {
@@ -95,7 +95,7 @@ const trackerSvg = iconSvg("tractor", "size-4");
   }
 
   #hiw-fill {
-    transition: transform 0.6s ease-out;
+    transition: transform var(--hiw-travel, 0.9s) ease-in-out;
   }
 
   .hiw-marker {
@@ -111,7 +111,7 @@ const trackerSvg = iconSvg("tractor", "size-4");
     justify-content: center;
     box-shadow: 0 2px 8px rgb(0 0 0 / 0.25);
     transform: translate(-50%, -50%);
-    transition: left 0.6s ease-out;
+    transition: left var(--hiw-travel, 0.9s) ease-in-out;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -135,6 +135,9 @@ const trackerSvg = iconSvg("tractor", "size-4");
 
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+    // On desktop all steps scroll into view together, so the tractor's travel time grows with
+    // the distance, and each step lights up about when the tractor reaches it.
+    const SECONDS_PER_STEP = 0.9;
     let maxActive = -1;
 
     const setProgress = (index: number) => {
@@ -151,14 +154,21 @@ const trackerSvg = iconSvg("tractor", "size-4");
 
     const observer = new IntersectionObserver(
       (entries) => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          const index = Number((entry.target as HTMLElement).dataset.step);
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .map((entry) => Number((entry.target as HTMLElement).dataset.step));
+        if (visible.length) {
+          const index = Math.max(...visible);
           if (index > maxActive) {
-            maxActive = index;
-            for (let i = 0; i <= maxActive; i++) {
+            const from = Math.max(maxActive, 0);
+            const tractorVisible = !!marker && marker.getClientRects().length > 0;
+            track.style.setProperty("--hiw-travel", `${Math.max(index - from, 1) * SECONDS_PER_STEP}s`);
+            for (let i = maxActive + 1; i <= index; i++) {
+              const icon = stepEls[i]?.querySelector<HTMLElement>(".hiw-icon");
+              if (icon && tractorVisible) icon.style.transitionDelay = `${Math.max(i - from, 0) * SECONDS_PER_STEP}s`;
               stepEls[i]?.classList.add("is-active");
             }
+            maxActive = index;
             setProgress(maxActive);
           }
         }
