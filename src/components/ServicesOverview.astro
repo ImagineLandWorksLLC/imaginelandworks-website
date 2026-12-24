@@ -76,12 +76,17 @@ const ordered = featuredFirst
 
 <style>
   /* Brown rule along the top edge on hover/focus: the one decorative use of the accent here */
+  /* The card clips the rule, so its ends follow the rounded corners exactly.
+     isolation keeps that clipping in Safari while the card moves. */
+  .service-card {
+    overflow: hidden;
+    isolation: isolate;
+  }
   .service-card::before {
     content: "";
     position: absolute;
-    inset: -1px -1px auto -1px;
+    inset: 0 0 auto;
     height: 4px;
-    border-radius: var(--radius-box) var(--radius-box) 0 0;
     background: var(--color-accent);
     transform: scaleX(0);
     transform-origin: left;
