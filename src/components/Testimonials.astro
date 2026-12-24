@@ -165,7 +165,7 @@ function reviewerAttribution(r: Review, textClass: string, linkClass: string): s
           <Fragment set:html={reviewerAttribution(
             reviews[0],
             "text-primary-content/80 text-sm uppercase tracking-widest",
-            "text-primary-content/80 hover:text-primary-content hover:underline text-sm uppercase tracking-widest transition-colors"
+            "text-primary-content/80 hover:text-accent-on-dark hover:underline text-sm uppercase tracking-widest transition-colors"
           )} />
         </div>
 
@@ -190,7 +190,7 @@ function reviewerAttribution(r: Review, textClass: string, linkClass: string): s
                 <Fragment set:html={reviewerAttribution(
                   r,
                   "text-primary-content/80 text-xs uppercase tracking-widest mt-0.5",
-                  "text-primary-content/80 hover:text-primary-content hover:underline text-xs uppercase tracking-widest mt-0.5 transition-colors"
+                  "text-primary-content/80 hover:text-accent-on-dark hover:underline text-xs uppercase tracking-widest mt-0.5 transition-colors"
                 )} />
               </div>
             </div>
@@ -249,7 +249,7 @@ function reviewerAttribution(r: Review, textClass: string, linkClass: string): s
                 "{r.text}"
               </p>
               {r.link
-                ? <a href={r.link} target="_blank" rel="noopener noreferrer" class="text-primary hover:underline font-heading text-sm transition-colors">{r.name}<span class="sr-only"> (opens in a new tab)</span></a>
+                ? <a href={r.link} target="_blank" rel="noopener noreferrer" class="text-primary hover:text-accent-text hover:underline font-heading text-sm transition-colors">{r.name}<span class="sr-only"> (opens in a new tab)</span></a>
                 : <p class="text-primary font-heading text-sm">{r.name}</p>
               }
             </div>

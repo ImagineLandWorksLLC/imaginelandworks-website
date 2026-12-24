@@ -77,7 +77,7 @@ const isCurrent = (href: string) => (href === "/" ? path === "/" : path.startsWi
         <Fragment set:html={phoneSvg} />
         {contact.phone.display}
       </a>
-      <a href="/book/" class="btn btn-primary" data-cta="estimate">Get a Free Estimate</a>
+      <a href="/book/" class="btn btn-brand" data-cta="estimate">Get a Free Estimate</a>
     </div>
 
     <!-- Mobile: call + menu toggle (44px targets) -->
@@ -109,8 +109,8 @@ const isCurrent = (href: string) => (href === "/" ? path === "/" : path.startsWi
     </div>
   </div>
 
-  <!-- Mobile menu: collapsed by the script; shown as a plain list when JavaScript is off -->
-  <div id="mobile-menu" class="mobile-menu lg:hidden border-t border-base-300 bg-base-100">
+  <!-- Mobile menu: opens over the page, so the content never moves. Collapsed by the script; shown as a plain list when JavaScript is off -->
+  <div id="mobile-menu" class="mobile-menu lg:hidden absolute inset-x-0 top-full border-y border-base-300 bg-base-100 shadow-lg">
     <div class="container mx-auto px-4 pt-2 pb-5">
       <ul class="flex flex-col">
         {navLinks.map(({ href, label }) => (
@@ -130,7 +130,7 @@ const isCurrent = (href: string) => (href === "/" ? path === "/" : path.startsWi
           <Fragment set:html={phoneSvg} />
           Call
         </a>
-        <a href="/book/" class="btn btn-primary min-h-[44px] min-w-0 px-2" data-cta="estimate">Free Estimate</a>
+        <a href="/book/" class="btn btn-brand min-h-[44px] min-w-0 px-2" data-cta="estimate">Free Estimate</a>
       </div>
     </div>
   </div>
@@ -138,12 +138,12 @@ const isCurrent = (href: string) => (href === "/" ? path === "/" : path.startsWi
 
 <noscript>
   <style>
-    @media (max-width: 1023.98px) { #mobile-menu { display: block !important; } }
+    @media (max-width: 1023.98px) { #mobile-menu { display: block !important; position: static; } }
   </style>
 </noscript>
 
 <style>
-  /* Current page: a short brown rule under the desktop link */
+  /* Current page: a short orange rule under the desktop link */
   .nav-link[aria-current="page"] {
     color: var(--color-primary);
   }
@@ -155,7 +155,7 @@ const isCurrent = (href: string) => (href === "/" ? path === "/" : path.startsWi
     bottom: 0.1rem;
     height: 3px;
     border-radius: 2px;
-    background: var(--color-accent);
+    background: var(--color-brand-orange);
   }
 
   /* Scrolled state: shadow + slightly shorter bar on desktop */
@@ -186,6 +186,7 @@ const isCurrent = (href: string) => (href === "/" ? path === "/" : path.startsWi
   .mobile-menu.is-open {
     max-height: calc(100dvh - var(--header-h, 4rem));
     overflow-y: auto;
+    overscroll-behavior: contain;
   }
 </style>
 

@@ -6,7 +6,7 @@
 
 /* -------------------------------------------------------
    BRAND THEME
-   Forest, leaf green and earth brown. The logo's orange stays in the logo only.
+   Forest, leaf green and earth brown. The logo's orange is kept for the header.
    Roles:
    - primary   deep forest: headings, dark bands, footer, secondary buttons
                and the main "Get a Free Estimate" button on light surfaces
@@ -74,6 +74,9 @@
   --color-accent-strong: #856342;
   /* Light tan for stars and icons on tinted forest cards */
   --color-accent-on-dark: #C9A57F;
+  /* Logo orange: header only (estimate button and current-page rule), with near-black text */
+  --color-brand-orange: #EC7827;
+  --color-brand-orange-hover: #DC6E22;
   /* Bright leaf green for eyebrows and headings on the forest band */
   --color-secondary-on-dark: #5DBF5D;
 
@@ -180,6 +183,15 @@
 /* -------------------------------------------------------
    SHARED PATTERNS
    ------------------------------------------------------- */
+/* The orange header button. Used once per screen so it stands out. */
+@utility btn-brand {
+  --btn-color: var(--color-brand-orange);
+  --btn-fg: var(--color-accent-content);
+  &:hover {
+    --btn-bg: var(--color-brand-orange-hover);
+  }
+}
+
 @layer components {
   /* Eyebrow label above section headings (SectionHeader and a few one-offs). */
   .eyebrow {
@@ -201,6 +213,9 @@
 
 /* DaisyUI colours a button's focus ring like the button itself, which vanishes for green
    buttons on forest and brown bands. Unlayered so it wins over DaisyUI's rule. */
+.btn-brand:focus-visible {
+  outline-color: var(--color-primary);
+}
 :is(.bg-primary, .bg-accent-strong) .btn:focus-visible {
   outline-color: var(--color-primary-content);
 }
