@@ -6,8 +6,9 @@ export interface ServicePhoto {
   alt: string;
 }
 
-export interface BeforeAfterPhoto extends ServicePhoto {
-  label: "Before" | "After";
+export interface BeforeAfterPair {
+  before: ServicePhoto;
+  after: ServicePhoto;
 }
 
 export interface ServiceSectionData {
@@ -28,8 +29,8 @@ export interface ServiceSectionData {
   faqs: FAQ[];
   /** General service photos shown in the PhotoGallery section. Add as photos become available. */
   galleryPhotos?: ServicePhoto[];
-  /** Exactly 4 photos (2 before + 2 after) for the BeforeAfterGrid section. */
-  beforeAfterPhotos?: [BeforeAfterPhoto, BeforeAfterPhoto, BeforeAfterPhoto, BeforeAfterPhoto];
+  /** Pairs for the BeforeAfterGrid slider. Both photos must show the same place. */
+  beforeAfterPhotos?: BeforeAfterPair[];
 }
 
 export const serviceSections: ServiceSectionData[] = [
@@ -179,6 +180,7 @@ export const serviceSections: ServiceSectionData[] = [
       "Final site inspection before handoff to your builder",
     ],
     cta: "Request Site Prep Quote",
+    image: "site-preparation/gallery/job-1.jpg",
     imagePlaceholder: "Insert site preparation service image here",
     shortDescription:
       "Grading, leveling, compaction, and rough drainage to prepare your lot for construction.",
@@ -203,6 +205,14 @@ export const serviceSections: ServiceSectionData[] = [
       },
     ],
     relatedServices: ["land-clearing", "excavation", "demolition"],
+    galleryPhotos: [
+      { src: "site-preparation/gallery/job-1.jpg", alt: "Imagine Land Works skid steer beside a cleared, leveled lot bordered by trees" },
+      { src: "site-preparation/gallery/job-2.jpg", alt: "Skid steer carrying a full bucket of soil across a cleared lot" },
+      { src: "site-preparation/gallery/job-3.jpg", alt: "Skid steer on a freshly graded lot with piles of fill dirt and a crew member in an orange shirt" },
+      { src: "site-preparation/gallery/job-4.jpg", alt: "Skid steer smoothing the dirt floor of an outdoor arena in front of metal bleachers" },
+      { src: "site-preparation/gallery/job-5.jpg", alt: "Link-Belt excavator and skid steer on an open gravel and dirt yard" },
+      { src: "site-preparation/gallery/job-6.jpg", alt: "Freshly graded strip of soil beside a paved drive with an excavator parked nearby" },
+    ],
     faqs: [
       {
         question: "What can site preparation include?",
@@ -433,6 +443,7 @@ export const serviceSections: ServiceSectionData[] = [
       "No burn piles and no hauling of cleared material",
     ],
     cta: "Request a Mulching Estimate",
+    image: "mulching/gallery/job-1.jpg",
     imagePlaceholder: "Insert mulching service image here",
     shortDescription:
       "Forestry mulching grinds vegetation in place, leaving a protective mulch layer with no burn piles and nothing to haul.",
@@ -457,6 +468,10 @@ export const serviceSections: ServiceSectionData[] = [
       },
     ],
     relatedServices: ["land-clearing", "bush-hogging", "tree-work"],
+    galleryPhotos: [
+      { src: "mulching/gallery/job-1.jpg", alt: "CAT 275 track loader with a forestry mulching head grinding brush" },
+      { src: "mulching/gallery/job-2.jpg", alt: "Side view of a forestry mulcher leaving a layer of ground-up vegetation behind it" },
+    ],
     faqs: [
       {
         question: "What is forestry mulching?",
@@ -557,6 +572,7 @@ export const serviceSections: ServiceSectionData[] = [
       "Shoreline tree and brush clearing for a clean perimeter",
     ],
     cta: "Schedule a Pond Assessment",
+    image: "pond-cleaning/before-after/after-1.jpg",
     imagePlaceholder: "Insert pond cleaning service image here",
     shortDescription:
       "Sediment removal, aquatic vegetation clearing, and shoreline cleanup, restoring your pond to full function.",
@@ -581,6 +597,15 @@ export const serviceSections: ServiceSectionData[] = [
       },
     ],
     relatedServices: ["excavation", "land-clearing", "tree-work"],
+    galleryPhotos: [
+      { src: "pond-cleaning/gallery/job-1.jpg", alt: "Mini excavator at the edge of a pond beside a large pile of removed vegetation" },
+    ],
+    beforeAfterPhotos: [
+      {
+        before: { src: "pond-cleaning/before-after/before-1.jpg", alt: "Pond bank hidden behind tall weeds and brush" },
+        after: { src: "pond-cleaning/before-after/after-1.jpg", alt: "The same pond with the bank cleared and open water in view" },
+      },
+    ],
     faqs: [
       {
         question: "How do I know if my pond needs cleaning?",
