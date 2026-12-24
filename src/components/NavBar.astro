@@ -19,7 +19,6 @@ const navLinks = [
 ];
 
 const phoneSvg = iconFromDef(faPhone, "size-3.5");
-const phoneSvgLg = iconFromDef(faPhone, "size-5");
 
 // Mark the current section for assistive tech (Home only matches exactly).
 const path = Astro.url.pathname;
@@ -31,7 +30,7 @@ const isCurrent = (href: string) => (href === "/" ? path === "/" : path.startsWi
   aria-label="Main"
   class="relative bg-base-100/95 backdrop-blur border-b border-base-300/70 transition-shadow duration-200"
 >
-  <div class="container mx-auto flex items-center gap-4 px-4 lg:px-6 h-16 lg:h-20 transition-[height] duration-200 nav-bar">
+  <div class="container mx-auto flex items-center gap-4 max-[359px]:gap-2 px-4 lg:px-6 h-16 lg:h-20 transition-[height] duration-200 nav-bar">
 
     <!-- Logo lockup: the orange IMAGINE wordmark over LAND WORKS, as in the full logo -->
     <a href="/" class="flex flex-col items-stretch shrink-0 rounded-field py-1">
@@ -53,13 +52,13 @@ const isCurrent = (href: string) => (href === "/" ? path === "/" : path.startsWi
     </a>
 
     <!-- Desktop links -->
-    <ul class="hidden lg:flex items-center gap-1 mx-auto">
+    <ul class="hidden lg:flex items-center xl:gap-1 mx-auto">
       {navLinks.map(({ href, label }) => (
         <li>
           <a
             href={href}
             aria-current={isCurrent(href) ? "page" : undefined}
-            class="nav-link relative block px-3 py-2 rounded-field text-[0.95rem] text-base-content/80 hover:text-primary transition-colors"
+            class="nav-link relative block px-2 xl:px-3 py-2 rounded-field text-[0.95rem] whitespace-nowrap text-base-content/80 hover:text-primary transition-colors"
           >
             {label}
           </a>
@@ -68,27 +67,28 @@ const isCurrent = (href: string) => (href === "/" ? path === "/" : path.startsWi
     </ul>
 
     <!-- Desktop: phone + primary CTA -->
-    <div class="hidden lg:flex items-center gap-5 ml-auto lg:ml-0">
+    <div class="hidden lg:flex items-center gap-3 xl:gap-5 ml-auto lg:ml-0 shrink-0">
       <a
         href={contact.phone.tel}
-        class="hidden xl:flex items-center gap-2 text-[0.95rem] text-primary hover:text-secondary transition-colors whitespace-nowrap"
+        class="flex items-center gap-2 text-[0.95rem] text-primary hover:text-secondary transition-colors whitespace-nowrap"
         data-cta="call"
       >
         <Fragment set:html={phoneSvg} />
         {contact.phone.display}
       </a>
-      <a href="/book/" class="btn btn-brand" data-cta="estimate">Get a Free Estimate</a>
+      <a href="/book/" class="btn btn-brand" data-cta="estimate"><span><span class="hidden xl:inline">Get a </span>Free Estimate</span></a>
     </div>
 
     <!-- Mobile: call + menu toggle (44px targets) -->
     <div class="flex lg:hidden items-center gap-1 ml-auto">
       <a
         href={contact.phone.tel}
-        class="btn btn-ghost btn-square size-[44px] text-primary"
+        class="flex items-center gap-2 min-h-[44px] px-2 max-[359px]:px-0 rounded-field text-[0.95rem] text-primary whitespace-nowrap"
         aria-label={`Call ${contact.phone.display}`}
         data-cta="call"
       >
-        <Fragment set:html={phoneSvgLg} />
+        <span class="max-[359px]:hidden"><Fragment set:html={phoneSvg} /></span>
+        {contact.phone.display}
       </a>
       <button
         id="menu-btn"
@@ -150,8 +150,7 @@ const isCurrent = (href: string) => (href === "/" ? path === "/" : path.startsWi
   .nav-link[aria-current="page"]::after {
     content: "";
     position: absolute;
-    left: 0.75rem;
-    right: 0.75rem;
+    inset-inline: 0.5rem;
     bottom: 0.1rem;
     height: 3px;
     border-radius: 2px;
