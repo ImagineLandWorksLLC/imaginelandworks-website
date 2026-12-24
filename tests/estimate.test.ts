@@ -97,7 +97,7 @@ describe("calculateEstimate", () => {
   });
 
   it("states the estimate is not a quote", () => {
-    expect(ESTIMATE_DISCLAIMER).toMatch(/not a final quote/);
+    expect(ESTIMATE_DISCLAIMER).toMatch(/not a quote/);
   });
 });
 

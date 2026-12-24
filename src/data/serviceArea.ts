@@ -32,7 +32,7 @@ export const serviceCities: ServiceCity[] = [
     lat: 28.0395,
     lng: -81.9498,
     blurb:
-      "As our home base, Lakeland is where Imagine Land Works does its best work. From new residential developments near South Lakeland to agricultural parcels in the rural outskirts, our crews are on-site fast and ready for any scope of land clearing, excavation, or site preparation project.",
+      "As our home base, Lakeland is where Imagine Land Works does its best work. From new residential developments near South Lakeland to agricultural parcels in the rural outskirts, we handle land clearing, excavation, and site preparation close to home.",
   },
   {
     name: "Auburndale",
@@ -41,7 +41,7 @@ export const serviceCities: ServiceCity[] = [
     lat: 28.0656,
     lng: -81.7892,
     blurb:
-      "Auburndale's growing residential market and proximity to I-4 make it one of our busiest service areas. Whether you're clearing a lot for a new build, prepping a commercial pad, or cleaning up storm damage, Imagine Land Works is a short drive away and ready to get to work.",
+      "Auburndale's growing residential market and proximity to I-4 mean plenty of lots to clear and prepare. Whether you're clearing a lot for a new build, prepping a commercial pad, or cleaning up storm damage, Imagine Land Works is a short drive away.",
   },
   {
     name: "Winter Haven",
@@ -50,7 +50,7 @@ export const serviceCities: ServiceCity[] = [
     lat: 28.0222,
     lng: -81.7329,
     blurb:
-      "With hundreds of lakes and fast-growing neighborhoods, Winter Haven presents unique land clearing challenges. Imagine Land Works has the equipment and experience to handle wetland-adjacent clearing, pond cleaning, and residential site prep across the Winter Haven area.",
+      "With hundreds of lakes and fast-growing neighborhoods, Winter Haven presents unique land clearing challenges. Imagine Land Works offers land clearing, pond cleaning, and residential site prep across the Winter Haven area. Work near lakes and wetlands may need review by the county or state first.",
   },
   {
     name: "Bartow",
@@ -59,7 +59,7 @@ export const serviceCities: ServiceCity[] = [
     lat: 27.8967,
     lng: -81.8432,
     blurb:
-      "Bartow's mix of historic neighborhoods and expanding development corridors keeps our crews busy year-round. We provide land clearing, concrete removal, and excavation services throughout Bartow and the surrounding Polk County communities.",
+      "Bartow's mix of historic neighborhoods and expanding development corridors calls for all kinds of land work. We provide land clearing, concrete removal, and excavation services throughout Bartow and the surrounding Polk County communities.",
   },
   {
     name: "Polk City",
@@ -77,7 +77,7 @@ export const serviceCities: ServiceCity[] = [
     lat: 27.8956,
     lng: -81.9731,
     blurb:
-      "Mulberry and the surrounding Polk County mining region often see large-scale site preparation and land clearing needs. Imagine Land Works brings the heavy equipment and experienced operators to handle projects of any size in the Mulberry area.",
+      "Mulberry and the surrounding Polk County mining region often see large-scale site preparation and land clearing needs. Imagine Land Works brings heavy equipment and operators to projects in the Mulberry area.",
   },
   {
     name: "Plant City",
