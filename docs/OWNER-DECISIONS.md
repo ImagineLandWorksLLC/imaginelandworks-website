@@ -55,7 +55,7 @@ and a Google search URL whose query was misspelled ("landwork").
   "coming soon" tiles). Real work photos are the strongest trust signal for a contractor and help image search.
   The most useful first: land clearing (machine at work, before/after), then excavation. Landscape orientation, at least 1600 px wide.
 - **Also wanted:** a wider, higher-resolution version of the hero photo (the current one is 1170 px wide, so the
-  desktop hero shows it on the right two-thirds only), and photos of the bulldozer and dump truck for the equipment cards.
+  desktop hero shows it on the right two-thirds only), and a photo of the dump truck for its equipment card.
 - **Unlocks:**
   - `galleryPhotos` and `beforeAfterPhotos` in `serviceSections.ts`. The photos go in
     `src/assets/images/services/<service>/` and are optimized automatically.
