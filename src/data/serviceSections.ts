@@ -565,6 +565,16 @@ export const serviceSections: ServiceSectionData[] = [
         description: "A crew member in a helmet and ear protection cuts through a large limb with a chainsaw, then the camera shows it on the ground.",
       },
     ],
+    beforeAfterPhotos: [
+      {
+        before: { src: "tree-work/before-after/before-1.jpg", alt: "Large tree hung with Spanish moss in a fenced yard, with a crew member beside it in a lift" },
+        after: { src: "tree-work/before-after/after-1.jpg", alt: "The same yard with the tree taken down to a low stump" },
+      },
+      {
+        before: { src: "tree-work/before-after/before-2.jpg", alt: "Gravel drive blocked by a fallen tree and tangled branches" },
+        after: { src: "tree-work/before-after/after-2.jpg", alt: "The same gravel drive cleared and open again" },
+      },
+    ],
     faqs: [
       {
         question: "Do I need a permit to remove trees in Lakeland, FL?",
