@@ -11,7 +11,8 @@ import { services } from "@data/services";
 import { reviews } from "@data/reviews";
 import { contact, getSocialHref } from "@data/contact";
 import { defaultValueProps } from "@data/valueProps";
-import { buildBreadcrumbSchema, SITE_URL } from "@utils/schema";
+import { buildBreadcrumbSchema, buildLocalBusinessSchema, SITE_URL } from "@utils/schema";
+import { citySeo, nearbyCities, orderServicesForCity } from "@utils/cityPage";
 
 export function getStaticPaths() {
   return serviceCities.map((city) => ({
@@ -22,35 +23,16 @@ export function getStaticPaths() {
 
 const { city } = Astro.props;
 
-const seoTitle = `Land Clearing & Excavation Services in ${city.name}, FL | Imagine Land Works, LLC`;
-const locationLabel = city.county ? `${city.county}, FL` : "FL";
+const { title: seoTitle, description: seoDescription } = citySeo(city);
 const coverageLabel = city.county ? `all of ${city.county}` : "all of Central Florida";
-const seoDescription = `Professional land clearing, excavation, and site preparation in ${city.name}, ${locationLabel}. Imagine Land Works serves ${city.name} and ${coverageLabel}. Licensed & insured. Free estimates.`;
+const placeLabel = city.region ? city.name : `${city.name}, FL`;
+const cityServices = orderServicesForCity(services, city);
+const hasLocalContent = Boolean(city.localIntro || city.typicalJobs?.length);
+const nearby = nearbyCities(city, serviceCities);
 
 const pageUrl = `${SITE_URL}/service-area/${city.slug}/`;
 
-const localBusinessSchema = {
-  "@context": "https://schema.org",
-  "@type": ["LocalBusiness", "LandscapingBusiness"],
-  name: "Imagine Land Works",
-  legalName: contact.legalName,
-  url: `${SITE_URL}/`,
-  telephone: contact.phone.display,
-  email: contact.email,
-  image: `${SITE_URL}/images/ImagineLandWorks.png`,
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: contact.address.street,
-    addressLocality: contact.address.city,
-    addressRegion: contact.address.state,
-    postalCode: contact.address.zip,
-    addressCountry: "US",
-  },
-  areaServed: [
-    { "@type": "City", name: city.name },
-    ...(city.county ? [{ "@type": "AdministrativeArea", name: city.county }] : []),
-  ],
-};
+const localBusinessSchema = buildLocalBusinessSchema({ city });
 
 const breadcrumbSchema = buildBreadcrumbSchema([
   { name: "Home",         item: `${SITE_URL}/` },
@@ -64,11 +46,11 @@ const breadcrumbSchema = buildBreadcrumbSchema([
   <Schema slot="head" schema={breadcrumbSchema} />
 
   <!-- Hero -->
-  <section class="bg-base-100 py-20">
+  <section class="bg-base-100 py-16 md:py-24">
     <div class="container mx-auto px-6 max-w-4xl">
       <!-- Breadcrumb -->
       <nav aria-label="Breadcrumb" class="mb-8">
-        <ol class="flex items-center gap-2 text-sm text-base-content/50">
+        <ol class="flex items-center gap-2 text-sm text-base-content/70">
           <li><a href="/" class="hover:text-primary transition-colors">Home</a></li>
           <li aria-hidden="true" class="select-none">/</li>
           <li><a href="/service-area/" class="hover:text-primary transition-colors">Service Area</a></li>
@@ -77,26 +59,67 @@ const breadcrumbSchema = buildBreadcrumbSchema([
         </ol>
       </nav>
 
-      <p class="text-secondary font-heading text-xl uppercase tracking-widest mb-3">
-        {city.county ? `${city.county}, FL` : "Florida"}
+      <p class="eyebrow mb-3">
+        {city.region ? "Regional Service" : city.county ? `${city.county}, FL` : "Florida"}
       </p>
       <h1 class="text-primary font-heading leading-tight mb-6">
-        Land Clearing Services in {city.county ? `${city.county}, FL` : "Florida"}
+        Land Clearing Services {city.region ? "Across" : "in"} {placeLabel}
       </h1>
       <p class="text-base-content/70 text-lg leading-relaxed max-w-2xl mb-8">
         {city.blurb}
       </p>
+      {city.travelNote && (
+        <p class="text-base-content/70 text-sm uppercase tracking-wide -mt-4 mb-8">{city.travelNote}</p>
+      )}
       <div class="flex flex-wrap gap-4">
-        <a href="/book/" class="btn btn-primary btn-lg">Request a Free Estimate</a>
-        <a href={`tel:${contact.phone.raw}`} class="btn btn-outline btn-lg">
+        <a href="/book/" class="btn btn-primary btn-lg" data-cta="estimate">Get a Free Estimate</a>
+        <a href={contact.phone.tel} class="btn btn-outline btn-primary btn-lg" data-cta="call">
           Call {contact.phone.display}
         </a>
       </div>
     </div>
   </section>
 
-  <!-- Services -->
-  <ServicesOverview services={services} />
+  {hasLocalContent && (
+    <section class="bg-base-200 py-16">
+      <div class="container mx-auto px-6 max-w-4xl">
+        <h2 class="text-primary font-heading mb-6">Land Clearing {city.region ? "Across" : "in"} {city.name}</h2>
+        {city.localIntro && (
+          <p class="text-base-content/80 text-lg leading-relaxed mb-6">{city.localIntro}</p>
+        )}
+        {city.typicalJobs?.length ? (
+          <>
+            <h3 class="font-heading text-xl mb-3">Typical {city.name} Jobs</h3>
+            <ul class="list-disc pl-6 space-y-1 text-base-content/80">
+              {city.typicalJobs.map((job) => <li>{job}</li>)}
+            </ul>
+          </>
+        ) : null}
+      </div>
+    </section>
+  )}
+
+  {nearby.length > 0 && (
+    <nav aria-labelledby="nearby-title" class="bg-base-100 border-b border-base-300 py-8">
+      <div class="container mx-auto px-6 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6">
+        <h2 id="nearby-title" class="font-heading text-primary text-base uppercase tracking-widest m-0">
+          Nearby service areas
+        </h2>
+        <ul class="flex flex-wrap gap-2">
+          {nearby.map((c) => (
+            <li>
+              <a href={`/service-area/${c.slug}/`} class="btn btn-sm btn-outline btn-primary">
+                {c.name}, FL
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </nav>
+  )}
+
+  <!-- Services (city's featured services first) -->
+  <ServicesOverview services={cityServices} />
 
   <!-- Value props -->
   <ValueProps items={defaultValueProps} />
@@ -120,8 +143,8 @@ const breadcrumbSchema = buildBreadcrumbSchema([
   <FreeEstimateCTA
     headline={`Get a Free Estimate in ${city.name}`}
     subheadline="No Obligation. No Guesswork."
-    body={`Whether you need land cleared, a site prepped, or a structure demolished in ${city.name}, we'll give you a straight, honest estimate fast. Serving ${city.name} and ${coverageLabel}.`}
-    ctaLabel="Request a Free Estimate"
+    body={`Whether you need land cleared, a site prepped, or old concrete removed in ${city.name}, we'll give you a straight, honest estimate fast. Serving ${city.name} and ${coverageLabel}.`}
+    ctaLabel="Get a Free Estimate"
     ctaHref="/book/"
     phone={contact.phone.display}
     phoneLabel="Call Us Today"

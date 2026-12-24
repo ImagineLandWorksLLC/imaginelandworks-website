@@ -11,10 +11,18 @@ import webmcp from 'astro-webmcp';
 export default defineConfig({
    site: 'https://imaginelandworks.com',
    trailingSlash: 'always',
+   // Astro 7 defaults to JSX whitespace rules, which drop the space around links and bold text that
+   // sit on their own source line ("principles:integrity,quality"). Keep the lossless behaviour.
+   compressHTML: true,
    server: {
       port: 3030,
    },
-   integrations: [mdx(), sitemap(), webmcp()],
+   integrations: [
+      mdx(),
+      // Noindex pages (error pages, legal pages) must not be listed in the sitemap.
+      sitemap({ filter: (page) => !/[/](404|500|privacy|terms)[/]?$/.test(page) }),
+      webmcp(),
+   ],
    vite: {
       resolve: {
          alias: {

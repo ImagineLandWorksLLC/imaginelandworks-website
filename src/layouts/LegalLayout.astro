@@ -22,7 +22,8 @@ const hasToc = tocHeadings.length > 0;
 ---
 
 <BaseLayout title={title} description={description} image={image} canonical={canonical} noindex={noindex}>
-  <header>
+  <slot name="head" slot="head" />
+  <header class="sticky top-0 z-50">
     <Navbar />
   </header>
 
@@ -67,7 +68,8 @@ const hasToc = tocHeadings.length > 0;
     }, { passive: true });
 
     btn?.addEventListener("click", () => {
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
     });
 
     // TOC active section via IntersectionObserver
@@ -116,7 +118,8 @@ const hasToc = tocHeadings.length > 0;
   /* ---- TOC sidebar ---- */
   .toc-sidebar {
     position: sticky;
-    top: 2rem;
+    /* Below the sticky site header (NavBar publishes --header-h) */
+    top: calc(var(--header-h, 4rem) + 1.5rem);
     max-height: calc(100vh - 5rem);
     overflow-y: auto;
   }
@@ -131,7 +134,7 @@ const hasToc = tocHeadings.length > 0;
     font-weight: 700;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--color-accent);
+    color: var(--color-accent-text);
     margin: 0 0 0.6rem 0.75rem;
   }
 
@@ -160,7 +163,7 @@ const hasToc = tocHeadings.length > 0;
     border-radius: 4px;
     line-height: 1.4;
     transition: background 0.15s, color 0.15s, box-shadow 0.15s;
-    opacity: 0.6;
+    opacity: 0.75;
     box-shadow: inset 2px 0 0 var(--color-base-300);
   }
 
@@ -185,7 +188,7 @@ const hasToc = tocHeadings.length > 0;
     font-weight: 700;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: var(--color-accent);
+    color: var(--color-accent-text);
     border: 1px solid var(--color-accent);
     padding: 0.2em 0.65em;
     border-radius: 3px;
@@ -226,7 +229,7 @@ const hasToc = tocHeadings.length > 0;
   .legal-content :global(h1 + p + p) {
     font-size: 0.875rem;
     color: var(--color-base-content);
-    opacity: 0.6;
+    opacity: 0.75;
     margin-bottom: 0.25em;
   }
 
@@ -263,7 +266,6 @@ const hasToc = tocHeadings.length > 0;
     padding-top: 1.5rem;
     border-top: 1px solid var(--color-base-300);
     font-size: 0.875rem;
-    opacity: 0.7;
   }
 
   /* ---- Back to top ---- */

@@ -3,13 +3,14 @@ import DefaultLayout from "@layouts/DefaultLayout.astro";
 import Breadcrumb from "@components/services/Breadcrumb.astro";
 import FreeEstimateCTA from "@components/FreeEstimateCTA.astro";
 import Schema from "@components/Schema.astro";
-import { resources } from "@data/resources";
+import { resources, resourceCategoryLabels } from "@data/resources";
+import { formatResourceDate, getPublishedResources } from "@utils/resources";
 import { contact } from "@data/contact";
 import { buildBreadcrumbSchema, SITE_URL } from "@utils/schema";
 
-const seoTitle = "Land Clearing & Site Prep Resources | Imagine Land Works";
+const seoTitle = "Land Clearing & Site Prep Resources";
 const seoDescription =
-  "Guides on land clearing costs, permits, and site preparation for property owners in Lakeland and Polk County, FL.";
+  "Plain-language guides on land clearing costs, permits, and site preparation for property owners in Lakeland and Polk County, FL, from a local contractor.";
 
 const breadcrumbSchema = buildBreadcrumbSchema([
   { name: "Home",      item: `${SITE_URL}/` },
@@ -22,7 +23,7 @@ const breadcrumbSchema = buildBreadcrumbSchema([
 
   <section class="bg-base-100 py-16">
     <div class="container mx-auto px-6 text-center max-w-4xl">
-      <p class="text-secondary font-heading text-xl uppercase tracking-widest mb-2">
+      <p class="eyebrow mb-2">
         Guides &amp; Resources
       </p>
       <h1 class="text-primary font-heading leading-tight">
@@ -41,25 +42,26 @@ const breadcrumbSchema = buildBreadcrumbSchema([
     ]}
   />
 
-  <section class="bg-base-200 py-20">
+  <section class="bg-base-200 py-16 md:py-24">
     <div class="container mx-auto px-6">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
-        {resources.map((resource) => (
+        {getPublishedResources(resources).map((resource) => (
           <a
             href={`/resources/${resource.slug}/`}
-            class="card bg-base-100 shadow-md rounded-xl hover:shadow-xl transition-shadow duration-200 group no-underline"
+            class="card bg-base-100 shadow-sm rounded-box hover:shadow-lg transition-shadow duration-200 group no-underline"
           >
             <div class="card-body gap-3 p-7">
               <p class="text-secondary font-heading text-xs uppercase tracking-widest">
-                {resource.eyebrow}
+                {resourceCategoryLabels[resource.category]}
               </p>
               <h2 class="card-title font-heading text-primary text-xl leading-tight group-hover:underline">
                 {resource.title}
               </h2>
-              <p class="text-base-content/65 text-sm leading-relaxed grow">
+              <p class="text-base-content/70 text-sm leading-relaxed grow">
                 {resource.shortDescription}
               </p>
-              <span class="text-primary text-sm font-medium mt-2">
+              <time class="text-xs text-base-content/70" datetime={resource.publishDate}>{formatResourceDate(resource.publishDate)}</time>
+              <span class="text-primary text-sm mt-2">
                 Read more &rarr;
               </span>
             </div>
@@ -73,7 +75,7 @@ const breadcrumbSchema = buildBreadcrumbSchema([
     headline="Ready to Start Your Project?"
     subheadline="No Obligation. No Guesswork."
     body="Now that you know the costs and the process, let's talk specifics. Get a straight, honest estimate for your property, fast."
-    ctaLabel="Request a Free Estimate"
+    ctaLabel="Get a Free Estimate"
     ctaHref="/book/"
     phone={contact.phone.display}
     phoneLabel="Call Us Today"

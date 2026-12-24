@@ -22,16 +22,16 @@ export const services: Service[] = [
     anchor: "tree-work",
   },
   {
-    title: "Demolition",
+    title: "Concrete & Debris Removal",
     description:
-      "Safe and efficient demolition of structures, concrete slabs, and outbuildings, followed by full debris removal.",
+      "Breaking out and removing concrete slabs, driveways, patios and footings, followed by full debris hauling.",
     icon: "hammer",
     anchor: "demolition",
   },
   {
     title: "Excavation",
     description:
-      "Precision digging for foundations, utilities, ponds, and drainage systems using professional-grade equipment.",
+      "Precision digging for foundations, trenches, ponds, and drainage systems using professional-grade equipment.",
     icon: "digging",
     anchor: "excavation",
     featured: true,
@@ -40,14 +40,14 @@ export const services: Service[] = [
     title: "Land Clearing",
     description:
       "Full removal of trees, brush, and vegetation to prepare your property for construction, farming, or development.",
-    icon: "fire",
+    icon: "mountain-sun",
     anchor: "land-clearing",
     featured: true,
   },
   {
-    title: "Mulching",
+    title: "Forestry Mulching",
     description:
-      "Professional mulching services to suppress weeds, retain moisture, and enhance the health and appearance of your landscape.",
+      "Forestry mulching grinds vegetation in place, leaving a protective mulch layer with no burn piles and nothing to haul.",
     icon: "leaf",
     anchor: "mulching",
   },

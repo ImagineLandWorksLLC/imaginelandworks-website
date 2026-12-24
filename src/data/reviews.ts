@@ -6,8 +6,9 @@ export interface Review {
   link?: string;  // URL to the source review page
 }
 
-const GOOGLE_REVIEWS_URL =
-  "https://www.google.com/search?kgmid=/g/11nbw7x7pt&hl=en-US&q=Imagine+landwork+LLC#lrd=0x88dd394aca52a4cb:0xe1d83edc80b1a7dd,1,,,,";
+import { googleBusiness } from "@data/contact";
+
+const GOOGLE_REVIEWS_URL = googleBusiness.profileUrl;
 
 export const reviews: Review[] = [
   {

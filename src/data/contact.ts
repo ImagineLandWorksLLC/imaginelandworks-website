@@ -7,15 +7,36 @@ export interface SocialLink {
 }
 
 export interface HoursEntry {
+  /** Display label, e.g. "Mon – Fri". */
   days: string;
+  /** Display hours, or null when closed. */
   hours: string | null;
+  /** Schema.org days and 24-hour times for structured data; omitted when closed. */
+  schema?: { dayOfWeek: string[]; opens: string; closes: string };
 }
 
 const hours: HoursEntry[] = [
-  { days: "Mon – Fri", hours: "7:00 AM – 6:00 PM" },
-  { days: "Saturday", hours: "8:00 AM – 3:00 PM" },
+  {
+    days: "Mon – Fri",
+    hours: "7:00 AM – 6:00 PM",
+    schema: { dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "07:00", closes: "18:00" },
+  },
+  { days: "Saturday", hours: "8:00 AM – 3:00 PM", schema: { dayOfWeek: ["Saturday"], opens: "08:00", closes: "15:00" } },
   { days: "Sunday", hours: null },
 ];
+
+/**
+ * The business's Google Business Profile: the single source for every Google link on the site
+ * (testimonial sources, "Read more reviews" buttons, structured-data `sameAs`).
+ *
+ * The CID is the decimal form of the profile's own Maps ID (0xe1d83edc80b1a7dd), taken from the
+ * review link the owner supplied; the URL was checked to open the "Imagine Land Works, LLC" Maps
+ * listing with its reviews. Owner to-do: add the Business Profile's "Ask for reviews" link
+ * (g.page/r/…/review) as `writeReviewUrl` once supplied (docs/OWNER-DECISIONS.md).
+ */
+export const googleBusiness = {
+  profileUrl: "https://www.google.com/maps?cid=16273826370276141021",
+} as const;
 
 const social: SocialLink[] = [
   {
@@ -36,7 +57,7 @@ const social: SocialLink[] = [
   {
     key: "google",
     label: "Google Business",
-    href: "https://share.google/7OuoO8mwQ3tU3beW9",
+    href: googleBusiness.profileUrl,
   },
 ];
 
@@ -52,8 +73,11 @@ export const contact = {
   phone: {
     display: "(813) 690-9943",
     raw: "8136909943",
+    /** E.164 `tel:` href: use this for every phone link so dialing works the same everywhere. */
+    tel: "tel:+18136909943",
   },
   email: "seth@imaginelandworks.com",
+  /** Mailing address only: customers are not received here (owner confirmed 2026-12-07). */
   address: {
     street: "3454 Airfield Dr W",
     city: "Lakeland",

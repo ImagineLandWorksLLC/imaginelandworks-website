@@ -1,9 +1,15 @@
 ---
 import BookingLayout from "@layouts/BookingLayout.astro";
 import JobberForm from "@components/JobberForm.astro";
+import QuoteSummaryCard from "@components/QuoteSummaryCard.astro";
 import Schema from "@components/Schema.astro";
 import { contact } from "@data/contact";
+import { textUsHref } from "@utils/textHandoff";
 import { services } from "@data/services";
+import { buildBreadcrumbSchema, buildLocalBusinessSchema, SITE_URL } from "@utils/schema";
+
+// Same LocalBusiness node as every other page (shared @id), without its own @context.
+const { "@context": _ctx, ...businessNode } = buildLocalBusinessSchema();
 
 const contactPageSchema = {
   "@context": "https://schema.org",
@@ -12,52 +18,38 @@ const contactPageSchema = {
   description:
     "Request a free estimate for land clearing, excavation, site prep, mulching, tree work, and more in Lakeland, FL & Polk County.",
   url: "https://imaginelandworks.com/book/",
-  mainEntity: {
-    "@type": "LocalBusiness",
-    name: contact.legalName,
-    telephone: `+1${contact.phone.raw}`,
-    email: contact.email,
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: contact.address.street,
-      addressLocality: contact.address.city,
-      addressRegion: contact.address.state,
-      postalCode: contact.address.zip,
-      addressCountry: "US",
-    },
-    areaServed: [
-      "Lakeland, FL",
-      "Plant City, FL",
-      "Bartow, FL",
-      "Winter Haven, FL",
-      "Auburndale, FL",
-      "Lake Wales, FL",
-      "Polk County, FL",
-    ],
-    hasMap: "https://maps.google.com/?cid=imaginelandworks",
-  },
+  mainEntity: businessNode,
 };
+
+const breadcrumbSchema = buildBreadcrumbSchema([
+  { name: "Home",          item: `${SITE_URL}/` },
+  { name: "Free Estimate", item: `${SITE_URL}/book/` },
+]);
 ---
 
 <BookingLayout
-  title="Get a Free Estimate | Land Clearing & Excavation"
-  description="Request a free estimate from Imagine Land Works in Lakeland, FL. We specialize in land clearing, excavation, site prep, mulching, tree work, and more. Fast response."
+  title="Get a Free Land Clearing Estimate"
+  description="Request a free estimate from Imagine Land Works in Lakeland, FL for land clearing, excavation, site prep, mulching, tree work, and more. Fast response."
 >
   <Schema schema={contactPageSchema} />
+  <Schema schema={breadcrumbSchema} />
 
   <div class="container mx-auto px-4 py-12 lg:py-16">
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-start">
 
       <!-- ─── Left: SEO Content Column ─────────────────────────── -->
-      <div class="flex flex-col gap-10">
+      <!-- On mobile this wrapper dissolves (display: contents) so the form can sit right after the
+           page header instead of below everything else; on desktop it is the left column. -->
+      <div class="contents lg:flex lg:flex-col lg:gap-10">
 
         <!-- Page header -->
-        <div>
-          <p class="text-secondary font-heading text-sm uppercase tracking-widest mb-2">
+        <div class="order-1 lg:order-none">
+          <p class="eyebrow mb-3 flex items-center gap-3">
+            <span class="h-0.5 w-8 rounded-full bg-accent" aria-hidden="true"></span>
             Free Estimates · Fast Response
           </p>
-          <h1 class="text-primary font-heading text-5xl leading-tight mb-4">
-            Get a Free Quote
+          <h1 class="text-primary leading-tight mb-4">
+            Get a Free Estimate
           </h1>
           <p class="text-base-content/70 text-lg leading-relaxed">
             Serving Lakeland, Polk County, and surrounding Central Florida
@@ -67,7 +59,7 @@ const contactPageSchema = {
         </div>
 
         <!-- Services list -->
-        <div>
+        <div class="order-3 lg:order-none">
           <h2 class="font-heading text-primary text-2xl mb-5">Services We Quote</h2>
           <ul class="grid grid-cols-1 sm:grid-cols-2 gap-y-3 gap-x-4">
             {
@@ -86,12 +78,7 @@ const contactPageSchema = {
                       <path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z" />
                     </svg>
                   </span>
-                  <a
-                    href={`/services/#${service.anchor}`}
-                    class="hover:text-primary transition-colors duration-150"
-                  >
-                    {service.title}
-                  </a>
+                  <span>{service.title}</span>
                 </li>
               ))
             }
@@ -99,7 +86,7 @@ const contactPageSchema = {
         </div>
 
         <!-- What to expect steps -->
-        <div>
+        <div class="order-3 lg:order-none">
           <h2 class="font-heading text-primary text-2xl mb-5">What to Expect</h2>
           <ol class="flex flex-col gap-5">
             {
@@ -122,10 +109,10 @@ const contactPageSchema = {
                     {i + 1}
                   </span>
                   <div>
-                    <p class="font-semibold text-base-content leading-snug">
+                    <p class="font-bold text-base-content leading-snug">
                       {step.title}
                     </p>
-                    <p class="text-base-content/60 text-sm mt-0.5">{step.body}</p>
+                    <p class="text-base-content/70 text-sm mt-0.5">{step.body}</p>
                   </div>
                 </li>
               ))
@@ -134,23 +121,28 @@ const contactPageSchema = {
         </div>
 
         <!-- Call CTA card -->
-        <div class="bg-base-200 rounded-xl p-6 flex flex-col gap-1.5 border border-base-300">
+        <div class="order-3 lg:order-none bg-base-200 rounded-box p-6 flex flex-col gap-1.5 border border-base-300">
           <p class="font-heading text-primary text-xs uppercase tracking-widest">
             Prefer to call or text?
           </p>
           <a
-            href={`tel:${contact.phone.raw}`}
-            class="text-3xl font-heading text-primary hover:text-secondary transition-colors duration-150"
+            href={contact.phone.tel}
+            class="text-3xl font-heading tracking-wide text-primary hover:text-secondary transition-colors duration-150"
+            data-cta="call"
           >
             {contact.phone.display}
           </a>
-          <p class="text-base-content/55 text-sm">
-            Mon–Fri 7 AM–6 PM · Sat 8 AM–3 PM
+          <div class="flex flex-wrap gap-2 mt-2">
+            <a href={contact.phone.tel} class="btn btn-outline btn-primary btn-sm" data-cta="call">Call</a>
+            <a href={textUsHref} class="btn btn-outline btn-primary btn-sm" data-cta="text">Text us</a>
+          </div>
+          <p class="text-base-content/75 text-sm mt-2 mb-0">
+            {contact.hours.filter((h) => h.hours).map((h) => `${h.days} ${h.hours}`).join(" · ")}
           </p>
         </div>
 
         <!-- Service area note -->
-        <p class="text-base-content/45 text-sm leading-relaxed">
+        <p class="order-3 lg:order-none text-base-content/70 text-sm leading-relaxed">
           Proudly serving Lakeland, Plant City, Bartow, Winter Haven,
           Auburndale, Lake Wales, Haines City, and all of Polk County, FL.
           <a href="/service-area/" class="underline hover:text-primary transition-colors duration-150 ml-1">
@@ -161,8 +153,10 @@ const contactPageSchema = {
       </div>
 
       <!-- ─── Right: Form Column ─────────────────────────────────── -->
-      <div class="lg:sticky lg:top-6">
-        <div class="bg-base-100 rounded-2xl shadow-lg border border-base-300 p-2">
+      <div class="order-2 lg:order-none lg:sticky lg:top-[calc(var(--header-h,5rem)+1.5rem)]" id="request-form">
+        <h2 class="sr-only" tabindex="-1" data-request-form-heading>Estimate request form</h2>
+        <div class="bg-base-100 rounded-box shadow-lg border border-base-300 p-2">
+          <QuoteSummaryCard />
           <JobberForm />
         </div>
       </div>

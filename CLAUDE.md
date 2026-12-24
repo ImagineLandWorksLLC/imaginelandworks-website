@@ -5,22 +5,27 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Commands
 
 ```bash
-npm run dev       # Start dev server at localhost:4321 (uses polling for WSL2 compatibility)
+npm run dev       # Start dev server at localhost:3030 (server.port in astro.config.mjs; uses polling for WSL2)
 npm run build     # Build production site to ./dist/
 npm run preview   # Preview the production build locally
+npm run lint      # ESLint (src/); `npm run lint:fix` to autofix
+npm run format    # Prettier (src/); `npm run format:check` to verify only
+npm test          # Vitest: unit tests + build-output checks (run `npm run build` first for the latter)
+npx vitest run tests/estimate.test.ts   # Run a single test file (add `-t "name"` for one test)
 ```
 
-There are no lint or test commands configured.
+Build-output tests in `tests/build.test.ts` read `dist/` and are skipped when it does not exist. Requires Node >=22.23.4 (also pinned in `netlify.toml`).
 
 ## Architecture
 
-This is an **Astro 6** static site for Imagine Land Works (a Lakeland, FL land clearing and excavation business). Pages are primarily `.mdx` files; UI is built with Astro components.
+This is an **Astro 7** static site for Imagine Land Works (a Lakeland, FL land clearing and excavation business), deployed on Netlify. Pages are a mix of `.mdx` and `.astro`; UI is built with Astro components. `trailingSlash: 'always'` is set, so internal links and canonical URLs must end in `/`.
 
 ### Layout hierarchy
 
 ```
 BaseLayout.astro       ← <html> shell, loads global CSS, SEO component
   DefaultLayout.astro  ← NavBar + <main> slot + NavFooter (used by most pages)
+  BookingLayout.astro  ← NavBar + <main> slot (used by /book)
   LegalLayout.astro    ← NavBar + sticky TOC sidebar + back-to-top + NavFooter (privacy, terms)
 ```
 
@@ -37,7 +42,12 @@ layout: "@layouts/DefaultLayout.astro"
 
 - **Tailwind CSS v4** loaded via `@tailwindcss/vite` plugin (not PostCSS).
 - **DaisyUI v5** loaded via `@plugin "daisyui"` in `src/assets/css/app.css`.
-- Custom DaisyUI theme `imagine-landworks` is defined in `app.css` — always use its semantic tokens (`--color-primary`, `--color-secondary`, `--color-accent`, etc.) rather than hardcoded colors.
+- Custom DaisyUI theme `imagine-landworks` is defined in `app.css` — always use its semantic tokens (`--color-primary`, `--color-secondary`, `--color-accent`, etc.) rather than hardcoded colors. Extra tokens (`accent-text`, `accent-strong`, `accent-on-dark`, `secondary-on-dark`, `font-heading`, `font-body`) live in the `@theme` block; there is no `tailwind.config.ts` (Tailwind v4 would ignore it).
+- Palette roles: **primary** forest green (headings, dark bands, footer, main button on light surfaces), **secondary** leaf green (eyebrows, links, main button on forest bands; as text only on base-100/200), **accent** earth brown for rules, icons and small highlights, **accent-text** for brown text on light backgrounds (plain `text-accent` fails contrast there), **accent-strong** for the brown estimate band with white text, **accent-on-dark** for stars and icons on forest. The logo's orange (`brand-orange`, `btn-brand`, dark text) is for the header only: its estimate button and current-page rule. `tests/contrast.test.ts` checks every pairing; run it after changing a color.
+- CTA hierarchy: one solid green "Get a Free Estimate" (`/book/`) per block (`btn-primary` on light and brown, `btn-secondary` on forest), then outline Call / Text us, then text links. Section intros use `SectionHeader.astro` (eyebrow, heading level 2 or 3, optional intro).
+- The footer is forest green, so pages must not end in a `bg-primary` band; use the brown estimate band.
+- Interactive touches are part of the brand: count-up metrics (`src/utils/countUp.ts`), hover lift on equipment and service cards, the How It Works tractor, the gallery lightbox and the 404 grass. Keep them, and skip motion under `prefers-reduced-motion`.
+- Scroll reveal is progressive: add `data-reveal`; `src/utils/reveal.ts` hides only below-the-fold elements, and never without JS or under reduced motion.
 - Fonts are self-hosted in `public/fonts/`: **Oswald 700** (headings, `font-heading`) and **Poppins 400** (body, `font-body`).
 
 ### Path aliases (tsconfig.json)
@@ -50,18 +60,24 @@ layout: "@layouts/DefaultLayout.astro"
 | `@data/*` | `src/data/*` |
 | `@utils/*` | `src/utils/*` |
 
+Aliases are also repeated in `vitest.config.ts` (and `@data`/`@utils` in the `vite.resolve.alias` block of `astro.config.mjs`); add a new alias in all of them.
+
 ### SEO
 
 Every page's metadata flows through `SEO.astro`, which handles `<title>`, meta description, canonical URL, robots, Open Graph, and Twitter Card. The `PageFrontmatter` interface exported from `SEO.astro` is the shared type used across all layouts and pages.
 
 ### Icons
 
-FontAwesome icons (`@fortawesome/free-solid-svg-icons`) are used without a React/SVG component library. The pattern is to import icon definitions and manually construct the SVG string in Astro component script blocks (see `ServicesOverview.astro`).
+FontAwesome icons (`@fortawesome/free-solid-svg-icons`) are used without a React/SVG component library. `src/utils/icons.ts` maps string keys (used by data files, e.g. `icon: "gears"`) to icon definitions and exports `iconSvg(key, className)`, rendered with `<Fragment set:html={iconSvg(...)} />`. To use a new icon, import it in `icons.ts` and add a key.
 
 ### External integrations
 
 - **Jobber** — booking/work-request form embedded via `JobberForm.astro`. The form is injected by a third-party script from `d3ey4dbjkt2f6s.cloudfront.net` using a `clienthub_id`. Used on the home page and `/book`.
-- **Sitemap** — generated automatically by `@astrojs/sitemap` at build time; `site` is set to `https://imaginelandworks.com` in `astro.config.mjs`.
+- **Map** — `ServiceAreaMap.astro` calls `initServiceMap()` (`src/utils/serviceMap.ts`): Leaflet with an OpenFreeMap vector basemap (MapLibre GL via `@maplibre/maplibre-gl-leaflet`, no API key). Leaflet and MapLibre are bundled npm dependencies, dynamically imported when the map nears the viewport (no third-party CDN). Without WebGL the pins show on a plain background (free raster tiles need a key). The CSP in `netlify.toml` allows `tiles.openfreemap.org` and `worker-src 'self' blob:`.
+- **Sitemap** — generated automatically by `@astrojs/sitemap` at build time (404/500 filtered out); `site` is set to `https://imaginelandworks.com` in `astro.config.mjs`.
+- **IndexNow** — local Netlify build plugin `netlify/plugins/indexnow/` submits the URLs from the built sitemap after deploy.
+- **astro-webmcp** — Astro integration registered in `astro.config.mjs`.
+- **CSP** — `netlify.toml` sets a strict Content-Security-Policy; any new third-party script, image, font, or fetch origin must be added there or it will be blocked in production.
 
 ### Data layer
 
@@ -72,18 +88,28 @@ All site content is driven by TypeScript data files in `src/data/`:
 | `services.ts` | Service cards on home/services pages; slugs for `[slug].astro` |
 | `serviceSections.ts` | Full content for each service detail page |
 | `serviceArea.ts` | City list, lat/lng, map markers, city page generation |
-| `contact.ts` | Phone, email, address, social URLs used site-wide |
+| `contact.ts` | Phone, email, address, social URLs used site-wide; `googleBusiness.profileUrl` is the only Google link (reviews, CTAs, `sameAs`; a build test enforces it) |
+| `legal.ts` | `legalContact` for the privacy & terms pages (derived from `contact.ts`), document status; also the third-party provider registry (`tests/compliance.test.ts` fails on any third-party origin not listed there) |
+| `serviceZips.ts` | ZIP → city-page map for the ZIP checker (`src/utils/zip.ts`; 33x/34x fall back to "likely") |
+| `gallery.ts`, `equipment.ts` | Gallery photos/before-afters and equipment cards (photos optional until real ones exist) |
 | `faqs.ts` | FAQ accordion on home and service pages |
-| `reviews.ts` | Testimonials carousel |
+| `reviews.ts` | Testimonials section |
 | `metrics.ts` | "By the Numbers" statistics |
 | `valueProps.ts` | Value proposition cards |
 | `processSteps.ts` | "How It Works" steps |
+| `estimator.ts` | Calculator rates and `pricingStatus` (only `approved` rates are ever shown as dollars; also feeds service-page price ranges) |
+| `projectOptions.ts` | Shared vegetation/terrain/access options for the calculator and planner |
+| `projects.ts` | Verified project case studies (ships empty; see `docs/ADDING-PROJECTS.md`) |
+| `resources.ts` | Resource articles (`category`, `draft`); see `docs/ADDING-ARTICLES.md`. Unverified drafts live in `resourceDrafts.ts` with `[VERIFY: …]` notes; a test blocks publishing any article that still has one |
 
 ### Structured data (JSON-LD)
 
 - **Wrapper component:** `src/components/Schema.astro` — outputs a `<script type="application/ld+json">` block.
-- **Utility:** `src/utils/schema.ts` — exports `buildBreadcrumbSchema()` and `SITE_URL`.
-- **Where schemas live:** inline in `src/pages/index.mdx`, `src/pages/book.astro`, `src/pages/services/[slug].astro`, `src/pages/service-area/index.astro`, `src/pages/service-area/[city].astro`.
+- **Utility:** `src/utils/schema.ts` — exports `buildBreadcrumbSchema()`, `buildLocalBusinessSchema()` (the single LocalBusiness definition; do not hand-write copies), and `SITE_URL`.
+- **Where schemas live:** `buildLocalBusinessSchema()` is used in `src/pages/index.astro`, `src/pages/book.astro`, `services/[slug].astro`, and `service-area/[city].astro`; other schemas are inline in `src/pages/index.astro`, `src/pages/book.astro`, `src/pages/services/[slug].astro`, `src/pages/service-area/index.astro`, `src/pages/service-area/[city].astro`.
+- **MDX pitfall:** an `.mdx` page with a frontmatter `layout:` does not pass named slots to its layout, so `slot="head"` content is silently dropped (`tests/mdxHeadSlot.test.ts` guards this). For breadcrumbs on such a page use the `breadcrumb:` frontmatter field (`DefaultLayout` renders the JSON-LD); for anything else, use an `.astro` page.
+- **LocalBusiness is a service-area business:** the Lakeland address is mailing-only, so the node has city/state/ZIP but no `streetAddress` or `geo`; hours come from `contact.hours[].schema`. There is deliberately no `aggregateRating`/`review` markup (self-serving reviews aren't eligible). Build tests enforce both.
+- **Titles:** `SEO.astro` appends ` | Imagine Land Works`, so hand-written titles omit the brand and stay ≤ 39 characters. A build test enforces titles ≤ 60 and descriptions 120–160 characters on indexable pages.
 
 ### Do NOT edit these files
 
@@ -109,3 +135,39 @@ All site content is driven by TypeScript data files in `src/data/`:
 | Edit heading/body font sizes | `src/assets/css/app.css` (`@layer base` block) |
 | Change the OG share image | Replace `src/assets/images/og-default.png` (keep dimensions 1200×630) |
 | Add JSON-LD schema to a page | Import `Schema.astro`, pass a schema object; use `buildBreadcrumbSchema` from `@utils/schema` |
+
+### Pure logic modules (unit-tested in `tests/`)
+
+| Module | Purpose |
+|---|---|
+| `src/utils/estimate.ts` | `calculateEstimate()` — never returns a $0 range; unapproved/quote-only services return a custom-estimate result |
+| `src/utils/planner.ts` | Rule table + `recommendServices()` and step navigation for `/plan-your-project/` |
+| `src/utils/projects.ts` | `validateProject()`, `getPublishedProjects()` (throws on invalid published projects), `filterProjects()` |
+| `src/utils/resources.ts` | Published/related article helpers |
+| `src/utils/quoteSummary.ts` | Builds the project summary kept in `sessionStorage` and shown on `/book/` (never in URLs or analytics) |
+
+### Images
+
+Service and project photos live in `src/assets/images/{services,projects}/` and are resolved with `resolveServiceImage()` (`src/utils/images.ts`) so Astro optimizes them. Do not put photos in `public/`.
+
+### Extra docs
+
+`docs/ADDING-PROJECTS.md`, `docs/ADDING-ARTICLES.md`, `docs/JOBBER.md`, `docs/OWNER-DECISIONS.md`, `docs/content-backlog.md`.
+
+`docs/compliance/` (legal audit and attorney notes) is local-only and gitignored: never commit it or copy its contents into tracked files. The privacy, terms and accessibility pages must describe what the site actually does: a new third-party service needs an entry in `src/data/legal.ts` and in `privacy.mdx` (tests enforce both). Never write "licensed" in site copy unless a license number is on record (a test enforces this). After changing a browser-side dependency or font, run `node scripts/generate-third-party-notices.mjs`.
+
+### Conversion UI
+
+- Phone links always use `contact.phone.tel` (E.164; a build test enforces one format).
+- `MobileActionBar.astro` (sticky Call / Free Estimate, below `lg`) is rendered by `DefaultLayout`; `/book/` uses `BookingLayout` and has none.
+- Text links use `textUsHref` from `src/utils/textHandoff.ts` (built from `contact.phone.tel`). "Text this to us" buttons (`TextHandoffButton.astro`, on the calculator, planner and `/book/` summary) build an `sms:` link with the summary only when clicked, copy it too, and never send it anywhere else; see `docs/JOBBER.md`.
+- Key CTAs carry `data-cta="call|text|estimate|book-fallback"`; `src/utils/track.ts` raises an `ilw:cta` DOM event and sends nothing. Any analytics tool needs an owner decision and a Privacy Policy update first.
+- The estimate calculator has a Simple view (default: service + lot-size slider) and a Detailed view (the same slider plus site details). The slider's last step means "more than the largest size" and returns a custom estimate. ZIP never affects or blocks the price.
+
+### Brand icons
+
+`public/favicon.svg` (~2 MB) and `public/images/ImagineLandWorks.png` (~1.2 MB) are sources only. `node scripts/generate-icons.mjs` builds the linked favicons, the 512px structured-data logo and the footer logo (`src/assets/images/logo-full.png`); rerun it after changing either source.
+
+### Client-side scripts
+
+Interactive scripts follow the existing pattern: a bundled `<script>` in the `.astro` file that imports typed helpers from `src/utils/`. Avoid `define:vars` for new code.

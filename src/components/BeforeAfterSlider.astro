@@ -1,4 +1,6 @@
 ---
+import { Image } from "astro:assets";
+import { resolveServiceImage } from "@utils/images";
 interface Photo {
   src?: string;
   alt?: string;
@@ -12,7 +14,9 @@ interface Props {
 }
 
 const { before, after, caption, class: className } = Astro.props;
-const hasBoth = !!before.src && !!after.src;
+const beforeMeta = resolveServiceImage(before.src);
+const afterMeta = resolveServiceImage(after.src);
+const hasBoth = !!beforeMeta && !!afterMeta;
 
 const placeholderIcon = `
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-12 text-base-content/20" aria-hidden="true">
@@ -22,25 +26,31 @@ const placeholderIcon = `
 ---
 
 {hasBoth ? (
-  <div class:list={["ba-slider relative overflow-hidden rounded-2xl select-none", className]}>
-    <img
-      src={after.src}
+  <div class:list={["ba-slider relative overflow-hidden rounded-box select-none", className]}>
+    <Image
+      src={afterMeta!}
       alt={after.alt ?? "After"}
       class="ba-img ba-after w-full h-full object-cover"
       loading="lazy"
+      width={1000}
+      widths={[600, 1000]}
+      sizes="(min-width: 1024px) 380px, 100vw"
     />
-    <img
-      src={before.src}
+    <Image
+      src={beforeMeta!}
       alt={before.alt ?? "Before"}
       class="ba-img ba-before w-full h-full object-cover"
       loading="lazy"
+      width={1000}
+      widths={[600, 1000]}
+      sizes="(min-width: 1024px) 380px, 100vw"
       style="clip-path: inset(0 50% 0 0);"
     />
 
-    <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-base-content/80 text-base-100 pointer-events-none">
+    <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-base-content/80 text-base-100 pointer-events-none">
       Before
     </span>
-    <span class="absolute top-3 right-3 px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-primary text-primary-content pointer-events-none">
+    <span class="absolute top-3 right-3 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-primary text-primary-content pointer-events-none">
       After
     </span>
 
@@ -58,28 +68,29 @@ const placeholderIcon = `
       min="0"
       max="100"
       value="50"
+      aria-valuetext="50% before photo shown"
       class="ba-range absolute inset-0 w-full h-full m-0"
-      aria-label={`Drag to compare before and after${caption ? `: ${caption}` : ""}`}
+      aria-label={`Compare before and after photos${caption ? `: ${caption}` : ""}`}
     />
   </div>
 ) : (
-  <div class:list={["grid grid-cols-2 gap-1 rounded-2xl overflow-hidden", className]}>
+  <div class:list={["grid grid-cols-2 gap-1 rounded-box overflow-hidden", className]}>
     {(["Before", "After"] as const).map((label) => (
       <div class="relative w-full aspect-4/3 bg-base-200 border-2 border-dashed border-base-content/10 flex flex-col items-center justify-center gap-2">
         <Fragment set:html={placeholderIcon} />
-        <p class="font-heading text-xs uppercase tracking-wider text-base-content/30">{label}</p>
+        <p class="font-heading text-xs uppercase tracking-wider text-base-content/70">{label}</p>
       </div>
     ))}
   </div>
 )}
 
 {caption && (
-  <p class="text-center text-xs uppercase tracking-wider text-base-content/40 mt-2">
+  <p class="text-center text-xs uppercase tracking-wider text-base-content/70 mt-2">
     {caption}
   </p>
 )}
 
-<style>
+<style is:global>
   .ba-slider {
     aspect-ratio: 4 / 3;
     touch-action: pan-y;
@@ -102,7 +113,7 @@ const placeholderIcon = `
     bottom: 0;
     left: 0;
     width: 3px;
-    background: #fff;
+    background: var(--color-base-100);
     box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25);
   }
 
@@ -114,8 +125,8 @@ const placeholderIcon = `
     width: 40px;
     height: 40px;
     border-radius: 9999px;
-    background: #fff;
-    color: #1f3d2b;
+    background: var(--color-base-100);
+    color: var(--color-primary);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -142,7 +153,7 @@ const placeholderIcon = `
   }
 
   .ba-range:focus-visible ~ .ba-handle .ba-handle-grip {
-    outline: 2px solid #e8952a;
+    outline: 2px solid var(--color-accent);
     outline-offset: 2px;
   }
 </style>
@@ -157,6 +168,7 @@ const placeholderIcon = `
     const update = (val: number) => {
       before.style.clipPath = `inset(0 ${100 - val}% 0 0)`;
       handle.style.left = `${val}%`;
+      range.setAttribute("aria-valuetext", `${val}% before photo shown`);
     };
 
     range.addEventListener("input", () => update(Number(range.value)));

@@ -1,13 +1,26 @@
 import type { FAQ } from "@data/faqs";
+import { resourceDrafts } from "@data/resourceDrafts";
 
 export interface ResourceSection {
   heading?: string;
   paragraphs: string[];
 }
 
+export type ResourceCategory = "pricing-planning" | "regulations-permitting" | "building-tips" | "maintenance";
+
+export const resourceCategoryLabels: Record<ResourceCategory, string> = {
+  "pricing-planning": "Pricing & Planning",
+  "regulations-permitting": "Regulations & Permitting",
+  "building-tips": "Building Tips",
+  maintenance: "Property Maintenance",
+};
+
 export interface Resource {
   slug: string;
   eyebrow: string;
+  category: ResourceCategory;
+  /** Drafts are excluded from pages, the index, and the sitemap. New articles should start as drafts until fact-checked. */
+  draft?: boolean;
   title: string;
   shortDescription: string;
   seoTitle: string;
@@ -23,10 +36,11 @@ export const resources: Resource[] = [
   {
     slug: "land-clearing-cost-florida",
     eyebrow: "Pricing & Planning",
+    category: "pricing-planning",
     title: "How Much Does Land Clearing Cost in Florida?",
     shortDescription:
       "The main factors that drive land clearing pricing in Florida, and how to get an accurate estimate for your property.",
-    seoTitle: "How Much Does Land Clearing Cost in Florida? | Imagine Land Works",
+    seoTitle: "Land Clearing Cost in Florida",
     seoDescription:
       "Learn what drives land clearing costs in Florida, from acreage and vegetation density to debris removal, and how to get an accurate quote for your property.",
     publishDate: "2026-01-15",
@@ -79,10 +93,11 @@ export const resources: Resource[] = [
   {
     slug: "land-clearing-permits-florida",
     eyebrow: "Regulations & Permitting",
+    category: "regulations-permitting",
     title: "Do You Need Permits to Clear Land in Florida?",
     shortDescription:
       "Permit requirements for land clearing vary by county and property type in Florida. Here's what to check before you start.",
-    seoTitle: "Do You Need Permits to Clear Land in Florida? | Imagine Land Works",
+    seoTitle: "Land Clearing Permits in Florida",
     seoDescription:
       "Land clearing permit rules vary by Florida county and property use. Learn when a permit is typically required and how to confirm the rules for your property.",
     publishDate: "2026-01-22",
@@ -134,10 +149,11 @@ export const resources: Resource[] = [
   {
     slug: "land-prep-mistakes-home-build",
     eyebrow: "Building Tips",
+    category: "building-tips",
     title: "5 Mistakes to Avoid When Prepping Land for a Home Build",
     shortDescription:
       "Common, costly mistakes property owners make when prepping raw land for a home build, and how to avoid them.",
-    seoTitle: "5 Mistakes to Avoid When Prepping Land for a Home Build | Imagine Land Works",
+    seoTitle: "5 Land Prep Mistakes Before You Build",
     seoDescription:
       "Avoid these 5 common mistakes when prepping raw land for a home build in Florida, from skipping utility locates to underestimating soil compaction.",
     publishDate: "2026-02-03",
@@ -185,4 +201,6 @@ export const resources: Resource[] = [
     ],
     relatedServiceSlugs: ["site-preparation", "land-clearing", "excavation"],
   },
+  // Unpublished drafts (draft: true) awaiting fact-checking; see resourceDrafts.ts.
+  ...resourceDrafts,
 ];
