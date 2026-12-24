@@ -53,32 +53,31 @@ const columns = [
   },
 ];
 
-const heading = "font-heading text-secondary-on-dark text-sm uppercase tracking-[0.16em] pb-3 mb-5 border-b border-neutral-content/10";
-const link = "text-neutral-content/75 hover:text-neutral-content transition-colors";
+const heading = "font-body text-secondary-on-dark text-[0.75rem] font-semibold uppercase tracking-[0.18em] pb-3 mb-5 border-b border-white/10";
+const link = "text-primary-content/75 hover:text-primary-content transition-colors";
 ---
 
-<!-- Logo-black footer, so it reads as separate from the forest estimate band above it -->
-<footer class="bg-neutral text-neutral-content border-t-4 border-accent">
+<!-- Forest footer. Pages should not end in a forest band, or the two would merge. -->
+<footer class="bg-primary text-primary-content border-t border-white/10 text-[15px] md:text-base">
 
   <!-- Main grid -->
-  <div class="container mx-auto px-6 lg:px-8 py-16 md:py-20">
-    <div class="grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-[1.3fr_1fr_1fr_1fr_1.8fr] lg:gap-10">
+  <div class="container mx-auto px-8 py-24 md:py-28">
+    <div class="grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-[1.4fr_1fr_1fr_1fr_1.9fr] lg:gap-12">
 
       <!-- Brand -->
-      <div class="sm:col-span-2 lg:col-span-4 xl:col-span-1 flex flex-col gap-6">
+      <div class="sm:col-span-2 lg:col-span-4 xl:col-span-1 flex flex-col gap-8">
         <Image
           src={logo}
           alt="Imagine Land Works logo"
-          widths={[192, 384]}
-          sizes="192px"
+          widths={[256, 512]}
+          sizes="256px"
           loading="lazy"
           decoding="async"
-          class="w-48 h-auto"
+          class="w-64 h-auto"
         />
-        <p class="text-sm leading-relaxed text-neutral-content/75 max-w-[28ch] mb-0">
+        <p class="text-sm leading-relaxed text-primary-content/75 max-w-[28ch] mb-0">
           Professional land clearing and site preparation serving the region since {contact.founding}.
         </p>
-        <a href="/book/" class="btn btn-accent self-start whitespace-nowrap" data-cta="estimate">Get a Free Estimate</a>
       </div>
 
       {columns.map((col) => (
@@ -115,13 +114,13 @@ const link = "text-neutral-content/75 hover:text-neutral-content transition-colo
               <span class="min-w-0">{contact.email.split("@")[0]}@<wbr />{contact.email.split("@")[1]}</span>
             </a>
           </li>
-          <li class="flex items-center gap-3 text-neutral-content/75">
+          <li class="flex items-center gap-3 text-primary-content/75">
             <span class="shrink-0 text-secondary-on-dark"><Fragment set:html={pinSvg} /></span>
             {contact.address.city}, {contact.address.state}
           </li>
         </ul>
-        <h3 class="font-heading text-secondary-on-dark text-sm uppercase tracking-[0.16em] mb-2">Hours</h3>
-        <dl class="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm text-neutral-content/75">
+        <h3 class="font-body text-secondary-on-dark text-[0.75rem] font-semibold uppercase tracking-[0.18em] mb-2">Hours</h3>
+        <dl class="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm text-primary-content/75">
           {contact.hours.map((h) => (
             <>
               <dt>{h.days}</dt>
@@ -135,18 +134,18 @@ const link = "text-neutral-content/75 hover:text-neutral-content transition-colo
   </div>
 
   <!-- Bottom bar -->
-  <div class="border-t border-neutral-content/10">
-    <div class="container mx-auto px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+  <div class="border-t border-white/12">
+    <div class="container mx-auto px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-4">
 
-      <span class="text-xs text-neutral-content/70 tracking-wide text-center sm:text-left">
+      <span class="text-xs text-primary-content/70 tracking-wide text-center sm:text-left">
         &copy; {year} {contact.legalName}
       </span>
 
-      <div class="flex flex-wrap justify-center gap-x-6 gap-y-1 text-xs text-neutral-content/70">
-        <a href="/terms/" class="inline-flex items-center min-h-6 hover:text-neutral-content transition-colors">Terms of Use</a>
-        <a href="/privacy/" class="inline-flex items-center min-h-6 hover:text-neutral-content transition-colors">Privacy Policy</a>
-        <a href="/accessibility/" class="inline-flex items-center min-h-6 hover:text-neutral-content transition-colors">Accessibility</a>
-        <a href="/third-party-notices.txt" class="inline-flex items-center min-h-6 hover:text-neutral-content transition-colors">Open-Source Notices</a>
+      <div class="flex flex-wrap justify-center gap-x-6 gap-y-1 text-xs text-primary-content/70">
+        <a href="/terms/" class="inline-flex items-center min-h-6 hover:text-primary-content transition-colors">Terms of Use</a>
+        <a href="/privacy/" class="inline-flex items-center min-h-6 hover:text-primary-content transition-colors">Privacy Policy</a>
+        <a href="/accessibility/" class="inline-flex items-center min-h-6 hover:text-primary-content transition-colors">Accessibility</a>
+        <a href="/third-party-notices.txt" class="inline-flex items-center min-h-6 hover:text-primary-content transition-colors">Open-Source Notices</a>
       </div>
 
       <div class="flex gap-2.5">
@@ -155,7 +154,7 @@ const link = "text-neutral-content/75 hover:text-neutral-content transition-colo
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Facebook (opens in a new tab)"
-          class="size-11 rounded-full flex items-center justify-center ring-1 ring-neutral-content/20 bg-neutral-content/5 hover:bg-neutral-content/15 transition-colors"
+          class="size-11 rounded-full flex items-center justify-center ring-1 ring-white/20 bg-white/6 hover:bg-white/15 hover:ring-white/35 transition-all duration-200"
         >
           <img src={FacebookIcon.src} alt="" aria-hidden="true" width="18" height="18" class="size-4.5 invert opacity-75" />
         </a>
@@ -164,7 +163,7 @@ const link = "text-neutral-content/75 hover:text-neutral-content transition-colo
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Instagram (opens in a new tab)"
-          class="size-11 rounded-full flex items-center justify-center ring-1 ring-neutral-content/20 bg-neutral-content/5 hover:bg-neutral-content/15 transition-colors"
+          class="size-11 rounded-full flex items-center justify-center ring-1 ring-white/20 bg-white/6 hover:bg-white/15 hover:ring-white/35 transition-all duration-200"
         >
           <img src={InstagramIcon.src} alt="" aria-hidden="true" width="18" height="18" class="size-4.5 invert opacity-75" />
         </a>

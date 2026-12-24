@@ -70,7 +70,7 @@ const values = [
       spaces, delivering professional land clearing, site preparation, and
       excavation for homeowners, builders, and landowners across Central Florida.
     </p>
-    <a href="/book/" class="btn btn-accent btn-lg" data-cta="estimate">
+    <a href="/book/" class="btn btn-secondary btn-lg" data-cta="estimate">
       Get a Free Estimate
     </a>
   </div>
@@ -136,7 +136,7 @@ const values = [
 
 
         <div class="flex gap-4 pt-2 flex-wrap">
-          <a href="/book/" class="btn btn-accent btn-lg" data-cta="estimate">Get a Free Estimate</a>
+          <a href="/book/" class="btn btn-primary btn-lg" data-cta="estimate">Get a Free Estimate</a>
           <a href="/services/" class="btn btn-outline btn-primary btn-lg">View Our Services</a>
         </div>
       </div>
@@ -202,7 +202,7 @@ const values = [
         {values.map(({ icon, title, body }) => (
           <div class="card bg-base-100 shadow-sm rounded-box ">
             <div class="card-body p-6 text-center gap-3 items-center">
-              <span class="w-12 h-12 rounded-box bg-secondary/10 text-secondary flex items-center justify-center shrink-0">
+              <span class="w-12 h-12 rounded-box bg-accent/15 text-accent-text flex items-center justify-center shrink-0">
                 <Fragment set:html={iconSvg(icon, "size-5")} />
               </span>
               <h4 class="font-heading text-primary text-lg mb-0">{title}</h4>
@@ -219,13 +219,14 @@ const values = [
 <!-- ───────────────────────────────────────────────
      4. CLOSING STATEMENT
      ─────────────────────────────────────────────── -->
-<section class="bg-primary text-primary-content py-16 md:py-24">
+<!-- Brown, not forest, so it stays separate from the forest footer below -->
+<section class="bg-accent-strong text-primary-content py-16 md:py-24">
   <div class="container mx-auto px-6 text-center max-w-2xl" data-reveal>
     <p class="font-heading uppercase tracking-wide text-3xl md:text-4xl leading-tight mb-8">
       Can you imagine the land works?
     </p>
     <div class="flex flex-wrap justify-center gap-3">
-      <a href="/book/" class="btn btn-accent btn-lg" data-cta="estimate">Get a Free Estimate</a>
+      <a href="/book/" class="btn btn-primary btn-lg" data-cta="estimate">Get a Free Estimate</a>
       <a href="/services/" class="btn btn-lg btn-outline border-primary-content/60 text-primary-content hover:bg-primary-content hover:text-primary hover:border-primary-content">View Our Services</a>
     </div>
   </div>

@@ -6,14 +6,15 @@
 
 /* -------------------------------------------------------
    BRAND THEME
-   Colours sampled from the logo (src/assets/images/logo-full.png):
-   orange #EC7827, green #1A8A43, black #010101.
+   Forest, leaf green and earth brown. The logo's orange stays in the logo only.
    Roles:
    - primary   deep forest: headings, dark bands, footer, secondary buttons
-   - secondary logo green, darkened to pass 4.5:1 as text: eyebrows, links, checks
-   - accent    logo orange: the primary call to action ("Get a Free Estimate") and a
-               few highlights. Its label is near-black, never white (white is ~2.8:1).
-               On light surfaces use text-accent-text for orange text and icons.
+               and the main "Get a Free Estimate" button on light surfaces
+   - secondary leaf green: eyebrows, links, checks, and the main button on forest bands.
+               As text use it on base-100/200 only (4.18:1 on base-300).
+   - accent    earth brown: rules, icons and small highlights. Text on it is near-black
+               (white is 3.7:1). For brown text use accent-text; for a brown band with
+               white text use accent-strong; on tinted forest cards use accent-on-dark.
    tests/contrast.test.ts checks every pair; change a value there first.
    ------------------------------------------------------- */
 @plugin "daisyui/theme" {
@@ -21,22 +22,22 @@
   default: true;
   color-scheme: light;
 
-  /* Warm neutrals: paper, sand and stone rather than cold greys */
+  /* Neutral greys */
   --color-base-100: #FFFFFF;
-  --color-base-200: #F6F3EE;
-  --color-base-300: #E9E3D9;
+  --color-base-200: #F5F5F5;
+  --color-base-300: #E8E8E8;
   --color-base-content: #1F1F1F;
 
   /* Deep forest */
   --color-primary: #1F3D2B;
   --color-primary-content: #FFFFFF;
 
-  /* Logo green, darkened for text contrast */
-  --color-secondary: #157037;
+  /* Leaf green */
+  --color-secondary: #2E7D32;
   --color-secondary-content: #FFFFFF;
 
-  /* Logo orange, with logo-black text */
-  --color-accent: #EC7827;
+  /* Earth brown, with near-black text */
+  --color-accent: #A67C52;
   --color-accent-content: #141414;
 
   /* Neutral (DaisyUI default is fine for chips and tooltips) */
@@ -65,14 +66,16 @@
 }
 
 /* Extra brand tokens. Defined in @theme so Tailwind generates utilities for them
-   (text-accent-text, bg-accent-hover, text-secondary-on-dark, font-heading, font-body). */
+   (text-accent-text, bg-accent-strong, text-secondary-on-dark, font-heading, font-body). */
 @theme {
-  /* Burnt orange for orange text and icons on white and warm surfaces (bright orange fails there) */
-  --color-accent-text: #9A4A0E;
-  /* The orange button's hover fill (DaisyUI mixes 7% black into --color-accent) */
-  --color-accent-hover: #DC6E22;
-  /* Bright logo green for eyebrows and headings on the forest band */
-  --color-secondary-on-dark: #6CCB8A;
+  /* Darker brown for text and icons on light surfaces (the accent itself is only 3.7:1 on white) */
+  --color-accent-text: #7A5A3B;
+  /* The closing estimate band: dark enough for white text */
+  --color-accent-strong: #856342;
+  /* Light tan for stars and icons on tinted forest cards */
+  --color-accent-on-dark: #C9A57F;
+  /* Bright leaf green for eyebrows and headings on the forest band */
+  --color-secondary-on-dark: #5DBF5D;
 
   --font-heading: "Oswald", "Arial Narrow", sans-serif;
   --font-body: "Poppins", system-ui, sans-serif;
@@ -161,13 +164,16 @@
     font-size: 0.750rem;
   }
 
-  /* One visible focus style site-wide: forest on light, orange on dark bands. */
+  /* One visible focus style site-wide: forest on light, brown on forest, white on the brown band. */
   :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
     outline: 2px solid var(--color-primary);
     outline-offset: 2px;
   }
   :where(.bg-primary, .bg-neutral) :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
     outline-color: var(--color-accent);
+  }
+  :where(.bg-accent-strong) :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline-color: var(--color-primary-content);
   }
 }
 
@@ -188,6 +194,15 @@
   .eyebrow.on-dark {
     color: var(--color-secondary-on-dark);
   }
+  .eyebrow.on-brown {
+    color: var(--color-primary-content);
+  }
+}
+
+/* DaisyUI colours a button's focus ring like the button itself, which vanishes for green
+   buttons on forest and brown bands. Unlayered so it wins over DaisyUI's rule. */
+:is(.bg-primary, .bg-accent-strong) .btn:focus-visible {
+  outline-color: var(--color-primary-content);
 }
 
 /* -------------------------------------------------------

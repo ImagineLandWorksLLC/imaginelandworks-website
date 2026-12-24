@@ -34,7 +34,7 @@ const { metrics, heading } = Astro.props;
       {metrics.map((m) => (
         <div class="flex flex-col items-center text-center px-8 py-10 gap-3">
           {m.icon && (
-            <span class="text-secondary" aria-hidden="true">
+            <span class="text-accent-text" aria-hidden="true">
               <Fragment set:html={iconSvg(m.icon)} />
             </span>
           )}
