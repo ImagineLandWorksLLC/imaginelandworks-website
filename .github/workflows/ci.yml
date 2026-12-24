@@ -27,6 +27,11 @@ jobs:
       - name: Run ESLint
         run: npm run lint
 
+      - name: Legal pages are not older than main
+        run: |
+          git fetch --depth=1 origin +main:refs/remotes/origin/main
+          node scripts/check-legal-dates.mjs
+
   # ── Build ───────────────────────────────────────────────────────────────────
   build:
     name: Build

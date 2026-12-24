@@ -25,8 +25,12 @@ export type EstimateResult =
   | { kind: "custom"; serviceLabel: string; reason: string; factors: string[] }
   | { kind: "invalid"; errors: Partial<Record<"acres" | "zip", string>> };
 
+/**
+ * Shown wherever a dollar figure appears (calculator and service pages).
+ * tests/compliance.test.ts fails if a page shows a price without it.
+ */
 export const ESTIMATE_DISCLAIMER =
-  "These figures are preliminary planning estimates, not a final quote. Actual pricing depends on site conditions, equipment access, vegetation, debris removal, and the final scope of work.";
+  "These figures are preliminary planning estimates based on typical jobs. They are not a quote, a binding offer, or approval to start work. Your final price depends on site conditions, access, vegetation, disposal costs, permits, and the agreed scope. Stump work, grading, hauling, disposal, and fill are included only when your written estimate lists them.";
 
 export const CUSTOM_ESTIMATE_LABEL = "Request a custom estimate";
 
@@ -40,7 +44,7 @@ const BASE_FACTORS = [
 const EXCLUSIONS = [
   "Permits, surveys, or engineering",
   "Debris hauling or disposal unless included in your written quote",
-  "Stump grinding, grading, fill, or seeding unless quoted separately",
+  "Stump grinding, grading, fill, or seeding unless included in your written quote",
 ];
 
 const ZIP_RE = /^\d{5}$/;

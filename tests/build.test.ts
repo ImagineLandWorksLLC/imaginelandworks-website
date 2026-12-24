@@ -164,7 +164,7 @@ describe.skipIf(!hasDist)("build output", () => {
   });
 
   it("states the estimate disclaimer next to the calculator", () => {
-    expect(page("/")).toContain("not a final quote");
+    expect(page("/")).toContain("not a quote");
   });
 
   it("keeps the spaces around inline links and bold text", () => {

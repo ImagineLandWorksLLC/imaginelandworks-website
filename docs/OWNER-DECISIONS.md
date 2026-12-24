@@ -126,12 +126,11 @@ and a Google search URL whose query was misspelled ("landwork").
 
 ## 8. Homepage metrics
 
-- **Needed:**
-  - Confirm "200+ Projects Completed" and "1+ Years in Business" from Jobber records (the business was founded in
-    2026).
-  - Say how "100% Client Satisfaction" was measured, or approve replacing it.
-- **Why:** These are objective advertising claims and need records behind them.
-- **Unlocks:** Keeping the claims, or replacing them in `metrics.ts`.
+- **Done:** "By the Numbers" now shows services offered, cities served and days open per week, counted from the site's
+  own data (`metrics.ts`). The earlier results claims were removed.
+- **Needed (optional):** a completed-project count from Jobber records.
+- **Why:** Claims about results need records behind them before they run.
+- **Unlocks:** Showing the project count again.
 
 ## 9. Analytics and conversion tracking
 
@@ -176,12 +175,14 @@ The redesign added no new claims. These existing ones were noticed and left unch
   are rented, approve softer wording (for example "The equipment we run").
 - **Coverage:** `/service-area/` says crews travel "into Hillsborough, Highlands, and Hardee counties", but no city
   pages exist there. Confirm, or approve narrowing the sentence.
-- **Emergencies:** the contact page says "Emergency services available. Call us any time", while hours show Sunday
-  closed. Confirm after-hours availability, or approve removing "any time".
-- **Follow-up time:** `/book/` promises a call or email "within one business day". Confirm this is the practice
-  (it depends on the Jobber notifications in item 6).
-- **Insurance:** "insured" appears only where it already was. Confirm the policy is current before it is used more
-  widely (for example in the hero).
+- **Urgent work, follow-up time, updates:** the site no longer promises help "any time", a reply "within one business
+  day", daily updates or end-of-day photos. Confirm any that are standard practice and they can come back.
+- **Insurance:** the site says "insured", not "fully insured". Confirm which services the policy covers and whether
+  workers' compensation applies before using stronger wording.
+- **Stump work:** the site says it is included only when the written estimate lists it. Confirm whether it is normally
+  part of a land clearing price.
+- **Marketing messages:** the privacy policy says no marketing email is sent and none is planned without an update.
+  Confirm in Jobber that no marketing emails or texts, or automatic follow-ups, are switched on.
 - **About page:** optionally give the owner's name and a short story next to the hero photo.
 
 ## Optional product decisions
