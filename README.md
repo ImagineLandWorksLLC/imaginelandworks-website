@@ -1,121 +1,77 @@
-# Imagine Land Works — Website
+# Imagine Land Works Website
 
-Marketing site for **Imagine Land Works**, a land clearing and excavation company based in Lakeland, FL. Built with [Astro 6](https://astro.build), Tailwind CSS v4, and DaisyUI v5. Deployed on Netlify.
+Marketing site for **Imagine Land Works**, a land clearing and excavation company based in Lakeland, FL. Live at [imaginelandworks.com](https://imaginelandworks.com).
 
----
+Built with [Astro 7](https://astro.build), Tailwind CSS v4 and DaisyUI v5. Hosted on Netlify.
 
-## Local Development
+## Local development
+
+Requires Node 22.23.4 or later.
 
 ```sh
 npm install
-npm run dev       # http://localhost:4321 (file-watching uses polling for WSL2 compatibility)
-npm run build     # Production build → ./dist/
-npm run preview   # Preview the production build locally
+npm run dev       # http://localhost:3030
+npm run build     # Production build in dist/
+npm run preview   # Serve the production build locally
+npm run lint      # ESLint
+npm test          # Unit tests, plus checks on dist/ (run the build first)
 ```
 
----
+No environment variables are required. `.env.example` describes one optional setting.
 
-## Project Structure
+## Making changes
+
+1. Create a branch and open a pull request to `main`.
+2. GitHub Actions runs lint, build and tests. Netlify adds a preview link to the pull request.
+3. Merging to `main` deploys to the live site.
+
+## Project structure
 
 ```
 src/
-├── assets/
-│   ├── css/app.css        # Tailwind + DaisyUI config, custom theme tokens
-│   └── icons/             # SVG icon files
-├── components/            # Astro components
-│   └── services/          # Service-page-specific components
-├── data/                  # Typed data files (contact, services, metrics, etc.)
-├── layouts/
-│   ├── BaseLayout.astro   # HTML shell + SEO + global styles
-│   ├── DefaultLayout.astro  # NavBar + main + NavFooter
-│   ├── BookingLayout.astro  # NavBar + main (used by /book)
-│   └── LegalLayout.astro  # Sticky TOC sidebar (privacy, terms)
-└── pages/
-    ├── index.mdx
-    ├── about.mdx
-    ├── contact.mdx
-    ├── book.astro         # Jobber work-request embed
-    ├── services/
-    │   ├── index.mdx
-    │   └── [slug].astro   # Dynamic routes from src/data/serviceSections.ts
-    ├── privacy.mdx
-    └── terms.mdx
-
-public/
-├── fonts/                 # Self-hosted Oswald + Poppins
-└── images/
-    └── services/          # ← Drop service photos here (see "Adding Service Images")
+├── assets/        # Global CSS and theme, icons, and images that Astro optimizes
+├── components/    # Astro components
+├── data/          # Site content as typed data files
+├── layouts/       # Page shells: default, booking and legal
+├── pages/         # Routes (.astro and .mdx)
+└── utils/         # Tested logic and browser scripts
+public/            # Files served as they are: fonts, favicons, robots.txt
+tests/             # Unit tests and checks on the built site
+netlify/plugins/   # Submits page URLs to IndexNow after a production deploy
 ```
 
----
+Service, city, project and article pages are generated from the files in `src/data/`.
 
-## Deployment — Netlify
+## Editing content
 
-The site is deployed on Netlify. `netlify.toml` at the project root configures everything automatically:
-
-- **Build command:** `npm run build`
-- **Publish directory:** `dist`
-- **Node version:** 22
-- **Staging/preview noindex:** set automatically via `PUBLIC_NOINDEX=true` on all non-production contexts
-
-### First-time setup
-
-1. Connect the GitHub repo to a Netlify site.
-2. No environment variables need to be set — `netlify.toml` handles everything.
-
-### Indexing
-
-| Context | Robots |
+| To change | Edit |
 |---|---|
-| `npm run dev` (local) | `noindex, nofollow` — automatic, via `import.meta.env.DEV` |
-| Netlify (any deploy) | `index, follow` — production builds always indexable |
+| Phone, email, address, hours, social links, Jobber form IDs | `src/data/contact.ts` |
+| Services | `src/data/services.ts` (cards) and `src/data/serviceSections.ts` (full pages) |
+| Cities served | `src/data/serviceArea.ts` |
+| Calculator prices | `src/data/estimator.ts` (only prices marked `approved` are shown) |
+| Testimonials | `src/data/reviews.ts` |
+| FAQs | `src/data/faqs.ts` |
+| "By the Numbers" | `src/data/metrics.ts` |
+| Equipment | `src/data/equipment.ts` |
+| Colors and fonts | `src/assets/css/app.css` |
+| Page title and description | The page's own file in `src/pages/`; services use `serviceSections.ts` |
 
----
+Guides:
 
-## SEO
+- [Add service and gallery photos](src/assets/images/services/README.md). Photos go in `src/assets/images/`, not `public/`.
+- [Add a project case study](docs/ADDING-PROJECTS.md)
+- [Add a resource article](docs/ADDING-ARTICLES.md)
+- [How the Jobber estimate form works](docs/JOBBER.md)
+- [Decisions that need the owner](docs/OWNER-DECISIONS.md)
 
-Every page's `<title>`, meta description, canonical URL, Open Graph, and robots tag flow through `src/components/SEO.astro`.
+[CLAUDE.md](CLAUDE.md) has the detailed architecture notes, design rules and known pitfalls.
 
-Pages set these via MDX frontmatter:
+## Deployment
 
-```mdx
----
-title: "Page Title"
-description: "Page description for search snippets."
-layout: "@layouts/DefaultLayout.astro"
----
-```
+`netlify.toml` holds the build command, Node version, security headers and caching rules. Its Content-Security-Policy blocks any outside script, image, font or request that is not listed, so a new third-party service must be added there. It must also be added to `src/data/legal.ts` and the privacy policy.
 
-Use `noindex: true` in frontmatter to suppress indexing for a specific page (already set on `/privacy` and `/terms`).
+## Search indexing
 
----
-
-## Adding Service Images
-
-The `/services` page currently shows placeholder boxes. Once the client provides photos:
-
-1. Add images to `public/images/services/` (e.g. `land-clearing.jpg`). Landscape ratio, ~1200×800 px recommended.
-2. Add an `image` field to the matching entry in `src/data/serviceSections.ts`:
-
-```ts
-{
-  anchor: "land-clearing",
-  image: "/images/services/land-clearing.jpg",
-  // ...
-}
-```
-
-The `ServiceSection` component will automatically render the `<img>` instead of the placeholder.
-
----
-
-## Key Data Files
-
-| File | What it controls |
-|---|---|
-| `src/data/contact.ts` | Phone, email, address, social links, Jobber embed IDs, founding year |
-| `src/data/serviceSections.ts` | All service content + SEO titles/descriptions + image paths |
-| `src/data/metrics.ts` | "By the Numbers" stats on the homepage |
-| `src/data/reviews.ts` | Testimonials |
-| `src/data/faqs.ts` | FAQ section |
-| `src/data/serviceArea.ts` | Service area cities |
+- Production pages are indexable unless they set `noindex: true`, as the privacy and terms pages do. A new `noindex` page must also be added to the sitemap filter in `astro.config.mjs`.
+- The dev server adds a `noindex` tag, and Netlify sends a `noindex` header on deploy previews.
