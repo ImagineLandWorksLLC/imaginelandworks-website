@@ -22,7 +22,7 @@ export type LegalDocStatus = "approved" | "pending-approval";
 export const legalDocuments = {
   privacy: {
     path: "/privacy/",
-    effective: "2026-12-07",
+    effective: "2026-12-24",
     status: "pending-approval" as LegalDocStatus,
   },
   terms: { path: "/terms/", effective: "2026-12-07", status: "pending-approval" as LegalDocStatus },
