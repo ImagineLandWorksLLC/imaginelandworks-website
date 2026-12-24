@@ -65,7 +65,7 @@ export function buildQuoteSummary(data: QuoteSummaryData): string {
 // ---------------------------------------------------------------------------
 
 /** Opening line of the text message, so the owner knows what it is at a glance. */
-export const TEXT_GREETING = "Hi Imagine Land Works, I'd like a free estimate.";
+export const TEXT_GREETING = "Hi Imagine Land Works! I'd like a free estimate.";
 export const TEXT_MORE = "(More details when we talk.)";
 /**
  * Default cap on the message body. Keeps the sms: link comfortably short for every
@@ -73,51 +73,93 @@ export const TEXT_MORE = "(More details when we talk.)";
  */
 export const TEXT_MAX_CHARS = 700;
 
-/** Lines that are always kept: the summary header plus what the estimate depends on. */
-const KEEP = ["Services of interest", "Approximate size", "ZIP code", "Preliminary planning range"];
+/**
+ * Layout of the text message: groups separated by a blank line, each line a summary label
+ * and the shorter label used in the text.
+ */
+const TEXT_GROUPS: [summaryLabel: string, textLabel: string][][] = [
+  [
+    ["Services of interest", "Service"],
+    ["Approximate size", "Size"],
+    ["ZIP code", "ZIP"],
+    ["Property type", "Property"],
+    ["Goal", "Goal"],
+  ],
+  [
+    ["Vegetation", "Vegetation"],
+    ["Terrain", "Terrain"],
+    ["Access", "Access"],
+    ["Debris hauling", "Debris hauling"],
+  ],
+  [["Notes", "Notes"]],
+  [["Preliminary planning range", "Online estimate"]],
+];
+
 /** Lines dropped first when the message is too long, in this order (Notes is shortened before it is dropped). */
 const DROP_ORDER = ["Access", "Terrain", "Vegetation", "Debris hauling", "Goal", "Property type"];
+/** Shortest notes worth keeping once cut. */
+const MIN_NOTES = 40;
 
-const labelOf = (line: string) => line.slice(0, Math.max(0, line.indexOf(":")));
+/** Plain ASCII punctuation: one curly quote or long dash more than doubles the number of SMS parts. */
+const plain = (text: string) =>
+  text.replace(/[\u2018\u2019]/g, "'").replace(/[\u201C\u201D]/g, '"').replace(/[\u2013\u2014]/g, "-").replace(/\u2026/g, "...");
 
 /**
  * Turn a project summary (as built by buildQuoteSummary, or as stored for /book/) into
- * a text-message body no longer than maxChars. Notes are shortened first, then the
- * lowest-priority detail lines are dropped; the service, size, ZIP and range are kept.
+ * a clean text message no longer than maxChars:
+ *
+ *   Hi Imagine Land Works! I'd like a free estimate.
+ *
+ *   Service: Land Clearing
+ *   Size: 2 acres
+ *   ZIP: 33811
+ *
+ *   Online estimate: $9,000-$16,000 (not a quote)
+ *
+ * Notes are shortened first, then the lowest-priority details are dropped; the service,
+ * size, ZIP and range are kept.
  */
 export function fitSummaryForText(summary: string, maxChars: number = TEXT_MAX_CHARS): string {
-  const head = TEXT_GREETING;
-  const lines = summary.split("\n").map((l) => l.trimEnd()).filter(Boolean);
-  const compose = (ls: string[], cut: boolean) => [head, ...ls, ...(cut ? [TEXT_MORE] : [])].join("\n");
-
-  let current = [...lines];
-  if (compose(current, false).length <= maxChars) return compose(current, false);
-
-  // 1. Shorten the notes line to whatever fits (keeping at least a useful stub).
-  const notesIdx = current.findIndex((l) => labelOf(l) === "Notes");
-  if (notesIdx >= 0) {
-    const over = compose(current, true).length - maxChars;
-    const notes = current[notesIdx];
-    const keepLen = notes.length - over - 1; // room for the ellipsis
-    if (keepLen >= "Notes: ".length + 40) {
-      current[notesIdx] = `${notes.slice(0, keepLen).trimEnd()}…`;
-    } else {
-      current.splice(notesIdx, 1);
-    }
-    if (compose(current, true).length <= maxChars) return compose(current, true);
+  const known = new Set(TEXT_GROUPS.flat().map(([label]) => label));
+  const fields = new Map<string, string>();
+  for (const line of summary.split("\n")) {
+    const at = line.indexOf(": ");
+    const label = line.slice(0, Math.max(0, at));
+    if (known.has(label)) fields.set(label, plain(line.slice(at + 2).trim()));
   }
 
-  // 2. Drop detail lines from least to most important.
+  const compose = (cut: boolean) => {
+    const groups = TEXT_GROUPS.map((group) =>
+      group
+        .filter(([label]) => fields.get(label))
+        .map(([label, short]) => {
+          const value = fields.get(label)!;
+          return `${label === "Services of interest" && value.includes(", ") ? "Services" : short}: ${value}`;
+        })
+        .join("\n"),
+    );
+    return [TEXT_GREETING, ...groups, cut ? TEXT_MORE : ""].filter(Boolean).join("\n\n");
+  };
+
+  if (compose(false).length <= maxChars) return compose(false);
+
+  // 1. Shorten the notes to whatever fits, or drop them if only a stub would be left.
+  const notes = fields.get("Notes");
+  if (notes) {
+    const keep = notes.length - (compose(true).length - maxChars) - "...".length;
+    if (keep >= MIN_NOTES) fields.set("Notes", `${notes.slice(0, keep).trimEnd()}...`);
+    else fields.delete("Notes");
+  }
+
+  // 2. Drop details from least to most important.
   for (const label of DROP_ORDER) {
-    current = current.filter((l) => labelOf(l) !== label);
-    if (compose(current, true).length <= maxChars) return compose(current, true);
+    if (compose(true).length <= maxChars) break;
+    fields.delete(label);
   }
 
-  // 3. Still too long (e.g. a very long service list): keep only the essential lines,
-  //    then hard-cut as a last resort so the length guarantee always holds.
-  current = current.filter((l, i) => i === 0 || KEEP.includes(labelOf(l)));
-  const text = compose(current, true);
-  return text.length <= maxChars ? text : `${text.slice(0, maxChars - 1).trimEnd()}…`;
+  // 3. Still too long (e.g. a very long service list): hard-cut so the length guarantee holds.
+  const text = compose(true);
+  return text.length <= maxChars ? text : `${text.slice(0, maxChars - 3).trimEnd()}...`;
 }
 
 /**
