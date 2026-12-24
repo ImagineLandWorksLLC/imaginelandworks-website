@@ -31,6 +31,13 @@ describe("sticky header", () => {
   });
 });
 
+describe("service map", () => {
+  it("contains Leaflet's high z-indexes, so the map cannot cover the sticky header", () => {
+    const src = readFileSync(resolve(__dirname, "../src/components/ServiceAreaMap.astro"), "utf8");
+    expect(src).toMatch(/"isolate [^"]*overflow-hidden/);
+  });
+});
+
 describe("countUpText", () => {
   it("starts at zero, keeps the suffix and ends on the exact original text", () => {
     expect(countUpText("200+", 0)).toBe("0+");

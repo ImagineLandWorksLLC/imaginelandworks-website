@@ -21,11 +21,12 @@ const pins = cities
   }));
 ---
 
+<!-- isolate: Leaflet's layers use z-index 400-1000, which would otherwise cover the sticky header -->
 <div
   data-service-map
   data-pins={JSON.stringify(pins)}
   class:list={[
-    "w-full rounded-box overflow-hidden border border-base-300 shadow-sm",
+    "isolate w-full rounded-box overflow-hidden border border-base-300 shadow-sm",
     "aspect-square lg:aspect-auto lg:h-full lg:min-h-96",
     className,
   ]}
