@@ -67,7 +67,7 @@ export const resources: Resource[] = [
       {
         heading: "Getting an Accurate Quote",
         paragraphs: [
-          "The fastest way to get a real number is a free, no-obligation site visit. We walk the property, assess vegetation, terrain, and access, and give you a straight estimate before any work begins, so there are no surprises once equipment shows up.",
+          "The fastest way to get a real number is a free, no-obligation site visit. We walk the property, assess vegetation, terrain, and access, and give you a written estimate before any work begins, so you can see what is and isn't included.",
         ],
       },
     ],
@@ -80,7 +80,7 @@ export const resources: Resource[] = [
       {
         question: "Does stump grinding cost extra?",
         answer:
-          "Stump grinding and root mass extraction are typically scoped as part of a full land clearing quote, but the amount of stump work needed (size, quantity, and depth required) affects the overall price. We'll account for this during your site visit.",
+          "It can. The size, number, and depth of the stumps all affect the price. Stump grinding and root removal are included only when your written estimate lists them, so point out any stumps you want gone during the site visit.",
       },
       {
         question: "Is it cheaper to haul debris away or mulch it on-site?",

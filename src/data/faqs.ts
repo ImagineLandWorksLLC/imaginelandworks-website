@@ -10,7 +10,7 @@ export const faqs: FAQ[] = [
   },
   {
     question: "Do you offer free estimates?",
-    answer: "Yes, we provide fast, no-obligation estimates for all land clearing and site work projects.",
+    answer: "Yes, estimates are free with no obligation for all land clearing and site work projects.",
   },
   {
     question: "Can you handle small residential jobs?",
@@ -18,11 +18,11 @@ export const faqs: FAQ[] = [
   },
   {
     question: "Are you insured?",
-    answer: "Yes, Imagine Land Works is fully insured.",
+    answer: "Yes, Imagine Land Works is insured.",
   },
   {
     question: "How quickly can you start?",
-    answer: "Most projects can be scheduled within a few days depending on scope and weather.",
+    answer: "It depends on the scope, the weather, and our current schedule. We'll give you a target start when we quote the work.",
   },
   {
     question: "What equipment do you use?",

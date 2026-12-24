@@ -25,13 +25,13 @@ export const processSteps: ProcessStep[] = [
     icon: "tractor",
     title: "Clear & Prep",
     description:
-      "Heavy equipment moves in. You get daily updates and end-of-day photos.",
+      "Heavy equipment moves in. We keep you updated as the work moves along.",
   },
   {
     number: "04",
     icon: "clipboard-check",
     title: "Walk It Again",
     description:
-      "Final walk-through. Ground is graded, debris hauled, and your build can start.",
+      "We walk the finished work with you and check it against your written scope.",
   },
 ];
