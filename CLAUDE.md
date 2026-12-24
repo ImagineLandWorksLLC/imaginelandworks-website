@@ -104,7 +104,7 @@ All site content is driven by TypeScript data files in `src/data/`:
 | `gallery.ts`, `equipment.ts` | Gallery photos/before-afters and equipment cards (photos optional until real ones exist) |
 | `faqs.ts` | FAQ accordion on home and service pages |
 | `reviews.ts` | Testimonials section |
-| `metrics.ts` | "By the Numbers" statistics |
+| `metrics.ts` | "By the Numbers", counted from site data; results claims need records first |
 | `valueProps.ts` | Value proposition cards |
 | `processSteps.ts` | "How It Works" steps |
 | `estimator.ts` | Calculator rates and `pricingStatus` (only `approved` rates are ever shown as dollars; also feeds service-page price ranges) |
@@ -163,7 +163,7 @@ Service and project photos live in `src/assets/images/{services,projects}/` and 
 
 `docs/ADDING-PROJECTS.md`, `docs/ADDING-ARTICLES.md`, `docs/JOBBER.md`, `docs/OWNER-DECISIONS.md`, `docs/content-backlog.md`.
 
-`docs/compliance/` (legal audit and attorney notes) is local-only and gitignored: never commit it or copy its contents into tracked files. The privacy, terms and accessibility pages must describe what the site actually does: a new third-party service needs an entry in `src/data/legal.ts` and in `privacy.mdx` (tests enforce both). When a legal page's text changes, set its `effective` date in `legal.ts` to the day it goes live; leave `status` at `pending-approval` until the owner and an attorney approve it. Never write "licensed" in site copy unless a license number is on record (a test enforces this). After changing a browser-side dependency or font, run `node scripts/generate-third-party-notices.mjs`.
+`docs/compliance/` (legal audit and attorney notes) is local-only and gitignored: never commit it or copy its contents into tracked files. The privacy, terms and accessibility pages must describe what the site actually does: a new third-party service needs an entry in `src/data/legal.ts` and in `privacy.mdx` (tests enforce both). When a legal page's text changes, set its `effective` date in `legal.ts` to the day it goes live; leave `status` at `pending-approval` until the owner and an attorney approve it. Never write "licensed" in site copy unless a license number is on record (a test enforces this). `scripts/check-legal-dates.mjs` (run in CI) fails if a legal page is dated earlier than on `main`. Optional work (stumps, grading, hauling) is "included only when your written estimate lists it"; keep service copy consistent with `ESTIMATE_DISCLAIMER`, and write "insured", never "fully insured". After changing a browser-side dependency or font, run `node scripts/generate-third-party-notices.mjs`.
 
 ### Conversion UI
 

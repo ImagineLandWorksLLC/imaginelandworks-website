@@ -102,37 +102,37 @@ export const serviceSections: ServiceSectionData[] = [
     eyebrow: "Site Readiness Starts Here",
     title: "Land Clearing",
     description:
-      "Whether you're preparing raw acreage for construction, farming, or development, Imagine Land Works delivers complete land clearing from start to finish. Our team removes all trees, brush, stumps, and vegetation, leaving your property clean, accessible, and ready for the next phase of your project.",
+      "Whether you're preparing raw acreage for construction, farming, or development, Imagine Land Works can clear trees, brush, and vegetation to get it ready for the next phase. Stump work, grading, and debris hauling are available too. Your written estimate lists exactly what your job includes.",
     capabilities: [
       "Brush and shrub removal from any terrain",
       "Tree removal including large-diameter hardwoods",
       "Stump grinding and root mass extraction",
-      "Debris clearing and on-site disposal or chipping",
-      "Before-and-after site walk for full transparency",
+      "Chipping on site, or hauling debris away",
+      "Site walks before and after the work",
       "Heavy equipment operators with local Lakeland experience",
     ],
     cta: "Get a Free Estimate",
     imagePlaceholder: "Insert land clearing service image here",
     shortDescription:
-      "Full-service land clearing from brush removal to stump grinding, leaving your property clean and build-ready.",
+      "Land clearing for trees and brush, with stump grinding, grading, and hauling available to suit your project.",
     seoTitle: "Land Clearing in Lakeland, FL",
     seoDescription:
-      "Land clearing in Lakeland, FL. Imagine Land Works removes trees, brush, and stumps, leaving your property build-ready. Fully insured. Free estimates.",
+      "Land clearing in Lakeland, FL. Imagine Land Works clears trees and brush, with stump grinding and hauling available. Insured. Free estimates.",
     processSteps: [
       {
         title: "Site Walk & Quote",
         description:
-          "We assess your property in person, identify what needs to go, and give you a straight, no-surprise estimate.",
+          "We assess your property in person, identify what needs to go, and give you a written estimate that lists what is included.",
       },
       {
-        title: "Full Clearing",
+        title: "Clearing",
         description:
-          "Our crew and equipment move in, removing trees, brush, stumps, and debris efficiently while protecting the surrounding property.",
+          "Our crew and equipment move in and clear the trees and brush in your agreed scope, taking care around the surrounding property.",
       },
       {
-        title: "Clean Finish",
+        title: "Debris & Final Walk",
         description:
-          "We haul off or chip all debris on-site and do a final walk to confirm the property meets your expectations before we leave.",
+          "We chip or haul debris as agreed in your estimate, then walk the property with you before we leave.",
       },
     ],
     relatedServices: ["site-preparation", "excavation", "demolition"],
@@ -140,12 +140,12 @@ export const serviceSections: ServiceSectionData[] = [
       {
         question: "How much does land clearing cost in Lakeland, FL?",
         answer:
-          "Cost varies by acreage, terrain, and vegetation density. We provide free on-site estimates for all land clearing projects in Polk County so you know exactly what to expect before any work begins.",
+          "Cost varies by acreage, terrain, and vegetation density. We provide free on-site estimates for land clearing projects in Polk County, so you can see the scope and price in writing before any work begins.",
       },
       {
         question: "Do I need a permit to clear land in Florida?",
         answer:
-          "In most cases, land clearing on unincorporated Polk County residential properties does not require a permit. However, areas near wetlands or with protected species may require environmental review. We can advise during your site visit.",
+          "It depends on the property. Rules differ between Polk County and its cities, and work near wetlands, protected species, or protected trees may need review first. Check with your county or city before clearing. We can point out common triggers during a site visit.",
       },
       {
         question: "How long does land clearing take?",
@@ -155,12 +155,12 @@ export const serviceSections: ServiceSectionData[] = [
       {
         question: "What happens to the debris after clearing?",
         answer:
-          "We chip material on-site, haul it away, or a combination of both — depending on your preference and the volume involved. Your site is left clean at the end of every job.",
+          "We can chip material on site, haul it away, or do both, depending on your preference and the volume. Hauling and disposal affect the price and are included when your written estimate lists them.",
       },
       {
         question: "Can you clear land that has large trees or stumps?",
         answer:
-          "Yes. We handle large-diameter hardwood removal, full stump grinding, and root mass extraction as part of our land clearing service.",
+          "Yes. We can remove large hardwoods, grind stumps, and extract root masses. The amount of stump work varies a lot between properties, so it is included only when your written estimate lists it.",
       },
     ],
   },
@@ -169,11 +169,11 @@ export const serviceSections: ServiceSectionData[] = [
     eyebrow: "Build-Ready Ground",
     title: "Site Preparation",
     description:
-      "A solid project starts with properly prepared ground. Imagine Land Works handles all groundwork services needed before the first nail is driven or foundation poured. We grade, level, compact, and drain your site so every contractor who follows has a reliable surface to build on.",
+      "A solid project starts with properly prepared ground. Imagine Land Works can grade, level, and compact your site and shape rough drainage, so the contractors who follow have a prepared surface to work from. We work from your plans and list the scope in your written estimate.",
     capabilities: [
       "Precision grading for even, stable surfaces",
       "Land leveling for residential and commercial lots",
-      "Soil compaction to required load-bearing specs",
+      "Soil compaction to the specs in your plans",
       "House pad and building pad construction",
       "Rough drainage layout and swale preparation",
       "Final site inspection before handoff to your builder",
@@ -181,7 +181,7 @@ export const serviceSections: ServiceSectionData[] = [
     cta: "Request Site Prep Quote",
     imagePlaceholder: "Insert site preparation service image here",
     shortDescription:
-      "Grading, leveling, compaction, and drainage, everything your lot needs before construction can begin.",
+      "Grading, leveling, compaction, and rough drainage to prepare your lot for construction.",
     seoTitle: "Site Preparation in Lakeland, FL",
     seoDescription:
       "Expert site preparation in Lakeland, FL. Grading, leveling, compaction & drainage for residential and commercial projects. Locally owned. Free estimates.",
@@ -194,35 +194,35 @@ export const serviceSections: ServiceSectionData[] = [
       {
         title: "Grade & Compact",
         description:
-          "Our crew levels and grades the site to spec, compacting soil to the load-bearing requirements your build demands.",
+          "Our crew levels and grades the site to spec, compacting soil to the requirements in your plans.",
       },
       {
-        title: "Builder-Ready Handoff",
+        title: "Walk & Handoff",
         description:
-          "We walk the finished site with you, confirm drainage and pad elevations are correct, and hand it off to your next contractor.",
+          "We walk the finished site with you, check drainage and pad elevations against your plans, and hand it off to your next contractor.",
       },
     ],
     relatedServices: ["land-clearing", "excavation", "demolition"],
     faqs: [
       {
-        question: "What is included in site preparation?",
+        question: "What can site preparation include?",
         answer:
-          "Site prep includes grading, leveling, soil compaction, house pad construction, rough drainage layout, and swale preparation — everything needed before your builder breaks ground.",
+          "It can include grading, leveling, soil compaction, house pad construction, rough drainage layout, and swale preparation. Every site is different, so your written estimate lists what your job includes.",
       },
       {
         question: "How do I know if my lot is ready for a foundation?",
         answer:
-          "After site prep, the soil will be compacted to the load-bearing specs your builder requires. We do a final walk with you before handoff to confirm grades and pad elevations are correct.",
+          "Your builder or engineer sets the compaction and elevation requirements and confirms when they are met. We work to those requirements and walk the site with you before handoff.",
       },
       {
         question: "Do you handle drainage planning as part of site prep?",
         answer:
-          "Yes. We lay out rough drainage and swales during the grading process to ensure water flows away from the build area and meets Polk County requirements.",
+          "Yes. We lay out rough drainage and swales during the grading process to help water flow away from the build area. Drainage requirements for your project come from your plans and your county or city.",
       },
       {
         question: "What's the difference between grading and leveling?",
         answer:
-          "Grading shapes the land to create proper slope and drainage. Leveling makes a specific pad or area flat for building. Most site prep projects require both, and we handle both in a single mobilization.",
+          "Grading shapes the land to create proper slope and drainage. Leveling makes a specific pad or area flat for building. Many site prep projects need both, and we can do both.",
       },
     ],
   },
@@ -285,7 +285,7 @@ export const serviceSections: ServiceSectionData[] = [
       {
         question: "Is hauling included in the price?",
         answer:
-          "Yes. We haul all broken concrete and debris away as part of the job. You get a clean, cleared area with no leftover piles.",
+          "Yes. Our concrete removal estimates include hauling the broken concrete away, so there are no leftover piles.",
       },
       {
         question: "Can you tear down a house, mobile home or other building?",
@@ -373,10 +373,10 @@ export const serviceSections: ServiceSectionData[] = [
     cta: "Start Your Excavation Project",
     imagePlaceholder: "Insert excavation service image here",
     shortDescription:
-      "Precision digging for foundations, trenches, ponds, and drainage, with professional equipment and on-schedule results.",
+      "Precision digging for foundations, trenches, ponds, and drainage, with professional equipment.",
     seoTitle: "Excavation Contractor in Lakeland, FL",
     seoDescription:
-      "Professional excavation services in Lakeland, FL. Foundation digging, trench digging, pond excavation, and drainage work. Fully insured. Free estimates.",
+      "Professional excavation services in Lakeland, FL. Foundation digging, trench digging, pond excavation, and drainage work. Insured. Free estimates.",
     processSteps: [
       {
         title: "Dig Plan Review",
@@ -391,7 +391,7 @@ export const serviceSections: ServiceSectionData[] = [
       {
         title: "Grade & Backfill",
         description:
-          "We grade the surrounding area, backfill where needed, and leave the site ready for the next phase of your build.",
+          "We backfill and grade the surrounding area as agreed in your estimate, then walk the finished work with you.",
       },
     ],
     relatedServices: ["site-preparation", "land-clearing", "pond-cleaning"],
@@ -485,7 +485,7 @@ export const serviceSections: ServiceSectionData[] = [
     eyebrow: "Expert Tree Care",
     title: "Tree Work",
     description:
-      "Trees add beauty and value to your property, until they become a hazard or stand in the way of your plans. Imagine Land Works handles everything from routine trimming and canopy shaping to full removal of damaged, dead, or unwanted trees. After major storms, we're on the ground fast to clear debris and restore safe access to your property.",
+      "Trees add beauty and value to your property, until they become a hazard or stand in the way of your plans. Imagine Land Works handles everything from routine trimming and canopy shaping to full removal of damaged, dead, or unwanted trees. After storms, we can clear fallen trees and debris to help restore access to your property.",
     capabilities: [
       "Tree removal, single trees to full-lot clearing",
       "Crown trimming and canopy shaping for health and clearance",
@@ -500,7 +500,7 @@ export const serviceSections: ServiceSectionData[] = [
       "Tree removal, trimming, stump grinding, and storm cleanup, keeping your property safe and your trees healthy.",
     seoTitle: "Tree Removal in Lakeland, FL",
     seoDescription:
-      "Professional tree removal, trimming, and stump grinding in Lakeland, FL. Storm cleanup and hazardous tree takedown. Fully insured. Free estimates.",
+      "Professional tree removal, trimming, and stump grinding in Lakeland, FL. Storm cleanup and hazardous tree takedown. Insured. Free estimates.",
     processSteps: [
       {
         title: "Tree Assessment",
@@ -515,7 +515,7 @@ export const serviceSections: ServiceSectionData[] = [
       {
         title: "Stump & Debris Cleanup",
         description:
-          "We grind stumps below grade and chip or haul all debris, leaving your property clean with no trace of the work.",
+          "We grind stumps and chip or haul debris as agreed in your estimate, then clean up the work area.",
       },
     ],
     relatedServices: ["land-clearing", "mulching", "bush-hogging"],
@@ -533,12 +533,12 @@ export const serviceSections: ServiceSectionData[] = [
       {
         question: "Do you offer emergency tree removal after storms?",
         answer:
-          "Yes. After major storms, we mobilize quickly to remove fallen or dangerously hanging trees and restore safe access to your property. Call us directly for urgent situations.",
+          "Call us. After a storm we can remove fallen or hanging trees, and we'll tell you how soon we can get there. If a tree is touching a power line, stay away and call your electric utility first.",
       },
       {
         question: "What happens to the wood and debris after removal?",
         answer:
-          "We can chip the material and leave it on-site as mulch, or haul everything away for a clean finish. Larger logs may be set aside if you want to keep them. The choice is yours and we confirm your preference before starting.",
+          "We can chip the material and leave it on site as mulch, or haul it away. Larger logs may be set aside if you want to keep them. We confirm your preference before starting and list it in your estimate.",
       },
     ],
   },
@@ -595,7 +595,7 @@ export const serviceSections: ServiceSectionData[] = [
       {
         question: "How do you remove aquatic weeds?",
         answer:
-          "We use mechanical removal equipment to physically extract aquatic plants including cattails, water hyacinth, lily pads, and invasive grasses. This avoids chemical use and is safe for fish and surrounding wildlife.",
+          "We use mechanical removal equipment to physically extract aquatic plants including cattails, water hyacinth, lily pads, and invasive grasses. This avoids chemical treatments. Some aquatic plant removal in Florida needs a permit, so we discuss that before work starts.",
       },
       {
         question: "How often should a pond be cleaned?",

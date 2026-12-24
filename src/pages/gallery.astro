@@ -12,10 +12,6 @@ import { serviceSections } from "@data/serviceSections";
 import { contact } from "@data/contact";
 import { buildBreadcrumbSchema, SITE_URL } from "@utils/schema";
 
-const seoTitle = "Land Clearing Project Gallery";
-const seoDescription =
-  "See land clearing, excavation, concrete removal, and site preparation projects completed by Imagine Land Works across Lakeland and Polk County, FL.";
-
 // Built from each service's photos so any photo added to a service page
 // automatically shows up here too — no separate list to keep in sync.
 // Services without photos are simply not shown (no placeholder tiles).
@@ -41,6 +37,12 @@ const galleryItems: GalleryItem[] = serviceSections.flatMap((service) => {
 const categories = serviceSections
   .filter((s) => s.galleryPhotos?.length || s.beforeAfterPhotos)
   .map((s) => ({ slug: s.anchor, label: s.title }));
+
+// Name only the kinds of work that have photos, so the title and description never promise
+// more than the page shows. They update as photos are added.
+const shown = new Intl.ListFormat("en-US").format(categories.map((c) => c.label.toLowerCase()));
+const seoTitle = "Project Photos in Lakeland, FL";
+const seoDescription = `Photos of ${shown} jobs by Imagine Land Works around Lakeland and Polk County, FL. New work is added as projects wrap up.`;
 
 const breadcrumbSchema = buildBreadcrumbSchema([
   { name: "Home",    item: `${SITE_URL}/` },

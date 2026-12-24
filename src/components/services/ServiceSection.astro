@@ -89,7 +89,7 @@ const icon = services.find((s) => s.anchor === section.anchor)?.icon;
                   <Fragment set:html={iconSvg(icon, "size-6")} />
                 </span>
               )}
-              <h3 class="eyebrow on-dark text-base mb-0">What's included</h3>
+              <h3 class="eyebrow on-dark text-base mb-0">What your project may include</h3>
             </div>
             <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
               {section.capabilities.map((item) => (

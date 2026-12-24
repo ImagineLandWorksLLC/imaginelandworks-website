@@ -25,10 +25,10 @@ export const legalDocuments = {
     effective: "2026-12-24",
     status: "pending-approval" as LegalDocStatus,
   },
-  terms: { path: "/terms/", effective: "2026-12-07", status: "pending-approval" as LegalDocStatus },
+  terms: { path: "/terms/", effective: "2026-12-24", status: "pending-approval" as LegalDocStatus },
   accessibility: {
     path: "/accessibility/",
-    effective: "2026-12-07",
+    effective: "2026-12-24",
     status: "pending-approval" as LegalDocStatus,
   },
   thirdPartyNotices: { path: "/third-party-notices.txt", status: "approved" as LegalDocStatus },

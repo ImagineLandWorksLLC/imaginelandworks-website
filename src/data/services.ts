@@ -39,7 +39,7 @@ export const services: Service[] = [
   {
     title: "Land Clearing",
     description:
-      "Full removal of trees, brush, and vegetation to prepare your property for construction, farming, or development.",
+      "Removal of trees, brush, and vegetation to prepare your property for construction, farming, or development.",
     icon: "mountain-sun",
     anchor: "land-clearing",
     featured: true,
@@ -54,7 +54,7 @@ export const services: Service[] = [
   {
     title: "Site Preparation",
     description:
-      "Complete groundwork services, including grading, compacting, and leveling, so your site is build-ready from day one.",
+      "Groundwork services such as grading, compacting, and leveling to prepare your site for construction.",
     icon: "ruler-combined",
     anchor: "site-preparation",
     featured: true,

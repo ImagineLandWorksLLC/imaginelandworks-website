@@ -1,3 +1,7 @@
+import { contact } from "@data/contact";
+import { serviceCities } from "@data/serviceArea";
+import { services } from "@data/services";
+
 export interface Metric {
   stat: string;
   label: string;
@@ -5,23 +9,30 @@ export interface Metric {
   icon?: string;
 }
 
+const daysOpen = contact.hours.flatMap((h) => h.schema?.dayOfWeek ?? []).length;
+
+/**
+ * "By the Numbers". Counted from the site's own data, so every figure can be proven.
+ * Claims about results (projects completed, satisfaction) need records first:
+ * docs/OWNER-DECISIONS.md, item 8.
+ */
 export const metrics: Metric[] = [
   {
-    stat: "200+",
-    label: "Projects Completed",
-    description: "From lot clearing to full site prep",
+    stat: String(services.length),
+    label: "Services Offered",
+    description: "From lot clearing to site prep",
     icon: "clipboard-check",
   },
   {
-    stat: "1+",
-    label: "Years in Business",
-    description: "Serving Lakeland since day one",
-    icon: "calendar-days",
+    stat: String(serviceCities.filter((c) => !c.region).length),
+    label: "Cities Served",
+    description: "Lakeland and nearby communities",
+    icon: "location-dot",
   },
   {
-    stat: "100%",
-    label: "Client Satisfaction",
-    description: "We don't leave until it's done right",
-    icon: "medal",
+    stat: String(daysOpen),
+    label: "Days a Week",
+    description: "Open Monday through Saturday",
+    icon: "calendar-days",
   },
 ];
