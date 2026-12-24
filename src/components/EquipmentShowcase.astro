@@ -18,6 +18,8 @@ const photos = import.meta.glob<{ default: ImageMetadata }>(
   { eager: true },
 );
 const photoFor = (file?: string) => (file ? photos[`/src/assets/images/equipment/${file}`]?.default : undefined);
+// A single card left over on the three-column row sits in the middle.
+const centerLast = equipment.length % 3 === 1;
 ---
 
 <section class="bg-base-100 py-16 md:py-24" id="equipment">
@@ -29,10 +31,10 @@ const photoFor = (file?: string) => (file ? photos[`/src/assets/images/equipment
     />
 
     <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" role="list" data-reveal>
-      {equipment.map((item) => {
+      {equipment.map((item, i) => {
         const photo = photoFor(item.image);
         return (
-          <li class="group flex items-start gap-5 rounded-box border border-base-300 bg-base-100 p-5 md:p-6 transition duration-500 hover:-translate-y-1 hover:shadow-lg hover:border-secondary/40 motion-reduce:transform-none">
+          <li class:list={["group flex items-start gap-5 rounded-box border border-base-300 bg-base-100 p-5 md:p-6 transition duration-500 hover:-translate-y-1 hover:shadow-lg hover:border-secondary/40 motion-reduce:transform-none", centerLast && i === equipment.length - 1 && "lg:col-start-2"]}>
             {photo ? (
               <Image
                 src={photo}
