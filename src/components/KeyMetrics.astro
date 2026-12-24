@@ -1,7 +1,7 @@
 ---
-// "By the Numbers". The numbers render as plain server HTML and are not animated:
-// they are still awaiting owner verification (docs/OWNER-DECISIONS.md §8), and a
-// count-up would also have shipped "0" to search engines and no-JS visitors.
+// "By the Numbers". The real numbers are in the server HTML, for search engines, screen
+// readers and visitors without JavaScript; the count-up is a visual extra on top, skipped
+// under reduced motion. The figures still need owner proof (docs/OWNER-DECISIONS.md §8).
 import type { Metric } from "@data/metrics";
 import { iconSvg } from "@utils/icons";
 
@@ -42,7 +42,8 @@ const { metrics, heading } = Astro.props;
             {m.label}
           </dt>
           <dd class="order-1 font-heading text-primary leading-none text-5xl md:text-6xl">
-            {m.stat}
+            <span class="sr-only">{m.stat}</span>
+            <span aria-hidden="true" class="tabular-nums" data-count>{m.stat}</span>
           </dd>
           {m.description && (
             <dd class="order-3 text-base-content/75 text-sm leading-relaxed max-w-56">
@@ -54,3 +55,8 @@ const { metrics, heading } = Astro.props;
     </dl>
   </div>
 </section>
+
+<script>
+  import { initCountUp } from "@utils/countUp";
+  initCountUp();
+</script>

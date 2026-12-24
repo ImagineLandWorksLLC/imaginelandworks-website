@@ -1,27 +1,41 @@
 /**
  * Header behaviour for NavBar.astro.
  *
- * - Publishes the header height as --header-h (used for scroll-padding-top, so anchor
- *   targets are not hidden under the sticky header).
- * - Toggles header.is-scrolled once the page has scrolled.
+ * - Publishes the bar height (never the open menu) as --header-h, used for scroll-padding-top
+ *   and for the menu's own max-height. Measuring the whole header here would feed the menu's
+ *   height back into its limit and make the open menu bounce on every frame.
+ * - Toggles header.is-scrolled once the page has scrolled (separate on/off points, because the
+ *   shorter bar moves the scroll position and a single threshold would flicker).
  * - Mobile menu: aria-expanded in sync, focus moves into the menu on open and back to
  *   the toggle on close; Escape, an outside click, or choosing a link closes it.
  *   Until this runs, the menu is a plain visible list (no-JS fallback), and the toggle
  *   button stays hidden.
  */
+const SCROLLED_ON = 40;
+const SCROLLED_OFF = 8;
+
+export function nextScrolled(scrolled: boolean, y: number): boolean {
+  return scrolled ? y > SCROLLED_OFF : y > SCROLLED_ON;
+}
+
 export function initSiteNav(doc: Document = document, win: Window = window): void {
   const root = doc.documentElement;
   const header = doc.querySelector<HTMLElement>("header");
+  const bar = header?.querySelector<HTMLElement>(".nav-bar");
   const btn = doc.getElementById("menu-btn") as HTMLButtonElement | null;
   const menu = doc.getElementById("mobile-menu");
 
   // Sticky-header height for anchor offsets
-  if (header) {
-    const setHeight = () => root.style.setProperty("--header-h", `${header.offsetHeight}px`);
+  if (header && bar) {
+    const setHeight = () => root.style.setProperty("--header-h", `${bar.offsetHeight}px`);
     setHeight();
-    if ("ResizeObserver" in win) new win.ResizeObserver(setHeight).observe(header);
+    if ("ResizeObserver" in win) new win.ResizeObserver(setHeight).observe(bar);
 
-    const onScroll = () => header.classList.toggle("is-scrolled", win.scrollY > 8);
+    let scrolled = false;
+    const onScroll = () => {
+      scrolled = nextScrolled(scrolled, win.scrollY);
+      header.classList.toggle("is-scrolled", scrolled);
+    };
     onScroll();
     win.addEventListener("scroll", onScroll, { passive: true });
   }
@@ -40,8 +54,8 @@ export function initSiteNav(doc: Document = document, win: Window = window): voi
     btn!.setAttribute("aria-label", open ? "Close menu" : "Open menu");
     iconOpen?.classList.toggle("hidden", open);
     iconClose?.classList.toggle("hidden", !open);
-    if (open) menu!.querySelector<HTMLElement>("a[href]")?.focus();
-    else if (restoreFocus) btn!.focus();
+    if (open) menu!.querySelector<HTMLElement>("a[href]")?.focus({ preventScroll: true });
+    else if (restoreFocus) btn!.focus({ preventScroll: true });
   }
 
   btn.addEventListener("click", () => setOpen(!isOpen(), { restoreFocus: true }));

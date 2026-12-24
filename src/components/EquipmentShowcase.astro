@@ -32,18 +32,18 @@ const photoFor = (file?: string) => (file ? photos[`/src/assets/images/equipment
       {equipment.map((item) => {
         const photo = photoFor(item.image);
         return (
-          <li class="flex items-start gap-5 rounded-box border border-base-300 bg-base-100 p-5 md:p-6 transition-colors duration-200 hover:border-primary/40 hover:bg-base-200">
+          <li class="group flex items-start gap-5 rounded-box border border-base-300 bg-base-100 p-5 md:p-6 transition duration-300 hover:-translate-y-1 hover:shadow-lg hover:border-secondary/40 motion-reduce:transform-none">
             {photo ? (
               <Image
                 src={photo}
                 alt={item.name}
                 width={128}
                 height={128}
-                class="size-16 rounded-field object-cover shrink-0"
+                class="size-16 rounded-field object-cover shrink-0 transition-transform duration-300 group-hover:scale-110 motion-reduce:transform-none"
                 loading="lazy"
               />
             ) : (
-              <span class="flex size-14 items-center justify-center rounded-field bg-primary text-primary-content shrink-0" aria-hidden="true">
+              <span class="flex size-14 items-center justify-center rounded-field bg-primary text-primary-content shrink-0 transition-transform duration-300 group-hover:scale-110 motion-reduce:transform-none" aria-hidden="true">
                 <Fragment set:html={iconSvg(item.icon, "size-7")} />
               </span>
             )}

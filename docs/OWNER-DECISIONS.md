@@ -14,7 +14,8 @@ Settled already (do not ask again):
 - the logo is owned by the business;
 - the home hero uses a real company photo (`owner-photo.png`), replacing the AI image (owner decision, 2026-12-07);
 - the earlier earth brown, leaf green and grey palette and the forest footer are back, with green estimate buttons;
-  the logo's orange is used only in the logo (2026-12-24, replaces the 2026-12-07 orange action color);
+  the logo's orange is used in the logo and the header's estimate button (2026-12-24, replaces the 2026-12-07 orange action color);
+- the old site's interactive touches stay (count-up numbers, card hover effects) (2026-12-24);
 - Jobber stays the main way to ask for an estimate, with "text us" as the alternative (2026-12-07);
 - Microsoft 365 is used for email;
 - Jobber is owner-only with 2FA on;

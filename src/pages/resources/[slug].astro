@@ -124,7 +124,7 @@ const faqSchema = resource.faqs && resource.faqs.length > 0
         <ul class="grid gap-4">
           {related.map((r) => (
             <li>
-              <a href={`/resources/${r.slug}/`} class="block rounded-box bg-base-100 p-5 shadow-sm hover:shadow-sm no-underline">
+              <a href={`/resources/${r.slug}/`} class="block rounded-box bg-base-100 p-5 shadow-sm hover:shadow-md transition-shadow duration-200 no-underline">
                 <span class="text-secondary font-heading text-xs uppercase tracking-widest">{resourceCategoryLabels[r.category]}</span>
                 <span class="block font-heading text-primary text-lg mt-1">{r.title}</span>
                 <span class="block text-sm text-base-content/70 mt-1">{r.shortDescription}</span>

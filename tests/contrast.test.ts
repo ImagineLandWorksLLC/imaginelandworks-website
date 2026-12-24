@@ -50,6 +50,8 @@ const pairs: [string, string, number, string][] = [
   ["color-accent-content", "color-accent", TEXT, "text on brown"],
   ["color-primary-content", "color-accent-strong", TEXT, "text and focus ring on the brown estimate band"],
   ["color-primary-content", "color-primary", TEXT, "text on forest bands"],
+  ["color-accent-content", "color-brand-orange", TEXT, "header estimate button label"],
+  ["color-accent-content", "color-brand-orange-hover", TEXT, "header estimate button label on hover"],
   ["color-secondary-content", "color-secondary", TEXT, "estimate button label on forest bands"],
   ["color-error-content", "color-error", TEXT, "error badge"],
   ["color-info-content", "color-info", TEXT, "info badge"],
@@ -70,8 +72,8 @@ describe("brand token contrast (WCAG 2.2 AA)", () => {
     ).toBeGreaterThanOrEqual(min);
   });
 
-  it("does not reintroduce the retired orange accent or off-brand teal", () => {
-    expect(css).not.toMatch(/#EC7827|#DC6E22|#9A4A0E/i);
+  it("keeps orange out of the accent role and does not reintroduce the off-brand teal", () => {
+    expect(css).not.toMatch(/--color-accent[\w-]*:\s*#(EC7827|DC6E22|9A4A0E)/i);
     expect(css).not.toMatch(/#2a7a99/i);
   });
 });
