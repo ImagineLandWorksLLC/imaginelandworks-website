@@ -35,11 +35,18 @@ export const equipmentList: EquipmentItem[] = [
   {
     name: "Bulldozer",
     icon: "snowplow",
+    image: "bulldozer.jpg",
     use: "Pushes and grades large volumes of soil and debris to level a site fast.",
   },
   {
     name: "Dump Truck",
     icon: "truck",
     use: "Hauls cleared debris, spoil, and fill material on and off site.",
+  },
+  {
+    name: "Boom Lift",
+    icon: "tree",
+    image: "boom-lift.jpg",
+    use: "Raises our crew to high limbs for trimming and tree removal.",
   },
 ];
