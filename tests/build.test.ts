@@ -167,6 +167,13 @@ describe.skipIf(!hasDist)("build output", () => {
     expect(page("/")).toContain("not a final quote");
   });
 
+  it("keeps the spaces around inline links and bold text", () => {
+    const text = (page: string) =>
+      readFileSync(join(DIST, page), "utf8").replace(/<[^>]+>/g, "").replace(/\s+/g, " ");
+    expect(text("about/index.html")).toContain("four principles: integrity, quality, transparency, and safety.");
+    expect(text("index.html")).toMatch(/Not sure what you need\? Plan your project and see/);
+  });
+
   it("links the planner and maintenance pages from the footer", () => {
     const home = page("/");
     expect(home).toContain('href="/plan-your-project/"');

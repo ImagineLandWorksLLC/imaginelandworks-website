@@ -98,8 +98,8 @@ export async function initServiceMap(el: HTMLElement, pins: MapPin[]): Promise<v
   const css = getComputedStyle(document.documentElement);
   const token = (name: string, fallback: string) => css.getPropertyValue(name).trim() || fallback;
   const forest = token("--color-primary", "#1F3D2B");
-  const green = token("--color-secondary", "#157037");
-  const orange = token("--color-accent", "#EC7827");
+  const green = token("--color-secondary", "#2E7D32");
+  const brown = token("--color-accent", "#A67C52");
 
   // Service-area shaded circle (~80-mile radius from the primary city)
   const home = pins.find((p) => p.primary) ?? pins[0]!;
@@ -119,7 +119,7 @@ export async function initServiceMap(el: HTMLElement, pins: MapPin[]): Promise<v
     // pixels apart, so their targets overlap and axe reports target-size; the criterion's
     // "equivalent" exception applies because every city is also a text link beside each map.
     const hit = 24;
-    const bg = pin.primary ? orange : forest;
+    const bg = pin.primary ? brown : forest;
     const icon = L.divIcon({
       html: `<div style="width:${hit}px;height:${hit}px;display:flex;align-items:center;justify-content:center;">
           <div style="

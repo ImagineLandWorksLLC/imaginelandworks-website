@@ -39,27 +39,26 @@ const pairs: [string, string, number, string][] = [
   ...light.flatMap((bg): [string, string, number, string][] => [
     ["color-base-content", bg, TEXT, "body text"],
     ["color-primary", bg, TEXT, "headings in forest green"],
-    ["color-secondary", bg, TEXT, "eyebrows and links in leaf green"],
-    ["color-accent-text", bg, TEXT, "orange text and icons on light surfaces"],
+    ["color-accent-text", bg, TEXT, "brown text and icons on light surfaces"],
     ["color-error", bg, TEXT, "form errors"],
     ["color-primary", bg, NON_TEXT, "focus ring on light surfaces"],
   ]),
+  // Leaf green text is used on white and light grey only, never on base-300 (4.18:1)
+  ["color-secondary", "color-base-100", TEXT, "eyebrows and links in leaf green"],
+  ["color-secondary", "color-base-200", TEXT, "eyebrows and links in leaf green"],
   // Buttons and filled surfaces
-  ["color-accent-content", "color-accent", TEXT, "primary CTA label"],
-  ["color-accent-content", "color-accent-hover", TEXT, "primary CTA label on hover"],
+  ["color-accent-content", "color-accent", TEXT, "text on brown"],
+  ["color-primary-content", "color-accent-strong", TEXT, "text and focus ring on the brown estimate band"],
   ["color-primary-content", "color-primary", TEXT, "text on forest bands"],
-  ["color-secondary-content", "color-secondary", TEXT, "secondary button label"],
+  ["color-secondary-content", "color-secondary", TEXT, "estimate button label on forest bands"],
   ["color-error-content", "color-error", TEXT, "error badge"],
   ["color-info-content", "color-info", TEXT, "info badge"],
   ["color-success-content", "color-success", TEXT, "success badge"],
   ["color-warning-content", "color-warning", TEXT, "warning badge"],
   // Accents on the dark forest band (footer, featured testimonials, CTA band, heroes)
   ["color-secondary-on-dark", "color-primary", TEXT, "eyebrows and footer headings on forest"],
-  ["color-accent", "color-primary", NON_TEXT, "stars, icons, button edge and focus ring on forest"],
-  // The near-black footer
-  ["color-neutral-content", "color-neutral", TEXT, "footer text"],
-  ["color-secondary-on-dark", "color-neutral", TEXT, "footer headings and icons"],
-  ["color-accent", "color-neutral", NON_TEXT, "footer button and focus ring"],
+  ["color-accent", "color-primary", NON_TEXT, "rules and focus ring on forest"],
+  ["color-accent-on-dark", "color-primary", TEXT, "stars and icons on forest cards"],
 ];
 
 describe("brand token contrast (WCAG 2.2 AA)", () => {
@@ -71,8 +70,8 @@ describe("brand token contrast (WCAG 2.2 AA)", () => {
     ).toBeGreaterThanOrEqual(min);
   });
 
-  it("does not reintroduce the retired brown accent or off-brand teal", () => {
-    expect(css).not.toMatch(/#946E49|#856342/i);
+  it("does not reintroduce the retired orange accent or off-brand teal", () => {
+    expect(css).not.toMatch(/#EC7827|#DC6E22|#9A4A0E/i);
     expect(css).not.toMatch(/#2a7a99/i);
   });
 });

@@ -151,7 +151,7 @@ function reviewerAttribution(r: Review, textClass: string, linkClass: string): s
         <!-- Stars -->
         <div
           role="img"
-          class="flex items-center justify-center gap-1 text-accent"
+          class="flex items-center justify-center gap-1 text-accent-on-dark"
           aria-label={`${reviews[0].rating} out of 5 stars`}
         >
           <Fragment set:html={starsHtml(reviews[0].rating, true)} />
@@ -182,7 +182,7 @@ function reviewerAttribution(r: Review, textClass: string, linkClass: string): s
               <p class="text-primary-content/85 text-sm leading-relaxed italic">
                 "{r.text}"
               </p>
-              <div role="img" class="flex items-center gap-1 text-accent" aria-label={`${r.rating} out of 5 stars`}>
+              <div role="img" class="flex items-center gap-1 text-accent-on-dark" aria-label={`${r.rating} out of 5 stars`}>
                 <Fragment set:html={starsHtml(r.rating)} />
               </div>
               <div class="border-t border-primary-content/15 pt-3">

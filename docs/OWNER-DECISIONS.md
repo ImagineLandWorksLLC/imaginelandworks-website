@@ -13,8 +13,9 @@ Settled already (do not ask again):
 - all photos are the owner's own work;
 - the logo is owned by the business;
 - the home hero uses a real company photo (`owner-photo.png`), replacing the AI image (owner decision, 2026-12-07);
-- logo orange is the action color; Jobber stays the main way to ask for an estimate, with "text us" as the
-  alternative (2026-12-07);
+- the earlier earth brown, leaf green and grey palette and the forest footer are back, with green estimate buttons;
+  the logo's orange is used only in the logo (2026-12-24, replaces the 2026-12-07 orange action color);
+- Jobber stays the main way to ask for an estimate, with "text us" as the alternative (2026-12-07);
 - Microsoft 365 is used for email;
 - Jobber is owner-only with 2FA on;
 - there is no marketing email;
