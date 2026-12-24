@@ -3,6 +3,7 @@ import { Image, getImage } from "astro:assets";
 import type { GalleryItem } from "@data/gallery";
 import BeforeAfterSlider from "@components/BeforeAfterSlider.astro";
 import { resolveServiceImage } from "@utils/images";
+import { resolveVideo } from "@utils/videos";
 
 interface Props {
   items: GalleryItem[];
@@ -12,18 +13,20 @@ interface Props {
 
 const { items, categories = [] } = Astro.props;
 
-// Only single photos open in the lightbox — before/after tiles are already
+// Photos and videos open in the lightbox — before/after tiles are already
 // fully interactive (drag-to-compare) directly in the grid.
 const resolvedTiles = await Promise.all(
   items.map(async (item) => {
-    if (item.kind !== "photo") return { item, meta: undefined, full: undefined };
-    const meta = resolveServiceImage(item.photo.src);
+    if (item.kind === "before-after") return { item, photo: undefined, meta: undefined, full: undefined };
+    const photo = item.kind === "video" ? item.poster : item.photo;
+    const video = item.kind === "video" ? resolveVideo(item.src) : undefined;
+    const meta = resolveServiceImage(photo.src);
     const full = meta ? await getImage({ src: meta, width: 1600, format: "webp" }) : undefined;
-    return { item, meta, full };
+    return { item, photo, video, meta, full };
   }),
 );
 // A photo whose file can't be resolved is dropped rather than shown as an empty tile.
-const tiles = resolvedTiles.filter(({ item, meta, full }) => item.kind !== "photo" || (meta && full));
+const tiles = resolvedTiles.filter(({ item, meta, full }) => item.kind === "before-after" || (meta && full));
 ---
 
 <section class="bg-base-100 py-16 md:py-24">
@@ -42,8 +45,8 @@ const tiles = resolvedTiles.filter(({ item, meta, full }) => item.kind !== "phot
     )}
 
     <div class="grid grid-cols-1 items-start sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
-      {tiles.map(({ item, meta, full }) => (
-        item.kind === "photo" && meta && full ? (
+      {tiles.map(({ item, photo, video, meta, full }) => (
+        photo && meta && full ? (
           <button
             type="button"
             class="overflow-hidden rounded-box cursor-zoom-in group relative bg-base-300"
@@ -51,25 +54,33 @@ const tiles = resolvedTiles.filter(({ item, meta, full }) => item.kind !== "phot
             data-gallery-tile
             data-category={item.category}
             data-full={full.src}
-            data-alt={item.photo.alt}
+            data-video={video}
+            data-alt={photo.alt}
             data-caption={item.caption ?? ""}
           >
             <Image
               src={meta}
-              alt={item.photo.alt}
+              alt={video ? `Play video: ${photo.alt}` : photo.alt}
               width={1000}
               widths={[400, 700, 1000]}
               sizes="(min-width: 1024px) 380px, (min-width: 640px) 45vw, 100vw"
               class="w-full aspect-4/3 object-cover group-hover:scale-105 motion-reduce:transform-none transition-transform duration-500"
               loading="lazy"
             />
+            {video && (
+              <span class="absolute inset-0 grid place-items-center pointer-events-none" aria-hidden="true">
+                <span class="grid place-items-center size-16 rounded-full bg-primary/85 text-primary-content">
+                  <svg class="size-7 translate-x-0.5" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l12-7.5z" /></svg>
+                </span>
+              </span>
+            )}
             {item.caption && (
               <span class="absolute left-3 bottom-3 rounded-field bg-primary/85 text-primary-content text-xs font-heading uppercase tracking-wider px-2.5 py-1">
                 {item.caption}
               </span>
             )}
           </button>
-        ) : item.kind !== "photo" ? (
+        ) : item.kind === "before-after" ? (
           <div class="sm:col-span-2 lg:col-span-1" data-gallery-tile data-category={item.category}>
             <BeforeAfterSlider
               before={item.before}
@@ -106,13 +117,27 @@ const tiles = resolvedTiles.filter(({ item, meta, full }) => item.kind !== "phot
     if (!list.length || !stage) return;
     current = ((i % list.length) + list.length) % list.length;
     const t = list[current];
-    const img = document.createElement("img");
-    img.src = t.dataset.full ?? "";
-    img.alt = t.dataset.alt ?? "";
-    img.className = "max-h-[65vh] rounded-lg object-contain mx-auto";
-    stage.replaceChildren(img);
+    if (t.dataset.video) {
+      const video = document.createElement("video");
+      video.src = t.dataset.video;
+      video.poster = t.dataset.full ?? "";
+      video.setAttribute("aria-label", t.dataset.alt ?? "");
+      video.controls = true;
+      video.muted = true;
+      video.playsInline = true;
+      video.className = "h-[65vh] max-w-full aspect-9/16 rounded-lg object-contain mx-auto";
+      stage.replaceChildren(video);
+      // The visitor chose this video, so start it; browsers that refuse still show the controls.
+      video.play().catch(() => {});
+    } else {
+      const img = document.createElement("img");
+      img.src = t.dataset.full ?? "";
+      img.alt = t.dataset.alt ?? "";
+      img.className = "max-h-[65vh] rounded-lg object-contain mx-auto";
+      stage.replaceChildren(img);
+    }
     if (caption) caption.textContent = t.dataset.caption ?? "";
-    if (counter) counter.textContent = list.length > 1 ? `Photo ${current + 1} of ${list.length}` : "";
+    if (counter) counter.textContent = list.length > 1 ? `${current + 1} of ${list.length}` : "";
     // Nothing to step through with a single photo.
     if (prevBtn) prevBtn.hidden = list.length < 2;
     if (nextBtn) nextBtn.hidden = list.length < 2;
@@ -128,7 +153,11 @@ const tiles = resolvedTiles.filter(({ item, meta, full }) => item.kind !== "phot
 
   prevBtn?.addEventListener("click", () => render(current - 1));
   nextBtn?.addEventListener("click", () => render(current + 1));
+  // Removing the video stops it playing behind the closed viewer.
+  dialog?.addEventListener("close", () => stage?.replaceChildren());
   dialog?.addEventListener("keydown", (e) => {
+    // Arrow keys seek inside a focused video.
+    if (e.target instanceof HTMLVideoElement) return;
     if (e.key === "ArrowLeft") render(current - 1);
     if (e.key === "ArrowRight") render(current + 1);
   });
