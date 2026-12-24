@@ -1,42 +1,36 @@
 ---
 import type { FAQ } from "@data/faqs";
+import SectionHeader from "@components/SectionHeader.astro";
 
 interface Props {
   faqs: FAQ[];
+  /** Band colour, so neighbouring sections alternate. */
+  background?: "base-100" | "base-200";
 }
 
-const { faqs } = Astro.props;
+const { faqs, background = "base-100" } = Astro.props;
+const panel = background === "base-100" ? "bg-base-200" : "bg-base-100";
 ---
 
-<section class="bg-base-100 py-20">
+<section class:list={["py-16 md:py-24", background === "base-100" ? "bg-base-100" : "bg-base-200"]}>
   <div class="container mx-auto px-6">
-
-    <!-- Section header -->
-    <div class="text-center mb-14">
-      <p class="text-secondary font-heading text-xl uppercase tracking-widest mb-2">
-        FAQ
-      </p>
-      <h2 class="text-primary font-heading leading-tight">
-        Common Questions
-      </h2>
-    </div>
+    <SectionHeader eyebrow="FAQ" title="Common Questions" align="center" />
 
     <!-- Accordion -->
-    <div class="max-w-2xl mx-auto flex flex-col gap-3">
+    <div class="max-w-2xl mx-auto flex flex-col gap-3" data-reveal>
       {faqs.map((faq, i) => (
-        <div class="collapse collapse-plus bg-base-200 border border-base-300 rounded-xl">
+        <div class:list={["collapse collapse-plus border border-base-300 rounded-box", panel]}>
           <input type="checkbox" name={`faq-${i}`} aria-label={faq.question} />
-          <div class="collapse-title font-heading text-primary text-lg pr-10">
+          <div class="collapse-title font-heading text-primary text-lg pr-10 tracking-wide">
             {faq.question}
           </div>
           <div class="collapse-content">
-            <p class="text-base-content/70 leading-relaxed pt-1">
+            <p class="text-base-content/75 leading-relaxed pt-1 mb-0">
               {faq.answer}
             </p>
           </div>
         </div>
       ))}
     </div>
-
   </div>
 </section>

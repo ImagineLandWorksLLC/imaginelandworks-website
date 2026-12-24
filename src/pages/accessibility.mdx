@@ -1,0 +1,38 @@
+---
+title: "Accessibility Statement"
+description: "How Imagine Land Works keeps its website usable for everyone, known limitations of the map and estimate form, and how to report an accessibility problem."
+layout: "@layouts/LegalLayout.astro"
+---
+
+import { legalContact, legalDocuments, formatLegalDate } from "@data/legal";
+
+# Accessibility Statement
+
+**{legalContact.name}**
+**Last Reviewed:** {formatLegalDate(legalDocuments.accessibility.effective)}
+
+---
+
+## 1. Our Approach
+
+We want everyone to be able to use our website, including people who use screen readers, keyboard navigation, magnification, or other assistive technology.
+
+- We use the Web Content Accessibility Guidelines (WCAG) 2.2, level AA, as our target when we build and update the website.
+- We check pages with automated accessibility testing tools and fix the problems they find.
+- We do not use accessibility overlay widgets.
+
+---
+
+## 2. Known Limitations
+
+- **Service-area map.** The map is visual. Every city we serve is also listed as a text link next to the map and on our [Service Area](/service-area/) page.
+- **Estimate request form.** The form is provided by a third party (Jobber), and we cannot change how it is built. If it does not work for you, call or email us and we will take your request directly.
+
+---
+
+## 3. Report a Problem
+
+If something on our website is hard to use, please let us know. Tell us which page, what you were trying to do, and, if you are comfortable sharing it, the assistive technology you use.
+
+Phone: <a href={`tel:${legalContact.phone.e164}`}>{legalContact.phone.display}</a>
+Email: <a href={`mailto:${legalContact.email}`}>{legalContact.email}</a>

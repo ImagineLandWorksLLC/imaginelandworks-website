@@ -10,13 +10,6 @@ export interface BeforeAfterPhoto extends ServicePhoto {
   label: "Before" | "After";
 }
 
-export interface PricingInfo {
-  low: number;
-  high: number;
-  unit: string;
-  note: string;
-}
-
 export interface ServiceSectionData {
   anchor: string;
   eyebrow: string;
@@ -37,8 +30,6 @@ export interface ServiceSectionData {
   galleryPhotos?: ServicePhoto[];
   /** Exactly 4 photos (2 before + 2 after) for the BeforeAfterGrid section. */
   beforeAfterPhotos?: [BeforeAfterPhoto, BeforeAfterPhoto, BeforeAfterPhoto, BeforeAfterPhoto];
-  /** Sample pricing range shown via PricingRange.astro. */
-  pricing?: PricingInfo;
 }
 
 export const serviceSections: ServiceSectionData[] = [
@@ -60,7 +51,7 @@ export const serviceSections: ServiceSectionData[] = [
     cta: "Get a Lawn Care Quote",
     image: "lawn-care-cover.png",
     imagePlaceholder: "Insert lawn care service image here",
-    seoTitle: "Lawn Care in Lakeland, FL | Imagine Land Works, LLC",
+    seoTitle: "Lawn Care in Lakeland, FL",
     seoDescription:
       "Professional lawn mowing, watering setup, and sod installation in Lakeland, FL and surrounding areas. Call Imagine Land Works for a free estimate.",
     processSteps: [
@@ -82,11 +73,11 @@ export const serviceSections: ServiceSectionData[] = [
     ],
     relatedServices: ["mulching", "land-clearing", "site-preparation"],
     galleryPhotos: [
-      { src: "/images/services/lawn-care/gallery/job-1.jpg", alt: "Freshly mowed backyard with clean mowing stripes in Lakeland, FL" },
-      { src: "/images/services/lawn-care/gallery/job-2.jpg", alt: "Stand-on mower cutting striped lawn along a tree-lined property" },
-      { src: "/images/services/lawn-care/gallery/job-3.jpg", alt: "Large fenced backyard freshly mowed with a trimmed hedge line" },
-      { src: "/images/services/lawn-care/gallery/job-4.jpg", alt: "Freshly laid sod in a backyard with shade sail posts installed" },
-      { src: "/images/services/lawn-care/gallery/job-5.jpg", alt: "Compact loader delivering a pallet of sod rolls for installation" },
+      { src: "lawn-care/gallery/job-1.jpg", alt: "Freshly mowed backyard with clean mowing stripes in Lakeland, FL" },
+      { src: "lawn-care/gallery/job-2.jpg", alt: "Stand-on mower cutting striped lawn along a tree-lined property" },
+      { src: "lawn-care/gallery/job-3.jpg", alt: "Large fenced backyard freshly mowed with a trimmed hedge line" },
+      { src: "lawn-care/gallery/job-4.jpg", alt: "Freshly laid sod in a backyard with shade sail posts installed" },
+      { src: "lawn-care/gallery/job-5.jpg", alt: "Compact loader delivering a pallet of sod rolls for installation" },
     ],
     faqs: [
       {
@@ -124,9 +115,9 @@ export const serviceSections: ServiceSectionData[] = [
     imagePlaceholder: "Insert land clearing service image here",
     shortDescription:
       "Full-service land clearing from brush removal to stump grinding, leaving your property clean and build-ready.",
-    seoTitle: "Land Clearing Services | Imagine Land Works",
+    seoTitle: "Land Clearing in Lakeland, FL",
     seoDescription:
-      "Professional land clearing in Lakeland, FL. Imagine Land Works removes trees, brush, and stumps, leaving your property build-ready. Licensed & insured. Free estimates.",
+      "Land clearing in Lakeland, FL. Imagine Land Works removes trees, brush, and stumps, leaving your property build-ready. Fully insured. Free estimates.",
     processSteps: [
       {
         title: "Site Walk & Quote",
@@ -145,13 +136,6 @@ export const serviceSections: ServiceSectionData[] = [
       },
     ],
     relatedServices: ["site-preparation", "excavation", "demolition"],
-    // TODO(client): confirm real pricing — sample range only, not verified against current job costs
-    pricing: {
-      low: 1500,
-      high: 4000,
-      unit: "per acre",
-      note: "Sample pricing based on typical Central Florida land clearing scope. Every property is different — contact us for an exact quote.",
-    },
     faqs: [
       {
         question: "How much does land clearing cost in Lakeland, FL?",
@@ -198,7 +182,7 @@ export const serviceSections: ServiceSectionData[] = [
     imagePlaceholder: "Insert site preparation service image here",
     shortDescription:
       "Grading, leveling, compaction, and drainage, everything your lot needs before construction can begin.",
-    seoTitle: "Site Preparation in Lakeland, FL | Imagine Land Works, LLC",
+    seoTitle: "Site Preparation in Lakeland, FL",
     seoDescription:
       "Expert site preparation in Lakeland, FL. Grading, leveling, compaction & drainage for residential and commercial projects. Locally owned. Free estimates.",
     processSteps: [
@@ -245,84 +229,68 @@ export const serviceSections: ServiceSectionData[] = [
   {
     anchor: "demolition",
     eyebrow: "Clear the Way",
-    title: "Demolition",
+    title: "Concrete & Debris Removal",
     description:
-      "Old structures don't have to stand in the way of progress. Imagine Land Works provides controlled demolition for residential and commercial properties, taking down what no longer serves you and hauling every bit of it away. We prioritize safety at every step, protecting surrounding structures and neighboring properties throughout the process.",
+      "Old concrete and leftover debris don't have to stand in the way of your next project. Imagine Land Works breaks out and removes concrete slabs, driveways, patios, sidewalks and footings, then hauls every bit of it away. We work carefully to protect the surrounding property throughout the job.",
     capabilities: [
-      "Full structure teardown, homes, barns, sheds, outbuildings",
-      "Concrete slab and foundation removal",
-      "Block wall and masonry demolition",
+      "Concrete slab and footing removal",
+      "Driveway, patio and sidewalk removal",
+      "Breaking out concrete with hydraulic breaker attachments",
       "Complete debris hauling and site cleanout",
-      "Pre-demolition confirmation that all utilities are disconnected by service providers",
-      "Safety fencing and equipment staging for protected worksites",
+      "Locating marked utilities before breaking ground",
+      "Leaving a clean, cleared area ready for grading or new work",
     ],
-    cta: "Schedule a Demolition Consultation",
-    image: "demo-concept-image.jpg",
-    imagePlaceholder: "Insert demolition service image here",
+    cta: "Schedule a Concrete Removal Estimate",
+    image: "demolition/gallery/job-2.jpg",
+    imagePlaceholder: "Insert concrete removal image here",
     shortDescription:
-      "Safe, controlled teardown of structures, slabs, and outbuildings, with complete debris removal included.",
-    seoTitle: "Demolition Services in Lakeland, FL | Imagine Land Works, LLC",
+      "Breaking out and removing concrete slabs, driveways, patios and footings, with complete debris hauling included.",
+    seoTitle: "Concrete Removal in Lakeland, FL",
     seoDescription:
-      "Licensed demolition contractor in Lakeland, FL. Residential and commercial structure teardown, slab removal, and full debris hauling. Free estimates.",
+      "Concrete slab, driveway and patio removal in Lakeland, FL. We break out old concrete, haul away the debris and leave a clean site. Insured. Free estimates.",
     processSteps: [
       {
-        title: "Utility Verification",
+        title: "Site Check",
         description:
-          "Before we touch anything, we confirm that electric, gas, water, and sewer have been properly disconnected by the appropriate service providers.",
+          "We walk the site, confirm what is being removed and make sure underground utilities are located and marked before any breaking starts.",
       },
       {
-        title: "Controlled Teardown",
+        title: "Break Out",
         description:
-          "We systematically demolish the structure, home, barn, slab, or outbuilding, protecting adjacent property at every stage.",
+          "We break up the slab, driveway, patio or footing with hydraulic attachments, protecting the surrounding property as we work.",
       },
       {
         title: "Full Site Cleanout",
         description:
-          "Every piece of debris is hauled away, leaving you with a cleared, ready-to-build lot and a clean bill of completion.",
+          "Every piece of concrete and debris is hauled away, leaving you with a clean, cleared area ready for what comes next.",
       },
     ],
     relatedServices: ["land-clearing", "site-preparation", "excavation"],
     galleryPhotos: [
-      { src: "/images/services/demolition/gallery/job-1.jpg", alt: "Collapsed roof and interior debris pile mid-teardown during a mobile home demolition" },
-      { src: "/images/services/demolition/gallery/job-2.jpg", alt: "CAT skid steer with hydraulic breaker attachment demolishing a concrete slab" },
-      { src: "/images/services/demolition/gallery/job-3.jpg", alt: "Dump trailer loaded with structural debris after a demolition job in Lakeland, FL" },
-      { src: "/images/services/demolition/gallery/job-4.jpg", alt: "Excavator demolishing a home's roof framing next to a debris dumpster" },
-      { src: "/images/services/demolition/gallery/job-5.jpg", alt: "Demolition site secured with caution tape as an excavator clears structure debris" },
-      { src: "/images/services/demolition/gallery/job-6.jpg", alt: "Excavator loading concrete block and demolition debris onto a dump trailer" },
-      { src: "/images/services/demolition/gallery/job-7.jpg", alt: "Excavator bucket clearing a pile of broken cinder block from a demolished wall" },
+      { src: "demolition/gallery/job-2.jpg", alt: "CAT skid steer with hydraulic breaker attachment breaking up a concrete slab" },
+      { src: "demolition/gallery/job-6.jpg", alt: "Excavator loading broken concrete block and debris onto a dump trailer" },
+      { src: "demolition/gallery/job-7.jpg", alt: "Excavator bucket clearing a pile of broken cinder block" },
     ],
-    // TODO(client): confirm real pricing — sample range only, not verified against current job costs
-    pricing: {
-      low: 6000,
-      high: 18000,
-      unit: "per structure",
-      note: "Sample pricing based on typical Central Florida demolition scope. Every property is different — contact us for an exact quote.",
-    },
     faqs: [
       {
-        question: "Do I need a permit for demolition in Lakeland, FL?",
+        question: "What kinds of concrete do you remove?",
         answer:
-          "Yes, most structural demolitions in Lakeland and Polk County require a demolition permit. We can walk you through what's required and help coordinate with local authorities before work begins.",
+          "Slabs, driveways, patios, sidewalks and footings. Tell us what you have and we'll confirm whether it's a job we can take on.",
       },
       {
-        question: "How do you handle utilities before demolition?",
+        question: "Do you check for utilities before breaking concrete?",
         answer:
-          "Before any structure is touched, we verify that all utilities — electric, gas, water, and sewer — have been properly disconnected and that your local providers have signed off. This step is non-negotiable on every job.",
+          "Yes. Underground utilities are located and marked before any breaking or digging starts. This step is non-negotiable on every job.",
       },
       {
-        question: "Is debris removal included in the demolition cost?",
+        question: "Is hauling included in the price?",
         answer:
-          "Yes. We haul all demolition debris away as part of the project. You get a cleared, clean lot — no sorting, no leftover piles, no second trips needed.",
+          "Yes. We haul all broken concrete and debris away as part of the job. You get a clean, cleared area with no leftover piles.",
       },
       {
-        question: "How long does a residential demolition take?",
+        question: "Can you tear down a house, mobile home or other building?",
         answer:
-          "A typical single-family home demolition takes one to three days depending on the structure's size, materials, and site access. Larger commercial structures may take longer.",
-      },
-      {
-        question: "Can you demolish just part of a structure, like a detached garage or addition?",
-        answer:
-          "Yes. We handle partial demolitions including garages, sheds, outbuildings, concrete slabs, and block walls without disturbing the surrounding structure or adjacent property.",
+          "No. This service covers concrete and debris removal only. It does not include tearing down buildings or other structures.",
       },
     ],
   },
@@ -344,7 +312,7 @@ export const serviceSections: ServiceSectionData[] = [
     imagePlaceholder: "Insert bush hogging service image here",
     shortDescription:
       "Heavy-duty mowing for overgrown fields, fence lines, and right-of-ways, with fast results on any size acreage.",
-    seoTitle: "Bush Hogging in Lakeland, FL | Imagine Land Works, LLC",
+    seoTitle: "Bush Hogging in Lakeland, FL",
     seoDescription:
       "Professional bush hogging in Lakeland, FL. Heavy-duty brush cutting for fields, fence lines, and pastures across Polk County. Free estimates.",
     processSteps: [
@@ -393,9 +361,9 @@ export const serviceSections: ServiceSectionData[] = [
     eyebrow: "Dig Deep, Build Right",
     title: "Excavation",
     description:
-      "Precise excavation is the foundation of every successful construction project. Imagine Land Works operates professional-grade excavation equipment to dig exactly where you need it, whether that's utility trenches, structural foundations, retention ponds, or drainage channels. We work efficiently and accurately to keep your project on schedule.",
+      "Precise excavation is the foundation of every successful construction project. Imagine Land Works operates professional-grade excavation equipment to dig exactly where you need it, whether that's structural foundations, trenches for your utility contractor, retention ponds, or drainage channels. We work efficiently and accurately to keep your project on schedule.",
     capabilities: [
-      "Trench digging to spec for water, sewer, electrical, and fiber runs",
+      "Trenches dug to spec, ready for your utility contractor's water, sewer, electrical, or fiber lines",
       "Deep digging for residential and commercial foundations",
       "Retention pond and drainage ditch excavation",
       "Underground access excavation for utility contractor installation",
@@ -405,10 +373,10 @@ export const serviceSections: ServiceSectionData[] = [
     cta: "Start Your Excavation Project",
     imagePlaceholder: "Insert excavation service image here",
     shortDescription:
-      "Precision digging for foundations, utilities, ponds, and drainage, with professional equipment and on-schedule results.",
-    seoTitle: "Excavation Contractor in Lakeland, FL | Imagine Land Works, LLC",
+      "Precision digging for foundations, trenches, ponds, and drainage, with professional equipment and on-schedule results.",
+    seoTitle: "Excavation Contractor in Lakeland, FL",
     seoDescription:
-      "Professional excavation services in Lakeland, FL. Foundation digging, utility trenching, pond excavation, and drainage work. Licensed & insured. Free estimates.",
+      "Professional excavation services in Lakeland, FL. Foundation digging, trench digging, pond excavation, and drainage work. Fully insured. Free estimates.",
     processSteps: [
       {
         title: "Dig Plan Review",
@@ -427,18 +395,11 @@ export const serviceSections: ServiceSectionData[] = [
       },
     ],
     relatedServices: ["site-preparation", "land-clearing", "pond-cleaning"],
-    // TODO(client): confirm real pricing — sample range only, not verified against current job costs
-    pricing: {
-      low: 3000,
-      high: 12000,
-      unit: "per project",
-      note: "Sample pricing based on typical Central Florida excavation scope. Every property is different — contact us for an exact quote.",
-    },
     faqs: [
       {
         question: "What types of excavation projects do you handle?",
         answer:
-          "We handle foundation digging, trench excavation for utility contractors (water, sewer, electric, fiber), retention pond excavation, drainage channel work, and grading cuts for residential and commercial projects of all sizes.",
+          "We handle foundation digging, trench excavation for utility contractors (water, sewer, electric, fiber), retention pond excavation, drainage channel work, and grading cuts for residential and commercial projects of all sizes. For utility lines, we dig the trench and your utility contractor installs the lines.",
       },
       {
         question: "Do you call 811 before digging?",
@@ -453,31 +414,31 @@ export const serviceSections: ServiceSectionData[] = [
       {
         question: "How deep can you excavate?",
         answer:
-          "Our equipment handles depths required for standard residential and commercial applications including foundations, deep utility runs, and drainage channels. Exact depth requirements are confirmed during your site review.",
+          "Our equipment handles depths required for standard residential and commercial applications including foundations, deep trenches, and drainage channels. Exact depth requirements are confirmed during your site review.",
       },
     ],
   },
   {
     anchor: "mulching",
     eyebrow: "Nature-Friendly Land Management",
-    title: "Mulching",
+    title: "Forestry Mulching",
     description:
-      "Forestry mulching is one of the most efficient and environmentally responsible ways to clear land. Rather than hauling material away, our mulching equipment grinds vegetation in place, turning trees, brush, and underbrush into a natural ground cover that suppresses weeds and protects the soil. It's faster, cleaner, and better for the land than traditional clearing methods.",
+      "Forestry mulching is one of the most efficient ways to clear land. Rather than hauling material away, our mulching equipment grinds vegetation in place, turning trees, brush, and underbrush into a natural ground cover that suppresses weeds and protects the soil. There are no burn piles and no debris to haul away.",
     capabilities: [
       "Forestry mulching with track-driven mulcher equipment",
       "Underbrush and invasive species removal",
       "Firebreak creation along property perimeters",
       "Selective clearing that preserves desirable trees",
       "Erosion control through in-place mulch layer",
-      "No burn piles, eco-friendly and compliant with local ordinances",
+      "No burn piles and no hauling of cleared material",
     ],
     cta: "Request a Mulching Estimate",
     imagePlaceholder: "Insert mulching service image here",
     shortDescription:
-      "Forestry mulching grinds vegetation in place, faster, cleaner, and more eco-friendly than traditional clearing.",
-    seoTitle: "Forestry Mulching in Lakeland, FL | Imagine Land Works, LLC",
+      "Forestry mulching grinds vegetation in place, leaving a protective mulch layer with no burn piles and nothing to haul.",
+    seoTitle: "Forestry Mulching in Lakeland, FL",
     seoDescription:
-      "Professional forestry mulching in Lakeland, FL. Eco-friendly land clearing that grinds brush and trees in place, no burn piles, no hauling. Free estimates.",
+      "Professional forestry mulching in Lakeland, FL. We clear land by grinding brush and trees in place: no burn piles, no hauling. Free estimates.",
     processSteps: [
       {
         title: "Property Walkthrough",
@@ -537,9 +498,9 @@ export const serviceSections: ServiceSectionData[] = [
     imagePlaceholder: "Insert tree work service image here",
     shortDescription:
       "Tree removal, trimming, stump grinding, and storm cleanup, keeping your property safe and your trees healthy.",
-    seoTitle: "Tree Removal & Tree Work in Lakeland, FL | Imagine Land Works, LLC",
+    seoTitle: "Tree Removal in Lakeland, FL",
     seoDescription:
-      "Professional tree removal, trimming, and stump grinding in Lakeland, FL. Storm cleanup and hazardous tree takedown. Licensed & insured. Free estimates.",
+      "Professional tree removal, trimming, and stump grinding in Lakeland, FL. Storm cleanup and hazardous tree takedown. Fully insured. Free estimates.",
     processSteps: [
       {
         title: "Tree Assessment",
@@ -599,7 +560,7 @@ export const serviceSections: ServiceSectionData[] = [
     imagePlaceholder: "Insert pond cleaning service image here",
     shortDescription:
       "Sediment removal, aquatic vegetation clearing, and shoreline cleanup, restoring your pond to full function.",
-    seoTitle: "Pond Cleaning & Restoration in Lakeland, FL | Imagine Land Works, LLC",
+    seoTitle: "Pond Cleaning in Lakeland, FL",
     seoDescription:
       "Professional pond cleaning and restoration in Lakeland, FL. Sediment removal, aquatic weed clearing, and shoreline repair. Serving Polk County. Free estimates.",
     processSteps: [

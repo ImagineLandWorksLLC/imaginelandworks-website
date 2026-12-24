@@ -1,106 +1,161 @@
 ---
+import { Image, getImage } from "astro:assets";
 import type { GalleryItem } from "@data/gallery";
 import BeforeAfterSlider from "@components/BeforeAfterSlider.astro";
+import { resolveServiceImage } from "@utils/images";
 
 interface Props {
   items: GalleryItem[];
+  /** Filter options as { slug, label }. Hidden when fewer than two are given. */
+  categories?: { slug: string; label: string }[];
 }
 
-const { items } = Astro.props;
+const { items, categories = [] } = Astro.props;
 
 // Only single photos open in the lightbox — before/after tiles are already
 // fully interactive (drag-to-compare) directly in the grid.
-const isViewable = (item: GalleryItem) => item.kind === "photo" && !!item.photo.src;
-
-let viewableCounter = 0;
-const tiles = items.map((item) => {
-  const viewable = isViewable(item);
-  const viewableIndex = viewable ? viewableCounter++ : null;
-  return { item, viewableIndex };
-});
-
-const viewableItems = items.filter(isViewable);
-
-const placeholderIcon = `
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-12 text-base-content/20" aria-hidden="true">
-    <path fill-rule="evenodd" d="M1.5 6a2.25 2.25 0 012.25-2.25h16.5A2.25 2.25 0 0122.5 6v12a2.25 2.25 0 01-2.25 2.25H3.75A2.25 2.25 0 011.5 18V6zM3 16.06V18c0 .414.336.75.75.75h16.5A.75.75 0 0021 18v-1.94l-2.69-2.689a1.5 1.5 0 00-2.12 0l-.88.879.97.97a.75.75 0 11-1.06 1.06l-5.16-5.159a1.5 1.5 0 00-2.12 0L3 16.061zm10.125-7.81a1.125 1.125 0 112.25 0 1.125 1.125 0 01-2.25 0z" clip-rule="evenodd" />
-  </svg>
-`;
+const resolvedTiles = await Promise.all(
+  items.map(async (item) => {
+    if (item.kind !== "photo") return { item, meta: undefined, full: undefined };
+    const meta = resolveServiceImage(item.photo.src);
+    const full = meta ? await getImage({ src: meta, width: 1600, format: "webp" }) : undefined;
+    return { item, meta, full };
+  }),
+);
+// A photo whose file can't be resolved is dropped rather than shown as an empty tile.
+const tiles = resolvedTiles.filter(({ item, meta, full }) => item.kind !== "photo" || (meta && full));
 ---
 
-<section class="bg-base-100 py-20">
+<section class="bg-base-100 py-16 md:py-24">
   <div class="container mx-auto px-6">
 
+    {categories.length > 1 && (
+      <fieldset class="max-w-6xl mx-auto mb-10 flex flex-wrap justify-center gap-2" data-gallery-filter hidden>
+        <legend class="sr-only">Filter projects by service</legend>
+        {[{ slug: "all", label: "All" }, ...categories].map((c, i) => (
+          <label class="gallery-chip btn btn-sm btn-outline btn-primary has-checked:btn-active has-focus-visible:outline-2 has-focus-visible:outline-offset-2">
+            <input type="radio" name="gallery-category" value={c.slug} class="sr-only" checked={i === 0} />
+            {c.label}
+          </label>
+        ))}
+      </fieldset>
+    )}
+
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
-      {tiles.map(({ item, viewableIndex }) => (
-        item.kind === "photo" ? (
-          viewableIndex !== null ? (
-            <button
-              type="button"
-              class="overflow-hidden rounded-2xl cursor-zoom-in group relative"
-              data-lightbox-index={viewableIndex}
-            >
-              <img
-                src={item.photo.src}
-                alt={item.photo.alt}
-                class="w-full aspect-4/3 object-cover group-hover:scale-105 transition-transform duration-300"
-                loading="lazy"
-              />
-            </button>
-          ) : (
-            <div class="overflow-hidden rounded-2xl">
-              <div class="w-full aspect-4/3 bg-base-200 border-2 border-dashed border-base-content/10 flex flex-col items-center justify-center gap-3">
-                <Fragment set:html={placeholderIcon} />
-                <p class="font-heading text-sm uppercase tracking-wider text-base-content/30">
-                  {item.caption ?? "Gallery Photo"}
-                </p>
-                <p class="text-xs text-base-content/25">Coming soon</p>
-              </div>
-            </div>
-          )
-        ) : (
-          <div class="sm:col-span-2 lg:col-span-1">
+      {tiles.map(({ item, meta, full }) => (
+        item.kind === "photo" && meta && full ? (
+          <button
+            type="button"
+            class="overflow-hidden rounded-box cursor-zoom-in group relative bg-base-300"
+            aria-haspopup="dialog"
+            data-gallery-tile
+            data-category={item.category}
+            data-full={full.src}
+            data-alt={item.photo.alt}
+            data-caption={item.caption ?? ""}
+          >
+            <Image
+              src={meta}
+              alt={item.photo.alt}
+              width={1000}
+              widths={[400, 700, 1000]}
+              sizes="(min-width: 1024px) 380px, (min-width: 640px) 45vw, 100vw"
+              class="w-full aspect-4/3 object-cover group-hover:scale-105 motion-reduce:transform-none transition-transform duration-300"
+              loading="lazy"
+            />
+            {item.caption && (
+              <span class="absolute left-3 bottom-3 rounded-field bg-primary/85 text-primary-content text-xs font-heading uppercase tracking-wider px-2.5 py-1">
+                {item.caption}
+              </span>
+            )}
+          </button>
+        ) : item.kind !== "photo" ? (
+          <div class="sm:col-span-2 lg:col-span-1" data-gallery-tile data-category={item.category}>
             <BeforeAfterSlider
               before={item.before}
               after={item.after}
               caption={item.caption}
             />
           </div>
-        )
+        ) : null
       ))}
     </div>
+
+    <p class="text-center text-base-content/70 mt-8 hidden" data-gallery-empty>No projects match that filter yet.</p>
 
   </div>
 </section>
 
-<script define:vars={{ viewableItems }}>
-  const dialog = document.getElementById("gallery-lightbox");
+<script>
+  const dialog = document.getElementById("gallery-lightbox") as HTMLDialogElement | null;
   const stage = document.getElementById("lightbox-stage");
   const caption = document.getElementById("lightbox-caption");
+  const counter = document.getElementById("lightbox-counter");
+  const prevBtn = document.getElementById("lightbox-prev");
+  const nextBtn = document.getElementById("lightbox-next");
+  const tiles = Array.from(document.querySelectorAll<HTMLElement>("[data-gallery-tile]"));
+  const filter = document.querySelector<HTMLElement>("[data-gallery-filter]");
+  const empty = document.querySelector<HTMLElement>("[data-gallery-empty]");
   let current = 0;
 
-  function render(i) {
-    if (viewableItems.length === 0) return;
-    current = ((i % viewableItems.length) + viewableItems.length) % viewableItems.length;
-    const item = viewableItems[current];
+  const visibleButtons = () =>
+    tiles.filter((t) => !t.hidden && t.dataset.full) as HTMLElement[];
 
-    stage.innerHTML = `<img src="${item.photo.src}" alt="${item.photo.alt}" class="max-h-[65vh] rounded-lg object-contain mx-auto" />`;
-
-    caption.textContent = item.caption ?? "";
+  function render(i: number) {
+    const list = visibleButtons();
+    if (!list.length || !stage) return;
+    current = ((i % list.length) + list.length) % list.length;
+    const t = list[current];
+    const img = document.createElement("img");
+    img.src = t.dataset.full ?? "";
+    img.alt = t.dataset.alt ?? "";
+    img.className = "max-h-[65vh] rounded-lg object-contain mx-auto";
+    stage.replaceChildren(img);
+    if (caption) caption.textContent = t.dataset.caption ?? "";
+    if (counter) counter.textContent = list.length > 1 ? `Photo ${current + 1} of ${list.length}` : "";
+    // Nothing to step through with a single photo.
+    if (prevBtn) prevBtn.hidden = list.length < 2;
+    if (nextBtn) nextBtn.hidden = list.length < 2;
   }
 
-  document.querySelectorAll("[data-lightbox-index]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      render(Number(btn.dataset.lightboxIndex));
+  tiles.forEach((tile) => {
+    if (!tile.dataset.full) return;
+    tile.addEventListener("click", () => {
+      render(visibleButtons().indexOf(tile));
       dialog?.showModal();
     });
   });
 
-  document.getElementById("lightbox-prev")?.addEventListener("click", () => render(current - 1));
-  document.getElementById("lightbox-next")?.addEventListener("click", () => render(current + 1));
-
+  prevBtn?.addEventListener("click", () => render(current - 1));
+  nextBtn?.addEventListener("click", () => render(current + 1));
   dialog?.addEventListener("keydown", (e) => {
     if (e.key === "ArrowLeft") render(current - 1);
     if (e.key === "ArrowRight") render(current + 1);
   });
+
+  // Category filter — progressive enhancement: without JS every tile stays visible.
+  function applyFilter(slug: string) {
+    let shown = 0;
+    tiles.forEach((tile) => {
+      const match = slug === "all" || tile.dataset.category === slug;
+      tile.hidden = !match;
+      if (match) shown++;
+    });
+    empty?.classList.toggle("hidden", shown > 0);
+  }
+
+  if (filter) {
+    filter.hidden = false;
+    const radios = Array.from(filter.querySelectorAll<HTMLInputElement>("input[type=radio]"));
+    const fromHash = decodeURIComponent(location.hash.replace(/^#/, ""));
+    const initial = radios.find((r) => r.value === fromHash);
+    if (initial) initial.checked = true;
+    applyFilter(initial ? initial.value : "all");
+    radios.forEach((r) =>
+      r.addEventListener("change", () => {
+        applyFilter(r.value);
+        history.replaceState(null, "", r.value === "all" ? location.pathname : `#${r.value}`);
+      }),
+    );
+  }
 </script>

@@ -4,9 +4,10 @@ import { contact } from "@data/contact";
 ---
 
 <DefaultLayout
-  title="Server Error | Imagine Land Works"
+  title="Server Error"
   description="Something went wrong on our end. Head back home or get a free estimate for land clearing and excavation in Lakeland, FL."
   noindex={true}
+  canonical={false}
 >
   <section
     id="error-section"
@@ -16,7 +17,7 @@ import { contact } from "@data/contact";
     <!-- Content at z-20 — grass (z-10) slides behind this on scroll -->
     <div class="container mx-auto px-6 text-center relative z-20 pt-28 lg:pt-36">
       <p
-        class="font-heading text-accent leading-none mb-2"
+        class="font-heading text-accent-text leading-none mb-2"
         style="font-size:clamp(5rem,15vw,10rem);"
       >
         500
@@ -24,19 +25,19 @@ import { contact } from "@data/contact";
       <h1 class="font-heading text-primary text-2xl lg:text-4xl uppercase mb-4 leading-snug">
         Whoa — looks like we hit a stump.
       </h1>
-      <p class="text-base-content/60 max-w-sm mx-auto mb-10 leading-relaxed">
+      <p class="text-base-content/70 max-w-sm mx-auto mb-10 leading-relaxed">
         Something broke on our end. Give it a moment and try again, or reach us
         directly at{" "}
         <a
-          href={`tel:+1${contact.phone.raw}`}
-          class="text-primary font-heading hover:text-accent transition-colors"
+          href={contact.phone.tel}
+          class="text-primary font-heading hover:text-accent-text transition-colors"
           >{contact.phone.display}</a
         >.
       </p>
       <div class="flex flex-wrap items-center justify-center gap-4">
-        <a href="/" class="btn btn-primary btn-lg">Go Home</a>
+        <a href="/" class="btn btn-outline btn-primary btn-lg">Go Home</a>
         <a href="javascript:location.reload()" class="btn btn-outline btn-primary btn-lg">Try Again</a>
-        <a href="/book/" class="btn btn-secondary btn-lg">Get a Free Estimate</a>
+        <a href="/book/" class="btn btn-primary btn-lg" data-cta="estimate">Get a Free Estimate</a>
       </div>
     </div>
 

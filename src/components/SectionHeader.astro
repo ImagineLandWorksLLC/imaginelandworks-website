@@ -1,0 +1,72 @@
+---
+// Shared section heading: eyebrow label, heading and optional intro.
+// - level: keep the heading level the page already uses (default h2).
+// - align: "left" for most content sections, "center" for FAQ/CTA-style blocks.
+// - tone: "dark" on bg-primary bands (light text, bright-green eyebrow).
+// Put extra content (e.g. a button) in the default slot; it renders under the intro.
+interface Props {
+  eyebrow?: string;
+  title: string;
+  intro?: string;
+  level?: 2 | 3;
+  align?: "left" | "center";
+  tone?: "light" | "dark";
+  id?: string;
+  class?: string;
+}
+
+const {
+  eyebrow,
+  title,
+  intro,
+  level = 2,
+  align = "left",
+  tone = "light",
+  id,
+  class: className,
+} = Astro.props;
+
+const Heading = `h${level}` as "h2" | "h3";
+const centered = align === "center";
+---
+
+<div
+  class:list={[
+    "mb-10 md:mb-14",
+    centered ? "text-center mx-auto max-w-3xl" : "max-w-3xl",
+    className,
+  ]}
+  data-reveal
+>
+  {
+    eyebrow && (
+      <p
+        class:list={[
+          "eyebrow mb-3 flex items-center gap-3",
+          centered && "justify-center",
+          tone === "dark" && "on-dark",
+        ]}
+      >
+        <span class="h-0.5 w-8 rounded-full bg-accent" aria-hidden="true" />
+        {eyebrow}
+      </p>
+    )
+  }
+  <Heading id={id} class:list={[tone === "dark" ? "text-primary-content" : "text-primary", "mb-0"]}>
+    {title}
+  </Heading>
+  {
+    intro && (
+      <p
+        class:list={[
+          "mt-4 text-lg leading-relaxed mb-0",
+          tone === "dark" ? "text-primary-content/85" : "text-base-content/75",
+          centered && "mx-auto",
+        ]}
+      >
+        {intro}
+      </p>
+    )
+  }
+  <slot />
+</div>

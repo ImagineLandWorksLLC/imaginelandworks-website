@@ -12,11 +12,11 @@ interface Props {
 const { steps, heading = "How We Do It" } = Astro.props;
 ---
 
-<section class="bg-base-200 py-20">
+<section class="bg-base-200 py-16 md:py-24">
   <div class="container mx-auto px-6">
 
     <div class="text-center mb-14">
-      <p class="text-secondary font-heading text-xl uppercase tracking-widest mb-2">
+      <p class="eyebrow mb-2">
         Our Process
       </p>
       <h2 class="text-primary font-heading">{heading}</h2>
@@ -34,7 +34,7 @@ const { steps, heading = "How We Do It" } = Astro.props;
         <div class="flex flex-col items-center text-center gap-4 relative">
 
           <!-- Step circle -->
-          <div class="relative z-10 flex items-center justify-center w-16 h-16 rounded-full bg-primary text-primary-content font-heading text-2xl shadow-md ring-4 ring-base-200">
+          <div class="relative z-10 flex items-center justify-center w-16 h-16 rounded-full bg-primary text-primary-content font-heading text-2xl shadow-sm ring-4 ring-base-200">
             {i + 1}
           </div>
 
