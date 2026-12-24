@@ -21,7 +21,8 @@ Service slugs match the URL: `land-clearing`, `site-preparation`, `demolition`,
 | `gallery/` | `job-1.jpg`, `job-2.jpg`, … | `land-clearing/gallery/job-1.jpg` |
 | `before-after/` | `before-1.jpg`, `after-1.jpg`, `before-2.jpg`, `after-2.jpg` | `demolition/before-after/before-1.jpg` |
 
-The before/after section requires **exactly 4 photos** — 2 before + 2 after — in that order.
+Add as many before/after pairs as you have. Both photos in a pair must show the same place, cropped to 4:3 with the
+horizon at about the same height so the slider lines up.
 
 ## Recommended Format
 
@@ -40,12 +41,12 @@ galleryPhotos: [
   { src: "land-clearing/gallery/job-2.jpg", alt: "Stump removal and brush clearing" },
 ],
 
-// Exactly 4: before, after, before, after
+// One entry per pair
 beforeAfterPhotos: [
-  { src: "land-clearing/before-after/before-1.jpg", alt: "Overgrown lot before clearing",   label: "Before" },
-  { src: "land-clearing/before-after/after-1.jpg",  alt: "Cleared lot ready for build",    label: "After"  },
-  { src: "land-clearing/before-after/before-2.jpg", alt: "Dense brush on property edge",   label: "Before" },
-  { src: "land-clearing/before-after/after-2.jpg",  alt: "Clean finish after clearing",    label: "After"  },
+  {
+    before: { src: "land-clearing/before-after/before-1.jpg", alt: "Overgrown lot before clearing" },
+    after: { src: "land-clearing/before-after/after-1.jpg", alt: "The same lot after clearing" },
+  },
 ],
 ```
 

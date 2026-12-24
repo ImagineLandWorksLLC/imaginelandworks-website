@@ -1,33 +1,13 @@
 ---
 import BeforeAfterSlider from "@components/BeforeAfterSlider.astro";
-
-interface Photo {
-  src?: string;
-  alt?: string;
-  label: "Before" | "After";
-}
+import type { BeforeAfterPair } from "@data/serviceSections";
 
 interface Props {
-  photos?: Photo[];
+  pairs: BeforeAfterPair[];
   serviceName: string;
 }
 
-const { photos, serviceName } = Astro.props;
-
-const slots: Photo[] = photos && photos.length === 4
-  ? photos
-  : [
-      { label: "Before", alt: `${serviceName} before photo 1` },
-      { label: "After",  alt: `${serviceName} after photo 1`  },
-      { label: "Before", alt: `${serviceName} before photo 2` },
-      { label: "After",  alt: `${serviceName} after photo 2`  },
-    ];
-
-// Pair up as (Before, After) comparisons for the drag slider
-const pairs = [
-  { before: slots[0], after: slots[1] },
-  { before: slots[2], after: slots[3] },
-];
+const { pairs, serviceName } = Astro.props;
 ---
 
 <section class="bg-base-100 py-16 md:py-24">
@@ -41,12 +21,16 @@ const pairs = [
       <p class="text-base-content/70 text-sm mt-2">Drag the slider to compare</p>
     </div>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-5xl mx-auto">
-      {pairs.map((pair) => (
-        <BeforeAfterSlider
-          before={{ src: pair.before.src, alt: pair.before.alt }}
-          after={{ src: pair.after.src, alt: pair.after.alt }}
-        />
+    <div class:list={["grid grid-cols-1 gap-6 mx-auto", pairs.length > 1 ? "sm:grid-cols-2 max-w-5xl" : "max-w-3xl"]}>
+      {pairs.map((pair, i) => (
+        <div>
+          <BeforeAfterSlider
+            before={pair.before}
+            after={pair.after}
+            label={pairs.length > 1 ? `${serviceName}, pair ${i + 1}` : serviceName}
+            sizes={pairs.length > 1 ? "(min-width: 640px) 50vw, 100vw" : "(min-width: 768px) 768px, 100vw"}
+          />
+        </div>
       ))}
     </div>
 
