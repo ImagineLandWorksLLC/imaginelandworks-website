@@ -57,12 +57,17 @@ const placeholderIcon = `
       style="clip-path: inset(0 50% 0 0);"
     />
 
-    <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-base-content/80 text-base-100 pointer-events-none">
-      Before
-    </span>
-    <span class="absolute top-3 right-3 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-primary text-primary-content pointer-events-none">
-      After
-    </span>
+    {/* Each label is clipped with its photo, so it disappears when that photo is covered. */}
+    <div class="ba-before-label absolute inset-0 pointer-events-none" style="clip-path: inset(0 50% 0 0);">
+      <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-base-content/80 text-base-100">
+        Before
+      </span>
+    </div>
+    <div class="ba-after-label absolute inset-0 pointer-events-none" style="clip-path: inset(0 0 0 50%);">
+      <span class="absolute top-3 right-3 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-primary text-primary-content">
+        After
+      </span>
+    </div>
 
     <div class="ba-handle absolute top-0 bottom-0 pointer-events-none" style="left: 50%;">
       <div class="ba-handle-bar"></div>
@@ -172,11 +177,15 @@ const placeholderIcon = `
   document.querySelectorAll<HTMLElement>(".ba-slider").forEach((slider) => {
     const range = slider.querySelector<HTMLInputElement>(".ba-range");
     const before = slider.querySelector<HTMLElement>(".ba-before");
+    const beforeLabel = slider.querySelector<HTMLElement>(".ba-before-label");
+    const afterLabel = slider.querySelector<HTMLElement>(".ba-after-label");
     const handle = slider.querySelector<HTMLElement>(".ba-handle");
-    if (!range || !before || !handle) return;
+    if (!range || !before || !beforeLabel || !afterLabel || !handle) return;
 
+    // "Before" fills the left side up to the handle, "after" fills the right.
     const update = (val: number) => {
-      before.style.clipPath = `inset(0 ${100 - val}% 0 0)`;
+      before.style.clipPath = beforeLabel.style.clipPath = `inset(0 ${100 - val}% 0 0)`;
+      afterLabel.style.clipPath = `inset(0 0 0 ${val}%)`;
       handle.style.left = `${val}%`;
       range.setAttribute("aria-valuetext", `${val}% before photo shown`);
     };
