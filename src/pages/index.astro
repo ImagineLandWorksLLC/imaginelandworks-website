@@ -60,14 +60,14 @@ const faqSchema = {
     trustPoints={["Free estimates", "Based in Lakeland", "Serving Polk County & Central Florida"]}
   />
   <ServicesOverview services={services} featuredFirst />
-  <EstimateCalculator services={estimateServices} ctaHref="/book/" plannerHint />
-  <ValueProps items={defaultValueProps} />
   <Testimonials
     layout="featured"
     reviews={reviews}
     ctaLabel="Read More Reviews"
     ctaHref={getSocialHref("google")}
   />
+  <EstimateCalculator services={estimateServices} ctaHref="/book/" plannerHint />
+  <ValueProps items={defaultValueProps} />
   <HowItWorks steps={processSteps} />
   <FreeEstimateCTA
     headline="Get Your Free Land Clearing Estimate"
