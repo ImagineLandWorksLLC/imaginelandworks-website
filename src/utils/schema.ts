@@ -34,6 +34,27 @@ export function buildBreadcrumbSchema(items: BreadcrumbItem[]) {
   };
 }
 
+/** Build a VideoObject for a self-hosted clip. `url` and `thumbnail` are site-relative. */
+export function buildVideoSchema(video: {
+  title: string;
+  description: string;
+  uploadDate: string;
+  duration: string;
+  url: string;
+  thumbnail: string;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    name: video.title,
+    description: video.description,
+    thumbnailUrl: new URL(video.thumbnail, SITE_URL).href,
+    contentUrl: new URL(video.url, SITE_URL).href,
+    uploadDate: video.uploadDate,
+    duration: video.duration,
+  };
+}
+
 /** Stable @id so every page's LocalBusiness node refers to the same entity. */
 export const BUSINESS_ID = `${SITE_URL}/#business`;
 

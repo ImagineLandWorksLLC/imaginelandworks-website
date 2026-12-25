@@ -1,11 +1,11 @@
 ---
-import { getImage } from "astro:assets";
 import ogDefaultSrc from "@assets/images/og-default.png";
+import { SHARE_HEIGHT, SHARE_WIDTH, shareImageUrl } from "@utils/shareImage";
 
 export interface PageFrontmatter {
   title: string;
   description: string;
-  /** Absolute URL or site-relative path to the OG share image (1200×630 expected) */
+  /** Absolute URL or site-relative path to the share image. Must be 1200×630: use shareImageUrl(). */
   image?: string;
   /** Alt text for the share image; defaults to a description of the default image */
   imageAlt?: string;
@@ -34,13 +34,6 @@ const SITE_NAME = "Imagine Land Works";
 const DEFAULT_DESCRIPTION =
   "Imagine Land Works provides land clearing, excavation, and site preparation services in Lakeland, FL and throughout Polk County. Insured. Free estimates.";
 
-const ogDefault = await getImage({
-  src: ogDefaultSrc,
-  width: 1200,
-  height: 630,
-  format: "png",
-});
-const DEFAULT_OG_IMAGE = new URL(ogDefault.src, Astro.site).href;
 const DEFAULT_OG_ALT = "Imagine Land Works: land clearing and site work in Lakeland and Polk County, FL";
 
 const {
@@ -61,7 +54,7 @@ const resolvedTitle = title
 const resolvedDescription = description || DEFAULT_DESCRIPTION;
 const resolvedImage = image
   ? new URL(image, Astro.site).href
-  : DEFAULT_OG_IMAGE;
+  : await shareImageUrl(ogDefaultSrc);
 const resolvedImageAlt = imageAlt ?? DEFAULT_OG_ALT;
 ---
 
@@ -85,8 +78,8 @@ const resolvedImageAlt = imageAlt ?? DEFAULT_OG_ALT;
 <meta property="og:description" content={resolvedDescription} />
 <meta property="og:image" content={resolvedImage} />
 <meta property="og:image:alt" content={resolvedImageAlt} />
-{!image && <meta property="og:image:width" content="1200" />}
-{!image && <meta property="og:image:height" content="630" />}
+<meta property="og:image:width" content={SHARE_WIDTH} />
+<meta property="og:image:height" content={SHARE_HEIGHT} />
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image" />

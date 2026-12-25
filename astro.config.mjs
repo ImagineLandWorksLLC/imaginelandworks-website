@@ -7,6 +7,8 @@ import tailwindcss from "@tailwindcss/vite";
 import sitemap from '@astrojs/sitemap';
 import webmcp from 'astro-webmcp';
 
+import { lastModified } from './scripts/sitemap-lastmod.mjs';
+
 // https://astro.build/config
 export default defineConfig({
    site: 'https://imaginelandworks.com',
@@ -20,7 +22,10 @@ export default defineConfig({
    integrations: [
       mdx(),
       // Noindex pages (error pages, legal pages) must not be listed in the sitemap.
-      sitemap({ filter: (page) => !/[/](404|500|privacy|terms)[/]?$/.test(page) }),
+      sitemap({
+         filter: (page) => !/[/](404|500|privacy|terms)[/]?$/.test(page),
+         serialize: (item) => ({ ...item, lastmod: lastModified(item.url) }),
+      }),
       webmcp(),
    ],
    vite: {
