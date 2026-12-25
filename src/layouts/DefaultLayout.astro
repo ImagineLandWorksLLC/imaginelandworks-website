@@ -10,7 +10,7 @@ import { buildBreadcrumbSchema, SITE_URL } from "@utils/schema";
 type Props = PageFrontmatter;
 
 const props = Astro.props.frontmatter ?? Astro.props;
-const { title, description, image, canonical, noindex, ogType, publishedTime, modifiedTime, breadcrumb } = props;
+const { title, description, image, imageAlt, canonical, noindex, ogType, publishedTime, modifiedTime, breadcrumb } = props;
 
 const breadcrumbSchema = breadcrumb?.length
   ? buildBreadcrumbSchema([
@@ -20,7 +20,7 @@ const breadcrumbSchema = breadcrumb?.length
   : null;
 ---
 
-<BaseLayout title={title} description={description} image={image} canonical={canonical} noindex={noindex} ogType={ogType} publishedTime={publishedTime} modifiedTime={modifiedTime}>
+<BaseLayout title={title} description={description} image={image} imageAlt={imageAlt} canonical={canonical} noindex={noindex} ogType={ogType} publishedTime={publishedTime} modifiedTime={modifiedTime}>
   <slot name="head" slot="head" />
   {breadcrumbSchema && <Schema slot="head" schema={breadcrumbSchema} />}
   <header class="sticky top-0 z-50">

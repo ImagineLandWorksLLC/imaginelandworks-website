@@ -17,6 +17,9 @@ export interface ServiceVideo {
   /** Still frame, relative to src/assets/images/services/. */
   poster: string;
   title: string;
+  /** ISO date the video first went live, and its length in ISO 8601 ("PT13S"): video search needs both. */
+  uploadDate: string;
+  duration: string;
   /** What happens in the video. Shown under it, and the text alternative for the silent clip. */
   description: string;
 }
@@ -39,6 +42,8 @@ export interface ServiceSectionData {
   faqs: FAQ[];
   /** General service photos shown in the PhotoGallery section. Add as photos become available. */
   galleryPhotos?: ServicePhoto[];
+  /** Photo shown when the page is shared, cropped wide. Defaults to the first gallery photo. */
+  sharePhoto?: ServicePhoto;
   /** Short job videos, shown on the service page and in the gallery. */
   videos?: ServiceVideo[];
   /** Pairs for the BeforeAfterGrid slider. Both photos must show the same place. */
@@ -551,17 +556,22 @@ export const serviceSections: ServiceSectionData[] = [
       { src: "tree-work/gallery/job-1.jpg", alt: "Crew member in a raised boom lift basket beside a tall tree being taken down in sections" },
       { src: "tree-work/gallery/job-2.jpg", alt: "Crew member in a helmet standing in the basket of a green boom lift among mature trees" },
     ],
+    sharePhoto: { src: "tree-work/gallery/job-2.jpg", alt: "Crew member in a helmet standing in the basket of a green boom lift among mature trees" },
     videos: [
       {
         src: "tree-work/tree-removal.mp4",
         poster: "tree-work/video-posters/tree-removal.jpg",
         title: "Taking down a tall tree",
+        uploadDate: "2026-12-24",
+        duration: "PT11S",
         description: "From a boom lift, our crew cuts the top out of a tall tree and it drops to the ground below.",
       },
       {
         src: "tree-work/chainsaw-cut.mp4",
         poster: "tree-work/video-posters/chainsaw-cut.jpg",
         title: "Cutting a limb up close",
+        uploadDate: "2026-12-24",
+        duration: "PT13S",
         description: "A crew member in a helmet and ear protection cuts through a large limb with a chainsaw, then the camera shows it on the ground.",
       },
     ],

@@ -1,0 +1,32 @@
+---
+import type { Resource } from "@data/resources";
+import { resourceCategoryLabels } from "@data/resources";
+
+interface Props {
+  articles: Resource[];
+  heading?: string;
+  background?: "base-100" | "base-200";
+}
+
+const { articles, heading = "Related Articles", background = "base-200" } = Astro.props;
+const [section, card] = background === "base-200" ? ["bg-base-200", "bg-base-100"] : ["bg-base-100", "bg-base-200"];
+---
+
+{articles.length > 0 && (
+  <section class:list={[section, "py-16"]} aria-labelledby="related-articles">
+    <div class="container mx-auto px-6 max-w-3xl">
+      <h2 id="related-articles" class="text-primary font-heading text-2xl mb-6">{heading}</h2>
+      <ul class="grid gap-4">
+        {articles.map((r) => (
+          <li>
+            <a href={`/resources/${r.slug}/`} class:list={["block rounded-box p-5 shadow-sm hover:shadow-md transition-shadow duration-200 no-underline", card]}>
+              <span class="text-secondary font-heading text-xs uppercase tracking-widest">{resourceCategoryLabels[r.category]}</span>
+              <span class="block font-heading text-primary text-lg mt-1">{r.title}</span>
+              <span class="block text-sm text-base-content/70 mt-1">{r.shortDescription}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}

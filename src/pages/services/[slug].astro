@@ -13,6 +13,7 @@ import ServiceArea from "@components/ServiceArea.astro";
 import ProjectCard from "@components/projects/ProjectCard.astro";
 import { publishedProjects } from "@utils/siteProjects";
 import FreeEstimateCTA from "@components/FreeEstimateCTA.astro";
+import RelatedArticles from "@components/RelatedArticles.astro";
 import FAQSection from "@components/FAQSection.astro";
 import Schema from "@components/Schema.astro";
 import { serviceSections } from "@data/serviceSections";
@@ -24,6 +25,10 @@ import { buildBreadcrumbSchema, buildLocalBusinessSchema, SITE_URL } from "@util
 import PricingRange from "@components/services/PricingRange.astro";
 import { getEstimateService } from "@data/estimator";
 import { ESTIMATE_DISCLAIMER } from "@utils/estimate";
+import { resources } from "@data/resources";
+import { getResourcesForService } from "@utils/resources";
+import { resolveServiceImage } from "@utils/images";
+import { shareImageUrl } from "@utils/shareImage";
 
 export function getStaticPaths() {
   return serviceSections.map((service) => ({
@@ -48,6 +53,15 @@ const pricing =
 const relatedProjects = publishedProjects.filter(
   (p) => p.category === service.anchor || p.services?.includes(service.anchor),
 );
+
+const articles = getResourcesForService(service.anchor, resources);
+
+// Share a real job photo when the service has one; otherwise SEO.astro uses the default image.
+const sharePhoto = service.sharePhoto ?? service.galleryPhotos?.[0];
+const sharePhotoMeta = resolveServiceImage(sharePhoto?.src);
+const share = sharePhoto && sharePhotoMeta
+  ? { image: await shareImageUrl(sharePhotoMeta), imageAlt: sharePhoto.alt }
+  : {};
 
 const faqSchema = service.faqs.length > 0
   ? {
@@ -86,7 +100,7 @@ const breadcrumbSchema = buildBreadcrumbSchema([
 ]);
 ---
 
-<DefaultLayout title={service.seoTitle} description={service.seoDescription}>
+<DefaultLayout title={service.seoTitle} description={service.seoDescription} {...share}>
   <Schema slot="head" schema={serviceSchema} />
   <Schema slot="head" schema={breadcrumbSchema} />
   {faqSchema && <Schema slot="head" schema={faqSchema} />}
@@ -179,6 +193,8 @@ const breadcrumbSchema = buildBreadcrumbSchema([
   {service.faqs.length > 0 && (
     <FAQSection faqs={service.faqs} />
   )}
+
+  <RelatedArticles articles={articles} heading="Helpful Guides" background="base-100" />
 
   <RelatedServices
     relatedSlugs={service.relatedServices}

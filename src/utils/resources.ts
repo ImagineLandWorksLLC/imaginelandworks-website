@@ -24,6 +24,11 @@ export function getRelatedResources(current: Resource, all: Resource[], limit = 
     .map((x) => x.r);
 }
 
+/** Published articles about one service, newest first. */
+export function getResourcesForService(anchor: string, all: Resource[]): Resource[] {
+  return getPublishedResources(all).filter((r) => r.relatedServiceSlugs?.includes(anchor));
+}
+
 /** Human-readable date for display, e.g. "January 15, 2026". Dates are ISO yyyy-mm-dd. */
 export function formatResourceDate(iso: string): string {
   const [y, m, d] = iso.split("-").map(Number);
