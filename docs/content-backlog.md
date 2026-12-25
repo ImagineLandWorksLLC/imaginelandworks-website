@@ -1,8 +1,9 @@
 # Resource article backlog (outlines only — NOT published)
 
-> **Status (2026-12-07):** all six outlines are now written as unpublished drafts in
-> `src/data/resourceDrafts.ts`. Resolve every `[VERIFY: …]` note there before publishing; the outlines below remain
-> the source brief.
+> **Status (2026-12-25):** all six are written and fact-checked, with sources in comments beside each claim.
+> Published: excavation pricing (#3) and bush hogging (#4), in `src/data/resources.ts`. Still drafts in
+> `src/data/resourceDrafts.ts`: #1, #2 and #5 are waiting for a real detail or photo from the owner's jobs, and #6
+> has a `[VERIFY: …]` note because its licensing paragraph needs the owner's and attorney's approval.
 
 These are outlines to draft, review, and publish as `draft: true` articles (see [ADDING-ARTICLES.md](./ADDING-ARTICLES.md)).
 Items marked **VERIFY** must be checked against an authoritative source (Polk County, the City of Lakeland,
