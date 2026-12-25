@@ -9,6 +9,8 @@ import FreeEstimateCTA from "@components/FreeEstimateCTA.astro";
 import Schema from "@components/Schema.astro";
 import type { GalleryItem } from "@data/gallery";
 import { serviceSections } from "@data/serviceSections";
+import { resolveServiceImage } from "@utils/images";
+import { shareImageUrl } from "@utils/shareImage";
 import { contact } from "@data/contact";
 import { buildBreadcrumbSchema, SITE_URL } from "@utils/schema";
 
@@ -50,13 +52,19 @@ const shown = new Intl.ListFormat("en-US").format(categories.map((c) => c.label.
 const seoTitle = "Project Photos in Lakeland, FL";
 const seoDescription = `Photos of ${shown} jobs around Lakeland, FL.`;
 
+const sharePhoto = serviceSections.find((s) => s.anchor === "site-preparation")?.galleryPhotos?.[0];
+const sharePhotoMeta = resolveServiceImage(sharePhoto?.src);
+const share = sharePhoto && sharePhotoMeta
+  ? { image: await shareImageUrl(sharePhotoMeta), imageAlt: sharePhoto.alt }
+  : {};
+
 const breadcrumbSchema = buildBreadcrumbSchema([
   { name: "Home",    item: `${SITE_URL}/` },
   { name: "Gallery", item: `${SITE_URL}/gallery/` },
 ]);
 ---
 
-<DefaultLayout title={seoTitle} description={seoDescription}>
+<DefaultLayout title={seoTitle} description={seoDescription} {...share}>
   <Schema slot="head" schema={breadcrumbSchema} />
 
   <section class="bg-base-100 py-16">

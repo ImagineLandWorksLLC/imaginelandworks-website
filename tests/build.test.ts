@@ -216,6 +216,35 @@ describe.skipIf(!hasDist)("build output", () => {
     expect(readFileSync(join(DIST, "robots.txt"), "utf8")).toContain(`Sitemap: ${SITE_URL}/sitemap-index.xml`);
   });
 
+  it("gives sitemap dates only as real, past dates, and articles their printed date", () => {
+    const xml = readFileSync(join(DIST, "sitemap-0.xml"), "utf8");
+    const dates = new Map(
+      [...xml.matchAll(/<loc>([^<]+)<\/loc>(?:<lastmod>([^<]+)<\/lastmod>)?/g)].map((m) => [m[1]!.replace(SITE_URL, ""), m[2]]),
+    );
+    for (const [route, date] of dates) {
+      if (date) expect(Date.parse(date), `${route} ${date}`).toBeLessThanOrEqual(Date.now() + 864e5);
+    }
+    expect(dates.get("/resources/land-clearing-cost-florida/")).toMatch(/^2026-01-15/);
+  });
+
+  it("gives every service video complete VideoObject data and a file that exists", () => {
+    const html = page("/services/tree-work/");
+    const videos = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)]
+      .map((m) => JSON.parse(m[1]!))
+      .filter((s) => s["@type"] === "VideoObject");
+    expect(videos).toHaveLength((html.match(/<video/g) ?? []).length);
+    for (const v of videos) {
+      for (const key of ["name", "description", "uploadDate", "duration"]) expect(v[key], key).toBeTruthy();
+      for (const url of [v.contentUrl, v.thumbnailUrl]) expect(existsSync(join(DIST, url.replace(SITE_URL, ""))), url).toBe(true);
+    }
+  });
+
+  it("links land clearing readers to the cost and permit articles", () => {
+    const html = page("/services/land-clearing/");
+    expect(html).toContain('href="/resources/land-clearing-cost-florida/"');
+    expect(html).toContain('href="/resources/land-clearing-permits-florida/"');
+  });
+
   it("points every indexable page's canonical at its own trailing-slash URL", () => {
     for (const p of content) {
       if (/<meta name="robots" content="noindex/.test(p.html)) continue;
