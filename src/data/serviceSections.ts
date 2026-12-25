@@ -450,13 +450,13 @@ export const serviceSections: ServiceSectionData[] = [
     eyebrow: "Nature-Friendly Land Management",
     title: "Forestry Mulching",
     description:
-      "Forestry mulching is one of the most efficient ways to clear land. Rather than hauling material away, our mulching equipment grinds vegetation in place, turning trees, brush, and underbrush into a natural ground cover that suppresses weeds and protects the soil. There are no burn piles and no debris to haul away.",
+      "Forestry mulching is one of the most efficient ways to clear land. Rather than hauling material away, our mulching equipment grinds vegetation in place, turning trees, brush, and underbrush into a layer of mulch that covers the soil. There are no burn piles and no debris to haul away.",
     capabilities: [
       "Forestry mulching with track-driven mulcher equipment",
       "Underbrush and invasive species removal",
       "Firebreak creation along property perimeters",
       "Selective clearing that preserves desirable trees",
-      "Erosion control through in-place mulch layer",
+      "Mulch layer left in place to cover the soil",
       "No burn piles and no hauling of cleared material",
     ],
     cta: "Request a Mulching Estimate",
@@ -481,7 +481,7 @@ export const serviceSections: ServiceSectionData[] = [
       {
         title: "Ground Cover Layer",
         description:
-          "The finished mulch layer stays on-site as natural erosion control, suppressing weeds and protecting soil health.",
+          "The finished mulch layer stays on site and covers the ground, so there is nothing to haul away.",
       },
     ],
     relatedServices: ["land-clearing", "bush-hogging", "tree-work"],
@@ -508,7 +508,7 @@ export const serviceSections: ServiceSectionData[] = [
       {
         question: "Does mulching help control invasive plants?",
         answer:
-          "Yes. Grinding invasive species removes above-ground growth and disrupts the surface root system, significantly slowing regrowth. Combined with follow-up maintenance, it is one of the most effective methods for managing invasive vegetation in Florida.",
+          "It helps as a first step. Mulching removes the growth above ground, but the roots stay in the soil and many invasive plants resprout. Plan on follow-up cutting or treatment to keep them under control.",
       },
     ],
   },

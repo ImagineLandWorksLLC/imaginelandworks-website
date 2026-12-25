@@ -4,6 +4,10 @@ import type { Resource } from "@data/resources";
  * Draft articles written from the outlines in docs/content-backlog.md.
  *
  * Every entry is `draft: true`: drafts are never built, listed or added to the sitemap.
+ * Checked on 2026-12-24 and 2026-12-25 against the sources named in the comments beside each claim. Not
+ * read directly: the current Polk County and Lakeland land development codes. Rules change, so re-check
+ * the sources before publishing and about once a year after that.
+ *
  * `[VERIFY: …]` marks a claim that must be checked against an authoritative source (or the
  * owner) and rewritten before publishing; tests/resources.test.ts fails if a published article
  * still contains one. To publish: verify, remove every marker, set a real publishDate, delete
@@ -32,7 +36,7 @@ export const resourceDrafts: Resource[] = [
         heading: "How Forestry Mulching Works",
         paragraphs: [
           "A forestry mulcher is a heavy machine with a rotating drum of teeth that grinds brush, saplings and small trees where they stand. The material is left on the ground as a layer of mulch, so there is nothing to pile, burn or haul away.",
-          "Mulching usually leaves stumps ground down near ground level rather than pulled out, and the root systems stay in the soil. [VERIFY: confirm with the owner the largest tree diameter and stump height their mulching equipment typically handles.]",
+          "Mulching grinds stumps down rather than pulling them out, and the root systems stay in the soil. Machines differ in how large a tree they can handle and how close to the ground they cut, so ask about both for your property.",
         ],
       },
       {
@@ -53,8 +57,10 @@ export const resourceDrafts: Resource[] = [
       {
         heading: "Soil, Erosion and Regrowth",
         paragraphs: [
-          "The mulch layer covers the soil after mulching, and bare cleared ground is more exposed until something is planted or built. [VERIFY: any statement about erosion control, soil moisture or regrowth rates must be supported by a cited source, such as UF/IFAS Extension, before publishing. Do not make environmental claims without one.]",
-          "Vegetation will grow back after either method if the ground is left alone, so plan for ongoing maintenance such as bush hogging or mowing.",
+          "After mulching, the ground-up material covers the soil. After full clearing, the ground is bare until something is planted or built, so ask how loose soil will be kept on your site when it rains.",
+          // Source: Kreye, Varner & Kobziar, "Mechanical Mastication as a Fuels Treatment in Southeastern Forests"
+          // (USDA Forest Service, research.fs.usda.gov/treesearch/50609): Osceola National Forest, north Florida.
+          "Neither method is permanent. In one study of mulched pine woods in north Florida's Osceola National Forest, woody shrub cover returned within a year, although the shrubs were still shorter than before. Saw palmetto was slower to recover. Results vary from site to site, so plan for upkeep such as bush hogging or mowing.",
         ],
       },
       {
@@ -94,15 +100,23 @@ export const resourceDrafts: Resource[] = [
       {
         heading: "Locate Utilities, Wells and Septic",
         paragraphs: [
-          "Underground utilities have to be located before any digging or stump removal. In Florida, that starts with a locate request through Sunshine 811. [VERIFY: confirm current Sunshine 811 notice requirements and who is responsible for placing the request for this kind of work, from sunshine811.com or Chapter 556, Florida Statutes.]",
-          "Private lines aren't covered by the 811 locate, so mark your well, septic tank and drain field, irrigation lines and any buried power to outbuildings yourself.",
+          // Source: s. 556.102 (definitions) and s. 556.105(1), Florida Statutes; sunshine811.com homeowner page.
+          "Pulling stumps, grading and digging all disturb the ground, so buried utilities need to be marked first. In Florida, whoever does the digging must notify Sunshine 811 at least two full business days beforehand (longer for work under water). If you hire a contractor, ask them to confirm the request is in. If you're digging yourself, the request is yours to make, online or by calling 811.",
+          "Don't count on that request to find everything. Lines you own, such as those for a well, septic system, irrigation or power to an outbuilding, may not be marked. Flag the ones you know about and tell the crew, or ask a private utility locator to find them.",
         ],
       },
       {
         heading: "Mark What Stays",
         paragraphs: [
           "Walk the property and flag the trees, fences, structures and plantings you want to keep. Brightly colored ribbon or paint works well. If a tree matters to you, make sure the crew knows before work starts, not after.",
-          "Some trees may be protected by local rules. [VERIFY: check Lakeland and Polk County tree protection and removal permit requirements before publishing any statement about them.]",
+          // Sources: City of Lakeland Land Development Code s. 4.5.10 as amended by Ordinance 6053 (Sept. 16, 2024) and
+          // lakelandgov.net/trees; Polk County Land Development Code s. 227 (upland clearing allowed except where
+          // habitat or tree preservation rules apply).
+          "Some trees are protected by local rules. Lakeland has tree preservation rules and a tree removal permit, and unincorporated Polk County has its own habitat and tree preservation rules. Ask the city or county before removing trees.",
+          // Source: myfwc.com/license/wildlife/gopher-tortoise-permits/
+          "Look for gopher tortoise burrows too. The tortoises and their burrows are protected by state law. The Florida Fish and Wildlife Conservation Commission says you may not need a permit if all work, including clearing and parked equipment, stays at least 25 feet from burrows. If work would disturb a burrow, you need a relocation permit from the commission first.",
+          // Source: Southwest Florida Water Management District permitting brochure (2024).
+          "Wet areas need the same care. Work that disturbs wetlands can need a permit, so point out any low, soggy or marshy ground before clearing starts. Rules change, so confirm the current ones with each agency.",
         ],
       },
       {
@@ -120,103 +134,6 @@ export const resourceDrafts: Resource[] = [
       },
     ],
     relatedServiceSlugs: ["land-clearing", "site-preparation", "mulching"],
-  },
-  {
-    slug: "excavation-pricing-factors-polk-county",
-    eyebrow: "Pricing & Planning",
-    category: "pricing-planning",
-    draft: true,
-    title: "What Affects Excavation Pricing in Polk County?",
-    shortDescription:
-      "The main things that drive the cost of an excavation job, and why an on-site look gives you a more reliable number than any online figure.",
-    seoTitle: "Excavation Pricing in Polk County",
-    seoDescription:
-      "Depth, soil, access, hauling and utilities all shape what excavation costs. Learn what drives pricing in Polk County and why a site visit beats an online guess.",
-    publishDate: "2026-12-07",
-    body: [
-      {
-        paragraphs: [
-          "No two excavation jobs are priced the same way, because no two sites are the same. Instead of a single number, it helps to understand what drives the cost so you can plan, compare quotes fairly and avoid surprises.",
-        ],
-      },
-      {
-        heading: "Scope: How Much Material Moves",
-        paragraphs: [
-          "The volume of soil being dug, moved or shaped is the starting point. Depth and footprint both matter: a shallow pad over a large area and a deep pond over a small one can take very different time and equipment.",
-        ],
-      },
-      {
-        heading: "Soil and Water",
-        paragraphs: [
-          "Sandy soil digs differently from clay or rocky ground, and a high water table can slow work or require extra steps to manage water in the excavation. [VERIFY: have the owner confirm the soil and water conditions they typically see in Polk County before describing them.]",
-        ],
-      },
-      {
-        heading: "Access and Hauling",
-        paragraphs: [
-          "Tight access means smaller equipment or more trips, which adds time. What happens to the dirt matters too: spreading it on site generally costs less than loading and hauling it away, and bringing in fill adds material and delivery costs.",
-        ],
-      },
-      {
-        heading: "Utilities, Surveys and Plans",
-        paragraphs: [
-          "Underground utilities have to be located before digging. Some projects also need a survey, engineered plans or permits. [VERIFY: confirm which kinds of excavation work need permits in Lakeland and unincorporated Polk County before making any statement about them.]",
-        ],
-      },
-      {
-        heading: "Why a Site Visit Beats an Online Number",
-        paragraphs: [
-          "Every one of these factors is easier to judge in person than from a description. That's why we price excavation after looking at the site rather than from an online calculator. Our project planner can help you organize the details first, and a free estimate gets you a real number.",
-        ],
-      },
-    ],
-    relatedServiceSlugs: ["excavation", "site-preparation", "pond-cleaning"],
-  },
-  {
-    slug: "how-often-bush-hog-central-florida",
-    eyebrow: "Property Maintenance",
-    category: "maintenance",
-    draft: true,
-    title: "How Often Should You Bush Hog Land in Central Florida?",
-    shortDescription:
-      "How to decide how often to bush hog pastures, vacant lots and fence lines, and the signs it's time to schedule the next cut.",
-    seoTitle: "How Often to Bush Hog Florida Land",
-    seoDescription:
-      "Pasture, vacant lot or fence line? Learn how often to bush hog land in Central Florida, the signs it is time to cut, and what happens if you wait too long.",
-    publishDate: "2026-12-07",
-    body: [
-      {
-        paragraphs: [
-          "Bush hogging, also called rotary cutting, keeps open land from turning back into brush. How often you need it depends on how the land is used, how fast things are growing and how tidy you want it to look.",
-        ],
-      },
-      {
-        heading: "Growth Through the Year",
-        paragraphs: [
-          "Central Florida's growing season is long, and growth speeds up in the warm, wet months. [VERIFY: cite UF/IFAS Extension or another local source for seasonal growth timing before stating months or cutting intervals.]",
-        ],
-      },
-      {
-        heading: "Pasture, Vacant Lot or Fence Line",
-        paragraphs: [
-          "Pastures are often cut to control weeds and keep grazing areas usable. Vacant lots may need cutting to stay presentable and to meet local property maintenance rules. [VERIFY: check Lakeland and Polk County overgrowth and lot maintenance rules before describing them.] Fence lines and edges grow up fastest because mowers often miss them.",
-        ],
-      },
-      {
-        heading: "Signs It's Time",
-        paragraphs: [
-          "Tall grass hiding the ground, woody saplings starting to appear, brush creeping in from the edges, or a lot that's harder to walk than it used to be are all signs it's time for another cut.",
-        ],
-      },
-      {
-        heading: "The Cost of Waiting",
-        paragraphs: [
-          "Once saplings turn into small trees, a bush hog may no longer be enough, and the job can turn into forestry mulching or land clearing, which takes more time and heavier equipment. Regular cuts are usually the simpler way to keep land open.",
-          "Want a schedule that fits your property? Request a free estimate and we'll talk through how often your land needs attention.",
-        ],
-      },
-    ],
-    relatedServiceSlugs: ["bush-hogging", "mulching", "lawn-care"],
   },
   {
     slug: "site-preparation-checklist-florida",
@@ -239,7 +156,14 @@ export const resourceDrafts: Resource[] = [
       {
         heading: "1. Survey, Plans and Permits",
         paragraphs: [
-          "Start with a boundary survey and your builder's site plan, which shows where the house, driveway and septic or utilities will go. [VERIFY: confirm which permits are needed for clearing, fill and site work in Lakeland and Polk County, and who usually pulls them, before publishing.]",
+          "Start with a boundary survey and your builder's site plan, which shows where the house, driveway and septic or utilities will go.",
+          // Sources: Polk County Land Development Code s. 227; Lakeland Land Development Code s. 4.5.10; Southwest Florida
+          // Water Management District permitting brochure (2024).
+          "Then ask your city or county what the site work needs. In unincorporated Polk County, adding or removing soil may need review. Lakeland has tree preservation rules and a tree removal permit. A septic system, well or new driveway connection usually needs its own permit.",
+          // Sources: the same SWFWMD brochure; floridadep.gov/water/stormwater/content/construction-activity; federal
+          // wetland permits are issued by the U.S. Army Corps of Engineers (secondary sources, checked 2026-12-25).
+          "State and federal rules can apply as well. Work in wetlands or a floodplain, or that changes how stormwater runs off, can need a state environmental resource permit, and wetland work may need a federal one. Disturbing an acre or more, or a smaller lot in a larger development, can also need a state construction stormwater permit. Rules change, so confirm the current ones with each agency.",
+          "Agree in writing on who applies for each permit, you, your builder or your site contractor, and don't start clearing until you know which ones apply.",
         ],
       },
       {
@@ -308,7 +232,7 @@ export const resourceDrafts: Resource[] = [
       {
         heading: "Licenses and Permits",
         paragraphs: [
-          "Licensing requirements depend on the type of work, so ask the contractor which licenses, if any, apply to your job, and check any license number you're given. [VERIFY: name the correct state and local license lookups (for example the Florida DBPR license search) and confirm which types of land work they apply to before publishing. This paragraph must not state or imply anything about Imagine Land Works' own licensing; have the owner and attorney review it.]",
+          "Licensing requirements depend on the type of work, so ask the contractor which licenses, if any, apply to your job, and check any license number you're given. The Florida Department of Business and Professional Regulation lets you look up state licenses by name or license number at myfloridalicense.com, and your city or county building department can tell you about local requirements. [VERIFY: the license lookup is confirmed. The owner and attorney still need to approve this paragraph and the question above about how workers are covered; neither may state or imply anything about Imagine Land Works' own licensing.]",
           "Also ask who is responsible for any permits the job needs.",
         ],
       },
@@ -328,7 +252,7 @@ export const resourceDrafts: Resource[] = [
         heading: "Get It in Writing",
         paragraphs: [
           "A written scope of work, price and payment terms protects both sides. Ask how changes are handled if you decide to add or remove work partway through.",
-          "We're glad to answer every one of these questions. Request a free estimate and we'll walk the property with you.",
+          "Request a free estimate and we'll walk the property with you.",
         ],
       },
     ],
