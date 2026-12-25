@@ -43,7 +43,8 @@ export const resources: Resource[] = [
     seoTitle: "Land Clearing Cost in Florida",
     seoDescription:
       "Learn what drives land clearing costs in Florida, from acreage and vegetation density to debris removal, and how to get an accurate quote for your property.",
-    publishDate: "2026-01-15",
+    publishDate: "2026-07-14",
+    updatedDate: "2026-12-25",
     body: [
       {
         paragraphs: [
@@ -100,7 +101,7 @@ export const resources: Resource[] = [
     seoTitle: "Land Clearing Permits in Florida",
     seoDescription:
       "Land clearing permit rules vary by Florida county and property use. Learn when a permit is typically required and how to confirm the rules for your property.",
-    publishDate: "2026-01-22",
+    publishDate: "2026-07-14",
     body: [
       {
         paragraphs: [
@@ -156,7 +157,7 @@ export const resources: Resource[] = [
     seoTitle: "5 Land Prep Mistakes Before You Build",
     seoDescription:
       "Avoid these 5 common mistakes when prepping raw land for a home build in Florida, from skipping utility locates to underestimating soil compaction.",
-    publishDate: "2026-02-03",
+    publishDate: "2026-07-14",
     body: [
       {
         paragraphs: [

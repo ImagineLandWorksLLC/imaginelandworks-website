@@ -10,6 +10,7 @@ import { projects } from "@data/projects";
 import { resources } from "@data/resources";
 import { serviceSections } from "@data/serviceSections";
 import { SITE_URL } from "@utils/schema";
+import { getPublishedResources } from "@utils/resources";
 
 const DIST = join(process.cwd(), "dist");
 const hasDist = existsSync(DIST);
@@ -224,7 +225,9 @@ describe.skipIf(!hasDist)("build output", () => {
     for (const [route, date] of dates) {
       if (date) expect(Date.parse(date), `${route} ${date}`).toBeLessThanOrEqual(Date.now() + 864e5);
     }
-    expect(dates.get("/resources/land-clearing-cost-florida/")).toMatch(/^2026-01-15/);
+    for (const r of getPublishedResources(resources)) {
+      expect(dates.get(`/resources/${r.slug}/`)?.slice(0, 10), r.slug).toBe(r.updatedDate ?? r.publishDate);
+    }
   });
 
   it("gives every service video complete VideoObject data and a file that exists", () => {
