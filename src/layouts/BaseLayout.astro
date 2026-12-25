@@ -4,7 +4,7 @@ import SEO, { type PageFrontmatter } from "@components/SEO.astro";
 
 type Props = PageFrontmatter;
 
-const { title, description, image, canonical, noindex, ogType, publishedTime, modifiedTime } = Astro.props;
+const { title, description, image, imageAlt, canonical, noindex, ogType, publishedTime, modifiedTime } = Astro.props;
 ---
 
 <!doctype html>
@@ -33,6 +33,7 @@ const { title, description, image, canonical, noindex, ogType, publishedTime, mo
       title={title}
       description={description}
       image={image}
+      imageAlt={imageAlt}
       canonical={canonical}
       noindex={noindex}
       ogType={ogType}

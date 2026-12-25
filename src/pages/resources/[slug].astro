@@ -10,7 +10,8 @@ import { formatResourceDate, getPublishedResources, getRelatedResources } from "
 import { serviceSections } from "@data/serviceSections";
 import { contact } from "@data/contact";
 import { buildBreadcrumbSchema, LOGO_URL, SITE_URL } from "@utils/schema";
-import { getImage } from "astro:assets";
+import { shareImageUrl } from "@utils/shareImage";
+import RelatedArticles from "@components/RelatedArticles.astro";
 import ogDefaultSrc from "@assets/images/og-default.png";
 
 export function getStaticPaths() {
@@ -21,14 +22,14 @@ export function getStaticPaths() {
 }
 
 const { resource } = Astro.props;
-const ogImage = await getImage({ src: ogDefaultSrc, width: 1200, height: 630, format: "png" });
+const shareImage = await shareImageUrl(ogDefaultSrc);
 
 const articleSchema = {
   "@context": "https://schema.org",
   "@type": "Article",
   headline: resource.title,
   description: resource.seoDescription,
-  image: new URL(ogImage.src, SITE_URL).href,
+  image: shareImage,
   author: { "@type": "Organization", name: "Imagine Land Works" },
   publisher: {
     "@type": "Organization",
@@ -117,24 +118,7 @@ const faqSchema = resource.faqs && resource.faqs.length > 0
     </div>
   </section>
 
-  {related.length > 0 && (
-    <section class="bg-base-200 py-16" aria-labelledby="related-articles">
-      <div class="container mx-auto px-6 max-w-3xl">
-        <h2 id="related-articles" class="text-primary font-heading text-2xl mb-6">Related Articles</h2>
-        <ul class="grid gap-4">
-          {related.map((r) => (
-            <li>
-              <a href={`/resources/${r.slug}/`} class="block rounded-box bg-base-100 p-5 shadow-sm hover:shadow-md transition-shadow duration-200 no-underline">
-                <span class="text-secondary font-heading text-xs uppercase tracking-widest">{resourceCategoryLabels[r.category]}</span>
-                <span class="block font-heading text-primary text-lg mt-1">{r.title}</span>
-                <span class="block text-sm text-base-content/70 mt-1">{r.shortDescription}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  )}
+  <RelatedArticles articles={related} />
 
   {resource.faqs && resource.faqs.length > 0 && (
     <FAQSection faqs={resource.faqs} />
