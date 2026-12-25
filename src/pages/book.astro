@@ -5,6 +5,8 @@ import QuoteSummaryCard from "@components/QuoteSummaryCard.astro";
 import Schema from "@components/Schema.astro";
 import { contact } from "@data/contact";
 import { textUsHref } from "@utils/textHandoff";
+import Testimonials from "@components/Testimonials.astro";
+import { reviews } from "@data/reviews";
 import { services } from "@data/services";
 import { buildBreadcrumbSchema, buildLocalBusinessSchema, SITE_URL } from "@utils/schema";
 
@@ -20,6 +22,9 @@ const contactPageSchema = {
   url: "https://imaginelandworks.com/book/",
   mainEntity: businessNode,
 };
+
+// The shortest review, so the form stays near the top of the screen on phones.
+const shortReview = reviews.toSorted((a, b) => a.text.length - b.text.length).slice(0, 1);
 
 const breadcrumbSchema = buildBreadcrumbSchema([
   { name: "Home",          item: `${SITE_URL}/` },
@@ -56,6 +61,9 @@ const breadcrumbSchema = buildBreadcrumbSchema([
             communities. Fill out the form and we'll follow up by phone
             or email.
           </p>
+          <div class="mt-6">
+            <Testimonials layout="compact" reviews={shortReview} />
+          </div>
         </div>
 
         <!-- Services list -->

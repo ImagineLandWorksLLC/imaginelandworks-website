@@ -4,7 +4,7 @@ import { iconFromDef } from "@utils/icons";
 import type { Review } from "@data/reviews";
 import SectionHeader from "@components/SectionHeader.astro";
 
-export type TestimonialLayout = "grid" | "featured" | "badge";
+export type TestimonialLayout = "grid" | "featured" | "badge" | "compact";
 
 interface Props {
   layout?: TestimonialLayout;
@@ -269,4 +269,17 @@ function reviewerAttribution(r: Review, textClass: string, linkClass: string): s
       </div>
     </div>
   </section>
+)}
+
+{/* One small quote for pages where the visitor is about to act; no section or heading of its own. */}
+{layout === "compact" && reviews.length > 0 && (
+  <figure class="m-0 border-l-4 border-accent pl-4">
+    <div role="img" class="flex items-center gap-0.5 text-accent-text mb-1.5" aria-label={`${reviews[0].rating} out of 5 stars`}>
+      <Fragment set:html={starsHtml(reviews[0].rating)} />
+    </div>
+    <blockquote class="text-base-content/80 leading-relaxed">"{reviews[0].text}"</blockquote>
+    <figcaption class="text-base-content/70 text-sm mt-1.5">
+      {reviews[0].name}{reviews[0].source && `, ${reviews[0].source} review`}
+    </figcaption>
+  </figure>
 )}

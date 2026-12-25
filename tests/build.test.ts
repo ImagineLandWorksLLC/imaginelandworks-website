@@ -281,6 +281,15 @@ describe.skipIf(!hasDist)("build output", () => {
     }
   });
 
+  it("shows reviews before the calculator on the home page and one before the form on /book/", () => {
+    const home = page("/");
+    expect(home.indexOf("What Clients Say")).toBeGreaterThan(0);
+    expect(home.indexOf("What Clients Say")).toBeLessThan(home.indexOf("data-estimate-calculator"));
+    const book = page("/book/");
+    expect(book.match(/<blockquote/g)).toHaveLength(1);
+    expect(book.indexOf("<blockquote")).toBeLessThan(book.indexOf('id="request-form"'));
+  });
+
   it("offers the new-tab form link and a phone link on /book/ even when the form fails", () => {
     const book = page("/book/");
     const alternatives = book.match(/data-booking-alternatives[\s\S]*?<\/p>/)?.[0] ?? "";
