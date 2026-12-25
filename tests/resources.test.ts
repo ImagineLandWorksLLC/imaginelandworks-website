@@ -27,8 +27,10 @@ describe("getPublishedResources", () => {
     expect(getPublishedResources(list).map((r) => r.slug)).toEqual(["new", "old"]);
   });
 
-  it("keeps all three original articles published at their original slugs", () => {
+  it("keeps every published article at its original slug", () => {
     expect(getPublishedResources(resources).map((r) => r.slug).sort()).toEqual([
+      "excavation-pricing-factors-polk-county",
+      "how-often-bush-hog-central-florida",
       "land-clearing-cost-florida",
       "land-clearing-permits-florida",
       "land-prep-mistakes-home-build",

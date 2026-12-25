@@ -85,7 +85,7 @@ export const resources: Resource[] = [
       {
         question: "Is it cheaper to haul debris away or mulch it on-site?",
         answer:
-          "Mulching or chipping vegetation in place is generally more cost-effective than hauling debris off-site, since it avoids trucking and disposal fees. It also leaves a natural ground cover that helps with erosion control.",
+          "Mulching or chipping vegetation in place is generally more cost-effective than hauling debris off-site, since it avoids trucking and disposal fees. It also leaves a layer of mulch covering the ground.",
       },
     ],
     relatedServiceSlugs: ["land-clearing", "site-preparation", "excavation"],
@@ -200,6 +200,113 @@ export const resources: Resource[] = [
       },
     ],
     relatedServiceSlugs: ["site-preparation", "land-clearing", "excavation"],
+  },
+  {
+    slug: "excavation-pricing-factors-polk-county",
+    eyebrow: "Pricing & Planning",
+    category: "pricing-planning",
+    title: "What Affects Excavation Pricing in Polk County?",
+    shortDescription:
+      "The main things that drive the cost of an excavation job, and why an on-site look gives you a more reliable number than any online figure.",
+    seoTitle: "Excavation Pricing in Polk County",
+    seoDescription:
+      "Depth, soil, access, hauling and utilities all shape what excavation costs. Learn what drives pricing in Polk County and why a site visit beats an online guess.",
+    publishDate: "2026-12-25",
+    body: [
+      {
+        paragraphs: [
+          "No two excavation jobs are priced the same way, because no two sites are the same. Instead of a single number, it helps to understand what drives the cost so you can plan, compare quotes fairly and avoid surprises.",
+        ],
+      },
+      {
+        heading: "Scope: How Much Material Moves",
+        paragraphs: [
+          "The volume of soil being dug, moved or shaped is the starting point. Depth and footprint both matter: a shallow pad over a large area and a deep pond over a small one can take very different time and equipment.",
+        ],
+      },
+      {
+        heading: "Soil and Water",
+        paragraphs: [
+          "Sandy soil digs differently from clay or rocky ground, and a high water table can slow work or require extra steps to manage water in the excavation. Conditions can change from one lot to the next, so tell your contractor about low spots, standing water or any soil test you already have.",
+        ],
+      },
+      {
+        heading: "Access and Hauling",
+        paragraphs: [
+          "Tight access means smaller equipment or more trips, which adds time. What happens to the dirt matters too: spreading it on site generally costs less than loading and hauling it away, and bringing in fill adds material and delivery costs.",
+        ],
+      },
+      {
+        heading: "Utilities, Surveys and Plans",
+        paragraphs: [
+          "Underground utilities have to be located before digging. Some projects also need a survey, engineered plans or permits, which add cost and time.",
+          // Sources: Polk County Land Development Code s. 227 (Filling and Excavating Land; read in a March 2011 copy, so
+          // no thresholds or exemptions are quoted: check the current text before adding any); Southwest Florida Water
+          // Management District permitting brochure (2024).
+          "Polk County regulates filling and excavating in its unincorporated areas, so adding or removing soil may need county review, depending on the job. Separately, work that disturbs wetlands, encroaches on a floodplain or changes how stormwater runs off can need a state environmental resource permit, and wetland work may need a federal one too. Rules change, so ask the county or your city which ones apply before you set a budget.",
+        ],
+      },
+      {
+        heading: "Why a Site Visit Beats an Online Number",
+        paragraphs: [
+          "Every one of these factors is easier to judge in person than from a description. That's why we price excavation after looking at the site rather than from an online calculator. Our project planner can help you organize the details first, and a free estimate gets you a real number.",
+        ],
+      },
+    ],
+    relatedServiceSlugs: ["excavation", "site-preparation", "pond-cleaning"],
+  },
+  {
+    slug: "how-often-bush-hog-central-florida",
+    eyebrow: "Property Maintenance",
+    category: "maintenance",
+    title: "How Often Should You Bush Hog Land in Central Florida?",
+    shortDescription:
+      "How to decide how often to bush hog pastures, vacant lots and fence lines, and the signs it's time to schedule the next cut.",
+    seoTitle: "How Often to Bush Hog Florida Land",
+    seoDescription:
+      "Pasture, vacant lot or fence line? Learn how often to bush hog land in Central Florida, the signs it is time to cut, and what happens if you wait too long.",
+    publishDate: "2026-12-25",
+    body: [
+      {
+        paragraphs: [
+          "Bush hogging, also called rotary cutting, keeps open land from turning back into brush. How often you need it depends on how the land is used, how fast things are growing and how tidy you want it to look.",
+        ],
+      },
+      {
+        heading: "Growth Through the Year",
+        paragraphs: [
+          // Source: UF/IFAS Extension AG342 (ask.ifas.ufl.edu/publication/AG342).
+          "Most of the growth comes in the warm months. University of Florida researchers report that bahiagrass, a common Florida pasture grass, puts on about 85% of its yearly growth from April through September. Expect to cut more often in that stretch and less in winter.",
+          "There is no single right number of cuts. Watch how fast your land grows back after the first one, and set the schedule from that.",
+        ],
+      },
+      {
+        heading: "Pasture, Vacant Lot or Fence Line",
+        paragraphs: [
+          // Source: UF/IFAS Extension WG006 (ask.ifas.ufl.edu/publication/WG006), "Mechanical Control".
+          "Pastures are often cut to control weeds. Timing matters: University of Florida guidance says mowing works best before weeds go to seed, because cutting afterward can spread the seed. It also notes that mowing alone won't control large weeds with extensive roots.",
+          // Source: Lakeland Code of Ordinances s. 86-2, on lakelandgov.net Code Enforcement FAQs. Local news
+          // reported Polk County revising its property maintenance ordinance in August 2026 (not confirmed at the
+          // county), so no county height is given.
+          "Vacant lots may also need cutting to meet local rules. In Lakeland, grass and weeds over 12 inches are presumed to be a public nuisance. Polk County and other cities set their own limits, so check the current rule for your address.",
+          "Fence lines and edges are easy to miss with a mower, so brush often gets started there first.",
+        ],
+      },
+      {
+        heading: "Signs It's Time",
+        paragraphs: [
+          "Tall grass hiding the ground, woody saplings starting to appear, brush creeping in from the edges, or a lot that's harder to walk than it used to be are all signs it's time for another cut.",
+        ],
+      },
+      {
+        heading: "The Cost of Waiting",
+        paragraphs: [
+          "Once saplings turn into small trees, a bush hog may no longer be enough, and the job can turn into forestry mulching or land clearing, which takes more time and heavier equipment. Regular cuts are usually the simpler way to keep land open.",
+          "Want a schedule that fits your property? Request a free estimate and we'll talk through how often your land needs attention.",
+        ],
+      },
+    ],
+    relatedServiceSlugs: ["bush-hogging", "mulching", "lawn-care"],
   },
   // Unpublished drafts (draft: true) awaiting fact-checking; see resourceDrafts.ts.
   ...resourceDrafts,
