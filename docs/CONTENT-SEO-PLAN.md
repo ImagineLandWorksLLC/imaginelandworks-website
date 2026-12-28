@@ -13,7 +13,7 @@ Prepared 2026-12-28. **Plan only: nothing here has been implemented or deployed.
   missing trailing slashes, 404 status, `robots.txt` and the sitemap were checked; axe found no violations on three live
   pages at 360 px. The reference blog was read directly, though its Wix scripts and images were blocked, so its look and
   behaviour were not judged.
-- **Not verified:** the `www` and `http` redirects, field Core Web Vitals, index coverage, search traffic, and the Jobber
+- **Not verified:** the `http` redirect, field Core Web Vitals, index coverage, search traffic, and the Jobber
   form and map (their hosts were blocked).
 - **No search volumes** appear here. None are available; none are invented.
 
@@ -460,12 +460,13 @@ Tracking estimate and call clicks needs owner decision 9 and a Privacy Policy up
 | Main text of 7 pages vs. local build | Identical (email address aside) |
 | `/services` without a slash | 301 to `/services/` |
 | Unknown URL | 404 |
+| `www` address | 301 to the same path without `www` |
 | CSP and HSTS headers | Present |
 | `robots.txt` | Same as the repository; no Cloudflare additions seen |
 | Sitemap | Every listed URL has a `lastmod` |
 | Cloudflare | Web Analytics beacon and email obfuscation script are injected |
 
-Still open: `www` and `http` redirects, Jobber form and map behaviour, and Search Console data.
+Still open: the `http` redirect, Jobber form and map behaviour, and Search Console data.
 
 ## Sources consulted
 
