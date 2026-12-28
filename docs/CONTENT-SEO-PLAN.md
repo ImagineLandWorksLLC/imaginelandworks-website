@@ -9,9 +9,12 @@ Prepared 2026-12-28. **Plan only: nothing here has been implemented or deployed.
   human review.
 - **Basis of the audit:** the repository at `a36bdc3`, a local production build (39 pages, 191 tests and lint passing),
   axe-core on 16 pages at 360 and 1280 px, Lighthouse on 5 pages, and a keyboard pass on 5 pages.
-- **Not verified:** the live site and the reference blog could not be fetched (network policy). Cloudflare behaviour,
-  live headers, field Core Web Vitals, index coverage and search traffic are unknown. The reference blog notes come from
-  search snippets only.
+- **Live checks (2026-12-28):** seven live pages have the same main text as the local build; headers, redirects for
+  missing trailing slashes, 404 status, `robots.txt` and the sitemap were checked; axe found no violations on three live
+  pages at 360 px. The reference blog was read directly, though its Wix scripts and images were blocked, so its look and
+  behaviour were not judged.
+- **Not verified:** the `www` and `http` redirects, field Core Web Vitals, index coverage, search traffic, and the Jobber
+  form and map (their hosts were blocked).
 - **No search volumes** appear here. None are available; none are invented.
 
 ## Summary
@@ -89,11 +92,15 @@ to help. Each new article should contain at least one real detail or photo from 
 
 ### The reference blog
 
-From search results only: Lakeland Generator Service publishes posts under topic categories, including job stories
-(for example a tight-space install in Winter Haven) and seasonal warnings.
+Lakeland Generator Service runs a Wix blog. Its sitemap lists 86 posts and 12 category URLs; the blog shows search,
+dates and reading times. The listed posts read in 1–3 minutes, and four sampled posts had roughly 150–320 words, no
+subheadings and only one or two links each.
 
-- **Worth copying:** short job stories tied to a town; storm-season timing; steady publishing.
-- **Avoid:** overlapping categories (two "generator installation" category URLs appeared), dates that are hard to read.
+- **Worth copying:** short job stories tied to a town, storm-season timing, and steady publishing over more than a year.
+- **Avoid:** thin posts, overlapping or odd categories (two "generator installation" URLs, a "holiday hours" category),
+  holiday greetings mixed into the library, and image alternative text left empty.
+- **Conclusion:** its strength is frequency and real jobs, not depth or structure. Imagine Land Works' articles are
+  already longer and better linked.
 
 ---
 
@@ -191,7 +198,7 @@ reminder, not a failing build**: a date passing must never block an urgent deplo
 | P1 | Link articles to their service page, calculator or planner inside the text |
 | P2 | Article images: real photo per article as share image and `Article.image`; add `url` to the Article `author` |
 | P2 | Include `/projects/` pages in the sitemap date script |
-| P2 | Check the live sitemap has `lastmod` for non-article pages; the script omits them on shallow clones |
+| P2 | Cloudflare email address obfuscation is on: it rewrites the address and adds a script. `OWNER-DECISIONS.md` says only the proxy and Web Analytics are on. Turn it off, or record it (owner, Cloudflare dashboard) |
 | P3 | A few in-text links to `/about/` and `/maintenance-plans/`, which have almost none |
 
 **Structured data:**
@@ -446,14 +453,23 @@ Tracking estimate and call clicks needs owner decision 9 and a Privacy Policy up
 5. Who reviews permit content every six months?
 6. Is Search Console set up, and who has access?
 
-## Still to check on the live site
+## Live results and what remains
 
-Live `robots.txt` and any Cloudflare-added rules, response headers, sitemap `lastmod` values, redirects (`www`, http,
-missing trailing slash), Jobber form and map behaviour, and a first-hand review of the reference blog.
+| Check | Result |
+|---|---|
+| Main text of 7 pages vs. local build | Identical (email address aside) |
+| `/services` without a slash | 301 to `/services/` |
+| Unknown URL | 404 |
+| CSP and HSTS headers | Present |
+| `robots.txt` | Same as the repository; no Cloudflare additions seen |
+| Sitemap | Every listed URL has a `lastmod` |
+| Cloudflare | Web Analytics beacon and email obfuscation script are injected |
+
+Still open: `www` and `http` redirects, Jobber form and map behaviour, and Search Console data.
 
 ## Sources consulted
 
-- [Lakeland Generator blog categories](https://www.lakelandgenerator.com/blog/categories/generator-service) (search snippets only)
+- [Lakeland Generator blog](https://www.lakelandgenerator.com/blog) (read 2026-12-28)
 - [Google FAQ structured data page](https://developers.google.com/search/docs/appearance/structured-data/faqpage) (search result only)
 - [Polk County Building Division](https://www.polkfl.gov/services/building/) (search result only)
 - [Polk County draft ordinance citing LDC s. 227](https://polkcountyfl.legistar.com/View.ashx?GUID=ACDB13F3-3981-49AC-9F14-1B21E32502DC&ID=14822107&M=F) (adoption not confirmed)
