@@ -14,6 +14,19 @@ export interface ValidationResult {
 
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
+// Search-result limits, matching tests/build.test.ts: SEO.astro appends " | Imagine Land Works".
+const SEO_TITLE_MAX = 39;
+const SEO_DESCRIPTION_MIN = 120;
+const SEO_DESCRIPTION_MAX = 160;
+
+/** The title and description a project page sends to search engines. */
+export function projectSeo(project: Project) {
+  return {
+    title: (project.seoTitle ?? project.title ?? "").trim(),
+    description: (project.seoDescription ?? project.description ?? "").trim(),
+  };
+}
+
 export function validateProject(project: Project, ctx: ProjectValidationContext): ValidationResult {
   const errors: string[] = [];
   const req = (cond: boolean, msg: string) => {
@@ -27,6 +40,15 @@ export function validateProject(project: Project, ctx: ProjectValidationContext)
     req(ctx.serviceSlugs.includes(s), `service "${s}" is not a known service slug`);
   }
   req(!!project.description?.trim(), "description is required");
+  const seo = projectSeo(project);
+  req(
+    seo.title.length <= SEO_TITLE_MAX,
+    `page title is ${seo.title.length} characters; set seoTitle to ${SEO_TITLE_MAX} or fewer`,
+  );
+  req(
+    seo.description.length >= SEO_DESCRIPTION_MIN && seo.description.length <= SEO_DESCRIPTION_MAX,
+    `search description is ${seo.description.length} characters; set seoDescription to ${SEO_DESCRIPTION_MIN}-${SEO_DESCRIPTION_MAX}`,
+  );
   req(project.scope?.length > 0, "scope needs at least one item");
   req(project.deliverables?.length > 0, "deliverables needs at least one item");
   req(project.permissionConfirmed === true, "permissionConfirmed must be true");
