@@ -141,6 +141,11 @@
     html:has([data-action-bar]) {
       scroll-padding-bottom: calc(5rem + env(safe-area-inset-bottom));
     }
+
+    /* The open menu has its own Call and Free Estimate buttons, so hide the duplicate bar. */
+    html:has(#mobile-menu.is-open) [data-action-bar] {
+      visibility: hidden;
+    }
   }
 
   body {
