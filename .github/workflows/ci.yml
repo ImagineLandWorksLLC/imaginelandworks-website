@@ -54,3 +54,9 @@ jobs:
 
       - name: Unit and build-output tests
         run: npm test
+
+      - name: Install the test browser
+        run: npx playwright install --with-deps chromium
+
+      - name: Accessibility and keyboard tests
+        run: npm run test:e2e -- --trace off
