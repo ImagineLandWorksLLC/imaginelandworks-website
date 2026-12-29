@@ -10,11 +10,12 @@ npm run build     # Build production site to ./dist/
 npm run preview   # Preview the production build locally
 npm run lint      # ESLint (src/); `npm run lint:fix` to autofix
 npm run format    # Prettier (src/); `npm run format:check` to verify only
-npm test          # Vitest: unit tests + build-output checks (run `npm run build` first for the latter)
+npm test          # Vitest: unit tests + build-output and page-weight checks (run `npm run build` first)
+npm run test:e2e  # Playwright: axe, keyboard and menu checks on dist/ (build first)
 npx vitest run tests/estimate.test.ts   # Run a single test file (add `-t "name"` for one test)
 ```
 
-Build-output tests in `tests/build.test.ts` and `tests/compliance.test.ts` read `dist/`. They are skipped when it does not exist and otherwise check whatever build is there, so rebuild after any change to `src/` before trusting them. CI (`.github/workflows/ci.yml`) runs lint, and build then test, on pull requests and pushes to `main`; a push to `main` deploys to production. Requires Node >=22.23.4 (also pinned in `netlify.toml`).
+Build-output tests in `tests/build.test.ts` and `tests/compliance.test.ts` read `dist/`. They are skipped when it does not exist and otherwise check whatever build is there, so rebuild after any change to `src/` before trusting them. CI (`.github/workflows/ci.yml`) runs lint, and build then both test suites, on pull requests and pushes to `main`; a push to `main` deploys to production. Requires Node >=22.23.4 (also pinned in `netlify.toml`).
 
 Most of `src/` is not Prettier-formatted and four files fail to parse, so `npm run format` makes a large unrelated diff: format only the files you touch (`npx prettier --write <file>`), and expect `format:check` to fail. CI does not run it.
 
