@@ -102,29 +102,54 @@ export const resources: Resource[] = [
     seoDescription:
       "Land clearing permit rules vary by Florida county and property use. Learn when a permit is typically required and how to confirm the rules for your property.",
     publishDate: "2026-07-14",
+    updatedDate: "2026-12-29",
+    // Statutes and the Lakeland and FWC pages below were read on 2026-12-29. Polk County's current land development
+    // code was NOT read (its habitat and tree preservation rules come from an older copy of s. 227), and the wetland
+    // sentence rests on the Southwest Florida Water Management District brochure (2024). Re-check about every six months.
     body: [
       {
         paragraphs: [
-          "One of the most common questions we hear from property owners is whether they need a permit before clearing land. The honest answer is: it depends. Permit requirements for land clearing in Florida are set at the county and municipal level, so the rules that apply to a property in unincorporated Polk County can look very different from the rules just across a city line.",
+          "One of the most common questions property owners ask is whether they need a permit before clearing land. The answer depends on where the property is, what is on it and what you plan to do with it. Rules in unincorporated Polk County can differ from the rules just across a city line. This is general information, not legal advice.",
         ],
       },
       {
-        heading: "When Land Clearing Typically Requires a Permit",
+        heading: "City and County Rules",
         paragraphs: [
-          "Generally speaking, residential land clearing on a standard single-family lot is less likely to require a permit than clearing near environmentally sensitive areas. Properties near wetlands, waterways, or known habitat for protected species often trigger an environmental review before any vegetation can be removed. Some cities and counties also have separate tree removal or tree protection ordinances that apply regardless of whether the broader clearing project needs a permit, especially for large or specimen trees.",
-          "Commercial and larger-scale development projects are more likely to fall under site plan or land development review, which usually includes clearing as part of a broader approval process.",
+          // Sources: lakelandgov.net/trees; City of Lakeland Land Development Code s. 4.5.10; Polk County Land
+          // Development Code s. 227.
+          "Inside Lakeland city limits, the city has tree preservation rules in its Land Development Code and a tree removal permit application. Unincorporated Polk County has its own habitat and tree preservation rules. Other cities set their own, so start by confirming which government has authority over your parcel.",
+          "Clearing that is part of a larger development may also be reviewed as part of the site plan or building approval. Ask before work starts.",
         ],
       },
       {
-        heading: "Agricultural & Silvicultural Exemptions",
+        heading: "Trees That Pose a Risk on Home Lots",
         paragraphs: [
-          "Florida law generally provides exemptions for bona fide agricultural and forestry (silvicultural) operations under the state's right-to-farm framework, which can mean clearing tied to an active farming or timber operation is treated differently than clearing for residential or commercial development. Whether a specific property qualifies depends on how the land is currently used and classified, so this is worth confirming rather than assuming.",
+          // Source: s. 163.045, Florida Statutes (2025).
+          "State law limits local rules in one specific case. On residential property with a single-family detached home, a local government cannot require a permit, fee or replanting to remove a tree if the owner has documentation that the tree poses an unacceptable risk to people or property. The documentation must come from an arborist certified by the International Society of Arboriculture or a Florida landscape architect, based on an on-site assessment using the standard the law names. It does not cover clearing a vacant lot, and it does not apply to protected mangroves.",
+        ],
+      },
+      {
+        heading: "Gopher Tortoises, Wetlands, Utilities and Burning",
+        paragraphs: [
+          // Source: myfwc.com/license/wildlife/gopher-tortoise-permits/
+          "Gopher tortoises and their burrows are protected by state law. Work within 25 feet of a burrow counts as a disturbance, and a relocation permit from the Florida Fish and Wildlife Conservation Commission is needed before disturbing burrows. If all clearing, grading and parked equipment stays at least 25 feet away, you may not need one.",
+          // Source: Southwest Florida Water Management District permitting brochure (2024).
+          "Work that disturbs wetlands can need a permit, so point out any low, soggy or marshy ground before clearing starts.",
+          // Sources: ss. 556.105(1) and 590.125, Florida Statutes (2025).
+          "Before any digging, including pulling stumps, the excavator must notify Sunshine 811 at least two full business days ahead, or longer for work under water. Burning cleared material needs an authorization from the Florida Forest Service or a local program it has approved, and local burn bans and rules can also apply.",
+        ],
+      },
+      {
+        heading: "Farm Land",
+        paragraphs: [
+          // Sources: ss. 163.3162(3) and 823.14(6), Florida Statutes (2025).
+          "State law limits how local governments can regulate certain activities of a bona fide farm operation on land classified as agricultural, where state or federal programs already regulate those activities. That is narrower than a general permit exemption for clearing. Don't assume it covers your project, especially if you are clearing for a home or a business.",
         ],
       },
       {
         heading: "How to Find Out What Applies to Your Property",
         paragraphs: [
-          "Because these rules shift by jurisdiction and change over time, the only reliable way to know what applies to your property is to check directly with your county or city's building and zoning department before work begins. When we do a site visit, we'll flag anything we notice that commonly triggers permitting or environmental review in your area, but the final confirmation should always come from the local authority having jurisdiction.",
+          "Because these rules differ by place and change over time, check with your city or county before work begins. When we do a site visit, we can point out common triggers we see, but the final answer comes from the agency with authority over your property.",
         ],
       },
     ],
@@ -132,17 +157,17 @@ export const resources: Resource[] = [
       {
         question: "Do I need a permit to clear land in Florida?",
         answer:
-          "It depends on your county, city, and the specific property. Many standard residential lots don't require a permit for basic clearing, but proximity to wetlands, protected species habitat, or local tree ordinances can change that. Always confirm with your local building and zoning department.",
+          "It depends on your county or city and on the property. Tree preservation rules, wetlands and protected species can all mean review or a permit is needed. Confirm with your local government before work starts.",
       },
       {
         question: "Is agricultural land exempt from land clearing permits?",
         answer:
-          "Florida generally recognizes exemptions for bona fide agricultural and forestry operations under state right-to-farm provisions, but whether a specific property qualifies depends on its current use and classification. Confirm your property's status with your county before assuming an exemption applies.",
+          "Not automatically. State law limits some local regulation of bona fide farm operations on land classified as agricultural, but that is not a blanket exemption for clearing. Confirm your property's status with your county.",
       },
       {
         question: "What happens if I clear land without a required permit?",
         answer:
-          "Clearing without a required permit can result in fines, stop-work orders, or requirements to restore the land, depending on the county and the violation. If there's any doubt about whether your project needs a permit, it's worth a quick call to your local building department before work starts.",
+          "Consequences depend on the rule and the government that enforces it. If there's any doubt about whether your project needs a permit, ask before work starts.",
       },
     ],
     relatedServiceSlugs: ["land-clearing", "site-preparation", "demolition"],
