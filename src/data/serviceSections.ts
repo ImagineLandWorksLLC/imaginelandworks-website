@@ -589,7 +589,8 @@ export const serviceSections: ServiceSectionData[] = [
       {
         question: "Do I need a permit to remove trees in Lakeland, FL?",
         answer:
-          "Lakeland and Polk County have tree removal ordinances that may require a permit depending on the species, size, and location of the tree on your property. We can advise on applicable permits during your site assessment.",
+          // Sources: lakelandgov.net/trees and s. 163.045, Florida Statutes (2025), read 2026-12-29.
+          "It depends on the tree and the property. The City of Lakeland has tree preservation rules and a tree removal permit application, and unincorporated Polk County has its own habitat and tree preservation rules. State law bars a local permit requirement for a risky tree on a single-family home lot when a certified arborist or Florida landscape architect has documented the risk. Check with your city or county before removing a tree.",
       },
       {
         question: "How do I know if a tree is hazardous?",
