@@ -3,10 +3,13 @@ import DefaultLayout from "@layouts/DefaultLayout.astro";
 import Breadcrumb from "@components/services/Breadcrumb.astro";
 import FreeEstimateCTA from "@components/FreeEstimateCTA.astro";
 import Schema from "@components/Schema.astro";
-import { resources, resourceCategoryLabels } from "@data/resources";
+import { resourceCategoryLabels } from "@data/resourceSchema";
+import { getResources } from "@utils/resourceCollection";
 import { formatResourceDate, getPublishedResources } from "@utils/resources";
 import { contact } from "@data/contact";
 import { buildBreadcrumbSchema, SITE_URL } from "@utils/schema";
+
+const resources = await getResources();
 
 const seoTitle = "Land Clearing & Site Prep Resources";
 const seoDescription =

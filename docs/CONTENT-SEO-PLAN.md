@@ -17,9 +17,11 @@ Prepared 2026-12-28. **Plan only: nothing here has been implemented or deployed.
   form and map (their hosts were blocked).
 - **No search volumes** appear here. None are available; none are invented.
 
-> **Status 2026-12-29:** the four P0 items are fixed on branch `claude/clever-tesla-qy262g`, not yet merged or live.
+> **Status 2026-12-29:** the four P0 items were merged and are live (pull request #14).
 > The permit article and tree FAQ wording need the owner's approval, and Polk County's current code still needs checking.
 > The findings below describe the site before these fixes.
+> Since then: the browser accessibility tests, page-weight budgets, skill correction and the move of articles to
+> Markdown (`src/content/resources/`) are done on the branch. Sections below describe the site as audited.
 
 ## Summary
 

@@ -20,7 +20,7 @@ const PAGE_SOURCES = {
   "/gallery/": ["src/pages/gallery.astro", "src/assets/images/services", "src/assets/videos"],
   "/maintenance-plans/": ["src/pages/maintenance-plans.astro"],
   "/plan-your-project/": ["src/pages/plan-your-project.astro"],
-  "/resources/": ["src/pages/resources/index.astro", "src/data/resources.ts"],
+  "/resources/": ["src/pages/resources/index.astro", "src/content/resources"],
   "/service-area/": ["src/pages/service-area/index.astro", "src/data/serviceArea.ts"],
   "/services/": ["src/pages/services/index.mdx", "src/data/services.ts"],
 };
@@ -32,11 +32,8 @@ const lastEntryCommit = (file, key, slug) =>
   git("log", "-1", "-s", "--format=%cs", "-L", `/${key}: "${slug}"/,/^  },/:${file}`);
 
 function articleDate(slug) {
-  const source = readFileSync("src/data/resources.ts", "utf8");
-  const start = source.indexOf(`slug: "${slug}"`);
-  if (start < 0) return "";
-  const entry = source.slice(start, source.indexOf("\n  },", start));
-  return (entry.match(/updatedDate: "([\d-]+)"/) ?? entry.match(/publishDate: "([\d-]+)"/))?.[1] ?? "";
+  const front = readFileSync(`src/content/resources/${slug}.md`, "utf8").split(/^---$/m)[1] ?? "";
+  return (front.match(/^updatedDate: "([\d-]+)"/m) ?? front.match(/^publishDate: "([\d-]+)"/m))?.[1] ?? "";
 }
 
 function lookUp(path) {

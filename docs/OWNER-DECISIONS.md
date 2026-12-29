@@ -145,7 +145,7 @@ and a Google search URL whose query was misspelled ("landwork").
 ## 10. Resource articles
 
 - **Needed:** a real detail or photo from the owner's jobs for the mulching, property preparation and site checklist
-  drafts in `src/data/resourceDrafts.ts`, then approval to publish them; and the owner's and attorney's review of the
+  drafts in `src/content/resources/`, then approval to publish them; and the owner's and attorney's review of the
   licensing paragraph in the contractor-hiring article (its `[VERIFY: …]` note).
 - **Why:** Drafts are never built, and a test blocks publishing any article that still contains `[VERIFY`.
 - **Unlocks:** Four more articles for search and internal linking.
