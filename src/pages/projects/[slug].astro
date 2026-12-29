@@ -10,6 +10,7 @@ import { contact } from "@data/contact";
 import { buildBreadcrumbSchema, SITE_URL } from "@utils/schema";
 import { resolveServiceImage } from "@utils/images";
 import { publishedProjects } from "@utils/siteProjects";
+import { projectSeo } from "@utils/projects";
 import type { Project } from "@data/projects";
 
 export function getStaticPaths() {
@@ -33,7 +34,7 @@ const details: { label: string; value: string }[] = [
   ...(project.duration ? [{ label: "Timeline", value: project.duration }] : []),
 ];
 
-const title = `${project.title} | ${service?.title ?? "Project"}${project.city ? ` in ${project.city}, FL` : ""}`;
+const seo = projectSeo(project);
 const breadcrumbSchema = buildBreadcrumbSchema([
   { name: "Home", item: `${SITE_URL}/` },
   { name: "Gallery", item: `${SITE_URL}/gallery/` },
@@ -41,7 +42,7 @@ const breadcrumbSchema = buildBreadcrumbSchema([
 ]);
 ---
 
-<DefaultLayout title={title} description={project.description.slice(0, 160)}>
+<DefaultLayout title={seo.title} description={seo.description}>
   <Schema slot="head" schema={breadcrumbSchema} />
 
   <section class="bg-base-100 py-16">

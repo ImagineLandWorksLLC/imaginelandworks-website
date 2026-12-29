@@ -1,5 +1,7 @@
 # Resource article backlog (outlines only — NOT published)
 
+> Schedule, priorities and new topics: [CONTENT-SEO-PLAN.md](./CONTENT-SEO-PLAN.md).
+
 > **Status (2026-12-25):** all six are written and fact-checked, with sources in comments beside each claim.
 > Published: excavation pricing (#3) and bush hogging (#4), in `src/data/resources.ts`. Still drafts in
 > `src/data/resourceDrafts.ts`: #1, #2 and #5 are waiting for a real detail or photo from the owner's jobs, and #6

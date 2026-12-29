@@ -135,6 +135,19 @@
     scroll-padding-top: calc(var(--header-h, 4rem) + 0.75rem);
   }
 
+  /* Below lg the fixed call/estimate bar (MobileActionBar) covers the bottom of the screen, so
+     keyboard focus and anchor scrolling must stop above it. 5rem matches the bar's spacer. */
+  @media (width < 64rem) {
+    html:has([data-action-bar]) {
+      scroll-padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+    }
+
+    /* The open menu has its own Call and Free Estimate buttons, so hide the duplicate bar. */
+    html:has(#mobile-menu.is-open) [data-action-bar] {
+      visibility: hidden;
+    }
+  }
+
   body {
     font-family: var(--font-body);
     font-weight: 400;
