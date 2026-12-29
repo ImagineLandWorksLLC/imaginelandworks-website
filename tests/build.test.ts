@@ -7,7 +7,7 @@ import { join, relative, sep } from "node:path";
 import { describe, expect, it } from "vitest";
 import { contact, googleBusiness } from "@data/contact";
 import { projects } from "@data/projects";
-import { resources } from "@data/resources";
+import { resources } from "./helpers/resources";
 import { serviceSections } from "@data/serviceSections";
 import { SITE_URL } from "@utils/schema";
 import { getPublishedResources } from "@utils/resources";

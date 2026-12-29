@@ -111,7 +111,7 @@ All site content is driven by TypeScript data files in `src/data/`:
 | `estimator.ts` | Calculator rates and `pricingStatus` (only `approved` rates are ever shown as dollars; also feeds service-page price ranges) |
 | `projectOptions.ts` | Shared vegetation/terrain/access options for the calculator and planner |
 | `projects.ts` | Verified project case studies (ships empty; see `docs/ADDING-PROJECTS.md`) |
-| `resources.ts` | Resource articles (`category`, `draft`); see `docs/ADDING-ARTICLES.md`. Unverified drafts live in `resourceDrafts.ts` with `[VERIFY: …]` notes; a test blocks publishing any article that still has one |
+| `resourceSchema.ts` | Front matter rules and category labels for resource articles. The articles are Markdown files in `src/content/resources/` (file name = slug; see `docs/ADDING-ARTICLES.md`). Drafts carry `draft: true` and `[VERIFY: …]` notes; a test blocks publishing any article that still has one |
 
 ### Structured data (JSON-LD)
 

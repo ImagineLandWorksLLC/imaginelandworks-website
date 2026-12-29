@@ -1,4 +1,4 @@
-import type { Resource } from "@data/resources";
+import type { Resource } from "@data/resourceSchema";
 
 /** Published articles only (drafts excluded), newest first. */
 export function getPublishedResources(all: Resource[]): Resource[] {

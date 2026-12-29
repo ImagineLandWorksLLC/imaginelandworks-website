@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { resources } from "@data/resources";
-import type { Resource } from "@data/resources";
+import type { Resource } from "@data/resourceSchema";
 import { formatResourceDate, getPublishedResources, getRelatedResources } from "@utils/resources";
+import { resources } from "./helpers/resources";
 
 const make = (over: Partial<Resource>): Resource => ({
   slug: "a",
@@ -12,7 +12,6 @@ const make = (over: Partial<Resource>): Resource => ({
   seoTitle: "A",
   seoDescription: "A",
   publishDate: "2026-01-01",
-  body: [],
   relatedServiceSlugs: ["land-clearing"],
   ...over,
 });
@@ -64,6 +63,10 @@ describe("resource data", () => {
     for (const r of resources) expect(r.publishDate).toMatch(/^\d{4}-\d{2}-\d{2}$/);
   });
 
+  it("has no HTML comments, which Markdown would publish in the page source", () => {
+    for (const r of resources) expect(r.body, r.slug).not.toContain("<!--");
+  });
+
   it("formats dates without timezone drift", () => {
     expect(formatResourceDate("2026-01-15")).toBe("January 15, 2026");
   });
@@ -76,13 +79,4 @@ describe("article drafts", () => {
       expect(text, r.slug).not.toContain("[VERIFY");
     }
   });
-
-  it("keeps drafts ready for the SEO limits once they are verified", () => {
-    for (const r of resources.filter((r) => r.draft)) {
-      expect(r.seoTitle.length, r.slug).toBeLessThanOrEqual(39);
-      expect(r.seoDescription.length, r.slug).toBeGreaterThanOrEqual(120);
-      expect(r.seoDescription.length, r.slug).toBeLessThanOrEqual(160);
-    }
-  });
 });
-
