@@ -15,9 +15,18 @@ export default defineConfig({
   use: { baseURL: external ?? `http://localhost:${PORT}`, trace: "retain-on-failure" },
   webServer: external
     ? undefined
-    : { command: `npx astro preview --port ${PORT}`, url: `http://localhost:${PORT}/`, reuseExistingServer: !process.env.CI },
+    : { command: `npx astro preview --port ${PORT} --ignore-lock`, url: `http://localhost:${PORT}/`, reuseExistingServer: !process.env.CI },
   projects: [
-    { name: "chromium", use: devices["Desktop Chrome"] },
+    {
+      name: "chromium",
+      use: {
+        ...devices["Desktop Chrome"],
+        // Headless Chromium reports no mouse, which switches off every hover style.
+        launchOptions: {
+          args: ["--blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4"],
+        },
+      },
+    },
     { name: "phone", use: devices["Pixel 7"] },
     // The smaller cross-browser set: tests tagged @cross.
     { name: "firefox", use: devices["Desktop Firefox"], grep: /@cross/ },
