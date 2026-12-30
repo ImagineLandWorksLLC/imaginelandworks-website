@@ -24,24 +24,25 @@ const trackerSvg = iconSvg("tractor", "size-4");
     <!-- Steps -->
     <div class="relative" id="hiw-track">
 
-      <!-- Horizontal connector line (lg desktop only, at icon center) -->
+      <!-- Connector line (lg desktop only), from the centre of the first icon to the centre of the
+           last: four columns with three 1.5rem gaps between them. The tractor sits at the end of a
+           rail as wide as the line, and the rail slides in from the left, so the tractor is always
+           in place after a resize and never widens the page. -->
       <div
         aria-hidden="true"
-        class="hidden lg:block absolute top-10 left-[12.5%] right-[12.5%] h-0.5 bg-base-300 z-0"
+        class="hiw-line hidden lg:block absolute top-10 inset-x-[calc((100%-4.5rem)/8)] h-0.5 bg-base-300 z-0"
       >
-        <div
-          id="hiw-fill"
-          class="h-full bg-secondary origin-left"
-          style="transform: scaleX(0);"
-        ></div>
-        <div id="hiw-marker" class="hiw-marker" style="left: 0%;">
-          <Fragment set:html={trackerSvg} />
+        <div id="hiw-fill" class="hiw-fill h-full bg-secondary origin-left"></div>
+        <div class="hiw-rail absolute inset-0">
+          <div id="hiw-marker" class="hiw-marker">
+            <Fragment set:html={trackerSvg} />
+          </div>
         </div>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-6">
-        {steps.map((step, i) => (
-          <div class="hiw-step relative flex flex-col items-center text-center z-10" data-step={i}>
+        {steps.map((step) => (
+          <div class="hiw-step relative flex flex-col items-center text-center z-10">
 
             <!-- Icon circle -->
             <div
@@ -86,21 +87,30 @@ const trackerSvg = iconSvg("tractor", "size-4");
 
 <style>
   .hiw-icon {
-    transition: transform 0.6s ease-out, box-shadow 0.6s ease-out;
+    transition: box-shadow var(--motion-panel) ease-out;
   }
 
   .hiw-step.is-active .hiw-icon {
-    transform: scale(1.08);
     box-shadow: 0 0 0 4px var(--color-secondary);
   }
 
-  #hiw-fill {
-    transition: transform var(--hiw-travel, 0.9s) ease-in-out;
+  .hiw-fill {
+    transform: scaleX(0);
+  }
+  .hiw-rail {
+    translate: -100%;
+  }
+  .hiw-line.is-done .hiw-fill {
+    transform: none;
+  }
+  .hiw-line.is-done .hiw-rail {
+    translate: none;
   }
 
   .hiw-marker {
     position: absolute;
     top: 50%;
+    right: 0;
     width: 32px;
     height: 32px;
     border-radius: 9999px;
@@ -110,85 +120,66 @@ const trackerSvg = iconSvg("tractor", "size-4");
     align-items: center;
     justify-content: center;
     box-shadow: 0 2px 8px rgb(0 0 0 / 0.25);
-    transform: translate(-50%, -50%);
-    transition: left var(--hiw-travel, 0.9s) ease-in-out;
+    translate: 50% -50%;
   }
 
+  @media (prefers-reduced-motion: no-preference) {
+    .hiw-fill {
+      transition: transform var(--motion-travel) ease-in-out;
+    }
+    .hiw-rail {
+      transition: translate var(--motion-travel) ease-in-out;
+    }
+  }
   @media (prefers-reduced-motion: reduce) {
-    .hiw-icon,
-    #hiw-fill,
-    .hiw-marker {
+    .hiw-icon {
       transition: none;
     }
   }
 </style>
 
 <script>
-  function initHowItWorks() {
-    const track = document.querySelector<HTMLElement>("#hiw-track");
-    if (!track) return;
-
-    const stepEls = Array.from(track.querySelectorAll<HTMLElement>(".hiw-step"));
-    const fill = track.querySelector<HTMLElement>("#hiw-fill");
-    const marker = track.querySelector<HTMLElement>("#hiw-marker");
-    if (stepEls.length === 0) return;
-
+  // Steps light up as they scroll into view: one by one when stacked, all at once in a row,
+  // where the tractor also drives along the line. The finished state is the default without
+  // IntersectionObserver or with reduced motion.
+  const track = document.querySelector<HTMLElement>("#hiw-track");
+  if (track) {
+    const steps = [...track.querySelectorAll<HTMLElement>(".hiw-step")];
+    const line = track.querySelector<HTMLElement>(".hiw-line");
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-    // On desktop all steps scroll into view together, so the tractor's travel time grows with
-    // the distance, and each step lights up about when the tractor reaches it.
-    const SECONDS_PER_STEP = 0.9;
-    let maxActive = -1;
-
-    const setProgress = (index: number) => {
-      const progress = stepEls.length > 1 ? index / (stepEls.length - 1) : 1;
-      if (fill) fill.style.transform = `scaleX(${progress})`;
-      if (marker) marker.style.left = `${progress * 100}%`;
-    };
-
     const finish = () => {
-      stepEls.forEach((el) => el.classList.add("is-active"));
-      setProgress(stepEls.length - 1);
+      steps.forEach((el) => el.classList.add("is-active"));
+      line?.classList.add("is-done");
     };
 
     if (reducedMotion.matches || !("IntersectionObserver" in window)) {
       finish();
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .map((entry) => Number((entry.target as HTMLElement).dataset.step));
-        if (visible.length) {
-          const index = Math.max(...visible);
-          if (index > maxActive) {
-            const from = Math.max(maxActive, 0);
-            const tractorVisible = !!marker && marker.getClientRects().length > 0;
-            track.style.setProperty("--hiw-travel", `${Math.max(index - from, 1) * SECONDS_PER_STEP}s`);
-            for (let i = maxActive + 1; i <= index; i++) {
-              const icon = stepEls[i]?.querySelector<HTMLElement>(".hiw-icon");
-              if (icon && tractorVisible) icon.style.transitionDelay = `${Math.max(i - from, 0) * SECONDS_PER_STEP}s`;
-              stepEls[i]?.classList.add("is-active");
+    } else {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            // A fast scroll can skip steps: light every step up to this one.
+            const reached = steps.indexOf(entry.target as HTMLElement);
+            steps.slice(0, reached + 1).forEach((el) => el.classList.add("is-active"));
+            if (reached === steps.length - 1) {
+              line?.classList.add("is-done");
+              observer.disconnect();
             }
-            maxActive = index;
-            setProgress(maxActive);
           }
-        }
-      },
-      { rootMargin: "0px 0px -30% 0px", threshold: 0.4 }
-    );
+        },
+        { rootMargin: "0px 0px -30% 0px", threshold: 0.4 },
+      );
+      steps.forEach((el) => observer.observe(el));
 
-    stepEls.forEach((el) => observer.observe(el));
-
-    // Reduced motion turned on while the page is open: go straight to the end.
-    reducedMotion.addEventListener("change", () => {
-      if (!reducedMotion.matches) return;
-      observer.disconnect();
-      finish();
-    });
+      // Reduced motion turned on while the page is open: go straight to the end.
+      reducedMotion.addEventListener("change", () => {
+        if (!reducedMotion.matches) return;
+        observer.disconnect();
+        finish();
+        track.getAnimations({ subtree: true }).forEach((trip) => trip.finish());
+      });
+    }
   }
-
-  initHowItWorks();
 </script>
