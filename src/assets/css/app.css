@@ -99,6 +99,7 @@
   --motion-hover: 150ms;
   --motion-panel: 200ms;
   --motion-dialog: 220ms;
+  --motion-travel: 900ms; /* the tractor, start to finish */
 }
 
 /* -------------------------------------------------------

@@ -28,9 +28,9 @@ const isCurrent = (href: string) => (href === "/" ? path === "/" : path.startsWi
 <nav
   id="site-nav"
   aria-label="Main"
-  class="relative bg-base-100/95 backdrop-blur border-b border-base-300/70 transition-shadow duration-200"
+  class="relative bg-base-100/95 backdrop-blur border-b border-base-300/70 transition-shadow duration-(--motion-panel)"
 >
-  <div class="container mx-auto flex items-center gap-4 max-[359px]:gap-2 px-4 lg:px-6 h-16 lg:h-20 transition-[height] duration-200 nav-bar">
+  <div class="container mx-auto flex items-center gap-4 max-[359px]:gap-2 px-4 lg:px-6 h-16 lg:h-20 motion-safe:transition-[height] duration-(--motion-panel) nav-bar">
 
     <!-- Logo lockup: the orange IMAGINE wordmark over LAND WORKS, as in the full logo -->
     <a href="/" class="flex flex-col items-stretch shrink-0 rounded-field py-1">
@@ -175,7 +175,7 @@ const isCurrent = (href: string) => (href === "/" ? path === "/" : path.startsWi
   }
   @media (prefers-reduced-motion: no-preference) {
     .mobile-menu.is-open {
-      animation: menu-in 280ms ease-out;
+      animation: menu-in var(--motion-panel) ease-out;
     }
   }
   @keyframes menu-in {

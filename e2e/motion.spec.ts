@@ -1,15 +1,18 @@
 import type { Locator, Page } from "@playwright/test";
 import { expect, KEY_PAGES, reducedMotion, test } from "./fixtures";
 
-/** Position, size and independent transforms of an element and everything inside it. */
+/** Position (within the parent), size and independent transforms of an element and its contents. */
 const geometry = (target: Locator) =>
-  target.evaluate((root) =>
-    [root, ...root.querySelectorAll("*")].map((el) => {
-      const { x, y, width, height } = el.getBoundingClientRect();
+  target.evaluate(async (root) => {
+    await document.fonts.ready;
+    const origin = root.parentElement!.getBoundingClientRect();
+    return [root, ...root.querySelectorAll("*")].map((el) => {
+      const box = el.getBoundingClientRect();
+      const [x, y, width, height] = [box.x - origin.x, box.y - origin.y, box.width, box.height].map((n) => n.toFixed(2));
       const { translate, scale, rotate } = getComputedStyle(el);
       return [x, y, width, height, translate, scale, rotate].join(" ");
-    }),
-  );
+    });
+  });
 
 async function hover(page: Page, target: Locator) {
   await target.evaluate((el) => el.scrollIntoView({ block: "center" }));
@@ -112,7 +115,7 @@ test("turning on reduced motion mid-animation shows the finished state", async (
   await expect(page.locator(".hiw-step.is-active")).toHaveCount(4, { timeout: 300 });
   // The line and tractor only show on wide screens.
   if (await page.locator("#hiw-fill").isVisible()) {
-    await expect(page.locator("#hiw-fill")).toHaveCSS("transform", "matrix(1, 0, 0, 1, 0, 0)");
+    await expect(page.locator("#hiw-fill")).toHaveCSS("transform", "none", { timeout: 300 });
   }
 });
 
