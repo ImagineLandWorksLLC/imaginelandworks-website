@@ -49,7 +49,7 @@ const tiles = resolvedTiles.filter(({ item, meta, full }) => item.kind === "befo
         photo && meta && full ? (
           <button
             type="button"
-            class="overflow-hidden rounded-box cursor-zoom-in group relative bg-base-300"
+            class="overflow-hidden rounded-box cursor-zoom-in relative bg-base-300 hover:not-focus-visible:outline-3 hover:not-focus-visible:outline-offset-2 hover:not-focus-visible:outline-accent"
             aria-haspopup="dialog"
             data-gallery-tile
             data-category={item.category}
@@ -65,7 +65,7 @@ const tiles = resolvedTiles.filter(({ item, meta, full }) => item.kind === "befo
               widths={[400, 600, 800, 1000]}
               quality={60}
               sizes="(min-width: 1024px) 380px, (min-width: 640px) 45vw, calc(100vw - 3rem)"
-              class="w-full aspect-4/3 object-cover group-hover:scale-105 motion-reduce:transform-none transition-transform duration-500"
+              class="w-full aspect-4/3 object-cover"
               priority={i === 0}
             />
             {video && (
@@ -154,8 +154,13 @@ const tiles = resolvedTiles.filter(({ item, meta, full }) => item.kind === "befo
 
   prevBtn?.addEventListener("click", () => render(current - 1));
   nextBtn?.addEventListener("click", () => render(current + 1));
-  // Removing the video stops it playing behind the closed viewer.
-  dialog?.addEventListener("close", () => stage?.replaceChildren());
+  // Stop a video at once; clear the stage once the viewer has faded out (unless it was reopened).
+  dialog?.addEventListener("close", () => {
+    stage?.querySelector("video")?.pause();
+    window.setTimeout(() => {
+      if (!dialog.open) stage?.replaceChildren();
+    }, 300);
+  });
   dialog?.addEventListener("keydown", (e) => {
     // Arrow keys seek inside a focused video.
     if (e.target instanceof HTMLVideoElement) return;

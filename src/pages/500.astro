@@ -53,7 +53,7 @@ import { contact } from "@data/contact";
       id="grass-scene"
       aria-hidden="true"
       class="absolute bottom-0 left-0 w-full"
-      style="z-index: 10; will-change: transform;"
+      style="z-index: 10;"
     >
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 380" preserveAspectRatio="none" class="w-full block" style="height:clamp(200px,28vw,380px);">
         <path d="M0,220 C180,180 360,200 540,185 C720,170 900,190 1080,178 C1260,166 1380,185 1440,180 L1440,380 L0,380 Z" fill="#4a7c1f"/>
@@ -185,13 +185,15 @@ import { contact } from "@data/contact";
       const grass = document.getElementById("grass-scene");
       if (!grass) return;
 
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
       let ticking = false;
 
       function update() {
-        grass.style.transform = "translateY(-" + window.scrollY * 0.15 + "px)";
+        grass.style.transform = reduced.matches ? "" : "translateY(-" + window.scrollY * 0.15 + "px)";
         ticking = false;
       }
 
+      reduced.addEventListener("change", update);
       window.addEventListener(
         "scroll",
         function () {

@@ -33,7 +33,7 @@ const icon = services.find((s) => s.anchor === section.anchor)?.icon;
       ]}
     >
       <!-- Copy -->
-      <div class="flex-1 min-w-0" data-reveal>
+      <div class="flex-1 min-w-0">
         <p class="eyebrow mb-3 flex items-center gap-3">
           <span class="h-0.5 w-8 rounded-full bg-accent" aria-hidden="true"></span>
           {section.eyebrow}
@@ -71,7 +71,7 @@ const icon = services.find((s) => s.anchor === section.anchor)?.icon;
       </div>
 
       <!-- Photo, or the capabilities panel when there is no photo yet -->
-      <div class="flex-1 w-full min-w-0" data-reveal>
+      <div class="flex-1 w-full min-w-0">
         {imageData ? (
           <Image
             src={imageData}

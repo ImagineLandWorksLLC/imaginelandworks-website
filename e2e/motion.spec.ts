@@ -1,0 +1,127 @@
+import type { Locator, Page } from "@playwright/test";
+import { expect, KEY_PAGES, reducedMotion, test } from "./fixtures";
+
+/** Position, size and independent transforms of an element and everything inside it. */
+const geometry = (target: Locator) =>
+  target.evaluate((root) =>
+    [root, ...root.querySelectorAll("*")].map((el) => {
+      const { x, y, width, height } = el.getBoundingClientRect();
+      const { translate, scale, rotate } = getComputedStyle(el);
+      return [x, y, width, height, translate, scale, rotate].join(" ");
+    }),
+  );
+
+async function hover(page: Page, target: Locator) {
+  await target.evaluate((el) => el.scrollIntoView({ block: "center" }));
+  await page.mouse.move(0, 0);
+  const before = await geometry(target);
+  await target.hover();
+  await page.waitForTimeout(350); // well past the 150ms hover time
+  return { before, after: await geometry(target) };
+}
+
+test.describe("hover", () => {
+  test.skip(({ isMobile }) => isMobile, "needs a mouse");
+  test.beforeEach(async ({ page }) => {
+    // Without this the hover tests would pass without testing anything.
+    expect(await page.evaluate(() => matchMedia("(hover: hover)").matches)).toBe(true);
+  });
+
+  for (const [name, path, selector] of [
+    ["service card", "/", ".service-card"],
+    ["equipment card", "/", "#equipment li"],
+    ["gallery tile", "/gallery/", "[data-gallery-tile][data-full]"],
+  ] as const) {
+    test(`${name} does not move with reduced motion`, async ({ page }) => {
+      await reducedMotion(page, true);
+      await page.goto(path);
+      const { before, after } = await hover(page, page.locator(selector).first());
+      expect(after).toEqual(before);
+    });
+  }
+
+  test("only the arrow moves on a service card", async ({ page }) => {
+    await page.goto("/");
+    const card = page.locator(".service-card").first();
+    const box = await card.boundingBox();
+    const { before, after } = await hover(page, card);
+    const moved = after.filter((g, i) => g !== before[i]);
+    expect(moved.length).toBeGreaterThan(0);
+    expect(moved.every((g) => g.includes("3px") || g.endsWith("none none none"))).toBe(true);
+    expect((await card.boundingBox())!.width).toBe(box!.width);
+    expect(after[0]).toBe(before[0]);
+  });
+});
+
+test.describe("nothing is hidden while the page loads or scrolls", () => {
+  for (const path of [...KEY_PAGES, "/terms/"]) {
+    test(path, async ({ page }) => {
+      await page.goto(path);
+      const invisible = await page.evaluate(() => {
+        const faded = [...document.querySelectorAll("main section, main section > div, main li")].filter(
+          (el) => el.getBoundingClientRect().height > 0 && !el.checkVisibility({ opacityProperty: true }),
+        );
+        // Anything that can take focus must be visible (the before/after slider's range input sits
+        // under its own drawn handle; sr-only inputs have a visible label).
+        const focusable = [...document.querySelectorAll<HTMLElement>("a[href], button, input, select, textarea")].filter(
+          (el) =>
+            !el.matches(".ba-range, .sr-only, .collapse > input, [tabindex='-1']") &&
+            el.checkVisibility({ visibilityProperty: true }) &&
+            !el.checkVisibility({ visibilityProperty: true, opacityProperty: true }),
+        );
+        return [...faded, ...focusable].map((el) => el.outerHTML.slice(0, 80));
+      });
+      expect(invisible).toEqual([]);
+    });
+  }
+});
+
+test("gallery viewer fades without moving, and is instant with reduced motion", async ({ page }) => {
+  await page.goto("/gallery/");
+  const tile = page.locator("[data-gallery-tile][data-full]").first();
+  // Transitions running on the viewer or its box (DaisyUI also fades the page's own background).
+  const animated = () =>
+    page.locator("#gallery-lightbox").evaluate((el) =>
+      el.getAnimations({ subtree: true }).map((a) => (a as CSSTransition).transitionProperty),
+    );
+  const box = page.locator("#gallery-lightbox .modal-box");
+
+  await tile.press("Enter");
+  expect(await animated()).not.toEqual(expect.arrayContaining(["scale"]));
+  expect(await animated()).not.toEqual(expect.arrayContaining(["translate"]));
+  await expect(box).toHaveCSS("scale", "none");
+  await page.keyboard.press("Escape");
+
+  await reducedMotion(page, true);
+  await page.waitForTimeout(300);
+  await tile.press("Enter");
+  expect(await animated()).toEqual([]);
+  await expect(box).toHaveCSS("opacity", "1");
+  await page.keyboard.press("Escape");
+  expect(await animated()).toEqual([]);
+});
+
+test("turning on reduced motion mid-animation shows the finished state", async ({ page }) => {
+  await page.goto("/");
+  const numbers = page.locator("[data-count]");
+  const final = await numbers.evaluateAll((els) => els.map((el) => el.previousElementSibling!.textContent));
+  await numbers.first().scrollIntoViewIfNeeded();
+  await page.locator("#hiw-track").scrollIntoViewIfNeeded();
+  await reducedMotion(page, true);
+  await expect(numbers).toHaveText(final as string[], { timeout: 300 });
+  await expect(page.locator(".hiw-step.is-active")).toHaveCount(4, { timeout: 300 });
+  // The line and tractor only show on wide screens.
+  if (await page.locator("#hiw-fill").isVisible()) {
+    await expect(page.locator("#hiw-fill")).toHaveCSS("transform", "matrix(1, 0, 0, 1, 0, 0)");
+  }
+});
+
+test("404 grass stays still with reduced motion", async ({ page }) => {
+  await page.setViewportSize({ width: 900, height: 400 });
+  await page.goto("/404.html");
+  const grass = page.locator("#grass-scene");
+  await page.evaluate(() => scrollTo(0, 200));
+  await expect(grass).toHaveAttribute("style", /translateY\(-/);
+  await reducedMotion(page, true);
+  await expect(grass).not.toHaveAttribute("style", /translateY/);
+});

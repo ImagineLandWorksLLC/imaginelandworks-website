@@ -43,3 +43,33 @@
     <button tabindex="-1" aria-hidden="true">Close</button>
   </form>
 </dialog>
+
+<style is:global>
+  /* A plain fade, in place of DaisyUI's scaling box. Not in a cascade layer, so it wins over
+     DaisyUI, which has no reduced-motion rule of its own. */
+  #gallery-lightbox {
+    transition:
+      visibility var(--motion-dialog) allow-discrete,
+      background-color var(--motion-dialog) ease-out,
+      opacity var(--motion-dialog) ease-out;
+  }
+  /* Visible at once on opening, so the browser can move focus inside. */
+  #gallery-lightbox[open] {
+    transition:
+      visibility 0s allow-discrete,
+      background-color var(--motion-dialog) ease-out,
+      opacity var(--motion-dialog) ease-out;
+  }
+  #gallery-lightbox .modal-box {
+    translate: none;
+    scale: none;
+    transition: opacity var(--motion-dialog) ease-out;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #gallery-lightbox,
+    #gallery-lightbox[open],
+    #gallery-lightbox .modal-box {
+      transition: none;
+    }
+  }
+</style>
