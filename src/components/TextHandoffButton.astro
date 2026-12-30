@@ -21,7 +21,7 @@ const { id, label = "Text this to us", size = "lg", class: className } = Astro.p
   <button
     id={id}
     type="button"
-    class:list={["btn btn-outline btn-primary w-full sm:w-auto", size === "lg" && "btn-lg"]}
+    class:list={["btn tap btn-outline btn-primary w-full sm:w-auto", size === "lg" && "btn-lg"]}
     data-text-handoff
     data-cta="text"
     aria-describedby={`${id}-help`}
@@ -33,7 +33,7 @@ const { id, label = "Text this to us", size = "lg", class: className } = Astro.p
   <noscript>
     <a
       href={textUsHref}
-      class:list={["btn btn-outline btn-primary", size === "lg" && "btn-lg"]}
+      class:list={["btn tap btn-outline btn-primary", size === "lg" && "btn-lg"]}
       data-cta="text"
     >
       Text us at {contact.phone.display}

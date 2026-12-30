@@ -45,7 +45,7 @@ const radioCard =
           <li>
             <button
               type="button"
-              class="btn btn-sm btn-outline btn-primary"
+              class="btn tap-square btn-sm btn-outline btn-primary"
               data-progress-step={i + 1}
             >
               <span class="font-heading">{i + 1}</span>
@@ -92,31 +92,31 @@ const radioCard =
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 mt-5">
             <div>
               <label for="planner-acres" class="text-sm mb-1 block">Approximate acreage</label>
-              <input id="planner-acres" name="acres" type="number" inputmode="decimal" min="0" step="0.25" class="input input-bordered w-full" aria-describedby="planner-acres-error" />
+              <input id="planner-acres" name="acres" type="number" inputmode="decimal" min="0" step="0.25" class="input tap input-bordered w-full" aria-describedby="planner-acres-error" />
               <p id="planner-acres-error" class="text-error text-sm mt-1 min-h-5" role="alert" data-error-for="acres"></p>
             </div>
             <div>
               <label for="planner-zip" class="text-sm mb-1 block">Property ZIP code</label>
-              <input id="planner-zip" name="zip" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="33811" class="input input-bordered w-full" aria-describedby="planner-zip-error" />
+              <input id="planner-zip" name="zip" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="33811" class="input tap input-bordered w-full" aria-describedby="planner-zip-error" />
               <p id="planner-zip-error" class="text-error text-sm mt-1 min-h-5" role="alert" data-error-for="zip"></p>
             </div>
             <div>
               <label for="planner-terrain" class="text-sm mb-1 block">Terrain</label>
-              <select id="planner-terrain" name="terrain" class="select select-bordered w-full">
+              <select id="planner-terrain" name="terrain" class="select tap select-bordered w-full">
                 <option value="">Not sure</option>
                 {terrainOptions.map((o) => <option value={o.value}>{o.label}</option>)}
               </select>
             </div>
             <div>
               <label for="planner-vegetation" class="text-sm mb-1 block">Vegetation</label>
-              <select id="planner-vegetation" name="vegetation" class="select select-bordered w-full">
+              <select id="planner-vegetation" name="vegetation" class="select tap select-bordered w-full">
                 <option value="">Not sure</option>
                 {vegetationOptions.map((o) => <option value={o.value}>{o.label}</option>)}
               </select>
             </div>
             <div class="sm:col-span-2">
               <label for="planner-access" class="text-sm mb-1 block">Equipment access</label>
-              <select id="planner-access" name="access" class="select select-bordered w-full">
+              <select id="planner-access" name="access" class="select tap select-bordered w-full">
                 <option value="">Not sure</option>
                 {accessOptions.map((o) => <option value={o.value}>{o.label}</option>)}
               </select>
@@ -146,10 +146,10 @@ const radioCard =
           </p>
           <pre class="mt-4 whitespace-pre-wrap break-words text-sm bg-base-200 rounded-field p-4 border border-base-300" data-summary></pre>
           <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-start gap-3 mt-5">
-            <a href="/book/" class="btn btn-primary btn-lg" data-quote-cta data-cta="estimate">Get a Free Estimate</a>
+            <a href="/book/" class="btn tap btn-primary btn-lg" data-quote-cta data-cta="estimate">Get a Free Estimate</a>
             <TextHandoffButton id="planner-text" />
           </div>
-          <button type="button" class="btn btn-ghost btn-sm text-primary mt-2 -ml-3" data-copy>Copy summary</button>
+          <button type="button" class="btn tap btn-ghost btn-sm text-primary mt-2 -ml-3" data-copy>Copy summary</button>
           <p class="text-xs text-base-content/70 mt-2 min-h-4" role="status" aria-live="polite" data-copy-status></p>
           <p class="text-xs text-base-content/70 mt-4">
             Recommendations are preliminary and are not a quote. Prefer to talk?
@@ -158,8 +158,8 @@ const radioCard =
         </section>
 
         <div class="flex justify-between gap-3 mt-10 pt-6 border-t border-base-300" data-nav hidden>
-          <button type="button" class="btn btn-ghost" data-back>Back</button>
-          <button type="button" class="btn btn-primary" data-next>Next</button>
+          <button type="button" class="btn tap btn-ghost" data-back>Back</button>
+          <button type="button" class="btn tap btn-primary" data-next>Next</button>
         </div>
       </form>
 

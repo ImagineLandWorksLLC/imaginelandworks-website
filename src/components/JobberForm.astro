@@ -35,13 +35,13 @@ const { clienthubId, formUrl, workRequestUrl } = contact.jobber;
       The form isn't loading right now. Open it in its own tab, or call or text us.
     </p>
     <div class="flex flex-wrap justify-center gap-3">
-      <a href={workRequestUrl} target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-cta="book-fallback">
+      <a href={workRequestUrl} target="_blank" rel="noopener noreferrer" class="btn tap btn-primary" data-cta="book-fallback">
         Open Estimate Request Form<span class="sr-only"> (opens in a new tab)</span>
       </a>
-      <a href={contact.phone.tel} class="btn btn-outline btn-primary" data-cta="call">
+      <a href={contact.phone.tel} class="btn tap btn-outline btn-primary" data-cta="call">
         Call {contact.phone.display}
       </a>
-      <a href={textUsHref} class="btn btn-outline btn-primary" data-cta="text">
+      <a href={textUsHref} class="btn tap btn-outline btn-primary" data-cta="text">
         Text us
       </a>
     </div>
@@ -66,7 +66,7 @@ const { clienthubId, formUrl, workRequestUrl } = contact.jobber;
         href={workRequestUrl}
         target="_blank"
         rel="noopener noreferrer"
-        class="btn btn-primary"
+        class="btn tap btn-primary"
       >
         Open Estimate Request Form<span class="sr-only"> (opens in a new tab)</span>
       </a>
