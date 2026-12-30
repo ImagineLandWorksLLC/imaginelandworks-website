@@ -54,3 +54,52 @@ jobs:
 
       - name: Unit and build-output tests
         run: npm test
+
+  # ── Browser tests ───────────────────────────────────────────────────────────
+  # Chromium and a phone profile must pass. Firefox and WebKit report only, for now: make them
+  # mandatory after ten clean runs in a row. A real failure there still needs fixing.
+  e2e:
+    name: Browser tests (${{ matrix.name }})
+    runs-on: ubuntu-latest
+    continue-on-error: ${{ matrix.advisory }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Chromium and phone
+            browsers: chromium
+            projects: --project=chromium --project=phone
+            advisory: false
+          - name: Firefox and WebKit, advisory
+            browsers: firefox webkit
+            projects: --project=firefox --project=webkit
+            advisory: true
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: package.json
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install browsers
+        run: npx playwright install --with-deps ${{ matrix.browsers }}
+
+      - name: Build
+        run: npm run build
+
+      - name: Run browser tests
+        run: npx playwright test ${{ matrix.projects }}
+
+      - name: Upload report
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report-${{ strategy.job-index }}
+          path: playwright-report/
+          retention-days: 7
