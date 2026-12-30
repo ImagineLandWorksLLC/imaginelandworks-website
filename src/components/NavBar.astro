@@ -76,7 +76,7 @@ const isCurrent = (href: string) => (href === "/" ? path === "/" : path.startsWi
         <Fragment set:html={phoneSvg} />
         {contact.phone.display}
       </a>
-      <a href="/book/" class="btn btn-brand" data-cta="estimate"><span><span class="hidden xl:inline">Get a </span>Free Estimate</span></a>
+      <a href="/book/" class="btn tap btn-brand" data-cta="estimate"><span><span class="hidden xl:inline">Get a </span>Free Estimate</span></a>
     </div>
 
     <!-- Mobile: call + menu toggle (44px targets) -->
@@ -87,8 +87,9 @@ const isCurrent = (href: string) => (href === "/" ? path === "/" : path.startsWi
         aria-label={`Call ${contact.phone.display}`}
         data-cta="call"
       >
-        <span class="max-[359px]:hidden"><Fragment set:html={phoneSvg} /></span>
-        {contact.phone.display}
+        <!-- With large browser text the number no longer fits: keep the icon, so the menu button stays on screen -->
+        <span class="max-[359px]:hidden max-[19.9rem]:inline!"><Fragment set:html={phoneSvg} /></span>
+        <span class="max-[19.9rem]:hidden">{contact.phone.display}</span>
       </a>
       <button
         id="menu-btn"

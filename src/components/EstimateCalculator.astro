@@ -46,10 +46,10 @@ const overMax = maxAcres + sliderStep;
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-8" data-js-only hidden>
         <p id="est-mode-label" class="text-sm text-base-content/70">Calculator view</p>
         <div class="join" role="group" aria-labelledby="est-mode-label">
-          <button type="button" class="btn btn-sm join-item btn-primary" data-mode="simple" aria-pressed="true">
+          <button type="button" class="btn tap btn-sm join-item btn-primary" data-mode="simple" aria-pressed="true">
             Simple
           </button>
-          <button type="button" class="btn btn-sm join-item btn-outline btn-primary" data-mode="detailed" aria-pressed="false">
+          <button type="button" class="btn tap btn-sm join-item btn-outline btn-primary" data-mode="detailed" aria-pressed="false">
             Detailed
           </button>
         </div>
@@ -60,7 +60,7 @@ const overMax = maxAcres + sliderStep;
           <label for="est-service" class="block font-heading text-primary text-sm uppercase tracking-widest mb-3">
             Service
           </label>
-          <select id="est-service" class="select select-bordered w-full">
+          <select id="est-service" class="select tap select-bordered w-full">
             {services.map((s) => (
               <option value={s.slug} selected={s.slug === initialService.slug}>{s.label}</option>
             ))}
@@ -104,21 +104,21 @@ const overMax = maxAcres + sliderStep;
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 mt-4">
           <div>
             <label for="est-vegetation" class="text-sm mb-1 block">Vegetation</label>
-            <select id="est-vegetation" class="select select-bordered select-sm w-full">
+            <select id="est-vegetation" class="select tap select-bordered select-sm w-full">
               <option value="">Not sure</option>
               {vegetationOptions.map((o) => <option value={o.value}>{o.label}</option>)}
             </select>
           </div>
           <div>
             <label for="est-terrain" class="text-sm mb-1 block">Terrain</label>
-            <select id="est-terrain" class="select select-bordered select-sm w-full">
+            <select id="est-terrain" class="select tap select-bordered select-sm w-full">
               <option value="">Not sure</option>
               {terrainOptions.map((o) => <option value={o.value}>{o.label}</option>)}
             </select>
           </div>
           <div>
             <label for="est-access" class="text-sm mb-1 block">Equipment access</label>
-            <select id="est-access" class="select select-bordered select-sm w-full">
+            <select id="est-access" class="select tap select-bordered select-sm w-full">
               <option value="">Not sure</option>
               {accessOptions.map((o) => <option value={o.value}>{o.label}</option>)}
             </select>
@@ -133,13 +133,13 @@ const overMax = maxAcres + sliderStep;
               maxlength="5"
               pattern="[0-9]{5}"
               placeholder="33811"
-              class="input input-bordered input-sm w-full"
+              class="input tap input-bordered input-sm w-full"
               aria-describedby="est-zip-status"
             />
             <p id="est-zip-status" class="text-xs mt-1 min-h-4" role="status" aria-live="polite"></p>
           </div>
         </div>
-        <label class="flex items-center gap-3 mt-5 cursor-pointer">
+        <label class="tap flex items-center gap-3 mt-5 cursor-pointer">
           <input id="est-haul" type="checkbox" class="checkbox checkbox-sm checkbox-secondary" />
           <span class="text-sm">I need debris hauled away</span>
         </label>
@@ -165,9 +165,9 @@ const overMax = maxAcres + sliderStep;
 
         <!-- Next steps: the Jobber request form first, then text, then copy -->
         <div class="mt-8 flex flex-col items-center gap-4">
-          <a id="est-cta" href={ctaHref} class="btn btn-primary btn-lg w-full sm:w-auto" data-cta="estimate">Get a Free Estimate</a>
+          <a id="est-cta" href={ctaHref} class="btn tap btn-primary btn-lg w-full sm:w-auto" data-cta="estimate">Get a Free Estimate</a>
           <TextHandoffButton id="est-text" class="flex flex-col items-center text-center" />
-          <button id="est-copy" type="button" class="btn btn-ghost btn-sm text-primary" hidden>Copy summary</button>
+          <button id="est-copy" type="button" class="btn tap btn-ghost btn-sm text-primary" hidden>Copy summary</button>
         </div>
         <p id="est-copy-status" class="text-xs text-base-content/70 mt-2 min-h-4" role="status" aria-live="polite"></p>
       </div>

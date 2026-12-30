@@ -38,7 +38,7 @@ const phoneSvg = iconFromDef(faPhone, "size-5 shrink-0");
 
       <!-- Actions -->
       <div class="flex flex-col items-stretch sm:items-start lg:items-stretch gap-4 shrink-0 w-full sm:w-auto lg:min-w-80">
-        <a href={ctaHref} class="btn btn-primary btn-lg" data-cta="estimate">{ctaLabel}</a>
+        <a href={ctaHref} class="btn tap btn-primary btn-lg" data-cta="estimate">{ctaLabel}</a>
 
         <a
           href={contact.phone.tel}
@@ -54,7 +54,7 @@ const phoneSvg = iconFromDef(faPhone, "size-5 shrink-0");
           </span>
         </a>
 
-        <a href={textUsHref} data-cta="text" class="inline-flex items-center gap-2 text-sm text-primary-content underline-offset-4 hover:underline self-start lg:self-center">
+        <a href={textUsHref} data-cta="text" class="tap inline-flex items-center gap-2 text-sm text-primary-content underline-offset-4 hover:underline self-start lg:self-center">
           <Fragment set:html={iconSvg("sms", "size-4")} />
           Prefer to text? Message us at {contact.phone.display}
         </a>

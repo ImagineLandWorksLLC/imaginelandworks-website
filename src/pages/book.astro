@@ -135,14 +135,14 @@ const breadcrumbSchema = buildBreadcrumbSchema([
           </p>
           <a
             href={contact.phone.tel}
-            class="text-3xl font-heading tracking-wide text-primary hover:text-secondary transition-colors duration-150"
+            class="tap inline-flex items-center self-start text-3xl font-heading tracking-wide text-primary hover:text-secondary transition-colors duration-150"
             data-cta="call"
           >
             {contact.phone.display}
           </a>
           <div class="flex flex-wrap gap-2 mt-2">
-            <a href={contact.phone.tel} class="btn btn-outline btn-primary btn-sm" data-cta="call">Call</a>
-            <a href={textUsHref} class="btn btn-outline btn-primary btn-sm" data-cta="text">Text us</a>
+            <a href={contact.phone.tel} class="btn tap btn-outline btn-primary btn-sm" data-cta="call">Call</a>
+            <a href={textUsHref} class="btn tap btn-outline btn-primary btn-sm" data-cta="text">Text us</a>
           </div>
           <p class="text-base-content/75 text-sm mt-2 mb-0">
             {contact.hours.filter((h) => h.hours).map((h) => `${h.days} ${h.hours}`).join(" · ")}

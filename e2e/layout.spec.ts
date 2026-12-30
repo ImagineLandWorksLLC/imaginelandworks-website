@@ -22,7 +22,7 @@ test.describe("no sideways scroll", () => {
   }
 });
 
-test.fixme("larger browser text does not push the page sideways", async ({ page, browserName, isMobile }) => {
+test("larger browser text does not push the page sideways", async ({ page, browserName, isMobile }) => {
   test.skip(browserName !== "chromium" || isMobile, "uses a Chromium setting");
   const client = await page.context().newCDPSession(page);
   await client.send("Page.setFontSizes", { fontSizes: { standard: 24, fixed: 20 } });

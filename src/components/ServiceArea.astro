@@ -50,14 +50,14 @@ const pinSvg = iconFromDef(faLocationDot, "size-4 shrink-0 mt-0.5");
         <!-- City list -->
         <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           {cities.map((city) => (
-            <li class="flex items-start gap-2.5">
+            <li class="relative flex items-start gap-2.5">
               <span class="text-accent-text mt-0.5">
                 <Fragment set:html={pinSvg} />
               </span>
               <div class="leading-tight">
                 <a
                   href={`/service-area/${city.slug}/`}
-                  class="font-heading text-primary text-base hover:text-secondary transition-colors duration-150 no-underline"
+                  class="font-heading text-primary text-base hover:text-secondary transition-colors duration-150 no-underline after:absolute after:inset-x-0 after:-inset-y-1"
                 >
                   {city.name}
                 </a>
@@ -74,7 +74,7 @@ const pinSvg = iconFromDef(faLocationDot, "size-4 shrink-0 mt-0.5");
         <!-- CTA -->
         {ctaLabel && ctaHref && (
           <div class="pt-2">
-            <a href={ctaHref} class="btn btn-outline btn-primary">
+            <a href={ctaHref} class="btn tap btn-outline btn-primary">
               {ctaLabel}
             </a>
           </div>

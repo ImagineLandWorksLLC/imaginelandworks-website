@@ -190,6 +190,21 @@
   }
 }
 
+/* Finger-sized controls (44px) on phones, tablets and touch screens; no change on a wide window
+   with a mouse. Added by hand to the controls that need it. In px, because the smaller root font
+   on phones would shrink rem sizes to 40px. */
+@utility tap {
+  @media (width < 64rem), (pointer: coarse) {
+    min-height: 44px;
+  }
+}
+@utility tap-square {
+  @media (width < 64rem), (pointer: coarse) {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
 @layer components {
   /* Eyebrow label above section headings (SectionHeader and a few one-offs). */
   .eyebrow {
@@ -216,6 +231,15 @@
 }
 :is(.bg-primary, .bg-accent-strong) .btn:focus-visible {
   outline-color: var(--color-primary-content);
+}
+
+/* iPhones zoom the page into any field whose text is under 16px. */
+@media (pointer: coarse) {
+  .input,
+  .select,
+  .textarea {
+    font-size: max(1rem, 16px);
+  }
 }
 
 /* A press answers faster than a hover. */

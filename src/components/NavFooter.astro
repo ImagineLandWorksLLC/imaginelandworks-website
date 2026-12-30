@@ -54,6 +54,7 @@ const columns = [
 ];
 
 const heading = "font-body text-secondary-on-dark text-[0.75rem] font-semibold uppercase tracking-[0.18em] pb-3 mb-5 border-b border-white/10";
+// Links carry the space between rows as padding, so the whole row can be tapped.
 const link = "text-primary-content/75 hover:text-primary-content transition-colors";
 ---
 
@@ -85,9 +86,9 @@ const link = "text-primary-content/75 hover:text-primary-content transition-colo
       {columns.map((col) => (
         <nav aria-labelledby={col.id} class="flex flex-col">
           <h2 id={col.id} class={heading}>{col.title}</h2>
-          <ul class="flex flex-col gap-3" role="list">
+          <ul class="-my-1.5 flex flex-col" role="list">
             {col.links.map((l) => (
-              <li><a class={link} href={l.href}>{l.label}</a></li>
+              <li><a class={`block py-1.5 ${link}`} href={l.href}>{l.label}</a></li>
             ))}
           </ul>
         </nav>
@@ -96,27 +97,27 @@ const link = "text-primary-content/75 hover:text-primary-content transition-colo
       <!-- Contact and hours -->
       <div class="flex flex-col">
         <h2 class={heading}>Get in touch</h2>
-        <ul class="flex flex-col gap-3 mb-6" role="list">
+        <ul class="-mt-1.5 mb-4.5 flex flex-col" role="list">
           <li>
-            <a href={contact.phone.tel} class={`flex items-center gap-3 ${link}`} data-cta="call">
+            <a href={contact.phone.tel} class={`flex items-center gap-3 py-1.5 ${link}`} data-cta="call">
               <span class="shrink-0 text-secondary-on-dark"><Fragment set:html={phoneSvg} /></span>
               {contact.phone.display}
             </a>
           </li>
           <li>
-            <a href={textUsHref} class={`flex items-center gap-3 ${link}`} data-cta="text">
+            <a href={textUsHref} class={`flex items-center gap-3 py-1.5 ${link}`} data-cta="text">
               <span class="shrink-0 text-secondary-on-dark"><Fragment set:html={iconSvg("sms", "size-4")} /></span>
               Text us
             </a>
           </li>
           <li>
-            <a href={`mailto:${contact.email}`} class={`flex items-center gap-3 ${link}`}>
+            <a href={`mailto:${contact.email}`} class={`flex items-center gap-3 py-1.5 ${link}`}>
               <span class="shrink-0 text-secondary-on-dark"><Fragment set:html={envelopeSvg} /></span>
               <!-- If the column is too narrow, break after the @ rather than mid-word -->
               <span class="min-w-0">{contact.email.split("@")[0]}@<wbr />{contact.email.split("@")[1]}</span>
             </a>
           </li>
-          <li class="flex items-center gap-3 text-primary-content/75">
+          <li class="flex items-center gap-3 py-1.5 text-primary-content/75">
             <span class="shrink-0 text-secondary-on-dark"><Fragment set:html={pinSvg} /></span>
             {contact.address.city}, {contact.address.state}
           </li>
@@ -156,7 +157,7 @@ const link = "text-primary-content/75 hover:text-primary-content transition-colo
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Facebook (opens in a new tab)"
-          class="size-11 rounded-full flex items-center justify-center ring-1 ring-white/20 bg-white/6 hover:bg-white/15 hover:ring-white/35 transition-all duration-200"
+          class="tap-square size-11 rounded-full flex items-center justify-center ring-1 ring-white/20 bg-white/6 hover:bg-white/15 hover:ring-white/35 transition-all duration-200"
         >
           <img src={FacebookIcon.src} alt="" aria-hidden="true" width="18" height="18" class="size-4.5 invert opacity-75" />
         </a>
@@ -165,7 +166,7 @@ const link = "text-primary-content/75 hover:text-primary-content transition-colo
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Instagram (opens in a new tab)"
-          class="size-11 rounded-full flex items-center justify-center ring-1 ring-white/20 bg-white/6 hover:bg-white/15 hover:ring-white/35 transition-all duration-200"
+          class="tap-square size-11 rounded-full flex items-center justify-center ring-1 ring-white/20 bg-white/6 hover:bg-white/15 hover:ring-white/35 transition-all duration-200"
         >
           <img src={InstagramIcon.src} alt="" aria-hidden="true" width="18" height="18" class="size-4.5 invert opacity-75" />
         </a>
