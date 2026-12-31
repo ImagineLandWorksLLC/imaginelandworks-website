@@ -64,6 +64,18 @@ describe("CTA tracking payload", () => {
     expect(decodeURIComponent(opened[0])).toContain("ZIP: 33811");
   });
 
+  it.each(["call", "email", "estimate"])("reports a %s click by type and page only", (type) => {
+    vi.stubGlobal("location", { pathname: "/contact/" });
+    const doc = new EventTarget() as unknown as Document;
+    const events: CtaEventDetail[] = [];
+    doc.addEventListener("ilw:cta", (e) => events.push((e as CustomEvent<CtaEventDetail>).detail));
+    initCtaTracking(doc);
+    const click = new Event("click");
+    Object.defineProperty(click, "target", { value: fakeButton(type) });
+    doc.dispatchEvent(click);
+    expect(events).toEqual([{ type, path: "/contact/" }]);
+  });
+
   it("reveals the button only once wired, and reports when copying is not possible", async () => {
     const button = fakeButton();
     const status = { textContent: "" } as HTMLElement;

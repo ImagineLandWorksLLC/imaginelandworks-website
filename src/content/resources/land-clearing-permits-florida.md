@@ -37,7 +37,7 @@ relatedServiceSlugs:
 #   (applies to the text starting "State law limits how local governments can regulat")
 ---
 
-One of the most common questions property owners ask is whether they need a permit before clearing land. The answer depends on where the property is, what is on it and what you plan to do with it. Rules in unincorporated Polk County can differ from the rules just across a city line. This is general information, not legal advice.
+One of the most common questions property owners ask is whether they need a permit before [clearing land](/services/land-clearing/). The answer depends on where the property is, what is on it and what you plan to do with it. Rules in unincorporated Polk County can differ from the rules just across a city line. This is general information, not legal advice.
 
 ## City and County Rules
 

@@ -53,15 +53,25 @@ export async function initServiceMap(el: HTMLElement, pins: MapPin[]): Promise<v
   el.innerHTML = ""; // clear placeholder
 
   const map = L.map(el, {
-    center: [28.1, -82.5],
-    zoom: 7,
     scrollWheelZoom: false,
     zoomControl: true,
   });
+  // Start close enough to tell the towns apart.
+  map.fitBounds(L.latLngBounds(pins.map((p) => [p.lat, p.lng])), { padding: [32, 32], maxZoom: 11 });
 
   // OpenFreeMap "positron" vector style (open source, no API key) rendered
   // through MapLibre GL. Without WebGL or the MapLibre
   // chunk, the pins show on a plain background.
+  const showPlainBackground = () => {
+    el.style.background = "var(--color-base-200)";
+    if (el.querySelector("[data-map-note]")) return;
+    const note = document.createElement("p");
+    note.dataset.mapNote = "";
+    note.className = "absolute inset-x-0 top-0 z-[500] m-0 bg-base-100/95 px-14 py-2 text-center text-sm text-base-content";
+    note.setAttribute("role", "status");
+    note.textContent = "The map background didn't load. The pins still link to each city's page.";
+    el.append(note);
+  };
   let vectorLayerAdded = false;
   if (webglSupported()) {
     try {
@@ -74,19 +84,30 @@ export async function initServiceMap(el: HTMLElement, pins: MapPin[]): Promise<v
         import("maplibre-gl/dist/maplibre-gl.css?url").then((m) => loadStylesheet(m.default)),
       ]);
       setWorkerUrl(workerUrl);
-      maplibreGL({
+      const layer = maplibreGL({
         style: "https://tiles.openfreemap.org/styles/positron",
         attribution: OPENFREEMAP_ATTRIBUTION,
       } as Parameters<typeof maplibreGL>[0]).addTo(map);
+      // The map service is blocked or down: say so, or the pins float on an unexplained gray box.
+      const gl = layer.getMaplibreMap();
+      let ready = false;
+      gl.on("sourcedata", (e) => {
+        if (ready || !e.tile) return;
+        ready = true;
+        el.querySelector("[data-map-note]")?.remove();
+      });
+      gl.on("error", () => {
+        if (!ready) showPlainBackground();
+      });
       vectorLayerAdded = true;
     } catch {
       // fall through to the plain background
     }
   }
   if (!vectorLayerAdded) {
-    // No basemap: pins and the coverage circle on a plain background. Free raster tiles now need
+    // No basemap: pins on a plain background. Free raster tiles now need
     // an API key (CARTO stamps "API KEY REQUIRED" on them), and every city is also a text link.
-    el.style.background = "var(--color-base-200)";
+    showPlainBackground();
   }
 
   // Brand colours come from the theme tokens in src/assets/css/app.css, so the map
@@ -97,22 +118,11 @@ export async function initServiceMap(el: HTMLElement, pins: MapPin[]): Promise<v
   const green = token("--color-secondary", "#2E7D32");
   const brown = token("--color-accent", "#A67C52");
 
-  // Service-area shaded circle (~80-mile radius from the primary city)
-  const home = pins.find((p) => p.primary) ?? pins[0]!;
-  L.circle([home.lat, home.lng], {
-    radius: 130_000, // metres ≈ 80 miles
-    color: green,
-    weight: 2,
-    dashArray: "8 5",
-    fillColor: green,
-    fillOpacity: 0.08,
-  }).addTo(map);
-
   // City markers
   pins.forEach((pin) => {
     const size = pin.primary ? 16 : 11;
-    // Minimum touch target size (WCAG 2.5.8). At the default zoom the Polk County pins sit a few
-    // pixels apart, so their targets overlap and axe reports target-size; the criterion's
+    // Minimum touch target size (WCAG 2.5.8). On small maps, or zoomed out, neighbouring pins
+    // can overlap and axe reports target-size; the criterion's
     // "equivalent" exception applies because every city is also a text link beside each map.
     const hit = 24;
     const bg = pin.primary ? brown : forest;
@@ -133,7 +143,7 @@ export async function initServiceMap(el: HTMLElement, pins: MapPin[]): Promise<v
 
     const marker = L.marker([pin.lat, pin.lng], {
       icon,
-      alt: `${pin.name}, FL — view land clearing services`,
+      alt: `${pin.name}, FL: view land clearing services`,
     }).addTo(map);
     marker.bindPopup(
       `<div style="font-family:sans-serif;min-width:130px;">

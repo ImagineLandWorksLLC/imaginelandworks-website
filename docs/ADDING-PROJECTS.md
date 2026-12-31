@@ -34,12 +34,15 @@ Leave optional fields (`goals`, `siteConditions`, `challenge`, `equipment`, `dur
 | `results` | Results |
 | `beforeAfter` | Before/after slider (genuinely matching pairs only) |
 | `category`, `services` | Related Services links |
+
 If a job lacks enough verified detail, keep its photos in the regular gallery (`galleryPhotos` in `serviceSections.ts`)
 instead of creating a case study.
 
 ## Steps
 
 1. Put photos in `src/assets/images/projects/<slug>/` (any size; Astro resizes and converts to WebP at build time).
+   The repository is public, so remove the camera's location data first:
+   `node scripts/strip-photo-location.mjs src/assets/images/projects/<slug>/*.jpg`
 2. Add an entry to `projects` in `src/data/projects.ts` (see the commented example at the bottom of that array).
    Image paths are relative to `src/assets/images/` and start with `projects/<slug>/`.
    `category` must be an existing service slug such as `land-clearing`.

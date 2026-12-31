@@ -86,7 +86,7 @@ live.
 
 | Have | Gap |
 |---|---|
-| Cost (Florida), permits, home-build mistakes, excavation pricing, bush-hog frequency | Mulching vs. clearing, preparation and site checklist, contractor questions (**all written, waiting in `resourceDrafts.ts`**) |
+| Cost (Florida), permits, home-build mistakes, excavation pricing, bush-hog frequency | Mulching vs. clearing, preparation and site checklist, contractor questions (**all written, waiting as drafts in `src/content/resources/`**) |
 | Nine service pages | Original photos for land clearing, bush hogging, excavation |
 | Three genuine reviews | No case studies, so no local proof of work |
 | Permit overview | No sourced Polk County detail; city vs. county not separated |

@@ -12,7 +12,9 @@ URL: `my-article.md` is published at `/resources/my-article/`. **Never rename a 
    `publishDate` (`"yyyy-mm-dd"`, in quotes). The build stops with a message if one is wrong;
    the rules are in [src/data/resourceSchema.ts](../src/data/resourceSchema.ts).
 2. Write the article below the second `---`. Start sections with `##`, and `###` under those. Links, lists
-   and tables work: `[forestry mulching](/services/mulching/)`. Internal links start and end with `/`.
+   and tables work: `[forestry mulching](/services/mulching/)`. Internal links start and end with `/`;
+   links to other sites are not allowed (a test checks). A line with only `[[price-table]]` shows the
+   calculator's planning prices.
 3. Add `relatedServiceSlugs` so the article links to services. Related articles are chosen automatically
    from the same category and shared services.
 4. Add `faqs` only for questions that are answered on the page (they become FAQPage structured data).

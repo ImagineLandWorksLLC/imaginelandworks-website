@@ -1,16 +1,16 @@
 ---
 import DefaultLayout from "@layouts/DefaultLayout.astro";
 import Schema from "@components/Schema.astro";
-import ServiceArea from "@components/ServiceArea.astro";
+import Breadcrumb from "@components/services/Breadcrumb.astro";
 import ServicesOverview from "@components/ServicesOverview.astro";
+import SeeAlso from "@components/SeeAlso.astro";
 import Testimonials from "@components/Testimonials.astro";
 import FreeEstimateCTA from "@components/FreeEstimateCTA.astro";
-import ValueProps from "@components/ValueProps.astro";
 import { serviceCities } from "@data/serviceArea";
 import { services } from "@data/services";
 import { reviews } from "@data/reviews";
-import { contact, getSocialHref } from "@data/contact";
-import { defaultValueProps } from "@data/valueProps";
+import { contact } from "@data/contact";
+import { serviceZips } from "@data/serviceZips";
 import { buildBreadcrumbSchema, buildLocalBusinessSchema, SITE_URL } from "@utils/schema";
 import { citySeo, nearbyCities, orderServicesForCity } from "@utils/cityPage";
 
@@ -24,10 +24,10 @@ export function getStaticPaths() {
 const { city } = Astro.props;
 
 const { title: seoTitle, description: seoDescription } = citySeo(city);
-const coverageLabel = city.county ? `all of ${city.county}` : "all of Central Florida";
 const placeLabel = city.region ? city.name : `${city.name}, FL`;
 const cityServices = orderServicesForCity(services, city);
 const hasLocalContent = Boolean(city.localIntro || city.typicalJobs?.length);
+const zips = serviceZips.filter((z) => z.citySlug === city.slug).map((z) => z.zip);
 const nearby = nearbyCities(city, serviceCities);
 
 const pageUrl = `${SITE_URL}/service-area/${city.slug}/`;
@@ -46,23 +46,12 @@ const breadcrumbSchema = buildBreadcrumbSchema([
   <Schema slot="head" schema={breadcrumbSchema} />
 
   <!-- Hero -->
-  <section class="bg-base-100 py-16 md:py-24">
-    <div class="container mx-auto px-6 max-w-4xl">
-      <!-- Breadcrumb -->
-      <nav aria-label="Breadcrumb" class="mb-8">
-        <ol class="flex items-center gap-2 text-sm text-base-content/70">
-          <li><a href="/" class="hover:text-primary transition-colors">Home</a></li>
-          <li aria-hidden="true" class="select-none">/</li>
-          <li><a href="/service-area/" class="hover:text-primary transition-colors">Service Area</a></li>
-          <li aria-hidden="true" class="select-none">/</li>
-          <li class="text-base-content/80" aria-current="page">{city.name}</li>
-        </ol>
-      </nav>
-
+  <section class="bg-base-100 section-y">
+    <div class="container mx-auto px-6">
       <p class="eyebrow mb-3">
         {city.region ? "Regional Service" : city.county ? `${city.county}, FL` : "Florida"}
       </p>
-      <h1 class="text-primary font-heading leading-tight mb-6">
+      <h1 class="text-primary font-heading mb-6">
         Land Clearing Services {city.region ? "Across" : "in"} {placeLabel}
       </h1>
       <p class="text-base-content/70 text-lg leading-relaxed max-w-2xl mb-8">
@@ -71,17 +60,31 @@ const breadcrumbSchema = buildBreadcrumbSchema([
       {city.travelNote && (
         <p class="text-base-content/70 text-sm uppercase tracking-wide -mt-4 mb-8">{city.travelNote}</p>
       )}
-      <div class="flex flex-wrap gap-4">
-        <a href="/book/" class="btn btn-primary btn-lg" data-cta="estimate">Get a Free Estimate</a>
-        <a href={contact.phone.tel} class="btn btn-outline btn-primary btn-lg" data-cta="call">
+      <div class="flex flex-wrap gap-4" data-hero-actions>
+        <a href="/book/" class="btn tap btn-brand btn-lg" data-cta="estimate">Get a Free Estimate</a>
+        <a href={contact.phone.tel} class="btn tap btn-outline btn-primary btn-lg" data-cta="call">
           Call {contact.phone.display}
         </a>
       </div>
+      <p class="mt-3 mb-0">
+        <a href="/#estimate" class="tap inline-flex items-center text-primary underline underline-offset-4 hover:no-underline">Get a ballpark price</a>
+      </p>
+      {zips.length > 0 && (
+        <p class="mt-3 mb-0 text-base-content/80">
+          <span class="font-semibold">{city.name} ZIP codes:</span> {zips.join(", ")}
+        </p>
+      )}
+      {/* Lakeland only: the service page is the main page for this search, and says more. */}
+      {city.slug === "lakeland" && (
+        <SeeAlso class="mt-3" text="For what a job includes and planning prices per acre, see [land clearing in Lakeland](/services/land-clearing/)." />
+      )}
     </div>
   </section>
 
+  <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Service Area", href: "/service-area/" }, { label: city.name }]} />
+
   {hasLocalContent && (
-    <section class="bg-base-200 py-16">
+    <section class="bg-base-200 section-y">
       <div class="container mx-auto px-6 max-w-4xl">
         <h2 class="text-primary font-heading mb-6">Land Clearing {city.region ? "Across" : "in"} {city.name}</h2>
         {city.localIntro && (
@@ -102,17 +105,16 @@ const breadcrumbSchema = buildBreadcrumbSchema([
   {nearby.length > 0 && (
     <nav aria-labelledby="nearby-title" class="bg-base-100 border-b border-base-300 py-8">
       <div class="container mx-auto px-6 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6">
-        <h2 id="nearby-title" class="font-heading text-primary text-base uppercase tracking-widest m-0">
-          Nearby service areas
-        </h2>
+        <h2 id="nearby-title" class="text-primary text-xl m-0">Nearby</h2>
         <ul class="flex flex-wrap gap-2">
           {nearby.map((c) => (
             <li>
-              <a href={`/service-area/${c.slug}/`} class="btn btn-sm btn-outline btn-primary">
+              <a href={`/service-area/${c.slug}/`} class="btn tap btn-sm btn-outline btn-primary">
                 {c.name}, FL
               </a>
             </li>
           ))}
+          <li><a href="/service-area/" class="btn tap btn-sm btn-ghost text-primary underline">All service areas</a></li>
         </ul>
       </div>
     </nav>
@@ -121,32 +123,12 @@ const breadcrumbSchema = buildBreadcrumbSchema([
   <!-- Services (city's featured services first) -->
   <ServicesOverview services={cityServices} />
 
-  <!-- Value props -->
-  <ValueProps items={defaultValueProps} />
-
   <!-- Reviews -->
-  <Testimonials
-    layout="featured"
-    reviews={reviews}
-    ctaLabel="Read More Reviews"
-    ctaHref={getSocialHref("google")}
-  />
-
-  <!-- Full service area -->
-  <ServiceArea
-    cities={serviceCities}
-    ctaLabel="See All Areas We Serve"
-    ctaHref="/service-area/"
-  />
+  <Testimonials reviews={reviews.slice(0, 1)} />
 
   <!-- CTA -->
   <FreeEstimateCTA
     headline={`Get a Free Estimate in ${city.name}`}
-    subheadline="No Obligation. No Guesswork."
-    body={`Whether you need land cleared, a site prepped, or old concrete removed in ${city.name}, we'll give you a straight, honest estimate fast. Serving ${city.name} and ${coverageLabel}.`}
-    ctaLabel="Get a Free Estimate"
-    ctaHref="/book/"
-    phone={contact.phone.display}
-    phoneLabel="Call Us Today"
+    body={`Whether you need land cleared, a site prepped, or old concrete removed in ${city.name}, we'll look at the property and give you a written estimate.`}
   />
 </DefaultLayout>

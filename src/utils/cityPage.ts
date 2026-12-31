@@ -32,7 +32,9 @@ export function citySeo(city: Pick<ServiceCity, "name" | "county" | "region">) {
   return {
     // Lakeland differs from the land-clearing service page, which already targets this phrase.
     title: city.name === "Lakeland" ? "Land Clearing & Site Work, Lakeland FL" : `Land Clearing in ${city.name}, FL`,
-    description: `Land clearing, excavation & site prep in ${where}. Locally owned and insured. Free estimates from Imagine Land Works.`,
+    description: city.name === "Lakeland"
+      ? "Land clearing, excavation, site prep and bush hogging from a company based in Lakeland, FL. See which services fit your property and get a free estimate."
+      : `Land clearing, excavation & site prep in ${where}. Locally owned and insured. Free estimates from Imagine Land Works.`,
   };
 }
 

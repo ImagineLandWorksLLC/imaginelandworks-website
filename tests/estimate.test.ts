@@ -22,6 +22,26 @@ describe("calculateEstimate", () => {
     expect(r).toMatchObject({ kind: "range", low: 2500, high: 4000 });
   });
 
+  it("says when the minimum charge, not the size, sets the price", () => {
+    const small = calculateEstimate(svc("land-clearing"), { acres: 0.25 });
+    expect(small).toMatchObject({ kind: "range", atMinimum: true });
+    expect(describeResult(small).note).toMatch(/minimum charge/);
+    const large = calculateEstimate(svc("land-clearing"), { acres: 2 });
+    expect(large).toMatchObject({ kind: "range", atMinimum: false });
+    expect(describeResult(large).note).not.toMatch(/minimum charge/);
+  });
+
+  it("does not list vegetation as a price factor for services priced by scope", () => {
+    const r = calculateEstimate(svc("excavation"), { vegetation: "dense" });
+    if (r.kind !== "custom") throw new Error("expected custom");
+    expect(r.factors[0]).toBe("Size and scope of the work");
+    expect(r.factors.join(" ")).not.toMatch(/vegetation/i);
+  });
+
+  it("explains how the three priced services differ", () => {
+    for (const s of estimateServices.filter((s) => s.pricingStatus === "approved")) expect(s.explain).toBeTruthy();
+  });
+
   it("never returns a $0 or NaN range for any service and acreage", () => {
     for (const s of estimateServices) {
       for (const acres of [0.25, 1, 5, 10, 12, 50]) {

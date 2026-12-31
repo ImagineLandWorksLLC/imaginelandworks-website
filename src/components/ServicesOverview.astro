@@ -1,72 +1,92 @@
 ---
+// Services on the home and city pages: the three main ones with a real photo, the rest as a
+// compact list, in the order they are passed in.
+import { Image } from "astro:assets";
 import type { Service } from "@data/services";
 import { iconSvg } from "@utils/icons";
+import { resolveServiceImage } from "@utils/images";
 import SectionHeader from "@components/SectionHeader.astro";
+import SeeAlso from "@components/SeeAlso.astro";
 
 interface Props {
   services: Service[];
-  eyebrow?: string;
   title?: string;
-  intro?: string;
-  /** Show the "View all services" link (off on pages that already list every service). */
-  showAllLink?: boolean;
-  /** Move featured (core land) services to the front. City pages pass their own order, so off by default. */
-  featuredFirst?: boolean;
+  /** One line of links under the cards. */
+  seeAlso?: string;
 }
 
-const {
-  services,
-  eyebrow = "What We Do",
-  title = "Our Services",
-  intro = "From clearing raw land to preparing your site, Imagine Land Works brings professional equipment and local knowledge to your project.",
-  showAllLink = true,
-  featuredFirst = false,
-} = Astro.props;
+const { services, title = "What We Do", seeAlso } = Astro.props;
 
-// Optionally core land services first; the order within each group is kept (stable sort).
-const ordered = featuredFirst
-  ? [...services].sort((a, b) => Number(!!b.featured) - Number(!!a.featured))
-  : services;
+const leads = services
+  .filter((s) => s.featured && s.leadPhoto)
+  .map((s) => ({ ...s, photo: s.leadPhoto!, meta: resolveServiceImage(s.leadPhoto!.src) }));
+for (const s of leads) if (!s.meta) throw new Error(`services.ts: missing photo ${s.photo.src}`);
+const rest = services.filter((s) => !leads.some((l) => l.anchor === s.anchor));
 ---
 
-<section class="bg-base-100 py-16 md:py-24">
+<section class="bg-base-100 section-y">
   <div class="container mx-auto px-6">
-    <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10 md:mb-14">
-      <SectionHeader eyebrow={eyebrow} title={title} intro={intro} class="mb-0! md:mb-0!" />
-      {showAllLink && (
-        <a href="/services/" class="btn btn-outline btn-primary shrink-0 self-start md:self-end">
-          View all services
-          <Fragment set:html={iconSvg("arrow-right", "size-3.5")} />
-        </a>
-      )}
-    </div>
+    <SectionHeader title={title} />
 
-    <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5" role="list" data-reveal>
-      {ordered.map((service) => (
-        <li>
+    <ul class="grid grid-cols-1 lg:grid-cols-2 gap-5" role="list">
+      {leads.map((service, i) => (
+        <li class:list={[i === 0 && "lg:row-span-2"]}>
+          <!-- The title is the link, stretched over the card, so its name stays short for screen readers. -->
+          <div
+            class:list={[
+              "service-card group relative flex h-full flex-col rounded-box border border-base-300 bg-base-100 transition-shadow duration-(--motion-hover) hover:shadow-lg has-[a:focus-visible]:shadow-lg",
+              i > 0 && "sm:flex-row",
+            ]}
+          >
+            <div class:list={["relative shrink-0 bg-base-300", i === 0 ? "lg:grow lg:basis-0" : "sm:w-2/5"]}>
+              <Image
+                src={service.meta!}
+                alt={service.photo.alt}
+                width={1200}
+                widths={[400, 640, 900, 1200]}
+                sizes={
+                  i === 0
+                    ? "(min-width: 1024px) 50vw, calc(100vw - 3rem)"
+                    : "(min-width: 1024px) 20vw, (min-width: 640px) 40vw, calc(100vw - 3rem)"
+                }
+                quality={50}
+                class:list={["w-full object-cover", i === 0 ? "aspect-2/1 lg:aspect-auto lg:h-full" : "aspect-2/1 sm:aspect-auto sm:h-full"]}
+                style={service.photo.position && `object-position: ${service.photo.position}`}
+                loading="lazy"
+              />
+              <p class="absolute left-0 bottom-0 mb-0 max-w-full rounded-tr-field bg-primary/90 px-3 py-1.5 text-sm leading-snug text-primary-content">
+                {service.photo.caption}
+              </p>
+            </div>
+            <div class="flex flex-col p-5 md:p-6">
+              <h3 class="text-2xl text-primary mb-2">
+                <a href={`/services/${service.anchor}/`} class="rounded-field after:absolute after:inset-0 after:z-2 after:rounded-box">{service.title}</a>
+              </h3>
+              <p class="mb-0 text-base-content/80 leading-relaxed">{service.description}</p>
+              <span aria-hidden="true" class="mt-4 inline-flex items-center gap-2 font-heading tracking-wide text-secondary">
+                See {service.title.toLowerCase()}
+                <span class="transition-[translate] duration-(--motion-hover) motion-safe:group-hover:translate-x-[3px] motion-safe:group-has-[a:focus-visible]:translate-x-[3px]">
+                  <Fragment set:html={iconSvg("arrow-right", "size-3.5")} />
+                </span>
+              </span>
+            </div>
+          </div>
+        </li>
+      ))}
+    </ul>
+
+    {seeAlso && <SeeAlso text={seeAlso} />}
+
+    <h3 class="text-xl text-primary mt-10 mb-2">We also do</h3>
+    <ul class="grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3" role="list">
+      {rest.map((service) => (
+        <li class="border-b border-base-300">
           <a
             href={`/services/${service.anchor}/`}
-            class="service-card group relative flex h-full flex-col gap-4 rounded-box border border-base-300 bg-base-100 p-6 md:p-7 transition duration-400 hover:-translate-y-0.5 hover:shadow-lg hover:border-base-300 motion-reduce:transform-none"
+            class="tap flex items-center gap-3 py-2.5 text-lg text-primary underline-offset-4 hover:underline"
           >
-            <span
-              class:list={[
-                "flex size-14 items-center justify-center rounded-field",
-                service.featured ? "bg-primary text-primary-content" : "bg-base-200 text-primary",
-              ]}
-            >
-              <Fragment set:html={iconSvg(service.icon, "size-7")} />
-            </span>
-
-            <h3 class="text-2xl text-primary mb-0 leading-tight">{service.title}</h3>
-
-            <p class="text-base-content/75 text-[0.95rem] leading-relaxed grow mb-0">
-              {service.description}
-            </p>
-
-            <span class="mt-1 inline-flex items-center gap-2 font-heading uppercase tracking-wider text-sm text-secondary group-hover:gap-3 transition-[gap] duration-400">
-              Learn more
-              <Fragment set:html={iconSvg("arrow-right", "size-3.5")} />
-            </span>
+            <span class="text-accent-text"><Fragment set:html={iconSvg(service.icon, "size-5")} /></span>
+            {service.title}
           </a>
         </li>
       ))}
@@ -75,9 +95,8 @@ const ordered = featuredFirst
 </section>
 
 <style>
-  /* Brown rule along the top edge on hover/focus: the one decorative use of the accent here */
-  /* The card clips the rule, so its ends follow the rounded corners exactly.
-     isolation keeps that clipping in Safari while the card moves. */
+  /* Brown rule along the top edge on hover and focus. The card clips it, so its ends follow the
+     rounded corners; isolation keeps that clipping in Safari while the rule grows. */
   .service-card {
     overflow: hidden;
     isolation: isolate;
@@ -85,15 +104,16 @@ const ordered = featuredFirst
   .service-card::before {
     content: "";
     position: absolute;
+    z-index: 1;
     inset: 0 0 auto;
     height: 4px;
     background: var(--color-accent);
     transform: scaleX(0);
     transform-origin: left;
-    transition: transform 400ms ease-out;
+    transition: transform var(--motion-hover) ease-out;
   }
   .service-card:hover::before,
-  .service-card:focus-visible::before {
+  .service-card:has(a:focus-visible)::before {
     transform: scaleX(1);
   }
   @media (prefers-reduced-motion: reduce) {

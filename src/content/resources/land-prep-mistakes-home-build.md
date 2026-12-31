@@ -20,7 +20,7 @@ Before any equipment touches the ground, you need a clear picture of your proper
 
 ## 2. Ignoring Drainage and Water Flow
 
-Florida's flat terrain and heavy seasonal rainfall make drainage planning essential, not optional. Clearing and grading a site without accounting for where water will flow afterward can lead to standing water, erosion, or water pooling against your future foundation. Rough drainage and swale planning should happen during site preparation, not after the fact.
+Florida's flat terrain and heavy seasonal rainfall make drainage planning essential, not optional. Clearing and grading a site without accounting for where water will flow afterward can lead to standing water, erosion, or water pooling against your future foundation. Rough drainage and swale planning should happen during [site preparation](/services/site-preparation/), not after the fact.
 
 ## 3. Underestimating Soil Compaction Needs
 
@@ -28,7 +28,7 @@ A cleared, level lot isn't automatically ready for a foundation. Soil needs to b
 
 ## 4. Not Planning for Debris Removal
 
-Trees, stumps, brush, and old structures all have to go somewhere. Property owners sometimes underestimate how much debris a clearing project generates, or assume it will be handled automatically. Confirm upfront whether debris will be hauled away, chipped on-site, or a combination of both, so there's no confusion (or extra cost) once the project is underway.
+Trees, stumps, brush, and old structures all have to go somewhere. Property owners sometimes underestimate how much debris a [clearing project](/services/land-clearing/) generates, or assume it will be handled automatically. Confirm upfront whether debris will be hauled away, chipped on-site, or a combination of both, so there's no confusion (or extra cost) once the project is underway.
 
 ## 5. Trying to DIY Heavy Equipment Work
 
