@@ -11,12 +11,12 @@ export const processSteps: ProcessStep[] = [
     icon: "helmet-safety",
     title: "Walk the Site",
     description:
-      "We meet you on the property, listen, and quote the work straight, no upsell.",
+      "We meet you on the property, hear what you want done, and quote it.",
   },
   {
     number: "02",
     icon: "calendar-days",
-    title: "Schedule the Iron",
+    title: "Schedule the Work",
     description:
       "We slot you into the calendar with a target start week and a written scope.",
   },

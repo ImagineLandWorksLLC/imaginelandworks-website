@@ -11,7 +11,7 @@ interface Props {
   heading?: string;
 }
 
-const { equipment, heading = "The Iron We Run" } = Astro.props;
+const { equipment, heading = "The Equipment We Use" } = Astro.props;
 
 const photos = import.meta.glob<{ default: ImageMetadata }>(
   "/src/assets/images/equipment/*.{jpg,jpeg,png,webp}",
@@ -25,7 +25,6 @@ const centerLast = equipment.length % 3 === 1;
 <section class="bg-base-100 py-16 md:py-24" id="equipment">
   <div class="container mx-auto px-6">
     <SectionHeader
-      eyebrow="Our Equipment"
       title={heading}
       intro="The machine depends on the job and the access to your property."
     />

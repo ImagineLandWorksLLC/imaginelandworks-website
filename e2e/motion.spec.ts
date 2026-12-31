@@ -1,5 +1,5 @@
 import type { Locator, Page } from "@playwright/test";
-import { expect, KEY_PAGES, recordCounts, reducedMotion, test } from "./fixtures";
+import { expect, KEY_PAGES, reducedMotion, test } from "./fixtures";
 
 /** Position (within the parent), size and independent transforms of an element and its contents. */
 const geometry = (target: Locator) =>
@@ -34,7 +34,7 @@ test.describe("hover", () => {
 
   for (const [name, path, selector] of [
     ["service card", "/", ".service-card"],
-    ["equipment card", "/", "#equipment li"],
+    ["equipment card", "/about/", "#equipment li"],
     ["gallery tile", "/gallery/", "[data-gallery-tile][data-full]"],
   ] as const) {
     test(`${name} does not move with reduced motion`, async ({ page }) => {
@@ -145,17 +145,9 @@ test("gallery viewer fades without moving, and is instant with reduced motion", 
 });
 
 test("turning on reduced motion mid-animation shows the finished state", async ({ page }) => {
-  await page.goto("/");
-  const numbers = page.locator("[data-count]");
-  const final = await numbers.evaluateAll((els) =>
-    els.map((el) => el.previousElementSibling!.textContent)
-  );
-  await recordCounts(page);
-  await numbers.first().scrollIntoViewIfNeeded();
-  await page.waitForFunction(() => (window as unknown as { counts: string[] }).counts.length > 0);
+  await page.goto("/about/");
   await page.locator("#hiw-track").scrollIntoViewIfNeeded();
   await reducedMotion(page, true);
-  await expect(numbers).toHaveText(final as string[], { timeout: 300 });
   await expect(page.locator(".hiw-step.is-active")).toHaveCount(4, { timeout: 300 });
   // The line and tractor only show on wide screens.
   if (await page.locator("#hiw-fill").isVisible()) {

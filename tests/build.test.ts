@@ -171,7 +171,7 @@ describe.skipIf(!hasDist)("build output", () => {
   it("keeps the spaces around inline links and bold text", () => {
     const text = (page: string) =>
       readFileSync(join(DIST, page), "utf8").replace(/<[^>]+>/g, "").replace(/\s+/g, " ");
-    expect(text("about/index.html")).toContain("four principles: integrity, quality, transparency, and safety.");
+    expect(text("services/lawn-care/index.html")).toContain("See our lawn maintenance plans.");
     expect(text("index.html")).toMatch(/Not sure what you need\? Plan your project and see/);
   });
 
