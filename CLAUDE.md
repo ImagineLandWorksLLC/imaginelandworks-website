@@ -46,7 +46,7 @@ layout: "@layouts/DefaultLayout.astro"
 
 - **Sticky header:** `<header>` is `sticky top-0 z-50`. `body` must keep `min-height: 100%`, not `height`, or the header releases after one screen. Anything with its own high z-indexes (Leaflet uses 400-1000) needs `isolate` on its container, or it covers the header.
 - **`--header-h`** is published by `src/utils/siteNav.ts` from `.nav-bar` only. Measuring the whole `<header>` feeds the open mobile menu's height back into its own limit and makes it bounce.
-- **Header row sizes** use container queries (`@max-[389px]/nav:`), not screen widths, which include a scrollbar that takes up space. `e2e/scrollbars.spec.ts` checks 280-480px with real scrollbars; Playwright hides them by default.
+- **Header row sizes** use container queries (`@max-[24.3rem]/nav:`), not screen widths, which include a scrollbar that takes up space. `e2e/scrollbars.spec.ts` checks 280-480px with real scrollbars; Playwright hides them by default.
 - **`compressHTML: true`** in `astro.config.mjs` is deliberate: Astro 7's default drops the space around inline links and bold text on their own source line.
 - `tests/interactions.test.ts` guards the header and map rules by matching source text, so an equivalent refactor may need the test updated.
 

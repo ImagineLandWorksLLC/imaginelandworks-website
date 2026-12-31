@@ -1,5 +1,6 @@
 // Removes camera metadata (including GPS position) from JPEGs without re-encoding them. Only the
-// rotation flag is kept. Run on new photos before committing: the repository is public.
+// rotation flag and color profile are kept, and anything stored after the photo (such as a second
+// embedded copy) is dropped. Run on new photos before committing: the repository is public.
 //   node scripts/strip-photo-location.mjs src/assets/images/services/<service>/gallery/*.jpg
 import { readFileSync, writeFileSync } from "node:fs";
 
@@ -48,23 +49,52 @@ function minimalExif(turn) {
   return Buffer.concat([Buffer.from([0xff, 0xe1, 0, body.length + 2]), body]);
 }
 
-for (const file of process.argv.slice(2)) {
-  const jpg = readFileSync(file);
-  if (jpg.readUInt16BE(0) !== 0xffd8) {
-    console.log(`skipped (not a JPEG): ${file}`);
-    continue;
-  }
-  const keep = [jpg.subarray(0, 2)];
+/** Only what is needed to draw the photo: JFIF, the color profile and Adobe's color flag. */
+const keepSegment = (marker, body) =>
+  marker === 0xe0 ||
+  marker === 0xee ||
+  (marker === 0xe2 && body.toString("latin1", 0, 11) === "ICC_PROFILE") ||
+  !((marker >= 0xe0 && marker <= 0xef) || marker === 0xfe); // other app data, comments
+
+export function stripMetadata(jpg) {
+  if (jpg.readUInt16BE(0) !== 0xffd8) throw new Error("not a JPEG");
+  const keep = [];
   let turn = 1;
   let at = 2;
-  while (jpg[at] === 0xff && jpg[at + 1] !== 0xda) {
-    const end = at + 2 + jpg.readUInt16BE(at + 2);
+  for (;;) {
+    if (jpg[at] !== 0xff) throw new Error(`unexpected data at byte ${at}`);
+    while (jpg[at + 1] === 0xff) at++; // fill bytes
+    const marker = jpg[at + 1];
+    if (marker === 0xd9) break;
+    let end = at + 2 + jpg.readUInt16BE(at + 2);
     if (isExif(jpg, at)) turn = orientation(jpg.subarray(at + 10, end));
-    // APP1 is Exif or XMP, APP13 is Photoshop/IPTC: all can hold a location. APP2 (color) stays.
-    if (jpg[at + 1] !== 0xe1 && jpg[at + 1] !== 0xed) keep.push(jpg.subarray(at, end));
+    // Image data follows a scan header, up to the next real marker.
+    if (marker === 0xda) {
+      while (
+        !(
+          jpg[end] === 0xff &&
+          jpg[end + 1] !== 0 &&
+          !(jpg[end + 1] >= 0xd0 && jpg[end + 1] <= 0xd7)
+        )
+      ) {
+        if (++end >= jpg.length) throw new Error("the file is cut short");
+      }
+    }
+    if (keepSegment(marker, jpg.subarray(at + 4, end))) keep.push(jpg.subarray(at, end));
     at = end;
   }
-  if (turn !== 1) keep.splice(1, 0, minimalExif(turn));
-  writeFileSync(file, Buffer.concat([...keep, jpg.subarray(at)]));
-  console.log(`cleaned: ${file}`);
+  const exif = turn === 1 ? [] : [minimalExif(turn)];
+  return Buffer.concat([Buffer.from([0xff, 0xd8]), ...exif, ...keep, Buffer.from([0xff, 0xd9])]);
+}
+
+for (const file of process.argv[1]?.endsWith("strip-photo-location.mjs")
+  ? process.argv.slice(2)
+  : []) {
+  try {
+    writeFileSync(file, stripMetadata(readFileSync(file)));
+    console.log(`cleaned: ${file}`);
+  } catch (error) {
+    console.error(`NOT cleaned (${error.message}): ${file}`);
+    process.exitCode = 1;
+  }
 }

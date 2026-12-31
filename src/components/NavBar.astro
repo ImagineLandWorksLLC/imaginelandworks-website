@@ -5,6 +5,7 @@
 // (the <noscript> style shows it as a plain link list).
 // Phone sizes are container queries on the header, not screen widths: a screen width includes a
 // scrollbar that takes up space, so the row was a few pixels too wide in narrow desktop windows.
+// They are in rem, so the row also tightens for visitors with larger browser text.
 import { Image } from "astro:assets";
 import { faPhone } from "@fortawesome/free-solid-svg-icons";
 import { iconFromDef } from "@utils/icons";
@@ -32,7 +33,7 @@ const isCurrent = (href: string) => (href === "/" ? path === "/" : path.startsWi
   aria-label="Main"
   class="@container/nav relative bg-base-100/95 backdrop-blur border-b border-base-300/70 transition-shadow duration-(--motion-panel)"
 >
-  <div class="container mx-auto flex items-center gap-4 @max-[359px]/nav:gap-2 px-4 lg:px-6 h-16 lg:h-20 motion-safe:transition-[height] duration-(--motion-panel) nav-bar">
+  <div class="container mx-auto flex items-center gap-4 @max-[22.45rem]/nav:gap-2 @max-[14rem]/nav:gap-0 px-4 @max-[14rem]/nav:px-2 lg:px-6 h-16 lg:h-20 motion-safe:transition-[height] motion-safe:duration-(--motion-panel) nav-bar">
 
     <!-- Logo lockup: the orange IMAGINE wordmark over LAND WORKS, as in the full logo -->
     <a href="/" class="flex flex-col items-stretch shrink-0 rounded-field py-1">
@@ -42,7 +43,7 @@ const isCurrent = (href: string) => (href === "/" ? path === "/" : path.startsWi
         alt="Imagine Land Works"
         width={464}
         height={76}
-        class="h-6 @max-[359px]/nav:h-5 lg:h-7 w-auto"
+        class="h-6 @max-[22.45rem]/nav:h-5 lg:h-7 w-auto"
         loading="eager"
       />
       <span
@@ -69,7 +70,7 @@ const isCurrent = (href: string) => (href === "/" ? path === "/" : path.startsWi
     </ul>
 
     <!-- Desktop: phone + primary CTA -->
-    <div class="hidden lg:flex items-center gap-3 xl:gap-5 ml-auto lg:ml-0 shrink-0">
+    <div class="hidden lg:flex items-center gap-3 @max-[64rem]/nav:gap-1 xl:gap-5 ml-auto lg:ml-0 shrink-0">
       <a
         href={contact.phone.tel}
         class="flex items-center gap-2 text-base text-primary hover:text-secondary transition-colors whitespace-nowrap"
@@ -87,12 +88,12 @@ const isCurrent = (href: string) => (href === "/" ? path === "/" : path.startsWi
       <a href="/book/" class="btn tap btn-brand btn-sm order-1 mx-1 hidden [@media(height<30rem)_and_(width>=36rem)]:inline-flex" data-cta="estimate">Free Estimate</a>
       <a
         href={contact.phone.tel}
-        class="flex items-center gap-2 min-h-[44px] px-2 @max-[389px]/nav:px-0 rounded-field text-base @max-[389px]/nav:text-sm text-primary whitespace-nowrap"
+        class="flex items-center gap-2 min-h-[44px] px-2 @max-[24.3rem]/nav:px-0 rounded-field text-base @max-[24.3rem]/nav:text-sm text-primary whitespace-nowrap"
         aria-label={`Call ${contact.phone.display}`}
         data-cta="call"
       >
         <!-- With large browser text the number no longer fits: keep the icon, so the menu button stays on screen -->
-        <span class="@max-[374px]/nav:hidden @max-[19.9rem]/nav:inline!"><Fragment set:html={phoneSvg} /></span>
+        <span class="@max-[23.4rem]/nav:hidden @max-[19.9rem]/nav:inline!"><Fragment set:html={phoneSvg} /></span>
         <span class="@max-[19.9rem]/nav:hidden">{contact.phone.display}</span>
       </a>
       <button

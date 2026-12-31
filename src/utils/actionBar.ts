@@ -13,12 +13,17 @@ export function initActionBar(doc: Document = document, win: Window = window): v
 
   // The margins are the header (4rem) and the bar itself (about 5rem): a button under either one
   // is not usable.
+  let wanted = true;
   new win.IntersectionObserver(
-    ([entry]) => {
+    (entries) => {
+      // A fast scroll can queue several: only the newest counts.
+      wanted = !entries.at(-1)!.isIntersecting;
       // Never hide it under someone's keyboard focus.
-      if (entry.isIntersecting && bar.contains(doc.activeElement)) return;
-      show(!entry.isIntersecting);
+      if (wanted || !bar.contains(doc.activeElement)) show(wanted);
     },
     { rootMargin: "-64px 0px -80px 0px", threshold: 0.5 }
   ).observe(actions);
+  bar.addEventListener("focusout", (e) => {
+    if (!bar.contains(e.relatedTarget as Node | null)) show(wanted);
+  });
 }

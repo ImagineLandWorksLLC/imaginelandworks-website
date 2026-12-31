@@ -12,7 +12,8 @@ test.describe("no sideways scroll with a scrollbar that takes up space", () => {
       await page.goto(path);
       await page.evaluate(() => document.fonts.ready);
       const tooWide: string[] = [];
-      for (let width = 280; width <= 480; width += 5) {
+      const phones = Array.from({ length: 41 }, (_, i) => 280 + i * 5);
+      for (const width of [...phones, 640, 768, 1000, 1024, 1030, 1040, 1100, 1280, 1300]) {
         await page.setViewportSize({ width, height: 800 });
         const size = await page.evaluate(() => {
           const root = document.documentElement;

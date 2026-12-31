@@ -91,7 +91,11 @@ export async function initServiceMap(el: HTMLElement, pins: MapPin[]): Promise<v
       // The map service is blocked or down: say so, or the pins float on an unexplained gray box.
       const gl = layer.getMaplibreMap();
       let ready = false;
-      gl.once("styledata", () => (ready = true));
+      gl.on("sourcedata", (e) => {
+        if (ready || !e.tile) return;
+        ready = true;
+        el.querySelector("[data-map-note]")?.remove();
+      });
       gl.on("error", () => {
         if (!ready) showPlainBackground();
       });

@@ -27,12 +27,12 @@ const rows = sizes.map(({ label, acres }) => ({
 
 <!-- Fits from 320px. With larger text it scrolls inside this box, which the keyboard can reach. -->
 <div class="overflow-x-auto" role="region" aria-label="Planning prices by lot size" tabindex="0">
-<table class="w-full border-collapse text-sm sm:text-base">
+<table class="w-full border-collapse text-[0.875rem] sm:text-base">
   <caption class="sr-only">Planning price ranges by lot size and method</caption>
   <thead>
     <tr class="border-b-2 border-primary text-left align-bottom">
       <th scope="col" class="py-2 pr-1">Lot size</th>
-      {methods.map((m) => <th scope="col" class="py-2 px-1 sm:px-3">{m.label}</th>)}
+      {methods.map((m) => <th scope="col" class="py-2 px-0.5 min-[360px]:px-1.5 sm:px-3">{m.label}</th>)}
     </tr>
   </thead>
   <tbody>
@@ -40,7 +40,7 @@ const rows = sizes.map(({ label, acres }) => ({
       <tr class="border-b border-base-300 align-top">
         <th scope="row" class="py-3 pr-1 text-left">{row.label}</th>
         {row.prices.map((p) => (
-          <td class="py-3 px-1 sm:px-3 tabular-nums">{formatMoney(p.low)}–<wbr />{formatMoney(p.high)}</td>
+          <td class="py-3 px-0.5 min-[360px]:px-1.5 sm:px-3 tabular-nums">{formatMoney(p.low)}–<wbr />{formatMoney(p.high)}</td>
         ))}
       </tr>
     ))}
