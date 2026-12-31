@@ -297,6 +297,17 @@ const hasToc = tocHeadings.length > 0;
     pointer-events: auto;
   }
 
+  /* Wide tables must not push a small phone, or one with large text, sideways. */
+  @media (width < 26rem) {
+    .legal-page :global(a) {
+      overflow-wrap: anywhere;
+    }
+    .legal-page :global(:is(td, th)) {
+      padding-inline: 0.5rem;
+      overflow-wrap: anywhere;
+    }
+  }
+
   /* ---- Mobile ---- */
   @media (max-width: 768px) {
     .legal-page,

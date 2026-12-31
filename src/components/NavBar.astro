@@ -40,7 +40,7 @@ const isCurrent = (href: string) => (href === "/" ? path === "/" : path.startsWi
         alt="Imagine Land Works"
         width={464}
         height={76}
-        class="h-6 lg:h-7 w-auto"
+        class="h-6 max-[359px]:h-5 lg:h-7 w-auto"
         loading="eager"
       />
       <span
@@ -58,7 +58,7 @@ const isCurrent = (href: string) => (href === "/" ? path === "/" : path.startsWi
           <a
             href={href}
             aria-current={isCurrent(href) ? "page" : undefined}
-            class="nav-link relative block px-2 xl:px-3 py-2 rounded-field text-[0.95rem] whitespace-nowrap text-base-content/80 hover:text-primary transition-colors"
+            class="nav-link relative block px-2 xl:px-3 py-2 rounded-field text-base whitespace-nowrap text-base-content/80 hover:text-primary transition-colors"
           >
             {label}
           </a>
@@ -70,7 +70,7 @@ const isCurrent = (href: string) => (href === "/" ? path === "/" : path.startsWi
     <div class="hidden lg:flex items-center gap-3 xl:gap-5 ml-auto lg:ml-0 shrink-0">
       <a
         href={contact.phone.tel}
-        class="flex items-center gap-2 text-[0.95rem] text-primary hover:text-secondary transition-colors whitespace-nowrap"
+        class="flex items-center gap-2 text-base text-primary hover:text-secondary transition-colors whitespace-nowrap"
         data-cta="call"
       >
         <Fragment set:html={phoneSvg} />
@@ -81,20 +81,22 @@ const isCurrent = (href: string) => (href === "/" ? path === "/" : path.startsWi
 
     <!-- Mobile: call + menu toggle (44px targets) -->
     <div class="flex lg:hidden items-center gap-1 ml-auto">
+      <!-- Landscape phones: the bottom bar is out of the way there, so the button is here -->
+      <a href="/book/" class="btn tap btn-brand btn-sm order-1 mx-1 hidden [@media(height<30rem)_and_(width>=36rem)]:inline-flex" data-cta="estimate">Free Estimate</a>
       <a
         href={contact.phone.tel}
-        class="flex items-center gap-2 min-h-[44px] px-2 max-[359px]:px-0 rounded-field text-[0.95rem] text-primary whitespace-nowrap"
+        class="flex items-center gap-2 min-h-[44px] px-2 max-[389px]:px-0 rounded-field text-base max-[389px]:text-sm text-primary whitespace-nowrap"
         aria-label={`Call ${contact.phone.display}`}
         data-cta="call"
       >
         <!-- With large browser text the number no longer fits: keep the icon, so the menu button stays on screen -->
-        <span class="max-[359px]:hidden max-[19.9rem]:inline!"><Fragment set:html={phoneSvg} /></span>
+        <span class="max-[374px]:hidden max-[19.9rem]:inline!"><Fragment set:html={phoneSvg} /></span>
         <span class="max-[19.9rem]:hidden">{contact.phone.display}</span>
       </a>
       <button
         id="menu-btn"
         type="button"
-        class="btn btn-ghost btn-square size-[44px]"
+        class="btn btn-ghost btn-square size-[44px] order-2"
         aria-label="Open menu"
         aria-expanded="false"
         aria-controls="mobile-menu"
@@ -131,7 +133,7 @@ const isCurrent = (href: string) => (href === "/" ? path === "/" : path.startsWi
           <Fragment set:html={phoneSvg} />
           Call
         </a>
-        <a href="/book/" class="btn btn-primary min-h-[44px] min-w-0 px-2" data-cta="estimate">Free Estimate</a>
+        <a href="/book/" class="btn btn-brand min-h-[44px] min-w-0 px-2" data-cta="estimate">Free Estimate</a>
       </div>
     </div>
   </div>

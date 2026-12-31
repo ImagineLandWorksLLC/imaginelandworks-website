@@ -12,25 +12,49 @@ const { faqs, background = "base-100" } = Astro.props;
 const panel = background === "base-100" ? "bg-base-200" : "bg-base-100";
 ---
 
-<section class:list={["py-16 md:py-24", background === "base-100" ? "bg-base-100" : "bg-base-200"]}>
+<section class:list={["section-y", background === "base-100" ? "bg-base-100" : "bg-base-200"]}>
   <div class="container mx-auto px-6">
-    <SectionHeader eyebrow="FAQ" title="Common Questions" align="center" />
-
-    <!-- Accordion -->
-    <div class="max-w-2xl mx-auto flex flex-col gap-3">
-      {faqs.map((faq, i) => (
-        <div class:list={["collapse collapse-plus border border-base-300 rounded-box", panel]}>
-          <input type="checkbox" name={`faq-${i}`} aria-label={faq.question} />
-          <div class="collapse-title font-heading text-primary text-lg pr-10 tracking-wide">
-            {faq.question}
-          </div>
-          <div class="collapse-content">
-            <p class="text-base-content/75 leading-relaxed pt-1 mb-0">
-              {faq.answer}
-            </p>
-          </div>
-        </div>
-      ))}
+    <div class="lg:grid lg:grid-cols-[1fr_2fr] lg:gap-12">
+      <SectionHeader title="Common Questions" />
+      <div class="flex flex-col gap-3">
+        {faqs.map((faq) => (
+          <details class:list={["faq border border-base-300 rounded-box", panel]}>
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 rounded-box px-5 py-4 font-heading text-lg tracking-wide text-primary">
+              {faq.question}
+              <span class="faq-mark shrink-0" aria-hidden="true"></span>
+            </summary>
+            <p class="px-5 pb-5 mb-0 leading-relaxed text-base-content/80">{faq.answer}</p>
+          </details>
+        ))}
+      </div>
     </div>
   </div>
 </section>
+
+<style>
+  .faq summary::-webkit-details-marker {
+    display: none;
+  }
+  /* Plus sign that turns into a minus; drawn with borders so it shows in high-contrast mode. */
+  .faq-mark {
+    position: relative;
+    width: 0.875rem;
+    height: 0.875rem;
+  }
+  .faq-mark::before,
+  .faq-mark::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    border-top: 2px solid currentColor;
+    margin-top: -1px;
+  }
+  .faq-mark::after {
+    rotate: 90deg;
+  }
+  .faq[open] .faq-mark::after {
+    display: none;
+  }
+</style>

@@ -18,10 +18,14 @@ export const outcomeOptions = [
   { value: "clear-overgrown", label: "Clear an overgrown lot" },
   { value: "prepare-construction", label: "Prepare for construction" },
   { value: "remove-trees-brush", label: "Remove trees or brush" },
+  { value: "storm-cleanup", label: "Clean up after a storm" },
+  { value: "grade-land", label: "Level or grade land" },
   { value: "improve-drainage", label: "Improve drainage" },
+  { value: "clean-pond", label: "Clean out a pond" },
   { value: "clean-up", label: "Clean up an existing property" },
   { value: "maintain-acreage", label: "Maintain acreage" },
   { value: "remove-structure", label: "Remove old concrete or debris" },
+  { value: "not-sure", label: "I'm not sure yet" },
 ] as const;
 
 export type PropertyType = (typeof propertyTypeOptions)[number]["value"];
@@ -127,9 +131,46 @@ export const RULES: Rule[] = [
     id: "trees-brush-heavy",
     when: (a) => a.outcome === "remove-trees-brush" && (dense(a) || a.vegetation === "moderate"),
     suggest: [
-      { slug: "mulching", confidence: "possible", reason: "Heavy brush can be mulched in place." },
+      { slug: "mulching", confidence: "likely", reason: "Brush and small trees can be ground up where they stand." },
       { slug: "land-clearing", confidence: "possible", reason: "Clearing the whole area may be more practical than removing items one at a time." },
     ],
+  },
+
+  // ── Clean up after a storm ───────────────────────────────────────────────
+  {
+    id: "storm",
+    when: (a) => a.outcome === "storm-cleanup",
+    suggest: [
+      { slug: "tree-work", confidence: "likely", reason: "Tree work covers fallen trees and storm debris." },
+      { slug: "land-clearing", confidence: "possible", reason: "Clearing may suit you better if many trees are down." },
+    ],
+    notes: ["If a tree is touching a power line, stay away and call your electric utility first."],
+  },
+
+  // ── Level or grade land ──────────────────────────────────────────────────
+  {
+    id: "grading",
+    when: (a) => a.outcome === "grade-land",
+    suggest: [
+      { slug: "site-preparation", confidence: "likely", reason: "Site preparation covers grading and leveling." },
+      { slug: "excavation", confidence: "possible", reason: "Excavation may be needed if soil has to be dug out first." },
+    ],
+  },
+
+  // ── Clean out a pond ─────────────────────────────────────────────────────
+  {
+    id: "pond",
+    when: (a) => a.outcome === "clean-pond",
+    suggest: [{ slug: "pond-cleaning", confidence: "likely", reason: "Pond cleaning covers weeds, sediment and the bank." }],
+    notes: ["Removing some aquatic plants in Florida needs a permit. We talk about that before work starts."],
+  },
+
+  // ── Not sure yet ─────────────────────────────────────────────────────────
+  {
+    id: "not-sure",
+    when: (a) => a.outcome === "not-sure",
+    suggest: [],
+    notes: ["Tell us what the property looks like now and what you want to do with it, and we'll suggest what fits."],
   },
 
   // ── Improve drainage ─────────────────────────────────────────────────────
@@ -145,7 +186,7 @@ export const RULES: Rule[] = [
       { slug: "site-preparation", confidence: "possible", reason: "Regrading the surface can be part of a drainage solution." },
     ],
     notes: [
-      "Drainage problems have many possible causes. This tool can't diagnose yours — an on-site assessment is needed before anyone can recommend a fix.",
+      "Drainage problems have many possible causes. This tool can't diagnose yours. An on-site assessment is needed before anyone can recommend a fix.",
     ],
   },
   {

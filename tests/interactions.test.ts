@@ -1,8 +1,7 @@
-/** Header scroll state and the count-up numbers (pure logic only; the suite runs without a DOM). */
+/** Header scroll state and layout rules (pure logic only; the suite runs without a DOM). */
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
-import { countUpText } from "@utils/countUp";
 import { nextScrolled } from "@utils/siteNav";
 
 describe("header scroll state", () => {
@@ -35,20 +34,6 @@ describe("service map", () => {
   it("contains Leaflet's high z-indexes, so the map cannot cover the sticky header", () => {
     const src = readFileSync(resolve(__dirname, "../src/components/ServiceAreaMap.astro"), "utf8");
     expect(src).toMatch(/"isolate [^"]*overflow-hidden/);
-  });
-});
-
-describe("countUpText", () => {
-  it("starts at zero, keeps the suffix and ends on the exact original text", () => {
-    expect(countUpText("200+", 0)).toBe("0+");
-    expect(countUpText("200+", 0.5)).toBe("175+");
-    expect(countUpText("200+", 1)).toBe("200+");
-    expect(countUpText("100%", 1.4)).toBe("100%");
-    expect(countUpText("1,200+", 1)).toBe("1,200+");
-  });
-
-  it("leaves text without a number alone", () => {
-    expect(countUpText("Local", 0.2)).toBe("Local");
   });
 });
 

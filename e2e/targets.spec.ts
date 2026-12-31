@@ -60,21 +60,22 @@ test("keyboard focus is always visible", async ({ page, isMobile }) => {
         const el = document.activeElement as HTMLElement;
         if (el === document.body) return null;
         // Controls drawn by a neighbour or label show their ring there.
-        const shown = [el, el.closest("label"), el.closest(".collapse")].filter(
+        const shown = [el, el.closest("label")].filter(
           Boolean
         ) as Element[];
         return {
           el: el.outerHTML.slice(0, 80),
+          // The before/after slider's range input sits, unseen, under its own drawn handle.
           visible:
             el.checkVisibility({ opacityProperty: true, visibilityProperty: true }) ||
-            el.matches(".collapse > input"),
+            el.matches(".ba-range"),
           ring: shown.some((e) => {
             const s = getComputedStyle(e);
             return s.outlineStyle !== "none" && parseFloat(s.outlineWidth) > 0;
           }),
         };
       });
-      if (focus) expect(focus).toMatchObject({ visible: true, ring: true });
+      if (focus) expect(focus, `${path}: ${focus.el}`).toMatchObject({ visible: true, ring: true });
     }
   }
 });

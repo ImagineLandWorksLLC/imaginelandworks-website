@@ -1,9 +1,8 @@
 ---
-// Equipment cards. Icons until real photos exist; a photo set as `image` in
+// Equipment cards. A machine without a photo is a line of text; a photo set as `image` in
 // src/data/equipment.ts resolves from src/assets/images/equipment/ through astro:assets.
 import { Image } from "astro:assets";
 import type { EquipmentItem } from "@data/equipment";
-import { iconSvg } from "@utils/icons";
 import SectionHeader from "@components/SectionHeader.astro";
 
 interface Props {
@@ -11,51 +10,47 @@ interface Props {
   heading?: string;
 }
 
-const { equipment, heading = "The Iron We Run" } = Astro.props;
+const { equipment, heading = "The Equipment We Use" } = Astro.props;
 
 const photos = import.meta.glob<{ default: ImageMetadata }>(
   "/src/assets/images/equipment/*.{jpg,jpeg,png,webp}",
   { eager: true },
 );
 const photoFor = (file?: string) => (file ? photos[`/src/assets/images/equipment/${file}`]?.default : undefined);
-// A single card left over on the three-column row sits in the middle.
-const centerLast = equipment.length % 3 === 1;
+// Machines with a photo get a card; the rest are a line of text under them.
+const withPhoto = equipment.flatMap((item) => { const photo = photoFor(item.image); return photo ? [{ ...item, photo }] : []; });
+const textOnly = equipment.filter((item) => !photoFor(item.image));
 ---
 
-<section class="bg-base-100 py-16 md:py-24" id="equipment">
+<section class="bg-base-100 section-y" id="equipment">
   <div class="container mx-auto px-6">
     <SectionHeader
-      eyebrow="Our Equipment"
       title={heading}
-      intro="Professional-grade machines, run by experienced operators. Here's what shows up to your job site."
+      intro="The machine depends on the job and the access to your property."
     />
 
-    <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" role="list">
-      {equipment.map((item, i) => {
-        const photo = photoFor(item.image);
-        return (
-          <li class:list={["flex items-start gap-5 rounded-box border border-base-300 bg-base-100 p-5 md:p-6 transition-colors duration-(--motion-hover) hover:border-secondary/40", centerLast && i === equipment.length - 1 && "lg:col-start-2"]}>
-            {photo ? (
-              <Image
-                src={photo}
-                alt={item.name}
-                width={128}
-                height={128}
-                class="size-16 rounded-field object-cover shrink-0"
-                loading="lazy"
-              />
-            ) : (
-              <span class="flex size-14 items-center justify-center rounded-field bg-primary text-primary-content shrink-0" aria-hidden="true">
-                <Fragment set:html={iconSvg(item.icon, "size-7")} />
-              </span>
-            )}
-            <div class="min-w-0">
-              <h3 class="text-xl text-primary uppercase tracking-wide mb-1">{item.name}</h3>
-              <p class="text-base-content/75 text-sm leading-relaxed mb-0">{item.use}</p>
-            </div>
-          </li>
-        );
-      })}
+    <ul class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4" role="list">
+      {withPhoto.map((item) => (
+        <li class="flex max-[19rem]:flex-col items-center max-[19rem]:items-start gap-4 sm:gap-5 rounded-box border border-base-300 bg-base-100 p-4">
+          <Image
+            src={item.photo}
+            alt={item.name}
+            width={320}
+            height={320}
+            class="size-[104px] sm:size-36 rounded-field object-cover shrink-0"
+            loading="lazy"
+          />
+          <div class="min-w-0">
+            <h3 class="text-xl text-primary mb-1 [overflow-wrap:anywhere]">{item.name}</h3>
+            <p class="text-base-content/80 leading-relaxed mb-0">{item.use}</p>
+          </div>
+        </li>
+      ))}
     </ul>
+    {textOnly.map((item) => (
+      <p class="mt-6 mb-0 text-base-content/80">
+        <span class="font-semibold">{item.name}:</span> {item.use}
+      </p>
+    ))}
   </div>
 </section>

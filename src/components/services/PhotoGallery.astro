@@ -13,7 +13,6 @@ interface Photo {
 interface Props {
   photos?: Photo[];
   serviceName: string;
-  eyebrow?: string;
   heading?: string;
   ctaLabel?: string;
   ctaHref?: string;
@@ -21,7 +20,6 @@ interface Props {
 
 const {
   photos,
-  eyebrow = "Our Work",
   heading = "Photos from the Field",
   ctaLabel,
   ctaHref,
@@ -33,10 +31,10 @@ const resolved = (photos ?? [])
 ---
 
 {resolved.length > 0 && (
-  <section class="bg-base-200 py-16 md:py-24">
+  <section class="bg-base-200 section-y">
     <div class="container mx-auto px-6">
-      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10 md:mb-14">
-        <SectionHeader eyebrow={eyebrow} title={heading} class="mb-0! md:mb-0!" />
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-8 md:mb-12">
+        <SectionHeader title={heading} class="mb-0! md:mb-0!" />
         {ctaLabel && ctaHref && (
           <a href={ctaHref} class="btn tap btn-outline btn-primary shrink-0 self-start md:self-end">{ctaLabel}</a>
         )}

@@ -24,9 +24,9 @@ const resolved = await Promise.all(
 ---
 
 {resolved.map((video) => <Schema schema={buildVideoSchema({ ...video, thumbnail: video.posterUrl })} />)}
-<section class="bg-base-100 py-16 md:py-24">
+<section class="bg-base-100 section-y">
   <div class="container mx-auto px-6 lg:grid lg:grid-cols-[1fr_2fr] lg:gap-16">
-    <SectionHeader eyebrow="See It Done" title="Videos from the Job" />
+    <SectionHeader title="Videos from the Job" />
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 max-w-3xl lg:justify-self-end">
       {resolved.map((video) => (
         <figure class="m-0">

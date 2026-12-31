@@ -74,14 +74,23 @@
   --color-accent-strong: #856342;
   /* Light tan for stars and icons on tinted forest cards */
   --color-accent-on-dark: #C9A57F;
-  /* Logo orange: header only (estimate button and current-page rule), with near-black text */
+  /* Logo orange: the estimate buttons and the header's current-page rule, with near-black text */
   --color-brand-orange: #EC7827;
   --color-brand-orange-hover: #DC6E22;
+  --color-brand-orange-edge: #B9540F;
   /* Bright leaf green for eyebrows and headings on the forest band */
   --color-secondary-on-dark: #5DBF5D;
 
   --font-heading: "Oswald", "Arial Narrow", sans-serif;
   --font-body: "Poppins", system-ui, sans-serif;
+
+  /* Reading sizes. Nothing on the site is smaller than 14px, on any screen. */
+  --text-xs: 0.875rem;
+  --text-xs--line-height: 1.5;
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.55;
+  /* The calculator's result: "$4,500–$8,000" must fit on one line at 320px */
+  --text-price: clamp(1.875rem, 1.2rem + 3.2vw, 3rem);
 }
 
 /* -------------------------------------------------------
@@ -91,7 +100,7 @@
      desktop header's height and DaisyUI's accordion.
    - Movement goes under motion-safe: or prefers-reduced-motion: no-preference. Tailwind 4 moves
      things with `translate` and `scale`, so motion-reduce:transform-none does not stop them.
-   - Nothing fades or slides in on scroll. The tractor, the count-up and the grass on the 404 and
+   - Nothing fades or slides in on scroll. The tractor and the grass on the 404 and
      500 pages are the only motion tied to scrolling.
    ------------------------------------------------------- */
 :root {
@@ -125,6 +134,16 @@
   font-display: swap;
 }
 
+/* Poppins 600 (buttons and bold text). Without it browsers draw a fake bold. */
+@font-face {
+  font-family: 'Poppins';
+  src: url('/fonts/poppins/Poppins-SemiBold.woff2') format('woff2'),
+       url('/fonts/poppins/Poppins-SemiBold.ttf') format('truetype');
+  font-weight: 600 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* -------------------------------------------------------
    BASE TYPOGRAPHY
    ------------------------------------------------------- */
@@ -136,7 +155,7 @@
 
   /* Below lg the fixed call/estimate bar (MobileActionBar) covers the bottom of the screen, so
      keyboard focus and anchor scrolling must stop above it. 5rem matches the bar's spacer. */
-  @media (width < 64rem) {
+  @media (width < 64rem) and (height >= 30rem) {
     html:has([data-action-bar]) {
       scroll-padding-bottom: calc(5rem + env(safe-area-inset-bottom));
     }
@@ -163,20 +182,22 @@
     overflow-wrap: break-word;
   }
 
-  /* Full size from ~396px up; scales down on the smallest phones so long words such as
-     "Maintenance" don't push the page sideways at 320–360px. */
-  h1 { font-size: clamp(2.5rem, 17vw, 4.210rem); }
-  h2 { font-size: clamp(2.25rem, 9vw, 3.158rem); }
-  h3 { font-size: 2.369rem; }
-  h4 { font-size: 1.777rem; }
-  h5 { font-size: 1.333rem; }
+  /* About 43px on phones and 52px on desktop; the home hero goes a little larger. rem keeps the
+     visitor's own text size setting, and the vw limit keeps a long word on a small phone. */
+  h1 { font-size: min(clamp(2.5rem, 2.3rem + 1.6vw, 3.25rem), 13.5vw); line-height: 1.1; }
+  h2 { font-size: clamp(2rem, 1.65rem + 1.5vw, 2.875rem); }
+  h3 { font-size: 1.5rem; }
+  h4 { font-size: 1.25rem; }
+  h5 { font-size: 1.125rem; }
+  h1, h2, h3, h4 { text-wrap: balance; }
 
   p {
     margin: 0 0 1em;
+    text-wrap: pretty;
   }
 
   small {
-    font-size: 0.750rem;
+    font-size: 0.875rem;
   }
 
   /* One visible focus style site-wide: forest on light, brown on forest, white on the brown band. */
@@ -195,18 +216,25 @@
 /* -------------------------------------------------------
    SHARED PATTERNS
    ------------------------------------------------------- */
-/* The orange header button. Used once per screen so it stands out. */
+/* The main action: every solid button that leads to /book/ (tests/build.test.ts). Orange with
+   near-black text. The darker edge makes it stand out on white; on the brown band, where orange
+   and brown are too alike, the edge is near-black. Call and Text stay outlined. */
 @utility btn-brand {
   --btn-color: var(--color-brand-orange);
   --btn-fg: var(--color-accent-content);
+  --btn-border: var(--color-brand-orange-edge);
   &:hover {
     --btn-bg: var(--color-brand-orange-hover);
+  }
+  .bg-accent-strong & {
+    --btn-border: var(--color-accent-content);
+    border-width: 2px;
   }
 }
 
 /* Finger-sized controls (44px) on phones, tablets and touch screens; no change on a wide window
-   with a mouse. Added by hand to the controls that need it. In px, because the smaller root font
-   on phones would shrink rem sizes to 40px. */
+   with a mouse. Added by hand to the controls that need it. In px, so a
+   visitor's own text size setting can't shrink them. */
 @utility tap {
   @media (width < 64rem), (pointer: coarse) {
     min-height: 44px;
@@ -219,22 +247,21 @@
   }
 }
 
+/* Space above and below a page section: 48px on phones, up to 96px on wide screens. */
+@utility section-y {
+  padding-block: clamp(3rem, 2rem + 4vw, 6rem);
+}
+
 @layer components {
-  /* Eyebrow label above section headings (SectionHeader and a few one-offs). */
+  /* Small label above a heading. Only where it adds a fact the heading doesn't give, such as
+     the county or an article's category. */
   .eyebrow {
     font-family: var(--font-heading);
     font-size: 1rem;
     line-height: 1.4;
-    letter-spacing: 0.16em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--color-secondary);
-  }
-  .bg-primary .eyebrow,
-  .eyebrow.on-dark {
-    color: var(--color-secondary-on-dark);
-  }
-  .eyebrow.on-brown {
-    color: var(--color-primary-content);
   }
 }
 
@@ -245,6 +272,57 @@
 }
 :is(.bg-primary, .bg-accent-strong) .btn:focus-visible {
   outline-color: var(--color-primary-content);
+}
+
+/* DaisyUI also hides the focus ring on cards that are links. */
+a.card:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* High-contrast mode drops background colours, so show what is selected in the system's own. */
+@media (forced-colors: active) {
+  .btn[aria-pressed="true"],
+  .btn[aria-current="step"],
+  .btn:has(:checked) {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+  .radio:checked::before {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+}
+
+/* Two sections in a row on the same background read as one: don't double the space between them. */
+.section-y.bg-base-100 + .section-y.bg-base-100,
+.section-y.bg-base-200 + .section-y.bg-base-200 {
+  padding-top: 0;
+}
+
+/* Button text: 16px, 18px on large buttons (16px on the narrowest phones, so labels fit). */
+.btn {
+  --fontsize: 1rem;
+}
+.btn-sm {
+  --fontsize: 0.875rem;
+}
+.btn-lg {
+  --fontsize: 1.125rem;
+}
+@media (width < 24rem) {
+  .btn-lg {
+    --fontsize: 1rem;
+  }
+  /* Labels wrap instead of spilling out when the visitor's browser text is large. */
+  .btn:not(.btn-square, .btn-circle) {
+    height: auto;
+    min-height: max(var(--size), 44px);
+    max-width: 100%;
+    padding-block: 0.375rem;
+    white-space: normal;
+  }
 }
 
 /* iPhones zoom the page into any field whose text is under 16px. */
@@ -259,13 +337,4 @@
 /* A press answers faster than a hover. */
 .btn:active {
   transition-duration: var(--motion-press);
-}
-
-/* -------------------------------------------------------
-   RESPONSIVE TYPE
-   ------------------------------------------------------- */
-@media (max-width: 600px) {
-  html {
-    font-size: 90%;
-  }
 }

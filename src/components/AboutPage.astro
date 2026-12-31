@@ -1,233 +1,68 @@
 ---
+// About: Seth first, then how a job works (with the tractor) and the equipment.
+// Say only what is on record. Seth's own story can be added when he supplies it
+// (docs/OWNER-DECISIONS.md).
 import { Image } from "astro:assets";
 import ownerPhoto from "@assets/images/owner-photo.png";
-import {
-  faTractor,
-  faShieldHalved,
-  faHandshake,
-  faLeaf,
-  faMedal,
-  faUserShield,
-  faMapPin,
-} from "@fortawesome/free-solid-svg-icons";
-
-import { iconFromDef as iconSvg } from "@utils/icons";
-import SectionHeader from "@components/SectionHeader.astro";
-
-const values = [
-  {
-    icon: faShieldHalved,
-    title: "Integrity",
-    body: "We say what we mean and do what we say. Every quote is honest, every timeline is realistic, and every job is completed the right way, no shortcuts.",
-  },
-  {
-    icon: faMedal,
-    title: "Quality",
-    body: "We take pride in the outcome of every project, from a small lot clearing to a full site preparation. Good enough isn't good enough.",
-  },
-  {
-    icon: faHandshake,
-    title: "Transparency",
-    body: "You get the scope and price in writing before we break ground. If something needs to change, we talk to you about it first.",
-  },
-  {
-    icon: faUserShield,
-    title: "Safety",
-    body: "We're insured, follow best practices on every job site, and treat your property with the care it deserves.",
-  },
-  {
-    icon: faLeaf,
-    title: "Responsibility",
-    body: "We're mindful of the land we work on, clearing what needs to be cleared, preserving what matters, and leaving the site better than we found it.",
-  },
-];
+import HowItWorks from "@components/HowItWorks.astro";
+import EquipmentShowcase from "@components/EquipmentShowcase.astro";
+import { contact } from "@data/contact";
+import { equipmentList } from "@data/equipment";
+import { processSteps } from "@data/processSteps";
 ---
 
-<!-- ───────────────────────────────────────────────
-     1. HERO
-     ─────────────────────────────────────────────── -->
-<section class="relative overflow-hidden bg-primary py-24 lg:py-32">
-
-  <!-- Decorative contour rings -->
-  <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-    <div class="absolute -bottom-32 -left-32 size-125 rounded-full border border-primary-content/10"></div>
-    <div class="absolute -bottom-20 -left-20 size-95 rounded-full border border-primary-content/8"></div>
-    <div class="absolute -top-40 -right-40 size-150 rounded-full border border-primary-content/8"></div>
-    <div class="absolute -top-24 -right-24 size-110 rounded-full border border-primary-content/10"></div>
-    <!-- Faint silhouette accent bar -->
-    <div class="absolute bottom-0 left-0 right-0 h-1 bg-accent/40"></div>
-  </div>
-
-  <div class="container mx-auto px-6 relative z-10 text-center max-w-3xl">
-    <p class="eyebrow on-dark mb-4">
-      About Imagine Land Works
-    </p>
-    <h1 class="text-primary-content font-heading leading-tight mb-6">
-      Built on Integrity.<br />Driven by Results.
-    </h1>
-    <p class="text-primary-content/85 text-lg leading-relaxed mb-10">
-      We transform overgrown, raw land into cleared, graded, and ready-to-build
-      spaces, delivering professional land clearing, site preparation, and
-      excavation for homeowners, builders, and landowners across Central Florida.
-    </p>
-    <a href="/book/" class="btn tap btn-secondary btn-lg" data-cta="estimate">
-      Get a Free Estimate
-    </a>
-  </div>
-</section>
-
-<!-- ───────────────────────────────────────────────
-     2. COMPANY STORY
-     ─────────────────────────────────────────────── -->
-<section class="bg-base-100 py-16 md:py-24 lg:py-28">
+<section class="bg-base-100 py-10 md:py-20">
   <div class="container mx-auto px-6">
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center max-w-6xl mx-auto">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center">
+      <Image
+        src={ownerPhoto}
+        alt="Seth, owner of Imagine Land Works, on a CAT compact track loader"
+        class="w-full aspect-3/2 rounded-box object-cover object-[60%_40%]"
+        widths={[400, 800, 1170]}
+        sizes="(min-width: 1024px) 50vw, 100vw"
+        loading="eager"
+        fetchpriority="high"
+      />
 
-      <!-- Owner photo -->
-      <div class="relative">
-        <Image
-          src={ownerPhoto}
-          alt="Seth, owner of Imagine Land Works, standing on a CAT skid steer track loader"
-          class="w-full aspect-[4/3] rounded-box object-cover shadow-sm"
-          widths={[400, 600, 900]}
-          sizes="(min-width: 1024px) 50vw, 100vw"
-        />
-        <!-- Accent corner decoration -->
-        <div class="absolute -bottom-4 -right-4 w-24 h-24 rounded-box bg-accent/15 -z-10"></div>
-        <div class="absolute -top-4 -left-4 w-16 h-16 rounded-box bg-secondary/10 -z-10"></div>
-      </div>
-
-      <!-- Story copy -->
-      <div class="space-y-6">
-        <div>
-          <p class="eyebrow mb-2">Our Story</p>
-          <h2 class="text-primary font-heading leading-tight">
-            A Company Built<br />for This Land
-          </h2>
-        </div>
-
-        <p class="text-base-content/75 leading-relaxed">
-          Imagine Land Works was founded right here in Lakeland, Florida, not in a
-          boardroom, but on job sites across Polk County. We started because we saw
-          a need for a land-clearing company that actually showed up on time, gave
-          straight answers, and took the work seriously.
-        </p>
-        <p class="text-base-content/75 leading-relaxed">
-          Land is one of the most valuable things a person can own. Whether you're
-          a homeowner carving out a backyard, a developer prepping a lot, or a
-          landowner reclaiming overgrown acreage, the condition of your land
-          affects everything that comes next. We take that responsibility seriously.
-        </p>
-        <p class="text-base-content/75 leading-relaxed">
-          From our very first job, we built this business around four principles:
-          <strong class="text-primary">integrity</strong>,
-          <strong class="text-primary">quality</strong>,
-          <strong class="text-primary">transparency</strong>, and
-          <strong class="text-primary">safety</strong>. Those aren't buzzwords
-          here, they're the reason our clients call us back and refer us to their
-          neighbors.
-        </p>
-        <p class="text-base-content/75 leading-relaxed">
-          We're a locally owned business, run by our owner, Seth. When you hire us, you're
-          not dealing with a call center or a franchise, you're working directly
-          with the people on the ground, the same people who answer the phone and
-          show up to your property.
-        </p>
-
-
-        <div class="flex gap-4 pt-2 flex-wrap">
-          <a href="/book/" class="btn tap btn-primary btn-lg" data-cta="estimate">Get a Free Estimate</a>
-          <a href="/services/" class="btn tap btn-outline btn-primary btn-lg">View Our Services</a>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- ───────────────────────────────────────────────
-     3. MISSION, VISION & VALUES
-     ─────────────────────────────────────────────── -->
-<section class="bg-base-200 py-16 md:py-24 lg:py-28">
-  <div class="container mx-auto px-6">
-
-    <!-- Section header -->
-    <SectionHeader eyebrow="What Drives Us" title="Mission, Vision & Values" align="center" />
-
-    <!-- Mission + Vision cards -->
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto mb-6">
-
-      <!-- Mission -->
-      <div class="card bg-base-100 shadow-sm rounded-box">
-        <div class="card-body p-8">
-          <div class="flex items-center gap-4 mb-4">
-            <span class="w-14 h-14 rounded-box bg-primary/10 text-primary flex items-center justify-center shrink-0">
-              <Fragment set:html={iconSvg(faTractor, "size-7")} />
-            </span>
-            <h3 class="font-heading text-primary text-2xl mb-0">Our Mission</h3>
-          </div>
-          <p class="text-base-content/75 leading-relaxed mb-0">
-            To deliver professional land clearing, grading, site preparation, and
-            excavation services that homeowners, builders, and commercial clients
-            in Central Florida can count on, completed safely, honestly, and to
-            the highest standard of workmanship.
+      <div>
+        <h1 class="text-primary">Meet Seth and Imagine Land Works</h1>
+        <div class="text-lg leading-relaxed text-base-content/80">
+          <p>
+            Imagine Land Works is a locally owned land clearing business in Lakeland, Florida. It
+            started in {contact.founding}, and its owner, Seth, runs it.
+          </p>
+          <p>
+            We clear overgrown land, grade it and dig what your project needs, for homeowners,
+            builders and landowners. You work directly with the people who answer the phone and
+            show up at your property.
+          </p>
+          <p>
+            You get the scope and price in writing before we start. If something needs to change, we
+            talk to you first. We're insured.
           </p>
         </div>
-      </div>
-
-      <!-- Vision -->
-      <div class="card bg-primary text-primary-content shadow-sm rounded-box">
-        <div class="card-body p-8">
-          <div class="flex items-center gap-4 mb-4">
-            <span class="w-14 h-14 rounded-box bg-primary-content/15 text-primary-content flex items-center justify-center shrink-0">
-              <Fragment set:html={iconSvg(faMapPin, "size-7")} />
-            </span>
-            <h3 class="font-heading text-primary-content text-2xl mb-0">Our Vision</h3>
-          </div>
-          <p class="text-primary-content/80 leading-relaxed mb-0">
-            To become the most trusted, long-term land management partner in
-            Central Florida, the company that clients think of first when they
-            need land cleared, a site prepared, or a property transformed. We're
-            building a reputation that outlasts any single job.
-          </p>
+        <div class="flex gap-3 mt-6 flex-wrap">
+          <a href="/book/" class="btn tap btn-brand btn-lg" data-cta="estimate">Get a Free Estimate</a>
+          <a href="/services/" class="btn tap btn-outline btn-primary btn-lg">View our services</a>
         </div>
       </div>
-
     </div>
-
-    <!-- Values grid -->
-    <div class="max-w-5xl mx-auto">
-      <h3 class="font-heading text-primary text-center text-2xl mb-8">Our Core Values</h3>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-        {values.map(({ icon, title, body }) => (
-          <div class="card bg-base-100 shadow-sm rounded-box hover:shadow-md transition-shadow duration-(--motion-hover)">
-            <div class="card-body p-6 text-center gap-3 items-center">
-              <span class="w-12 h-12 rounded-box bg-accent/15 text-accent-text flex items-center justify-center shrink-0">
-                <Fragment set:html={iconSvg(icon, "size-5")} />
-              </span>
-              <h4 class="font-heading text-primary text-lg mb-0">{title}</h4>
-              <p class="text-base-content/70 text-sm leading-relaxed mb-0">{body}</p>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-
   </div>
 </section>
 
-<!-- ───────────────────────────────────────────────
-     4. CLOSING STATEMENT
-     ─────────────────────────────────────────────── -->
+<HowItWorks steps={processSteps} />
+<EquipmentShowcase equipment={equipmentList} />
+
 <!-- Brown, not forest, so it stays separate from the forest footer below -->
-<section class="bg-accent-strong text-primary-content py-16 md:py-24">
+<section class="bg-accent-strong text-primary-content section-y">
   <div class="container mx-auto px-6 text-center max-w-2xl">
     <p class="font-heading uppercase tracking-wide text-3xl md:text-4xl leading-tight mb-8">
       Can you imagine the land works?
     </p>
     <div class="flex flex-wrap justify-center gap-3">
-      <a href="/book/" class="btn tap btn-primary btn-lg" data-cta="estimate">Get a Free Estimate</a>
-      <a href="/services/" class="btn tap btn-lg btn-outline border-primary-content/60 text-primary-content hover:bg-primary-content hover:text-primary hover:border-primary-content">View Our Services</a>
+      <a href="/book/" class="btn tap btn-brand btn-lg" data-cta="estimate">Get a Free Estimate</a>
+      <a href={contact.phone.tel} data-cta="call" class="btn tap btn-lg btn-outline border-primary-content/60 text-primary-content hover:bg-primary-content hover:text-primary hover:border-primary-content">Call {contact.phone.display}</a>
+      <a href="/gallery/" class="btn tap btn-lg btn-outline border-primary-content/60 text-primary-content hover:bg-primary-content hover:text-primary hover:border-primary-content">See our work</a>
     </div>
   </div>
 </section>

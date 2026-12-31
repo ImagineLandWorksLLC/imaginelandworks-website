@@ -23,13 +23,14 @@ import { contact } from "@data/contact";
         500
       </p>
       <h1 class="font-heading text-primary text-2xl lg:text-4xl uppercase mb-4 leading-snug">
-        Whoa — looks like we hit a stump.
+        Whoa, looks like we hit a stump.
       </h1>
       <p class="text-base-content/70 max-w-sm mx-auto mb-10 leading-relaxed">
         Something broke on our end. Give it a moment and try again, or reach us
         directly at{" "}
         <a
           href={contact.phone.tel}
+          data-cta="call"
           class="text-primary font-heading hover:text-accent-text transition-colors"
           >{contact.phone.display}</a
         >.
@@ -37,7 +38,7 @@ import { contact } from "@data/contact";
       <div class="flex flex-wrap items-center justify-center gap-4">
         <a href="/" class="btn tap btn-outline btn-primary btn-lg">Go Home</a>
         <a href="javascript:location.reload()" class="btn tap btn-outline btn-primary btn-lg">Try Again</a>
-        <a href="/book/" class="btn tap btn-primary btn-lg" data-cta="estimate">Get a Free Estimate</a>
+        <a href="/book/" class="btn tap btn-brand btn-lg" data-cta="estimate">Get a Free Estimate</a>
       </div>
     </div>
 

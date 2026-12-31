@@ -6,7 +6,6 @@ import FreeEstimateCTA from "@components/FreeEstimateCTA.astro";
 import BeforeAfterSlider from "@components/BeforeAfterSlider.astro";
 import Schema from "@components/Schema.astro";
 import { serviceSections } from "@data/serviceSections";
-import { contact } from "@data/contact";
 import { buildBreadcrumbSchema, SITE_URL } from "@utils/schema";
 import { resolveServiceImage } from "@utils/images";
 import { publishedProjects } from "@utils/siteProjects";
@@ -45,7 +44,7 @@ const breadcrumbSchema = buildBreadcrumbSchema([
 <DefaultLayout title={seo.title} description={seo.description}>
   <Schema slot="head" schema={breadcrumbSchema} />
 
-  <section class="bg-base-100 py-16">
+  <section class="bg-base-100 section-y">
     <div class="container mx-auto px-6 max-w-4xl text-center">
       <p class="eyebrow mb-2">{service?.title}</p>
       <h1 class="text-primary font-heading leading-tight">{project.title}</h1>
@@ -61,7 +60,7 @@ const breadcrumbSchema = buildBreadcrumbSchema([
     ]}
   />
 
-  <section class="bg-base-100 py-16">
+  <section class="bg-base-100 section-y">
     <div class="container mx-auto px-6 max-w-4xl space-y-12">
       <dl class="grid grid-cols-1 sm:grid-cols-3 gap-4">
         {details.map((d) => (
@@ -171,13 +170,5 @@ const breadcrumbSchema = buildBreadcrumbSchema([
     </div>
   </section>
 
-  <FreeEstimateCTA
-    headline="Have a Similar Project?"
-    subheadline="No Obligation. No Guesswork."
-    body="Tell us about your property and we'll give you a straight, honest estimate."
-    ctaLabel="Request a Similar Project"
-    ctaHref="/book/"
-    phone={contact.phone.display}
-    phoneLabel="Call Us Today"
-  />
+  <FreeEstimateCTA headline="Have a Similar Project?" />
 </DefaultLayout>
