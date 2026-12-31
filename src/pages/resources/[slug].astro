@@ -5,24 +5,31 @@ import RelatedServices from "@components/services/RelatedServices.astro";
 import FAQSection from "@components/FAQSection.astro";
 import FreeEstimateCTA from "@components/FreeEstimateCTA.astro";
 import Schema from "@components/Schema.astro";
-import { resources, resourceCategoryLabels } from "@data/resources";
+import { getEntry, render } from "astro:content";
+import { resourceCategoryLabels } from "@data/resourceSchema";
+import { getResources } from "@utils/resourceCollection";
 import { formatResourceDate, getPublishedResources, getRelatedResources } from "@utils/resources";
 import { serviceSections } from "@data/serviceSections";
 import { buildBreadcrumbSchema, LOGO_URL, SITE_URL } from "@utils/schema";
 import { shareImageUrl } from "@utils/shareImage";
 import PriceTable from "@components/PriceTable.astro";
-import { richText } from "@utils/richText";
 import RelatedArticles from "@components/RelatedArticles.astro";
 import ogDefaultSrc from "@assets/images/og-default.png";
 
-export function getStaticPaths() {
-  return getPublishedResources(resources).map((resource) => ({
+export async function getStaticPaths() {
+  return getPublishedResources(await getResources()).map((resource) => ({
     params: { slug: resource.slug },
     props: { resource },
   }));
 }
 
 const { resource } = Astro.props;
+const resources = await getResources();
+const entry = (await getEntry("resources", resource.slug))!;
+const { Content } = await render(entry);
+// Markdown can't hold a component, so a line with only [[price-table]] marks where the table goes.
+const [beforeTable, afterTable, ...extraTables] = (entry.rendered?.html ?? "").split("<p>[[price-table]]</p>");
+if (extraTables.length > 0) throw new Error(`${resource.slug}: use [[price-table]] once`);
 const shareImage = await shareImageUrl(ogDefaultSrc);
 
 const articleSchema = {
@@ -106,24 +113,14 @@ const faqSchema = resource.faqs && resource.faqs.length > 0
   />
 
   <section class="bg-base-100 section-y">
-    <div class="container mx-auto px-6 max-w-3xl space-y-8">
-      {resource.body.map((section) => (
-        <div class="space-y-4">
-          {section.heading && (
-            <h2 class="text-primary font-heading text-2xl">{section.heading}</h2>
-          )}
-          {section.priceTable && <PriceTable />}
-          {section.paragraphs.map((p) =>
-            Array.isArray(p) ? (
-              <ul class="list-disc pl-6 space-y-2 text-base-content/80 text-lg leading-relaxed">
-                {p.map((item) => <li set:html={richText(item)} />)}
-              </ul>
-            ) : (
-              <p class="text-base-content/80 text-lg leading-relaxed" set:html={richText(p)} />
-            ),
-          )}
-        </div>
-      ))}
+    <div class="article-body container mx-auto px-6 max-w-3xl">
+      {afterTable === undefined ? <Content /> : (
+        <>
+          <Fragment set:html={beforeTable} />
+          <PriceTable />
+          <Fragment set:html={afterTable} />
+        </>
+      )}
     </div>
   </section>
 

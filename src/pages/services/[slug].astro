@@ -24,7 +24,7 @@ import PricingRange from "@components/services/PricingRange.astro";
 import { getEstimateService } from "@data/estimator";
 import SeeAlso from "@components/SeeAlso.astro";
 import { ESTIMATE_DISCLAIMER } from "@utils/estimate";
-import { resources } from "@data/resources";
+import { getResources } from "@utils/resourceCollection";
 import { getResourcesForService } from "@utils/resources";
 import { resolveServiceImage } from "@utils/images";
 import { shareImageUrl } from "@utils/shareImage";
@@ -57,7 +57,7 @@ const relatedProjects = publishedProjects.filter(
   (p) => p.category === service.anchor || p.services?.includes(service.anchor),
 );
 
-const articles = getResourcesForService(service.anchor, resources);
+const articles = getResourcesForService(service.anchor, await getResources());
 
 // Share a real job photo when the service has one; otherwise SEO.astro uses the default image.
 const sharePhoto = service.sharePhoto ?? service.galleryPhotos?.[0];

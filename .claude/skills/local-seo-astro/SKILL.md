@@ -5,7 +5,7 @@ description: Local SEO and Astro technical-SEO checklist specific to the Imagine
 
 # Local SEO & Astro checklist — Imagine Land Works
 
-This is a local land-clearing/excavation business site (Lakeland, FL / Polk County) built on Astro 6. SEO here is mostly about **local search + structured data + not shooting Core Web Vitals in the foot**, not generic content-marketing SEO advice.
+This is a local land-clearing/excavation business site (Lakeland, FL / Polk County) built on Astro 7. SEO here is mostly about **local search + structured data + not shooting Core Web Vitals in the foot**, not generic content-marketing SEO advice.
 
 ## Every new/edited page
 
@@ -17,13 +17,13 @@ This is a local land-clearing/excavation business site (Lakeland, FL / Polk Coun
 
 ## Structured data (JSON-LD)
 
-Use [Schema.astro](../../../src/components/Schema.astro) to emit `<script type="application/ld+json">`. Reuse [`buildBreadcrumbSchema`](../../../src/utils/schema.ts), `buildAggregateRating`, `buildReviewSchema` from `@utils/schema` instead of hand-rolling objects.
+Use [Schema.astro](../../../src/components/Schema.astro) to emit `<script type="application/ld+json">`, with `buildBreadcrumbSchema` and `buildLocalBusinessSchema` from `@utils/schema`. Never hand-write a second LocalBusiness node.
 
-- Every page below the homepage should carry a `BreadcrumbList` via `buildBreadcrumbSchema`.
-- Service detail pages (`src/pages/services/[slug].astro`) should use `Service` (or `LocalBusiness`/`Service` combo) schema, with `areaServed` reflecting the service area, not just the homepage.
-- City pages (`src/pages/service-area/[city].astro`) are the highest-leverage local-SEO surface on this site — each should carry its own `LocalBusiness`/`Service` schema scoped to that city (via `@data/serviceArea.ts` lat/lng), not a copy-pasted generic block.
-- Reuse real review data from `@data/reviews.ts` for `AggregateRating`/`Review` schema — never fabricate ratings or counts.
-- Add `FAQPage` schema on pages that render `FAQSection.astro`/`@data/faqs.ts`, matching the visible Q&A exactly (schema must mirror on-page content, not add hidden text).
+- Every page below the homepage should carry a `BreadcrumbList`.
+- Service pages use `Service` schema with `areaServed`; city pages use `buildLocalBusinessSchema({ city })`.
+- This is a service-area business: no street address and no map coordinates for the business.
+- **No `AggregateRating` or `Review` markup.** Ratings built from the site's own testimonials are self-serving; build tests reject them.
+- `FAQPage` markup must match the visible questions exactly. Google no longer shows FAQ rich results, so write FAQs for readers and do not add them for search display.
 
 ## Local SEO specifics (city pages, `serviceArea.ts`)
 

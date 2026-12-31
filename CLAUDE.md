@@ -10,7 +10,7 @@ npm run build     # Build production site to ./dist/
 npm run preview   # Preview the production build locally
 npm run lint      # ESLint (src/ and e2e/); `npm run lint:fix` to autofix
 npm run format    # Prettier (src/); `npm run format:check` to verify only
-npm test          # Vitest: unit tests + build-output checks (run `npm run build` first for the latter)
+npm test          # Vitest: unit tests + build-output and page-weight checks (run `npm run build` first for the latter)
 npm run test:e2e  # Playwright browser + axe tests against dist/ (run `npm run build` first)
 npx playwright test jobber --project=chromium   # One browser spec (projects: chromium, phone, firefox, webkit)
 npx vitest run tests/estimate.test.ts   # Run a single test file (add `-t "name"` for one test)
@@ -114,7 +114,7 @@ All site content is driven by TypeScript data files in `src/data/`:
 | `estimator.ts` | Calculator rates and `pricingStatus` (only `approved` rates are ever shown as dollars; also feeds service-page price ranges) |
 | `projectOptions.ts` | Shared vegetation/terrain/access options for the calculator and planner |
 | `projects.ts` | Verified project case studies (ships empty; see `docs/ADDING-PROJECTS.md`) |
-| `resources.ts` | Resource articles (`category`, `draft`); see `docs/ADDING-ARTICLES.md`. Unverified drafts live in `resourceDrafts.ts` with `[VERIFY: …]` notes; a test blocks publishing any article that still has one. Text may use `**bold**` and same-site `[links](/page/)` (`src/utils/richText.ts`); an array is a bulleted list; `priceTable` shows the calculator's prices, and a test rejects any other dollar figure in the cost article |
+| `resourceSchema.ts` | Front matter rules and category labels for resource articles. The articles are Markdown files in `src/content/resources/` (file name = slug; see `docs/ADDING-ARTICLES.md`). Drafts carry `draft: true` and `[VERIFY: …]` notes; a test blocks publishing any article that still has one. Links must be same-site; a line with only `[[price-table]]` shows the calculator's prices, and a test rejects any other dollar figure in the cost article |
 
 ### Structured data (JSON-LD)
 

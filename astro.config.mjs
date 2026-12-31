@@ -2,6 +2,7 @@
 import { defineConfig } from 'astro/config';
 
 import mdx from '@astrojs/mdx';
+import { satteri } from '@astrojs/markdown-satteri';
 import tailwindcss from "@tailwindcss/vite";
 
 import sitemap from '@astrojs/sitemap';
@@ -19,8 +20,11 @@ export default defineConfig({
    server: {
       port: 3030,
    },
+   // Article text is published as written: no automatic curly quotes or dashes.
+   markdown: { processor: satteri({ features: { smartPunctuation: false } }) },
    integrations: [
-      mdx(),
+      // MDX pages (including the legal pages) keep the default typography.
+      mdx({ processor: satteri() }),
       // Noindex pages (error pages, legal pages) must not be listed in the sitemap.
       sitemap({
          filter: (page) => !/[/](404|500|privacy|terms)[/]?$/.test(page),
