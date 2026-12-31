@@ -46,7 +46,7 @@ const rest = services.filter((s) => !leads.some((l) => l.anchor === s.anchor));
                     ? "(min-width: 1024px) 50vw, calc(100vw - 3rem)"
                     : "(min-width: 1024px) 20vw, (min-width: 640px) 40vw, calc(100vw - 3rem)"
                 }
-                quality={65}
+                quality={50}
                 class:list={["w-full object-cover", i === 0 ? "aspect-2/1 lg:aspect-auto lg:h-full" : "aspect-2/1 sm:aspect-auto sm:h-full"]}
                 style={service.photo.position && `object-position: ${service.photo.position}`}
                 loading="lazy"
