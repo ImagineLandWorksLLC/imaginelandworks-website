@@ -29,7 +29,7 @@ const related = relatedSlugs
         {related.map((service) => (
           <a
             href={`/services/${service.anchor}/`}
-            class="card bg-base-100 shadow-sm rounded-box hover:shadow-lg transition-shadow duration-200 group no-underline"
+            class="card bg-base-100 shadow-sm rounded-box hover:shadow-lg transition-shadow duration-(--motion-hover) group no-underline"
           >
             <div class="card-body gap-3 p-7">
               <p class="text-secondary font-heading text-xs uppercase tracking-widest">

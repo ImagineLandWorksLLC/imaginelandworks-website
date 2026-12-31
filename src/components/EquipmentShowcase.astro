@@ -30,22 +30,22 @@ const centerLast = equipment.length % 3 === 1;
       intro="Professional-grade machines, run by experienced operators. Here's what shows up to your job site."
     />
 
-    <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" role="list" data-reveal>
+    <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4" role="list">
       {equipment.map((item, i) => {
         const photo = photoFor(item.image);
         return (
-          <li class:list={["group flex items-start gap-5 rounded-box border border-base-300 bg-base-100 p-5 md:p-6 transition duration-500 hover:-translate-y-1 hover:shadow-lg hover:border-secondary/40 motion-reduce:transform-none", centerLast && i === equipment.length - 1 && "lg:col-start-2"]}>
+          <li class:list={["flex items-start gap-5 rounded-box border border-base-300 bg-base-100 p-5 md:p-6 transition-colors duration-(--motion-hover) hover:border-secondary/40", centerLast && i === equipment.length - 1 && "lg:col-start-2"]}>
             {photo ? (
               <Image
                 src={photo}
                 alt={item.name}
                 width={128}
                 height={128}
-                class="size-16 rounded-field object-cover shrink-0 transition-transform duration-500 group-hover:scale-110 motion-reduce:transform-none"
+                class="size-16 rounded-field object-cover shrink-0"
                 loading="lazy"
               />
             ) : (
-              <span class="flex size-14 items-center justify-center rounded-field bg-primary text-primary-content shrink-0 transition-transform duration-500 group-hover:scale-110 motion-reduce:transform-none" aria-hidden="true">
+              <span class="flex size-14 items-center justify-center rounded-field bg-primary text-primary-content shrink-0" aria-hidden="true">
                 <Fragment set:html={iconSvg(item.icon, "size-7")} />
               </span>
             )}

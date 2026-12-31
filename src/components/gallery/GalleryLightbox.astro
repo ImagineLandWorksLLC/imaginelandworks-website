@@ -2,10 +2,10 @@
 ---
 
 <dialog id="gallery-lightbox" class="modal" aria-labelledby="lightbox-title">
-  <div class="modal-box max-w-4xl w-11/12 bg-base-100 p-6">
+  <div class="modal-box max-lg:pt-[60px] max-w-4xl w-11/12 bg-base-100 p-6">
     <h2 id="lightbox-title" class="sr-only">Photo and video viewer</h2>
     <form method="dialog">
-      <button class="btn btn-sm btn-circle bg-base-100 absolute right-3 top-3 z-20" aria-label="Close">
+      <button class="btn tap-square btn-sm btn-circle bg-base-100 absolute right-3 top-3 z-20" aria-label="Close">
         &#10005;
       </button>
     </form>
@@ -14,7 +14,7 @@
       <button
         id="lightbox-prev"
         type="button"
-        class="btn btn-circle btn-primary shadow-md absolute left-0 z-10"
+        class="btn tap-square btn-circle btn-primary shadow-md absolute left-0 z-10"
         aria-label="Previous"
       >
         <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
@@ -25,7 +25,7 @@
       <button
         id="lightbox-next"
         type="button"
-        class="btn btn-circle btn-primary shadow-md absolute right-0 z-10"
+        class="btn tap-square btn-circle btn-primary shadow-md absolute right-0 z-10"
         aria-label="Next"
       >
         <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
@@ -43,3 +43,33 @@
     <button tabindex="-1" aria-hidden="true">Close</button>
   </form>
 </dialog>
+
+<style is:global>
+  /* A plain fade, in place of DaisyUI's scaling box. Not in a cascade layer, so it wins over
+     DaisyUI, which has no reduced-motion rule of its own. */
+  #gallery-lightbox {
+    transition:
+      visibility var(--motion-dialog) allow-discrete,
+      background-color var(--motion-dialog) ease-out,
+      opacity var(--motion-dialog) ease-out;
+  }
+  /* Visible at once on opening, so the browser can move focus inside. */
+  #gallery-lightbox[open] {
+    transition:
+      visibility 0s allow-discrete,
+      background-color var(--motion-dialog) ease-out,
+      opacity var(--motion-dialog) ease-out;
+  }
+  #gallery-lightbox .modal-box {
+    translate: none;
+    scale: none;
+    transition: opacity var(--motion-dialog) ease-out;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #gallery-lightbox,
+    #gallery-lightbox[open],
+    #gallery-lightbox .modal-box {
+      transition: none;
+    }
+  }
+</style>

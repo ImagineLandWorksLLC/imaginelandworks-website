@@ -39,8 +39,8 @@ const breadcrumbSchema = buildBreadcrumbSchema([
         and more to residential and commercial customers across central Florida.
       </p>
       <div class="flex flex-wrap gap-4">
-        <a href="/book/" class="btn btn-primary btn-lg" data-cta="estimate">Get a Free Estimate</a>
-        <a href={contact.phone.tel} class="btn btn-outline btn-primary btn-lg" data-cta="call">
+        <a href="/book/" class="btn tap btn-primary btn-lg" data-cta="estimate">Get a Free Estimate</a>
+        <a href={contact.phone.tel} class="btn tap btn-outline btn-primary btn-lg" data-cta="call">
           Call {contact.phone.display}
         </a>
       </div>
@@ -68,12 +68,12 @@ const breadcrumbSchema = buildBreadcrumbSchema([
         {serviceCities.map((city) => (
           <a
             href={`/service-area/${city.slug}/`}
-            class="card bg-base-100 shadow-sm border border-base-300 rounded-box hover:shadow-md hover:border-primary/30 transition-all duration-200 no-underline group"
+            class="card bg-base-100 shadow-sm border border-base-300 rounded-box hover:shadow-md hover:border-primary/30 transition-[box-shadow,border-color] duration-(--motion-hover) no-underline group"
           >
             <div class="card-body p-6 gap-3">
               <div class="flex items-center gap-2 text-accent-text">
                 <Fragment set:html={pinSvg} />
-                <span class="font-heading text-primary text-lg group-hover:text-secondary transition-colors duration-200">
+                <span class="font-heading text-primary text-lg group-hover:text-secondary transition-colors duration-(--motion-hover)">
                   {city.name}
                 </span>
               </div>
@@ -85,7 +85,7 @@ const breadcrumbSchema = buildBreadcrumbSchema([
               <p class="text-sm text-base-content/70 leading-relaxed line-clamp-3 mb-0">
                 {city.blurb}
               </p>
-              <span class="text-sm text-primary group-hover:text-secondary transition-colors duration-200 mt-auto">
+              <span class="text-sm text-primary group-hover:text-secondary transition-colors duration-(--motion-hover) mt-auto">
                 See services &rarr;
               </span>
             </div>

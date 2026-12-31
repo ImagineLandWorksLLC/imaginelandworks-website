@@ -75,14 +75,14 @@ function brandIconSvg(key: keyof typeof brandIcons, cls = "size-5") {
             <li class="py-5 first:pt-0">
               <a
                 href={contact.phone.tel}
-                class="flex items-center gap-4 group no-underline"
+                class="tap flex items-center gap-4 group no-underline"
               >
-                <span class="shrink-0 w-11 h-11 rounded-box bg-primary/10 text-primary flex items-center justify-center group-hover:bg-primary group-hover:text-primary-content transition-colors duration-200">
+                <span class="shrink-0 w-11 h-11 rounded-box bg-primary/10 text-primary flex items-center justify-center group-hover:bg-primary group-hover:text-primary-content transition-colors duration-(--motion-hover)">
                   <Fragment set:html={iconSvg(faPhone)} />
                 </span>
                 <div class="min-w-0">
                   <p class="text-xs uppercase tracking-widest text-base-content/70 mb-0.5">Phone</p>
-                  <p class="font-heading text-xl text-primary group-hover:text-secondary transition-colors duration-200 mb-0 truncate">
+                  <p class="font-heading text-xl text-primary group-hover:text-secondary transition-colors duration-(--motion-hover) mb-0 truncate">
                     {contact.phone.display}
                   </p>
                 </div>
@@ -94,14 +94,14 @@ function brandIconSvg(key: keyof typeof brandIcons, cls = "size-5") {
             <li class="py-5">
               <a
                 href={`mailto:${contact.email}`}
-                class="flex items-center gap-4 group no-underline"
+                class="tap flex items-center gap-4 group no-underline"
               >
-                <span class="shrink-0 w-11 h-11 rounded-box bg-primary/10 text-primary flex items-center justify-center group-hover:bg-primary group-hover:text-primary-content transition-colors duration-200">
+                <span class="shrink-0 w-11 h-11 rounded-box bg-primary/10 text-primary flex items-center justify-center group-hover:bg-primary group-hover:text-primary-content transition-colors duration-(--motion-hover)">
                   <Fragment set:html={iconSvg(faEnvelope)} />
                 </span>
                 <div class="min-w-0">
                   <p class="text-xs uppercase tracking-widest text-base-content/70 mb-0.5">Email</p>
-                  <p class="font-heading text-base text-primary group-hover:text-secondary transition-colors duration-200 mb-0 truncate">
+                  <p class="font-heading text-base text-primary group-hover:text-secondary transition-colors duration-(--motion-hover) mb-0 truncate">
                     {contact.email}
                   </p>
                 </div>
@@ -173,7 +173,7 @@ function brandIconSvg(key: keyof typeof brandIcons, cls = "size-5") {
             </div>
 
             <!-- 1. Primary: the estimate request form -->
-            <a href="/book/" class="btn btn-secondary btn-lg w-full gap-2.5" data-cta="estimate">
+            <a href="/book/" class="btn tap btn-secondary btn-lg w-full gap-2.5" data-cta="estimate">
               <Fragment set:html={iconSvg(faCalendarCheck, "size-5")} />
               Get a Free Estimate
             </a>
@@ -182,7 +182,7 @@ function brandIconSvg(key: keyof typeof brandIcons, cls = "size-5") {
             <div class="grid grid-cols-2 gap-3">
               <a
                 href={contact.phone.tel}
-                class="btn btn-lg btn-outline border-primary-content/50 text-primary-content hover:bg-primary-content hover:text-primary hover:border-primary-content gap-2"
+                class="btn tap btn-lg btn-outline border-primary-content/50 text-primary-content hover:bg-primary-content hover:text-primary hover:border-primary-content gap-2"
                 data-cta="call"
               >
                 <Fragment set:html={iconSvg(faPhone, "size-4")} />
@@ -190,7 +190,7 @@ function brandIconSvg(key: keyof typeof brandIcons, cls = "size-5") {
               </a>
               <a
                 href={textUsHref}
-                class="btn btn-lg btn-outline border-primary-content/50 text-primary-content hover:bg-primary-content hover:text-primary hover:border-primary-content gap-2"
+                class="btn tap btn-lg btn-outline border-primary-content/50 text-primary-content hover:bg-primary-content hover:text-primary hover:border-primary-content gap-2"
                 data-cta="text"
               >
                 <Fragment set:html={iconSvg(faCommentDots, "size-4")} />
@@ -203,7 +203,7 @@ function brandIconSvg(key: keyof typeof brandIcons, cls = "size-5") {
               href={contact.jobber.workRequestUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="link link-hover text-sm text-primary-content/85 text-center mt-1"
+              class="tap link link-hover flex items-center justify-center text-sm text-primary-content/85 text-center"
               data-cta="book-fallback"
             >
               Open the booking form on Jobber<span class="sr-only"> (opens in a new tab)</span>
@@ -227,13 +227,13 @@ function brandIconSvg(key: keyof typeof brandIcons, cls = "size-5") {
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="flex items-center gap-3 rounded-box border border-base-300 px-4 py-3 hover:border-primary/40 hover:bg-primary/5 transition-all duration-200 no-underline group"
+                  class="tap flex items-center gap-3 rounded-box border border-base-300 px-4 py-3 hover:border-primary/40 hover:bg-primary/5 transition-colors duration-(--motion-hover) no-underline group"
                   aria-label={`${label} — opens in a new tab`}
                 >
-                  <span class="shrink-0 text-base-content/70 group-hover:text-primary transition-colors duration-200">
+                  <span class="shrink-0 text-base-content/70 group-hover:text-primary transition-colors duration-(--motion-hover)">
                     <Fragment set:html={brandIconSvg(key)} />
                   </span>
-                  <span class="text-sm text-base-content/70 group-hover:text-primary transition-colors duration-200 leading-tight min-w-0">
+                  <span class="text-sm text-base-content/70 group-hover:text-primary transition-colors duration-(--motion-hover) leading-tight min-w-0">
                     {label}
                   </span>
                 </a>

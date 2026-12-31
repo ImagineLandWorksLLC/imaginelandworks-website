@@ -15,6 +15,7 @@ npm run build     # Production build in dist/
 npm run preview   # Serve the production build locally
 npm run lint      # ESLint
 npm test          # Unit tests, plus checks on dist/ (run the build first)
+npm run test:e2e  # Browser and accessibility tests on dist/ (first time: npx playwright install chromium firefox)
 ```
 
 No environment variables are required. `.env.example` describes one optional setting.

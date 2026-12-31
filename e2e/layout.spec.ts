@@ -1,0 +1,46 @@
+import { expect, KEY_PAGES, test } from "./fixtures";
+
+const overflow = () => document.documentElement.scrollWidth - document.documentElement.clientWidth;
+
+test.describe("no sideways scroll", () => {
+  // One browser is enough: this checks the layout, and sets its own sizes.
+  test.skip(({ isMobile }) => isMobile, "sizes are set here");
+
+  for (const path of KEY_PAGES) {
+    test(path, async ({ page }) => {
+      await page.goto(path);
+      for (const width of [320, 390, 768, 1024, 1280, 1440, 1920]) {
+        await page.setViewportSize({ width, height: 900 });
+        expect(await page.evaluate(overflow), `${width}px`).toBeLessThanOrEqual(0);
+      }
+      // 1280px screen zoomed to 200% (640px); 400% is the 320px case above. Then a rotated phone.
+      for (const [width, height] of [
+        [640, 450],
+        [844, 390],
+      ] as const) {
+        await page.setViewportSize({ width, height });
+        expect(await page.evaluate(overflow), `${width}x${height}`).toBeLessThanOrEqual(0);
+      }
+    });
+  }
+});
+
+test("larger browser text does not push the page sideways", async ({
+  page,
+  browserName,
+  isMobile,
+}) => {
+  test.skip(browserName !== "chromium" || isMobile, "uses a Chromium setting");
+  const client = await page.context().newCDPSession(page);
+  await client.send("Page.setFontSizes", { fontSizes: { standard: 24, fixed: 20 } });
+  for (const path of ["/", "/book/", "/gallery/"]) {
+    await page.goto(path);
+    expect(
+      parseFloat(await page.evaluate(() => getComputedStyle(document.documentElement).fontSize))
+    ).toBeGreaterThan(20);
+    for (const width of [390, 768, 1280]) {
+      await page.setViewportSize({ width, height: 900 });
+      expect(await page.evaluate(overflow), `${path} at ${width}px`).toBeLessThanOrEqual(0);
+    }
+  }
+});
