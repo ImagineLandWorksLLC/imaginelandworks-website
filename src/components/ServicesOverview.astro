@@ -6,13 +6,16 @@ import type { Service } from "@data/services";
 import { iconSvg } from "@utils/icons";
 import { resolveServiceImage } from "@utils/images";
 import SectionHeader from "@components/SectionHeader.astro";
+import SeeAlso from "@components/SeeAlso.astro";
 
 interface Props {
   services: Service[];
   title?: string;
+  /** One line of links under the cards. */
+  seeAlso?: string;
 }
 
-const { services, title = "What We Do" } = Astro.props;
+const { services, title = "What We Do", seeAlso } = Astro.props;
 
 const leads = services
   .filter((s) => s.featured && s.leadPhoto)
@@ -28,10 +31,10 @@ const rest = services.filter((s) => !leads.some((l) => l.anchor === s.anchor));
     <ul class="grid grid-cols-1 lg:grid-cols-2 gap-5" role="list">
       {leads.map((service, i) => (
         <li class:list={[i === 0 && "lg:row-span-2"]}>
-          <a
-            href={`/services/${service.anchor}/`}
+          <!-- The title is the link, stretched over the card, so its name stays short for screen readers. -->
+          <div
             class:list={[
-              "service-card group relative flex h-full flex-col rounded-box border border-base-300 bg-base-100 transition-shadow duration-(--motion-hover) hover:shadow-lg focus-visible:shadow-lg",
+              "service-card group relative flex h-full flex-col rounded-box border border-base-300 bg-base-100 transition-shadow duration-(--motion-hover) hover:shadow-lg has-[a:focus-visible]:shadow-lg",
               i > 0 && "sm:flex-row",
             ]}
           >
@@ -56,19 +59,23 @@ const rest = services.filter((s) => !leads.some((l) => l.anchor === s.anchor));
               </p>
             </div>
             <div class="flex flex-col p-5 md:p-6">
-              <h3 class="text-2xl text-primary mb-2">{service.title}</h3>
+              <h3 class="text-2xl text-primary mb-2">
+                <a href={`/services/${service.anchor}/`} class="rounded-field after:absolute after:inset-0 after:z-2 after:rounded-box">{service.title}</a>
+              </h3>
               <p class="mb-0 text-base-content/80 leading-relaxed">{service.description}</p>
-              <span class="mt-4 inline-flex items-center gap-2 font-heading tracking-wide text-secondary">
+              <span aria-hidden="true" class="mt-4 inline-flex items-center gap-2 font-heading tracking-wide text-secondary">
                 See {service.title.toLowerCase()}
-                <span class="transition-[translate] duration-(--motion-hover) motion-safe:group-hover:translate-x-[3px] motion-safe:group-focus-visible:translate-x-[3px]">
+                <span class="transition-[translate] duration-(--motion-hover) motion-safe:group-hover:translate-x-[3px] motion-safe:group-has-[a:focus-visible]:translate-x-[3px]">
                   <Fragment set:html={iconSvg("arrow-right", "size-3.5")} />
                 </span>
               </span>
             </div>
-          </a>
+          </div>
         </li>
       ))}
     </ul>
+
+    {seeAlso && <SeeAlso text={seeAlso} />}
 
     <h3 class="text-xl text-primary mt-10 mb-2">We also do</h3>
     <ul class="grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3" role="list">
@@ -106,7 +113,7 @@ const rest = services.filter((s) => !leads.some((l) => l.anchor === s.anchor));
     transition: transform var(--motion-hover) ease-out;
   }
   .service-card:hover::before,
-  .service-card:focus-visible::before {
+  .service-card:has(a:focus-visible)::before {
     transform: scaleX(1);
   }
   @media (prefers-reduced-motion: reduce) {

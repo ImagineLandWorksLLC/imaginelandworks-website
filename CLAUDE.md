@@ -46,6 +46,7 @@ layout: "@layouts/DefaultLayout.astro"
 
 - **Sticky header:** `<header>` is `sticky top-0 z-50`. `body` must keep `min-height: 100%`, not `height`, or the header releases after one screen. Anything with its own high z-indexes (Leaflet uses 400-1000) needs `isolate` on its container, or it covers the header.
 - **`--header-h`** is published by `src/utils/siteNav.ts` from `.nav-bar` only. Measuring the whole `<header>` feeds the open mobile menu's height back into its own limit and makes it bounce.
+- **Header row sizes** use container queries (`@max-[389px]/nav:`), not screen widths, which include a scrollbar that takes up space. `e2e/scrollbars.spec.ts` checks 280-480px with real scrollbars; Playwright hides them by default.
 - **`compressHTML: true`** in `astro.config.mjs` is deliberate: Astro 7's default drops the space around inline links and bold text on their own source line.
 - `tests/interactions.test.ts` guards the header and map rules by matching source text, so an equivalent refactor may need the test updated.
 
@@ -113,7 +114,7 @@ All site content is driven by TypeScript data files in `src/data/`:
 | `estimator.ts` | Calculator rates and `pricingStatus` (only `approved` rates are ever shown as dollars; also feeds service-page price ranges) |
 | `projectOptions.ts` | Shared vegetation/terrain/access options for the calculator and planner |
 | `projects.ts` | Verified project case studies (ships empty; see `docs/ADDING-PROJECTS.md`) |
-| `resources.ts` | Resource articles (`category`, `draft`); see `docs/ADDING-ARTICLES.md`. Unverified drafts live in `resourceDrafts.ts` with `[VERIFY: …]` notes; a test blocks publishing any article that still has one |
+| `resources.ts` | Resource articles (`category`, `draft`); see `docs/ADDING-ARTICLES.md`. Unverified drafts live in `resourceDrafts.ts` with `[VERIFY: …]` notes; a test blocks publishing any article that still has one. Text may use `**bold**` and same-site `[links](/page/)` (`src/utils/richText.ts`); an array is a bulleted list; `priceTable` shows the calculator's prices, and a test rejects any other dollar figure in the cost article |
 
 ### Structured data (JSON-LD)
 
@@ -144,7 +145,7 @@ All site content is driven by TypeScript data files in `src/data/`:
 | Change footer links or columns | `src/components/NavFooter.astro` |
 | Edit global colors/theme | `src/assets/css/app.css` (DaisyUI theme block) |
 | Edit heading/body font sizes | `src/assets/css/app.css` (`@layer base` block) |
-| Change the OG share image | Replace `src/assets/images/og-default.png` (keep dimensions 1200×630) |
+| Change the OG share image | `scripts/generate-share-image.mjs`, which writes `src/assets/images/og-default.png` (1200×630; a build test checks every page's image size) |
 | Add JSON-LD schema to a page | Import `Schema.astro`, pass a schema object; use `buildBreadcrumbSchema` from `@utils/schema` |
 
 ### Pure logic modules (unit-tested in `tests/`)
@@ -162,7 +163,7 @@ All site content is driven by TypeScript data files in `src/data/`:
 
 ### Images
 
-Service and project photos live in `src/assets/images/{services,projects}/` and are resolved with `resolveServiceImage()` (`src/utils/images.ts`) so Astro optimizes them. Do not put photos in `public/`.
+Service and project photos live in `src/assets/images/{services,projects}/` and are resolved with `resolveServiceImage()` (`src/utils/images.ts`) so Astro optimizes them. Do not put photos in `public/`. The repository is public: run `node scripts/strip-photo-location.mjs <files>` on new JPEGs before committing (a test fails on GPS data). Photos no page uses go in `src/assets/images/unused/`, because Astro copies every original in the two folders above into the build.
 
 ### Extra docs
 
@@ -173,7 +174,7 @@ Service and project photos live in `src/assets/images/{services,projects}/` and 
 ### Conversion UI
 
 - Phone links always use `contact.phone.tel` (E.164; a build test enforces one format).
-- `MobileActionBar.astro` (sticky Call / Free Estimate, below `lg`) is rendered by `DefaultLayout`; `/book/` uses `BookingLayout` and has none.
+- `MobileActionBar.astro` (sticky Call / Free Estimate, below `lg`) is rendered by `DefaultLayout` and waits while a hero's own buttons (`data-hero-actions`) are on screen (`src/utils/actionBar.ts`); `/book/` uses `BookingLayout` and has none.
 - Text links use `textUsHref` from `src/utils/textHandoff.ts` (built from `contact.phone.tel`). "Text this to us" buttons (`TextHandoffButton.astro`, on the calculator, planner and `/book/` summary) build an `sms:` link with the summary only when clicked, copy it too, and never send it anywhere else; see `docs/JOBBER.md`.
 - Phone, text, email and estimate links carry `data-cta="call|text|email|estimate|book-fallback"` (a build test checks); `src/utils/track.ts` raises an `ilw:cta` DOM event and sends nothing. Any analytics tool needs an owner decision and a Privacy Policy update first.
 - The estimate calculator has a Simple view (default: service + lot-size slider) and a Detailed view (the same slider plus site details). The slider's last step means "more than the largest size" and returns a custom estimate. ZIP never affects or blocks the price. `/?service=<slug>#estimate` opens it on that service.

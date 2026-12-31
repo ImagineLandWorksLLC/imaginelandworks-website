@@ -3,7 +3,10 @@ import { resourceDrafts } from "@data/resourceDrafts";
 
 export interface ResourceSection {
   heading?: string;
-  paragraphs: string[];
+  /** Shows the calculator's planning prices by lot size, above the paragraphs. */
+  priceTable?: boolean;
+  /** Text may use **bold** and same-site [links](/page/). An array inside is a bulleted list. */
+  paragraphs: (string | string[])[];
 }
 
 export type ResourceCategory = "pricing-planning" | "regulations-permitting" | "building-tips" | "maintenance";
@@ -37,59 +40,135 @@ export const resources: Resource[] = [
     slug: "land-clearing-cost-florida",
     eyebrow: "Pricing & Planning",
     category: "pricing-planning",
+    // Dollar figures in the text must match src/data/estimator.ts (tests/resources.test.ts checks).
     title: "How Much Does Land Clearing Cost in Florida?",
     shortDescription:
-      "The main factors that drive land clearing pricing in Florida, and how to get an accurate estimate for your property.",
+      "Our planning price ranges for land clearing, forestry mulching and bush hogging by lot size, and what moves the price up or down.",
     seoTitle: "Land Clearing Cost in Florida",
     seoDescription:
-      "Learn what drives land clearing costs in Florida, from acreage and vegetation density to debris removal, and how to get an accurate quote for your property.",
+      "See our planning prices to clear land in Lakeland and Polk County, FL, by lot size, and how trees, stumps, access and hauling change the cost.",
     publishDate: "2026-07-14",
-    updatedDate: "2026-12-25",
+    updatedDate: "2026-12-31",
     body: [
       {
         paragraphs: [
-          "Land clearing cost is one of the first questions property owners ask before starting a project, and it's also one of the hardest to answer with a single number. Every property is different, and a handful of factors combine to determine the final price of your project.",
+          "For most jobs, we plan on $4,500 to $8,000 per acre for land clearing in Lakeland and Polk County. Small lots are priced by our minimum charge, which is $2,500 to $4,000. Lighter work costs less: forestry mulching is $1,500 to $3,000 per acre, and bush hogging is $200 to $600 per acre.",
+          "These are planning ranges, not quotes. They help you set a budget before anyone has seen the land. Your price comes from a site visit and a written estimate.",
         ],
       },
       {
-        heading: "What Drives the Cost of Land Clearing",
+        heading: "What Land Clearing Costs in Lakeland and Polk County",
+        priceTable: true,
         paragraphs: [
-          "Acreage is the biggest factor, but it isn't the only one. A one-acre lot covered in dense palmetto and mature hardwoods can cost more to clear than a five-acre pasture with scattered brush. The type and density of vegetation, the number and size of trees, stump removal needs, and how far equipment has to travel across the property all factor into the estimate.",
-          "Access matters too. A lot with a wide, clear driveway is faster and cheaper to clear than a wooded parcel that requires cutting an access path just to get equipment to the work area. Debris handling is another variable: hauling material off-site typically costs more than chipping or mulching it in place.",
-          "Finally, any environmental review triggered by wetlands, protected species habitat, or local ordinances can add time (and sometimes cost) to a project. This varies significantly by county and even by parcel, which is why a site visit is the only reliable way to scope a project accurately.",
+          "For another size, use our [land clearing cost calculator](/?service=land-clearing#estimate). It covers a quarter acre up to 10 acres.",
         ],
       },
       {
-        heading: "Typical Price Ranges",
+        heading: "Quarter-Acre Lots and the Minimum Charge",
         paragraphs: [
-          "As a general starting point, land clearing in Central Florida often falls somewhere in the range of a few thousand dollars per acre, with heavily wooded or hard-to-access lots trending toward the higher end and open, lightly vegetated lots trending lower. Treat any online range, including the sample pricing shown on our land clearing page, as a starting point for budgeting, not a quote — the only way to know your actual cost is a walk of the property.",
+          "A small lot costs more per acre than a large one. Every job has a minimum charge, whatever the size of the lot.",
+          "For [land clearing](/services/land-clearing/), the minimum is $2,500 to $4,000. It sets the whole range for any lot from a quarter acre to a half acre, so both sizes show the same price in the table. If you have a few small areas to clear on one property, ask us to look at them all in the same visit.",
         ],
       },
       {
-        heading: "Getting an Accurate Quote",
+        heading: "One Acre",
         paragraphs: [
-          "The fastest way to get a real number is a free, no-obligation site visit. We walk the property, assess vegetation, terrain, and access, and give you a written estimate before any work begins, so you can see what is and isn't included.",
+          "Plan on $4,500 to $8,000 to clear one acre. The range is wide because two one-acre lots can be very different jobs. An open lot with some brush and a wide gate is one kind of job. A lot full of mature trees with a narrow way in is another.",
+        ],
+      },
+      {
+        heading: "Several Acres",
+        paragraphs: [
+          "For land clearing, multiply the per-acre range by the number of acres. Two acres is $9,000 to $16,000, and five acres is $22,500 to $40,000. We price anything over 10 acres individually.",
+          "You may not need the whole property cleared. If you are building on part of it, ask for a price on the house site and driveway, with a lighter method or no work on the rest.",
+        ],
+      },
+      {
+        heading: "What Moves the Price",
+        paragraphs: [
+          "We don't add a set percentage for any of these. We look at them on the site visit and price the job as a whole.",
+          [
+            "**What is growing there.** Thick brush and mature trees take more work than grass and small brush, so they can raise the price.",
+            "**Getting equipment in.** A narrow gate, a fence or soft ground can raise the price.",
+            "**The ground.** Sloped, uneven or wet ground can raise the price.",
+            "**Trees you want to keep.** Mark them before the visit so the estimate covers working around them.",
+            "**What happens to the debris.** Hauling it away costs more than chipping it and leaving it on site.",
+            "**Permits and surveys.** Our planning ranges don't include them. Rules depend on where the property is, so read our guide to [land clearing permits in Florida](/resources/land-clearing-permits-florida/) before you set a date.",
+          ],
+        ],
+      },
+      {
+        heading: "Clearing, Mulching or Bush Hogging?",
+        paragraphs: [
+          "The method makes a big difference to the price, so choose by what you want to do with the land next.",
+          "**Land clearing** removes trees and brush. It is the usual choice before building. One acre is $4,500 to $8,000.",
+          "**[Forestry mulching](/services/mulching/)** grinds brush and trees where they stand. The mulch stays on the ground and there is nothing to haul. The roots stay too, so it is usually not the choice for a building pad. One acre is $1,500 to $3,000. You can [price mulching in the calculator](/?service=mulching#estimate).",
+          "**[Bush hogging](/services/bush-hogging/)** cuts tall grass and light brush. The roots stay and the growth comes back, so it suits upkeep. One acre is $200 to $600. You can [price bush hogging in the calculator](/?service=bush-hogging#estimate).",
+          "A larger lot can cost less than a small one if it needs a lighter method. Bush hogging five acres is $1,000 to $3,000, which is less than clearing one acre.",
+        ],
+      },
+      {
+        heading: "Stumps, Hauling and Grading",
+        paragraphs: [
+          "These three cause the most confusion when people compare prices. We include each one only when your written estimate lists it.",
+          [
+            "**Stumps.** Cutting down a tree and removing its stump are separate work. The number and size of the stumps affect the price. If you are building, tell us, because stumps and roots in the building area need a plan.",
+            "**Hauling and disposal.** We can chip material on site, haul it away, or do some of each. Hauling adds trucking and disposal costs.",
+            "**Grading and fill.** Clearing does not leave a finished building pad. Grading, leveling and compaction are part of [site preparation](/services/site-preparation/), which we price after seeing your plans and the lot.",
+          ],
+        ],
+      },
+      {
+        heading: "What a Written Estimate Should List",
+        paragraphs: [
+          "Two prices can look far apart because they cover different work. Before you compare them, check that each one says:",
+          [
+            "which areas will be cleared, and which trees stay;",
+            "whether stumps are ground down, pulled out or left;",
+            "whether debris is hauled away, chipped or left on site;",
+            "whether any grading or fill is included;",
+            "who applies for any permits;",
+            "the price, and how changes are handled if you add or remove work.",
+          ],
+          "If something isn't listed, ask before you agree to the work.",
+        ],
+      },
+      {
+        heading: "Get a Price for Your Property",
+        paragraphs: [
+          "Start with the [cost calculator](/?service=land-clearing#estimate) if you want a rough number today. If you're not sure which service you need, the [project planner](/plan-your-project/) asks a few questions and suggests one.",
+          "When you're ready, [request a free estimate](/book/). We'll look at the property with you and put the scope and price in writing. There is no obligation.",
         ],
       },
     ],
     faqs: [
       {
-        question: "What's the average cost per acre to clear land in Florida?",
+        question: "How much does it cost to clear a quarter-acre lot in Lakeland?",
         answer:
-          "It varies widely based on vegetation density, tree size, access, and debris handling. Lightly vegetated, easily accessible lots cost less per acre than densely wooded or hard-to-reach parcels. A free site visit is the most reliable way to get an accurate number for your property.",
+          "Plan on $2,500 to $4,000, which is our minimum charge for land clearing. Mulching the same lot is $1,000 to $1,800, and bush hogging is $200 to $600. These are planning ranges, not quotes.",
       },
       {
-        question: "Does stump grinding cost extra?",
+        question: "How much does it cost to clear one acre in Florida?",
         answer:
-          "It can. The size, number, and depth of the stumps all affect the price. Stump grinding and root removal are included only when your written estimate lists them, so point out any stumps you want gone during the site visit.",
+          "In Lakeland and Polk County, we plan on $4,500 to $8,000 per acre for land clearing. Prices elsewhere in Florida may differ. Trees, access, ground conditions and debris all affect the final price.",
       },
       {
-        question: "Is it cheaper to haul debris away or mulch it on-site?",
+        question: "Is stump removal included in the price?",
         answer:
-          "Mulching or chipping vegetation in place is generally more cost-effective than hauling debris off-site, since it avoids trucking and disposal fees. It also leaves a layer of mulch covering the ground.",
+          "Only when your written estimate lists it. Point out any stumps you want gone during the site visit so they are priced with the rest of the job.",
+      },
+      {
+        question: "Is it cheaper to haul debris away or leave it on site?",
+        answer:
+          "Leaving it on site usually costs less, because hauling adds trucking and disposal costs. Forestry mulching leaves the material on the ground as mulch, so there is nothing to haul.",
+      },
+      {
+        question: "Is forestry mulching cheaper than land clearing?",
+        answer:
+          "Yes, on our planning ranges. One acre is $1,500 to $3,000 for mulching and $4,500 to $8,000 for clearing. Mulching leaves the roots in the ground, so it is usually not the choice for a building pad.",
       },
     ],
-    relatedServiceSlugs: ["land-clearing", "site-preparation", "excavation"],
+    relatedServiceSlugs: ["land-clearing", "mulching", "bush-hogging"],
   },
   {
     slug: "land-clearing-permits-florida",
@@ -109,7 +188,7 @@ export const resources: Resource[] = [
     body: [
       {
         paragraphs: [
-          "One of the most common questions property owners ask is whether they need a permit before clearing land. The answer depends on where the property is, what is on it and what you plan to do with it. Rules in unincorporated Polk County can differ from the rules just across a city line. This is general information, not legal advice.",
+          "One of the most common questions property owners ask is whether they need a permit before [clearing land](/services/land-clearing/). The answer depends on where the property is, what is on it and what you plan to do with it. Rules in unincorporated Polk County can differ from the rules just across a city line. This is general information, not legal advice.",
         ],
       },
       {
@@ -198,7 +277,7 @@ export const resources: Resource[] = [
       {
         heading: "2. Ignoring Drainage and Water Flow",
         paragraphs: [
-          "Florida's flat terrain and heavy seasonal rainfall make drainage planning essential, not optional. Clearing and grading a site without accounting for where water will flow afterward can lead to standing water, erosion, or water pooling against your future foundation. Rough drainage and swale planning should happen during site preparation, not after the fact.",
+          "Florida's flat terrain and heavy seasonal rainfall make drainage planning essential, not optional. Clearing and grading a site without accounting for where water will flow afterward can lead to standing water, erosion, or water pooling against your future foundation. Rough drainage and swale planning should happen during [site preparation](/services/site-preparation/), not after the fact.",
         ],
       },
       {
@@ -210,7 +289,7 @@ export const resources: Resource[] = [
       {
         heading: "4. Not Planning for Debris Removal",
         paragraphs: [
-          "Trees, stumps, brush, and old structures all have to go somewhere. Property owners sometimes underestimate how much debris a clearing project generates, or assume it will be handled automatically. Confirm upfront whether debris will be hauled away, chipped on-site, or a combination of both, so there's no confusion (or extra cost) once the project is underway.",
+          "Trees, stumps, brush, and old structures all have to go somewhere. Property owners sometimes underestimate how much debris a [clearing project](/services/land-clearing/) generates, or assume it will be handled automatically. Confirm upfront whether debris will be hauled away, chipped on-site, or a combination of both, so there's no confusion (or extra cost) once the project is underway.",
         ],
       },
       {
@@ -275,7 +354,7 @@ export const resources: Resource[] = [
       {
         heading: "Why a Site Visit Beats an Online Number",
         paragraphs: [
-          "Every one of these factors is easier to judge in person than from a description. That's why we price excavation after looking at the site rather than from an online calculator. Our project planner can help you organize the details first, and a free estimate gets you a real number.",
+          "Every one of these factors is easier to judge in person than from a description. That's why we price [excavation](/services/excavation/) after looking at the site rather than from an online calculator. Our [project planner](/plan-your-project/) can help you organize the details first, and a free estimate gets you a real number.",
         ],
       },
     ],
@@ -327,7 +406,7 @@ export const resources: Resource[] = [
       {
         heading: "The Cost of Waiting",
         paragraphs: [
-          "Once saplings turn into small trees, a bush hog may no longer be enough, and the job can turn into forestry mulching or land clearing, which takes more time and heavier equipment. Regular cuts are usually the simpler way to keep land open.",
+          "Once saplings turn into small trees, a bush hog may no longer be enough, and the job can turn into [forestry mulching](/services/mulching/) or [land clearing](/services/land-clearing/), which takes more time and heavier equipment. Regular cuts are usually the simpler way to keep land open.",
           "Want a schedule that fits your property? Request a free estimate and we'll talk through how often your land needs attention.",
         ],
       },

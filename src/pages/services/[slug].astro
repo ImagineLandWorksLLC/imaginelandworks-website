@@ -22,6 +22,7 @@ import { serviceCities } from "@data/serviceArea";
 import { buildBreadcrumbSchema, buildLocalBusinessSchema, SITE_URL } from "@utils/schema";
 import PricingRange from "@components/services/PricingRange.astro";
 import { getEstimateService } from "@data/estimator";
+import SeeAlso from "@components/SeeAlso.astro";
 import { ESTIMATE_DISCLAIMER } from "@utils/estimate";
 import { resources } from "@data/resources";
 import { getResourcesForService } from "@utils/resources";
@@ -136,11 +137,14 @@ const breadcrumbSchema = buildBreadcrumbSchema([
       {["land-clearing", "excavation", "site-preparation"].includes(service.anchor) && (
         <p class="mt-8 mb-0"><a href="/about/#equipment" class="tap inline-flex items-center text-primary underline underline-offset-4 hover:no-underline">See the equipment we use</a></p>
       )}
+      {service.seeAlso && !pricing && <SeeAlso text={service.seeAlso} />}
     </div>
   </section>
 
   {pricing && (
-    <PricingRange {...pricing} serviceName={service.title} slug={service.anchor} />
+    <PricingRange {...pricing} serviceName={service.title} slug={service.anchor}>
+      {service.seeAlso && <SeeAlso text={service.seeAlso} />}
+    </PricingRange>
   )}
 
   <ServiceProcess steps={service.processSteps} />

@@ -4,6 +4,7 @@
  */
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join, relative, sep } from "node:path";
+import sharp from "sharp";
 import { describe, expect, it } from "vitest";
 import { contact, googleBusiness } from "@data/contact";
 import { projects } from "@data/projects";
@@ -40,6 +41,17 @@ describe.skipIf(!hasDist)("build output", () => {
   it("keeps every service and resource URL", () => {
     for (const s of serviceSections) expect(page(`/services/${s.anchor}/`), s.anchor).not.toBe("");
     for (const r of resources.filter((r) => !r.draft)) expect(page(`/resources/${r.slug}/`), r.slug).not.toBe("");
+  });
+
+  it("share images exist, are large enough, and are the size the page says", async () => {
+    for (const p of content) {
+      const og = (name: string) => p.html.match(new RegExp(`property="og:image${name}" content="([^"]+)"`))?.[1];
+      const file = join(DIST, new URL(og("")!).pathname);
+      const { width, height } = await sharp(file).metadata();
+      expect([String(width), String(height)], `${p.route} ${file}`).toEqual([og(":width"), og(":height")]);
+      expect(width, p.route).toBeGreaterThanOrEqual(1100);
+      expect(width! / height!, p.route).toBeCloseTo(1200 / 630, 1);
+    }
   });
 
   it("never publishes drafts or unpublished projects", () => {

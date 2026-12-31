@@ -126,6 +126,9 @@ and a Google search URL whose query was misspelled ("landwork").
   Central Florida is a regional page.
 - **Why:** City pages share most of their wording, so search engines may treat them as near-duplicates. These fields
   render only when set (`serviceArea.ts`), and generic filler would defeat the purpose.
+- **Questions to ask per city:** Have you done a job here, what was it, and may we show it? How long is the drive? What
+  do people here call for most (up to three services)? How big are the lots? Update a page once it has one real job or
+  two specific answers, Lakeland first.
 - **Unlocks:** Genuinely local city pages. Each page already links its three nearest service areas.
 
 ## 8. Homepage metrics
@@ -195,7 +198,11 @@ The redesign added no new claims. These existing ones were noticed and left unch
 
 ## Future projects
 
-- **Lakeland page title.** It may compete with the land clearing page for the same searches. Decide with Search Console
-  data, not before.
+- **Lakeland and land clearing page titles.** The two may compete for "land clearing in Lakeland". Links on the home and
+  Lakeland pages point to `/services/land-clearing/` as the main page. Decide title and heading changes with Search
+  Console data, not before. Ready wording: "Lot & Land Clearing in Lakeland, FL" for the service page and "Site Work in
+  Lakeland, FL" for the city page.
+- **Pricing article title.** It keeps "in Florida", which is how people phrase cost searches. The text covers Lakeland
+  and Polk County prices.
 - **Make the Firefox and WebKit browser tests mandatory** after ten clean CI runs in a row. Real failures there need
   fixing before that too.

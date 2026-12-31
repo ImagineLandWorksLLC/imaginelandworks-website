@@ -3,6 +3,7 @@ import DefaultLayout from "@layouts/DefaultLayout.astro";
 import Schema from "@components/Schema.astro";
 import Breadcrumb from "@components/services/Breadcrumb.astro";
 import ServicesOverview from "@components/ServicesOverview.astro";
+import SeeAlso from "@components/SeeAlso.astro";
 import Testimonials from "@components/Testimonials.astro";
 import FreeEstimateCTA from "@components/FreeEstimateCTA.astro";
 import { serviceCities } from "@data/serviceArea";
@@ -59,7 +60,7 @@ const breadcrumbSchema = buildBreadcrumbSchema([
       {city.travelNote && (
         <p class="text-base-content/70 text-sm uppercase tracking-wide -mt-4 mb-8">{city.travelNote}</p>
       )}
-      <div class="flex flex-wrap gap-4">
+      <div class="flex flex-wrap gap-4" data-hero-actions>
         <a href="/book/" class="btn tap btn-brand btn-lg" data-cta="estimate">Get a Free Estimate</a>
         <a href={contact.phone.tel} class="btn tap btn-outline btn-primary btn-lg" data-cta="call">
           Call {contact.phone.display}
@@ -72,6 +73,10 @@ const breadcrumbSchema = buildBreadcrumbSchema([
         <p class="mt-3 mb-0 text-base-content/80">
           <span class="font-semibold">{city.name} ZIP codes:</span> {zips.join(", ")}
         </p>
+      )}
+      {/* Lakeland only: the service page is the main page for this search, and says more. */}
+      {city.slug === "lakeland" && (
+        <SeeAlso class="mt-3" text="For what a job includes and planning prices per acre, see [land clearing in Lakeland](/services/land-clearing/)." />
       )}
     </div>
   </section>
