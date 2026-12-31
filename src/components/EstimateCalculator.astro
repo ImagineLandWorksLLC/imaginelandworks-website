@@ -406,8 +406,16 @@ const overMax = maxAcres + sliderStep;
     }
     // Service pages link here as /?service=mulching#estimate. Only a known service name is used.
     const asked = getEstimateService(new URLSearchParams(location.search).get("service") ?? "");
-    if (asked) serviceSelect.value = asked.slug;
+    if (asked) {
+      serviceSelect.value = asked.slug;
+      touched = true; // They chose this service, so their summary can carry it.
+    }
 
     update();
+    // Going back can restore the visitor's earlier choices after this ran; show the price for those.
+    window.addEventListener("pageshow", () => {
+      acres = Number(acreageInput.value);
+      update();
+    });
   }
 </script>

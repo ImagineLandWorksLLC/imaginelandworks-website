@@ -211,7 +211,11 @@ const tiles = resolvedTiles.filter(({ item, meta, full }) => item.kind === "befo
     const radios = Array.from(filter.querySelectorAll<HTMLInputElement>("input[type=radio]"));
     const fromHash = decodeURIComponent(location.hash.replace(/^#/, ""));
     const initial = radios.find((r) => r.value === fromHash);
-    if (initial) initial.checked = true;
+    if (initial) {
+      initial.checked = true;
+      // On phones the chips scroll sideways: bring the chosen one into the row.
+      filter.scrollLeft = (initial.closest("label")?.offsetLeft ?? 0) - 24;
+    }
     applyFilter(initial ? initial.value : "all");
     radios.forEach((r) =>
       r.addEventListener("change", () => {
