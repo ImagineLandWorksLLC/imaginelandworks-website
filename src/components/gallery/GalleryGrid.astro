@@ -64,8 +64,8 @@ const tiles = resolvedTiles.filter(({ item, meta, full }) => item.kind === "befo
               src={meta}
               alt={video ? `Play video: ${photo.alt}` : photo.alt}
               width={1000}
-              widths={[400, 600, 800, 1000]}
-              quality={60}
+              widths={[400, 640, 800, 1000]}
+              quality={50}
               sizes="(min-width: 1024px) 380px, (min-width: 640px) 45vw, calc(100vw - 3rem)"
               class="w-full aspect-4/3 object-cover"
               priority={i === 0}

@@ -43,7 +43,7 @@ const single = photo(service("mulching")?.galleryPhotos?.[1]);
                   width={600}
                   widths={[200, 400, 600]}
                   sizes="(min-width: 1024px) 200px, (min-width: 768px) 25vw, 50vw"
-                  quality={65}
+                  quality={50}
                   class="w-full aspect-3/4 object-cover"
                   loading="lazy"
                 />
@@ -61,7 +61,7 @@ const single = photo(service("mulching")?.galleryPhotos?.[1]);
           width={900}
           widths={[400, 640, 900]}
           sizes="(min-width: 1024px) 400px, calc(100vw - 3rem)"
-          quality={65}
+          quality={50}
           class="w-full aspect-3/2 lg:aspect-auto lg:h-0 lg:grow object-cover rounded-box"
           loading="lazy"
         />
