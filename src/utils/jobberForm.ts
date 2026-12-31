@@ -13,7 +13,14 @@
  *   any → ready                      loaded and confirmed
  *   any but ready → failed           script blocked, or Jobber shows its own error
  */
-export type JobberState = "loading" | "slow" | "present" | "unconfirmed" | "ready" | "fallback" | "failed";
+export type JobberState =
+  | "loading"
+  | "slow"
+  | "present"
+  | "unconfirmed"
+  | "ready"
+  | "fallback"
+  | "failed";
 export type JobberEvent = "slow" | "timeout" | "loaded" | "grace" | "confirmed" | "error";
 
 export const SLOW_MS = 5_000;
@@ -99,12 +106,13 @@ export function loadJobberForm(container: HTMLElement): void {
   // press anywhere counts, because the swap also moves everything below the form.
   // It waits until they leave, or press "Show the form".
   const inUse = () =>
-    pointerDown ||
     fallback.contains(document.activeElement) ||
     (window.matchMedia("(hover: hover)").matches && fallback.matches(":hover"));
 
   const confirm = (force = false) => {
     if (!loaded || !confirmed) return;
+    // Change nothing mid-press, not even the button: it would push the page down. Runs again on release.
+    if (state === "fallback" && pointerDown && !force) return;
     if (state === "fallback" && !force && inUse()) {
       if (showForm.hidden) {
         showForm.hidden = false;
@@ -132,7 +140,7 @@ export function loadJobberForm(container: HTMLElement): void {
         timers.push(window.setTimeout(() => send("grace"), GRACE_MS));
         confirm();
       },
-      { once: true, signal },
+      { once: true, signal }
     );
   };
   const observer = new MutationObserver(inspect);
@@ -141,11 +149,17 @@ export function loadJobberForm(container: HTMLElement): void {
   window.addEventListener(
     "message",
     (e) => {
-      if (!frame || e.source !== frame.contentWindow || e.origin !== formOrigin || !isHeightMessage(e.data)) return;
+      if (
+        !frame ||
+        e.source !== frame.contentWindow ||
+        e.origin !== formOrigin ||
+        !isHeightMessage(e.data)
+      )
+        return;
       confirmed = true;
       confirm();
     },
-    { signal },
+    { signal }
   );
 
   // Checked after the event, once focus or the click has settled.
@@ -156,7 +170,7 @@ export function loadJobberForm(container: HTMLElement): void {
       window.clearTimeout(release);
       pointerDown = true;
     },
-    { signal },
+    { signal }
   );
   for (const type of ["pointerup", "pointercancel"] as const) {
     window.addEventListener(
@@ -169,7 +183,7 @@ export function loadJobberForm(container: HTMLElement): void {
           confirm();
         }, TAP_MS);
       },
-      { signal },
+      { signal }
     );
   }
   fallback.addEventListener("pointerleave", settle, { signal });
@@ -180,12 +194,12 @@ export function loadJobberForm(container: HTMLElement): void {
       confirm(true);
       frame?.focus();
     },
-    { signal },
+    { signal }
   );
 
   timers.push(
     window.setTimeout(() => send("slow"), SLOW_MS),
-    window.setTimeout(() => send("timeout"), TIMEOUT_MS),
+    window.setTimeout(() => send("timeout"), TIMEOUT_MS)
   );
 
   const stylesheet = document.createElement("link");
@@ -218,7 +232,7 @@ export function initJobberForms(): void {
         loadJobberForm(entry.target as HTMLElement);
       }
     },
-    { rootMargin: "200px" },
+    { rootMargin: "200px" }
   );
   containers.forEach((container) => observer.observe(container));
 }

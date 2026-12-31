@@ -155,7 +155,7 @@ All site content is driven by TypeScript data files in `src/data/`:
 | `src/utils/planner.ts` | Rule table + `recommendServices()` and step navigation for `/plan-your-project/` |
 | `src/utils/projects.ts` | `validateProject()`, `getPublishedProjects()` (throws on invalid published projects), `filterProjects()` |
 | `src/utils/cityPage.ts` | City page titles/descriptions, service order and nearby cities |
-| `src/utils/zip.ts` | `checkZip()` and `zipMessage()`: the only ZIP rules and wording, used by the ZIP checker and the calculator |
+| `src/utils/zip.ts` | `checkZip()` and `zipMessage()`: shared ZIP lookup and result wording for the ZIP checker and the calculator (the planner validates its own field in `planner.ts`) |
 | `src/utils/jobberForm.ts` | `nextJobberState()`: loading, fallback and late-form states for `JobberForm.astro` (see `docs/JOBBER.md`) |
 | `src/utils/resources.ts` | Published/related article helpers |
 | `src/utils/quoteSummary.ts` | Builds the project summary kept in `sessionStorage` and shown on `/book/` (never in URLs or analytics) |
