@@ -24,11 +24,10 @@ const radioCard =
 <DefaultLayout title={title} description={description}>
   <Schema slot="head" schema={breadcrumbSchema} />
 
-  <section class="bg-base-100 py-16">
-    <div class="container mx-auto px-6 text-center max-w-3xl">
-      <p class="eyebrow mb-2">Project Planner</p>
-      <h1 class="text-primary font-heading leading-tight">Plan Your Land Project</h1>
-      <p class="text-base-content/70 text-lg leading-relaxed mt-4">
+  <section class="bg-base-100 py-8 md:py-10">
+    <div class="container mx-auto px-6">
+      <h1 class="text-primary font-heading">Plan Your Land Project</h1>
+      <p class="text-base-content/70 text-lg leading-relaxed mb-0 max-w-3xl">
         Answer a few questions to see which services may fit your property. You don't need to share
         any contact details to see your results.
       </p>
@@ -37,10 +36,10 @@ const radioCard =
 
   <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Plan Your Project" }]} />
 
-  <section class="bg-base-200 py-16">
-    <div class="container mx-auto px-6 max-w-3xl" data-planner>
+  <section class="bg-base-200 pt-6 pb-12 md:pb-20">
+    <div class="container mx-auto px-6"><div class="max-w-3xl [overflow-wrap:anywhere]" data-planner>
 
-      <ol class="flex flex-wrap justify-center gap-2 mb-8 text-sm" aria-label="Progress" data-progress hidden>
+      <ol class="planner-steps flex flex-wrap gap-2 mb-5 text-sm" aria-label="Progress" data-progress hidden>
         {STEP_TITLES.map((t, i) => (
           <li>
             <button
@@ -49,14 +48,14 @@ const radioCard =
               data-progress-step={i + 1}
             >
               <span class="font-heading">{i + 1}</span>
-              <span class="hidden sm:inline">{t}</span>
-              <span class="sr-only sm:hidden">{t}</span>
+              <!-- Only the current step shows its name, and none on phones, so all five fit on one row -->
+              <span class="planner-step-name">{t}</span>
             </button>
           </li>
         ))}
       </ol>
 
-      <form class="bg-base-100 rounded-box border border-base-300 shadow-sm p-6 md:p-10" novalidate data-planner-form>
+      <form class="bg-base-100 rounded-box border border-base-300 shadow-sm p-5 md:p-8" novalidate data-planner-form>
 
         <section data-step="1" aria-labelledby="step-title-1">
           <h2 id="step-title-1" tabindex="-1" class="text-primary font-heading mb-2">1. What type of property is it?</h2>
@@ -74,7 +73,7 @@ const radioCard =
 
         <section data-step="2" aria-labelledby="step-title-2" class="mt-12">
           <h2 id="step-title-2" tabindex="-1" class="text-primary font-heading mb-2">2. What do you want to accomplish?</h2>
-          <fieldset class="grid gap-3 mt-4" aria-describedby="planner-outcome-error">
+          <fieldset class="grid sm:grid-cols-2 gap-3 mt-4" aria-describedby="planner-outcome-error">
             <legend class="sr-only">Desired outcome</legend>
             {outcomeOptions.map((o) => (
               <label class={radioCard}>
@@ -146,14 +145,14 @@ const radioCard =
           </p>
           <pre class="mt-4 whitespace-pre-wrap break-words text-sm bg-base-200 rounded-field p-4 border border-base-300" data-summary></pre>
           <div class="flex flex-col sm:flex-row sm:flex-wrap sm:items-start gap-3 mt-5">
-            <a href="/book/" class="btn tap btn-primary btn-lg" data-quote-cta data-cta="estimate">Get a Free Estimate</a>
+            <a href="/book/" class="btn tap btn-brand btn-lg" data-quote-cta data-cta="estimate">Get a Free Estimate</a>
             <TextHandoffButton id="planner-text" />
           </div>
           <button type="button" class="btn tap btn-ghost btn-sm text-primary mt-2 -ml-3" data-copy>Copy summary</button>
           <p class="text-xs text-base-content/70 mt-2 min-h-4" role="status" aria-live="polite" data-copy-status></p>
           <p class="text-xs text-base-content/70 mt-4">
             Recommendations are preliminary and are not a quote. Prefer to talk?
-            Call <a class="underline" href={contact.phone.tel}>{contact.phone.display}</a>.
+            Call <a class="underline" href={contact.phone.tel} data-cta="call">{contact.phone.display}</a>.
           </p>
         </section>
 
@@ -171,9 +170,37 @@ const radioCard =
           <a class="underline" href="/book/">request a free quote</a> directly.
         </p>
       </noscript>
-    </div>
+    </div></div>
   </section>
 </DefaultLayout>
+
+<style>
+  [data-planner] h2 {
+    font-size: 1.75rem;
+  }
+  .planner-step-name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  @media (width >= 40rem) {
+    [aria-current="step"] .planner-step-name {
+      position: static;
+      width: auto;
+      height: auto;
+      clip-path: none;
+    }
+  }
+  /* Steps not reached yet: plain grey, but readable. */
+  .planner-steps button:disabled {
+    color: color-mix(in oklab, var(--color-base-content) 70%, transparent);
+    border-color: var(--color-base-300);
+    background: var(--color-base-100);
+  }
+</style>
 
 <script>
   import { services } from "@data/services";
@@ -319,7 +346,7 @@ const radioCard =
         const p = document.createElement("p");
         p.className = "text-base-content/70";
         p.textContent =
-          "We couldn't narrow this down from your answers. Request a quote and we'll talk it through with you.";
+          "No problem if you're not sure. Request a free estimate and we'll talk it through with you.";
         results.append(p);
       } else {
         const list = document.createElement("ul");
@@ -451,7 +478,7 @@ const radioCard =
         await navigator.clipboard.writeText(text);
         copyStatus.textContent = "Summary copied. Paste it into the quote request form.";
       } catch {
-        copyStatus.textContent = "Couldn't copy automatically — select the summary above and copy it.";
+        copyStatus.textContent = "Couldn't copy automatically. Select the summary above and copy it.";
       }
     });
 

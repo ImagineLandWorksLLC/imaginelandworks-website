@@ -1,108 +1,49 @@
 ---
-// Home hero: a real company photo with a forest-green overlay, the headline on the
-// overlay, the primary estimate CTA, a call button, and a trust line built only from
-// facts the site already states (src/data/contact.ts, FAQ). Do not add ratings, counts
-// or guarantees here until the owner confirms them (docs/OWNER-DECISIONS.md).
-//
-// Phones and tablets: the photo sits above the text and fades into the forest panel, so
-// the owner and machine stay visible and the text sits on solid colour. Desktop: the
-// photo fills the right ~60% (the source is 1170px wide, so it is not upscaled further).
-import { Picture } from "astro:assets";
+// Home hero: Seth and the CAT, what we do and where, then how to reach us. Keep the facts line
+// to what is on record (docs/OWNER-DECISIONS.md): no ratings, counts or guarantees.
 import { faPhone } from "@fortawesome/free-solid-svg-icons";
 import { iconFromDef } from "@utils/icons";
 import { contact } from "@data/contact";
 import heroImg from "@assets/images/owner-photo.png";
+import HeroPhoto from "@components/HeroPhoto.astro";
 
 interface Props {
   title: string;
-  /** Short keyword line rendered inside the h1, above the tagline. */
-  kicker?: string;
   description: string;
-  buttonText?: string;
-  buttonHref?: string;
-  imageAlt: string;
-  /** Short facts shown under the buttons. Keep to claims already verified on the site. */
-  trustPoints?: string[];
+  facts: string;
 }
 
-const {
-  title,
-  kicker,
-  description,
-  buttonText = "Get a Free Estimate",
-  buttonHref = "/book/",
-  imageAlt,
-  trustPoints = [],
-} = Astro.props;
-
-const phoneSvg = iconFromDef(faPhone, "size-4");
+const { title, description, facts } = Astro.props;
 ---
 
 <section class="relative isolate overflow-hidden bg-primary text-primary-content">
-  <!-- Photo: a band above the text on phones and tablets; right-hand 60% on desktop -->
-  <div class="relative -z-10 h-64 sm:h-80 md:h-96 lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[62%]">
-    <Picture
-      src={heroImg}
-      alt={imageAlt}
-      formats={["avif", "webp"]}
-      widths={[480, 768, 1170]}
-      sizes="(min-width: 1024px) 62vw, 100vw"
-      quality={72}
-      fetchpriority="high"
-      loading="eager"
-      class="h-full w-full object-cover object-[60%_30%] lg:object-[55%_35%]"
-      pictureAttributes={{ class: "block h-full w-full" }}
-    />
-    <!-- Fades blend the photo into the forest panel; text never sits on the photo itself -->
-    <div
-      class="absolute inset-x-0 bottom-0 h-1/3 bg-linear-to-t from-primary to-primary/0 lg:hidden"
-      aria-hidden="true"
-    ></div>
-    <div
-      class="absolute inset-0 hidden lg:block bg-linear-to-r from-primary via-primary/55 to-primary/0"
-      aria-hidden="true"
-    ></div>
-  </div>
+  <HeroPhoto
+    src={heroImg}
+    alt="Seth, owner of Imagine Land Works, on a CAT 259D3 compact track loader"
+    position="60% 30%"
+    desktopPosition="65% 35%"
+  />
 
-  <div class="container mx-auto px-6 lg:px-8">
-    <div
-      class="flex max-w-xl flex-col justify-center pt-2 pb-12 lg:min-h-[40rem] lg:py-24"
-    >
-      <h1 class="text-primary-content mb-5">
-        {kicker && (
-          <span class="block font-body font-normal text-base sm:text-lg tracking-wide text-secondary-on-dark mb-3">
-            {kicker}
-          </span>
-        )}
-        {title}
-      </h1>
+  <div class="container mx-auto px-6">
+    <div class="flex flex-col justify-center pt-4 pb-10 lg:max-w-[min(36rem,42%)] lg:min-h-[36rem] lg:py-16">
+      <h1 class="text-primary-content mb-4 lg:text-[clamp(3rem,4.4vw,4rem)]">{title}</h1>
+      <p class="text-lg leading-relaxed text-primary-content/90 mb-0">{description}</p>
 
-      <p class="text-lg text-primary-content/90 max-w-lg">
-        {description}
-      </p>
-
-      <div class="flex flex-wrap gap-3 mt-4">
-        <a href={buttonHref} class="btn tap btn-secondary btn-lg" data-cta="estimate">{buttonText}</a>
+      <div class="flex flex-wrap gap-3 mt-6">
+        <a href="/book/" class="btn tap btn-brand btn-lg" data-cta="estimate">Get a Free Estimate</a>
         <a
           href={contact.phone.tel}
           class="btn tap btn-lg btn-outline border-primary-content/70 text-primary-content hover:bg-primary-content hover:text-primary hover:border-primary-content"
           data-cta="call"
         >
-          <Fragment set:html={phoneSvg} />
+          <Fragment set:html={iconFromDef(faPhone, "size-4")} />
           Call {contact.phone.display}
         </a>
       </div>
-
-      {trustPoints.length > 0 && (
-        <ul class="mt-8 flex flex-wrap gap-x-5 gap-y-2 text-sm text-primary-content/85" aria-label="At a glance">
-          {trustPoints.map((point) => (
-            <li class="flex items-center gap-2">
-              <span class="size-1.5 rounded-full bg-accent" aria-hidden="true"></span>
-              {point}
-            </li>
-          ))}
-        </ul>
-      )}
+      <p class="mt-3 mb-0">
+        <a href="#estimate" class="tap inline-flex items-center underline underline-offset-4 hover:no-underline">Get a ballpark price</a>
+      </p>
+      <p class="mt-3 mb-0 text-primary-content/85">{facts}</p>
     </div>
   </div>
 </section>

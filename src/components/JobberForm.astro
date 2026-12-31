@@ -24,7 +24,7 @@ const { clienthubId, formUrl, workRequestUrl } = contact.jobber;
   <!-- Jobber's frame grows to roughly its final height in steps; reserving that space up front
        keeps the content below from jumping (layout shift). The reservation is dropped while the
        fallback shows. Measured: about 960px on phones, 890px on tablets, 916px on desktop. In px
-       on phones, where the smaller root font would turn 60rem into 864px. -->
+       on phones, so it does not depend on the text size. -->
   <div class="jobber-form-stage relative w-full min-h-[960px] sm:min-h-[56rem] lg:min-h-[57.5rem]" data-jobber-stage>
   <div id={clienthubId} class="jobber-form-host w-full"></div>
   <div class="jobber-form-placeholder absolute inset-x-0 top-0 bg-base-200 rounded-box p-6 text-center">
@@ -47,7 +47,7 @@ const { clienthubId, formUrl, workRequestUrl } = contact.jobber;
       The form isn't loading right now. Open it in its own tab, or call or text us.
     </p>
     <div class="flex flex-wrap justify-center gap-3">
-      <a href={workRequestUrl} target="_blank" rel="noopener noreferrer" class="btn tap btn-primary" data-cta="book-fallback">
+      <a href={workRequestUrl} target="_blank" rel="noopener noreferrer" class="btn tap btn-primary h-auto max-w-full py-2 whitespace-normal" data-cta="book-fallback">
         Open Estimate Request Form<span class="sr-only"> (opens in a new tab)</span>
       </a>
       <a href={contact.phone.tel} class="btn tap btn-outline btn-primary" data-cta="call">
@@ -80,7 +80,7 @@ const { clienthubId, formUrl, workRequestUrl } = contact.jobber;
         href={workRequestUrl}
         target="_blank"
         rel="noopener noreferrer"
-        class="btn tap btn-primary"
+        class="btn tap btn-primary h-auto max-w-full py-2 whitespace-normal"
       >
         Open Estimate Request Form<span class="sr-only"> (opens in a new tab)</span>
       </a>

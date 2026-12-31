@@ -1,4 +1,5 @@
 import type { FAQ } from "@data/faqs";
+import { services } from "@data/services";
 export type { FAQ };
 
 export interface ServicePhoto {
@@ -26,14 +27,19 @@ export interface ServiceVideo {
 
 export interface ServiceSectionData {
   anchor: string;
-  eyebrow: string;
   title: string;
   description: string;
   capabilities: string[];
-  cta: string;
-  /** Filename only (e.g. "land-clearing.jpg") from src/assets/images/services/. Set once client provides photos. */
+  /** Photo beside the service on /services/, relative to src/assets/images/services/. Its description
+      comes from the gallery entry for the same file. */
   image?: string;
-  imagePlaceholder: string;
+  /** Photo in the page's hero, with the part to keep in view (CSS object-position). */
+  hero?: {
+    src: string;
+    position: string;
+    /** Needed when the photo is from another kind of job. */
+    caption?: string;
+  };
   shortDescription: string;
   seoTitle: string;
   seoDescription: string;
@@ -50,15 +56,15 @@ export interface ServiceSectionData {
   beforeAfterPhotos?: BeforeAfterPair[];
 }
 
-export const serviceSections: ServiceSectionData[] = [
+const sections: ServiceSectionData[] = [
   {
     anchor: "lawn-care",
-    eyebrow: "Healthy Lawns, Happy Properties",
+    hero: { src: "lawn-care/gallery/job-2.jpg", position: "55% 15%" },
     title: "Lawn Care",
     description:
-      "From weekly mowing to full sod installation, Imagine Land Works keeps your lawn looking its best year-round. Our team handles every aspect of lawn maintenance so you don't have to.",
+      "We mow, install sod and set up watering systems for homes and businesses.",
     shortDescription:
-      "Professional mowing, watering, and sodding for residential and commercial lawns.",
+      "Mowing, watering systems and sod for residential and commercial lawns.",
     capabilities: [
       "Mowing and edge trimming to consistent height",
       "Irrigation and watering system setup",
@@ -66,12 +72,10 @@ export const serviceSections: ServiceSectionData[] = [
       "Lawn debris cleanup and haul-away",
       "Seasonal lawn care planning",
     ],
-    cta: "Get a Lawn Care Quote",
-    image: "lawn-care-cover.png",
-    imagePlaceholder: "Insert lawn care service image here",
+    image: "lawn-care/gallery/job-2.jpg",
     seoTitle: "Lawn Care in Lakeland, FL",
     seoDescription:
-      "Professional lawn mowing, watering setup, and sod installation in Lakeland, FL and surrounding areas. Call Imagine Land Works for a free estimate.",
+      "Lawn mowing, watering system setup and sod installation in Lakeland, FL and nearby areas. Call Imagine Land Works for a free estimate.",
     processSteps: [
       {
         title: "Property Assessment",
@@ -81,7 +85,7 @@ export const serviceSections: ServiceSectionData[] = [
       {
         title: "Lawn Service",
         description:
-          "Our team executes mowing, watering setup, or sod work with professional-grade equipment.",
+          "We mow, set up watering or lay sod as agreed.",
       },
       {
         title: "Final Inspection",
@@ -91,7 +95,7 @@ export const serviceSections: ServiceSectionData[] = [
     ],
     relatedServices: ["mulching", "land-clearing", "site-preparation"],
     galleryPhotos: [
-      { src: "lawn-care/gallery/job-1.jpg", alt: "Freshly mowed backyard with clean mowing stripes in Lakeland, FL" },
+      { src: "lawn-care/gallery/job-1.jpg", alt: "Freshly mowed backyard with clean mowing stripes" },
       { src: "lawn-care/gallery/job-2.jpg", alt: "Stand-on mower cutting striped lawn along a tree-lined property" },
       { src: "lawn-care/gallery/job-3.jpg", alt: "Large fenced backyard freshly mowed with a trimmed hedge line" },
       { src: "lawn-care/gallery/job-4.jpg", alt: "Freshly laid sod in a backyard with shade sail posts installed" },
@@ -117,22 +121,24 @@ export const serviceSections: ServiceSectionData[] = [
   },
   {
     anchor: "land-clearing",
-    eyebrow: "Site Readiness Starts Here",
+    image: "site-preparation/gallery/job-1.jpg",
+    hero: {
+      src: "site-preparation/gallery/job-1.jpg",
+      position: "80% 60%",
+      caption: "Cleared and leveled lot, a site prep job",
+    },
     title: "Land Clearing",
     description:
-      "Whether you're preparing raw acreage for construction, farming, or development, Imagine Land Works can clear trees, brush, and vegetation to get it ready for the next phase. Stump work, grading, and debris hauling are available too. Your written estimate lists exactly what your job includes.",
+      "We clear trees, brush and overgrowth to get your property ready for building, farming or simply using it again. Stump work, grading and hauling are available too. Your written estimate lists exactly what your job includes.",
     capabilities: [
-      "Brush and shrub removal from any terrain",
+      "Brush and shrub removal",
       "Tree removal including large-diameter hardwoods",
       "Stump grinding and root mass extraction",
       "Chipping on site, or hauling debris away",
       "Site walks before and after the work",
-      "Heavy equipment operators with local Lakeland experience",
     ],
-    cta: "Get a Free Estimate",
-    imagePlaceholder: "Insert land clearing service image here",
     shortDescription:
-      "Land clearing for trees and brush, with stump grinding, grading, and hauling available to suit your project.",
+      "We clear trees, brush and overgrowth. Stump grinding, grading and hauling are available when your project needs them.",
     seoTitle: "Land Clearing in Lakeland, FL",
     seoDescription:
       "Land clearing in Lakeland, FL. Imagine Land Works clears trees and brush, with stump grinding and hauling available. Insured. Free estimates.",
@@ -184,26 +190,25 @@ export const serviceSections: ServiceSectionData[] = [
   },
   {
     anchor: "site-preparation",
-    eyebrow: "Build-Ready Ground",
+    hero: { src: "site-preparation/gallery/job-2.jpg", position: "45% 50%" },
     title: "Site Preparation",
     description:
-      "A solid project starts with properly prepared ground. Imagine Land Works can grade, level, and compact your site and shape rough drainage, so the contractors who follow have a prepared surface to work from. We work from your plans and list the scope in your written estimate.",
+      "We grade, level and compact your lot and shape rough drainage, so the contractors who follow have a prepared surface to work from. We work from your plans and list the scope in your written estimate.",
     capabilities: [
-      "Precision grading for even, stable surfaces",
+      "Grading for even, stable surfaces",
       "Land leveling for residential and commercial lots",
       "Soil compaction to the specs in your plans",
       "House pad and building pad construction",
       "Rough drainage layout and swale preparation",
       "Final site inspection before handoff to your builder",
     ],
-    cta: "Request Site Prep Quote",
-    image: "site-preparation/gallery/job-1.jpg",
-    imagePlaceholder: "Insert site preparation service image here",
+    image:
+      "site-preparation/gallery/job-2.jpg",
     shortDescription:
-      "Grading, leveling, compaction, and rough drainage to prepare your lot for construction.",
+      "Grading, leveling, compaction and rough drainage to get your lot ready to build on.",
     seoTitle: "Site Preparation in Lakeland, FL",
     seoDescription:
-      "Expert site preparation in Lakeland, FL. Grading, leveling, compaction & drainage for residential and commercial projects. Locally owned. Free estimates.",
+      "Site preparation in Lakeland, FL: grading, leveling, compaction and rough drainage for residential and commercial lots. Free estimates.",
     processSteps: [
       {
         title: "Survey & Plan",
@@ -255,10 +260,10 @@ export const serviceSections: ServiceSectionData[] = [
   },
   {
     anchor: "demolition",
-    eyebrow: "Clear the Way",
+    hero: { src: "demolition/gallery/job-7.jpg", position: "50% 60%" },
     title: "Concrete & Debris Removal",
     description:
-      "Old concrete and leftover debris don't have to stand in the way of your next project. Imagine Land Works breaks out and removes concrete slabs, driveways, patios, sidewalks and footings, then hauls every bit of it away. We work carefully to protect the surrounding property throughout the job.",
+      "We break out and haul away concrete slabs, driveways, patios, sidewalks and footings.",
     capabilities: [
       "Concrete slab and footing removal",
       "Driveway, patio and sidewalk removal",
@@ -267,11 +272,9 @@ export const serviceSections: ServiceSectionData[] = [
       "Locating marked utilities before breaking ground",
       "Leaving a clean, cleared area ready for grading or new work",
     ],
-    cta: "Schedule a Concrete Removal Estimate",
     image: "demolition/gallery/job-2.jpg",
-    imagePlaceholder: "Insert concrete removal image here",
     shortDescription:
-      "Breaking out and removing concrete slabs, driveways, patios and footings, with complete debris hauling included.",
+      "We break out and haul away concrete slabs, driveways, patios and footings. Hauling the concrete is included.",
     seoTitle: "Concrete Removal in Lakeland, FL",
     seoDescription:
       "Concrete slab, driveway and patio removal in Lakeland, FL. We break out old concrete, haul away the debris and leave a clean site. Insured. Free estimates.",
@@ -307,7 +310,7 @@ export const serviceSections: ServiceSectionData[] = [
       {
         question: "Do you check for utilities before breaking concrete?",
         answer:
-          "Yes. Underground utilities are located and marked before any breaking or digging starts. This step is non-negotiable on every job.",
+          "Yes. Underground utilities are located and marked before any breaking or digging starts.",
       },
       {
         question: "Is hauling included in the price?",
@@ -323,25 +326,21 @@ export const serviceSections: ServiceSectionData[] = [
   },
   {
     anchor: "bush-hogging",
-    eyebrow: "Tame Your Overgrowth",
     title: "Bush Hogging",
     description:
-      "Overgrown fields, fence lines, and right-of-ways are no match for our heavy-duty bush hogging equipment. Imagine Land Works handles acreage of any size, cutting down tall grass, dense brush, and stubborn overgrowth fast so your land looks managed and stays that way. Ideal for property owners, farmers, and developers who need consistent maintenance on large parcels.",
+      "We cut tall grass and brush on fields, fence lines and right-of-ways, for property owners, farmers and developers.",
     capabilities: [
-      "Tall grass and thick brush cutting on any terrain",
+      "Tall grass and thick brush cutting",
       "Overgrowth removal along fence lines and property borders",
       "Pasture reclaiming for agricultural or recreational use",
       "Right-of-way and easement maintenance",
-      "Recurring acreage maintenance programs available",
-      "Fast turnaround on large lot and multi-acre projects",
+      "Small lots through multi-acre parcels",
     ],
-    cta: "Get a Bush Hogging Quote",
-    imagePlaceholder: "Insert bush hogging service image here",
     shortDescription:
-      "Heavy-duty mowing for overgrown fields, fence lines, and right-of-ways, with fast results on any size acreage.",
+      "Brush mowing for overgrown fields, fence lines and right-of-ways.",
     seoTitle: "Bush Hogging in Lakeland, FL",
     seoDescription:
-      "Professional bush hogging in Lakeland, FL. Heavy-duty brush cutting for fields, fence lines, and pastures across Polk County. Free estimates.",
+      "Bush hogging in Lakeland, FL: brush cutting for fields, fence lines and pastures across Polk County. Free estimates from Imagine Land Works.",
     processSteps: [
       {
         title: "Acreage Assessment",
@@ -351,7 +350,7 @@ export const serviceSections: ServiceSectionData[] = [
       {
         title: "Heavy-Duty Mowing",
         description:
-          "Our track-driven or tractor-mounted bush hog cuts through tall grass, dense brush, and overgrowth in a single efficient pass.",
+          "Our track-driven or tractor-mounted bush hog cuts through tall grass, dense brush, and overgrowth.",
       },
       {
         title: "Cleanup & Inspection",
@@ -369,26 +368,30 @@ export const serviceSections: ServiceSectionData[] = [
       {
         question: "What size property can you handle?",
         answer:
-          "We handle properties of all sizes — from small lots under an acre to large multi-acre parcels and commercial right-of-ways. Our track-driven equipment handles rough terrain efficiently regardless of acreage.",
+          "From lots under an acre to multi-acre parcels and commercial right-of-ways. Tell us the size and we'll confirm it's a fit.",
       },
       {
         question: "Can you bush hog close to fences, trees, and structures?",
         answer:
-          "Yes. Our operators are experienced at working around fence lines, tree bases, and property boundaries without damaging adjacent structures or desirable vegetation.",
+          "Yes. We work around fence lines, tree bases, and property boundaries. Point out anything you want kept before we start.",
       },
       {
         question: "What's the difference between bush hogging and land clearing?",
         answer:
-          "Bush hogging cuts down overgrown grass, brush, and light vegetation with a rotary mower attachment. Land clearing is a more intensive process that removes trees, stumps, and root systems. Bush hogging is ideal for maintenance and light reclaiming; land clearing is for full site preparation.",
+          "Bush hogging cuts down overgrown grass, brush, and light vegetation with a rotary mower attachment. Land clearing removes trees and brush, with stump work included when your written estimate lists it. Bush hogging suits upkeep and light reclaiming. Land clearing suits getting a site ready to build on.",
       },
     ],
   },
   {
     anchor: "excavation",
-    eyebrow: "Dig Deep, Build Right",
+    hero: {
+      src: "site-preparation/gallery/job-5.jpg",
+      position: "92% 60%",
+      caption: "Excavator and track loader on an open lot",
+    },
     title: "Excavation",
     description:
-      "Precise excavation is the foundation of every successful construction project. Imagine Land Works operates professional-grade excavation equipment to dig exactly where you need it, whether that's structural foundations, trenches for your utility contractor, retention ponds, or drainage channels. We work efficiently and accurately to keep your project on schedule.",
+      "We dig foundations, trenches for your utility contractor, retention ponds and drainage channels. For utility lines, we dig the trench and your utility contractor installs the lines.",
     capabilities: [
       "Trenches dug to spec, ready for your utility contractor's water, sewer, electrical, or fiber lines",
       "Deep digging for residential and commercial foundations",
@@ -397,23 +400,21 @@ export const serviceSections: ServiceSectionData[] = [
       "Grading cuts and slope work for drainage compliance",
       "Tight-access excavation with compact equipment available",
     ],
-    cta: "Start Your Excavation Project",
-    imagePlaceholder: "Insert excavation service image here",
     shortDescription:
-      "Precision digging for foundations, trenches, ponds, and drainage, with professional equipment.",
+      "Digging for foundations, trenches, ponds and drainage.",
     seoTitle: "Excavation Contractor in Lakeland, FL",
     seoDescription:
-      "Professional excavation services in Lakeland, FL. Foundation digging, trench digging, pond excavation, and drainage work. Insured. Free estimates.",
+      "Excavation in Lakeland, FL: foundation digging, trenching, ponds and drainage work. Insured. Free estimates from Imagine Land Works.",
     processSteps: [
       {
         title: "Dig Plan Review",
         description:
-          "We review your site plans, utility maps, and depth requirements before a single bucket hits the ground.",
+          "We review your site plans, utility maps, and depth requirements before we start digging.",
       },
       {
-        title: "Precision Excavation",
+        title: "Excavation",
         description:
-          "Our operators dig to the exact dimensions and depths your project requires, whether that's a foundation, trench, pond, or drainage channel.",
+          "We dig to the dimensions and depths in your plans, whether that's a foundation, trench, pond, or drainage channel.",
       },
       {
         title: "Grade & Backfill",
@@ -426,12 +427,12 @@ export const serviceSections: ServiceSectionData[] = [
       {
         question: "What types of excavation projects do you handle?",
         answer:
-          "We handle foundation digging, trench excavation for utility contractors (water, sewer, electric, fiber), retention pond excavation, drainage channel work, and grading cuts for residential and commercial projects of all sizes. For utility lines, we dig the trench and your utility contractor installs the lines.",
+          "We handle foundation digging, trench excavation for utility contractors (water, sewer, electric, fiber), retention pond excavation, drainage channel work, and grading cuts for residential and commercial projects. For utility lines, we dig the trench and your utility contractor installs the lines.",
       },
       {
         question: "Do you call 811 before digging?",
         answer:
-          "Always. Calling 811 to have underground utilities located before any excavation is required by Florida law, and it is standard practice on every project we take on — no exceptions.",
+          "Yes. Florida law requires an 811 locate request before digging, and we do it on every job.",
       },
       {
         question: "Can you excavate in tight or hard-to-access areas?",
@@ -447,10 +448,10 @@ export const serviceSections: ServiceSectionData[] = [
   },
   {
     anchor: "mulching",
-    eyebrow: "Nature-Friendly Land Management",
+    hero: { src: "mulching/gallery/job-2.jpg", position: "40% 60%" },
     title: "Forestry Mulching",
     description:
-      "Forestry mulching is one of the most efficient ways to clear land. Rather than hauling material away, our mulching equipment grinds vegetation in place, turning trees, brush, and underbrush into a layer of mulch that covers the soil. There are no burn piles and no debris to haul away.",
+      "Forestry mulching grinds trees, brush and underbrush where they stand and leaves a layer of mulch on the ground. There are no burn piles and nothing to haul away.",
     capabilities: [
       "Forestry mulching with track-driven mulcher equipment",
       "Underbrush and invasive species removal",
@@ -459,14 +460,13 @@ export const serviceSections: ServiceSectionData[] = [
       "Mulch layer left in place to cover the soil",
       "No burn piles and no hauling of cleared material",
     ],
-    cta: "Request a Mulching Estimate",
-    image: "mulching/gallery/job-1.jpg",
-    imagePlaceholder: "Insert mulching service image here",
+    image:
+      "mulching/gallery/job-2.jpg",
     shortDescription:
-      "Forestry mulching grinds vegetation in place, leaving a protective mulch layer with no burn piles and nothing to haul.",
+      "We grind brush and trees where they stand and leave the mulch on the ground. No burn piles and nothing to haul.",
     seoTitle: "Forestry Mulching in Lakeland, FL",
     seoDescription:
-      "Professional forestry mulching in Lakeland, FL. We clear land by grinding brush and trees in place: no burn piles, no hauling. Free estimates.",
+      "Forestry mulching in Lakeland, FL. We clear land by grinding brush and trees in place: no burn piles, no hauling. Free estimates.",
     processSteps: [
       {
         title: "Property Walkthrough",
@@ -493,12 +493,12 @@ export const serviceSections: ServiceSectionData[] = [
       {
         question: "What is forestry mulching?",
         answer:
-          "Forestry mulching is a land clearing method where a specialized machine grinds trees, brush, and undergrowth directly in place, leaving a natural mulch layer on the ground. No burn piles, no hauling — just clean, efficient clearing.",
+          "Forestry mulching is a land clearing method where a specialized machine grinds trees, brush, and undergrowth directly in place, leaving a mulch layer on the ground. There are no burn piles and no hauling.",
       },
       {
         question: "Is forestry mulching better than traditional land clearing?",
         answer:
-          "For many projects, yes. It is faster, more cost-effective, and leaves the soil protected from erosion. It is ideal when you want to clear vegetation without heavy ground disturbance or hauling costs.",
+          "It depends on what comes next. It often costs less when you don't need the ground disturbed or debris hauled, and the mulch helps protect the soil. If you plan to build, traditional clearing is usually the better start.",
       },
       {
         question: "Can I build on land after forestry mulching?",
@@ -514,26 +514,24 @@ export const serviceSections: ServiceSectionData[] = [
   },
   {
     anchor: "tree-work",
-    eyebrow: "Expert Tree Care",
+    hero: { src: "tree-work/gallery/job-1.jpg", position: "55% 25%" },
     title: "Tree Work",
     description:
-      "Trees add beauty and value to your property, until they become a hazard or stand in the way of your plans. Imagine Land Works handles everything from routine trimming and canopy shaping to full removal of damaged, dead, or unwanted trees. After storms, we can clear fallen trees and debris to help restore access to your property.",
+      "We trim trees and remove damaged, dead or unwanted ones. After a storm, we clear fallen trees and debris to help restore access to your property.",
     capabilities: [
       "Tree removal, single trees to full-lot clearing",
-      "Crown trimming and canopy shaping for health and clearance",
+      "Trimming for clearance",
       "Dead, leaning, and hazardous tree takedown",
-      "Storm damage cleanup and emergency tree debris removal",
+      "Storm damage cleanup and fallen tree removal",
       "Stump grinding to below-grade for a clean finish",
       "Chip and haul away or leave mulch on-site",
     ],
-    cta: "Get a Tree Work Quote",
     image: "tree-work/gallery/job-1.jpg",
-    imagePlaceholder: "Insert tree work service image here",
     shortDescription:
-      "Tree removal, trimming, stump grinding, and storm cleanup, keeping your property safe and your trees healthy.",
+      "Tree removal, trimming, stump grinding and storm cleanup.",
     seoTitle: "Tree Removal in Lakeland, FL",
     seoDescription:
-      "Professional tree removal, trimming, and stump grinding in Lakeland, FL. Storm cleanup and hazardous tree takedown. Insured. Free estimates.",
+      "Tree removal, trimming and stump grinding in Lakeland, FL. Storm cleanup and hazardous tree takedown. Insured. Free estimates.",
     processSteps: [
       {
         title: "Tree Assessment",
@@ -543,7 +541,7 @@ export const serviceSections: ServiceSectionData[] = [
       {
         title: "Removal & Trimming",
         description:
-          "Our crew takes down, trims, or shapes trees with precision, protecting surrounding landscaping and structures throughout.",
+          "We trim or take down trees, taking care around landscaping and structures.",
       },
       {
         title: "Stump & Debris Cleanup",
@@ -598,7 +596,7 @@ export const serviceSections: ServiceSectionData[] = [
           "Signs of a hazardous tree include dead or dying branches, a leaning trunk, root damage, fungal growth at the base, and hollow or decayed sections. If you are unsure, we can assess the tree's condition and recommend the safest course of action.",
       },
       {
-        question: "Do you offer emergency tree removal after storms?",
+        question: "Can you remove fallen trees after a storm?",
         answer:
           "Call us. After a storm we can remove fallen or hanging trees, and we'll tell you how soon we can get there. If a tree is touching a power line, stay away and call your electric utility first.",
       },
@@ -611,10 +609,10 @@ export const serviceSections: ServiceSectionData[] = [
   },
   {
     anchor: "pond-cleaning",
-    eyebrow: "Restore Your Water Feature",
+    hero: { src: "pond-cleaning/before-after/after-1.jpg", position: "50% 60%" },
     title: "Pond Cleaning",
     description:
-      "A neglected pond quickly becomes a liability, choked with vegetation, silted up, and inaccessible. Imagine Land Works restores ponds and water features back to a clean, functional state. We remove built-up sediment, clear invasive aquatic plants, clean up the shoreline, and cut access paths so you can enjoy and maintain your water feature going forward.",
+      "We remove built-up sediment and aquatic plants, clean up the shoreline and cut access paths to the water.",
     capabilities: [
       "Sediment and silt removal to restore pond depth and capacity",
       "Aquatic vegetation and invasive plant clearing",
@@ -623,24 +621,22 @@ export const serviceSections: ServiceSectionData[] = [
       "Access path creation to water's edge for equipment and fishing",
       "Shoreline tree and brush clearing for a clean perimeter",
     ],
-    cta: "Schedule a Pond Assessment",
     image: "pond-cleaning/before-after/after-1.jpg",
-    imagePlaceholder: "Insert pond cleaning service image here",
     shortDescription:
-      "Sediment removal, aquatic vegetation clearing, and shoreline cleanup, restoring your pond to full function.",
+      "Sediment removal, aquatic plant clearing and shoreline cleanup.",
     seoTitle: "Pond Cleaning in Lakeland, FL",
     seoDescription:
-      "Professional pond cleaning and restoration in Lakeland, FL. Sediment removal, aquatic weed clearing, and shoreline repair. Serving Polk County. Free estimates.",
+      "Pond cleaning in Lakeland, FL: sediment removal, aquatic weed clearing and shoreline work. Serving Polk County. Free estimates from Imagine Land Works.",
     processSteps: [
       {
         title: "Pond Assessment",
         description:
-          "We evaluate sediment depth, vegetation coverage, and shoreline condition to build a targeted restoration plan.",
+          "We evaluate sediment depth, vegetation coverage, and shoreline condition to plan the work.",
       },
       {
         title: "Clear & Dredge",
         description:
-          "We remove invasive plants, aquatic weeds, and built-up sediment to restore your pond's depth, clarity, and capacity.",
+          "We remove invasive plants, aquatic weeds, and built-up sediment to restore your pond's depth and capacity.",
       },
       {
         title: "Shoreline Finish",
@@ -677,8 +673,27 @@ export const serviceSections: ServiceSectionData[] = [
       {
         question: "How often should a pond be cleaned?",
         answer:
-          "Most ponds in Florida benefit from a professional cleaning every three to five years, with regular shoreline maintenance in between. Ponds with high nutrient runoff from nearby agriculture or landscaping may need more frequent attention.",
+          "Most ponds in Florida benefit from a cleaning every three to five years, with regular shoreline maintenance in between. Ponds with high nutrient runoff from nearby agriculture or landscaping may need more frequent attention.",
       },
     ],
   },
 ];
+
+/** In the order of services.ts, so /services/ and the home page agree. */
+export const serviceSections: ServiceSectionData[] = services.map((service) => {
+  const section = sections.find((s) => s.anchor === service.anchor);
+  if (!section) throw new Error(`serviceSections.ts: no content for "${service.anchor}"`);
+  return section;
+});
+
+const photos = sections.flatMap((s) => [
+  ...(s.galleryPhotos ?? []),
+  ...(s.beforeAfterPhotos ?? []).flatMap((pair) => [pair.before, pair.after]),
+]);
+
+/** What a service photo shows, from its gallery entry. Throws on a file that has none. */
+export function photoAlt(src: string): string {
+  const photo = photos.find((p) => p.src === src);
+  if (!photo) throw new Error(`serviceSections.ts: no description for photo "${src}"`);
+  return photo.alt;
+}

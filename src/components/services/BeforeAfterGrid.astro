@@ -1,5 +1,6 @@
 ---
 import BeforeAfterSlider from "@components/BeforeAfterSlider.astro";
+import SectionHeader from "@components/SectionHeader.astro";
 import type { BeforeAfterPair } from "@data/serviceSections";
 
 interface Props {
@@ -10,18 +11,12 @@ interface Props {
 const { pairs, serviceName } = Astro.props;
 ---
 
-<section class="bg-base-100 py-16 md:py-24">
+<section class="bg-base-100 section-y">
   <div class="container mx-auto px-6">
 
-    <div class="text-center mb-12">
-      <p class="eyebrow mb-2">
-        The Results
-      </p>
-      <h2 class="text-primary font-heading">Before &amp; After</h2>
-      <p class="text-base-content/70 text-sm mt-2">Slide left to see the after, right to see the before</p>
-    </div>
+    <SectionHeader title="Before & After" intro="Slide left to see the after, right to see the before." />
 
-    <div class:list={["grid grid-cols-1 gap-6 mx-auto", pairs.length > 1 ? "sm:grid-cols-2 max-w-5xl" : "max-w-3xl"]}>
+    <div class:list={["grid grid-cols-1 gap-6", pairs.length > 1 ? "sm:grid-cols-2" : "max-w-3xl"]}>
       {pairs.map((pair, i) => (
         <div>
           <BeforeAfterSlider

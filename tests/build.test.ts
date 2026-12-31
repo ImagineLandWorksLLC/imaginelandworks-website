@@ -53,7 +53,7 @@ describe.skipIf(!hasDist)("build output", () => {
 
   it("shows owner-approved dollar figures only", () => {
     const home = page("/");
-    expect(home).toContain("Get a Ballpark Estimate");
+    expect(home).toContain("Get a Ballpark Price");
     // land clearing is the default calculator selection: $4,500 x 1 acre
     expect(home).toContain("$4,500–$8,000");
     // the old, unverified service-page ranges are gone
@@ -118,7 +118,7 @@ describe.skipIf(!hasDist)("build output", () => {
   it("describes a service-area business without review markup or a street address", () => {
     for (const p of content) {
       expect(p.html, p.route).not.toContain('"aggregateRating"');
-      expect(p.html, p.route).not.toContain(`"streetAddress":"${contact.address.street}"`);
+      expect(p.html, p.route).not.toContain('"streetAddress"');
     }
   });
 
@@ -133,6 +133,15 @@ describe.skipIf(!hasDist)("build output", () => {
       expect(page(route), route).toContain('aria-label="Quick contact"');
     }
     expect(page("/book/")).not.toContain('aria-label="Quick contact"');
+  });
+
+  it("makes every main estimate button orange, and nothing else", () => {
+    for (const p of pages) {
+      for (const [tag] of p.html.matchAll(/<a\b[^>]*\bclass="[^"]*\bbtn\b[^>]*>/g)) {
+        const main = /\shref="\/book\/"/.test(tag) && !/btn-outline|btn-ghost/.test(tag);
+        expect(/\bbtn-brand\b/.test(tag), `${p.route} ${tag}`).toBe(main);
+      }
+    }
   });
 
   it("does not link the 2 MB source favicon", () => {
@@ -171,7 +180,7 @@ describe.skipIf(!hasDist)("build output", () => {
   it("keeps the spaces around inline links and bold text", () => {
     const text = (page: string) =>
       readFileSync(join(DIST, page), "utf8").replace(/<[^>]+>/g, "").replace(/\s+/g, " ");
-    expect(text("about/index.html")).toContain("four principles: integrity, quality, transparency, and safety.");
+    expect(text("services/lawn-care/index.html")).toContain("See our lawn maintenance plans.");
     expect(text("index.html")).toMatch(/Not sure what you need\? Plan your project and see/);
   });
 
@@ -284,13 +293,13 @@ describe.skipIf(!hasDist)("build output", () => {
     }
   });
 
-  it("shows reviews before the calculator on the home page and one before the form on /book/", () => {
+  it("shows reviews before the calculator on the home page and one after the form on /book/", () => {
     const home = page("/");
-    expect(home.indexOf("What Clients Say")).toBeGreaterThan(0);
-    expect(home.indexOf("What Clients Say")).toBeLessThan(home.indexOf("data-estimate-calculator"));
+    expect(home.indexOf("What Customers Say")).toBeGreaterThan(0);
+    expect(home.indexOf("What Customers Say")).toBeLessThan(home.indexOf("data-estimate-calculator"));
     const book = page("/book/");
     expect(book.match(/<blockquote/g)).toHaveLength(1);
-    expect(book.indexOf("<blockquote")).toBeLessThan(book.indexOf('id="request-form"'));
+    expect(book.indexOf("<blockquote")).toBeGreaterThan(book.indexOf('id="request-form"'));
   });
 
   it("offers the new-tab form link and a phone link on /book/ even when the form fails", () => {
@@ -302,6 +311,17 @@ describe.skipIf(!hasDist)("build output", () => {
     expect(fallback).toContain(contact.jobber.workRequestUrl);
     expect(fallback).toContain(`href="${contact.phone.tel}"`);
     expect(fallback).toContain(`href="sms:${contact.phone.tel.replace(/^tel:/, "")}"`);
+  });
+
+  it("labels every phone, text and email link outside the legal pages for tracking", () => {
+    for (const p of pages) {
+      const main = /^\/(privacy|terms|accessibility)\//.test(p.route) ? "" : p.html;
+      for (const [tag, scheme] of main.matchAll(/<a\b[^>]*href="(tel|sms|mailto):[^>]*>/g)) {
+        if (/data-jobber|data-booking/.test(tag)) continue;
+        const type = { tel: "call", sms: "text", mailto: "email" }[scheme!];
+        expect(tag, p.route).toContain(`data-cta="${type}"`);
+      }
+    }
   });
 
   it("never shows placeholder or coming-soon tiles", () => {

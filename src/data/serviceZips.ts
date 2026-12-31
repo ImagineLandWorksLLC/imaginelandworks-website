@@ -24,7 +24,6 @@ export const serviceZips: ZipEntry[] = [
   // Auburndale
   { zip: "33823", citySlug: "auburndale", cityName: "Auburndale" },
   // Winter Haven
-  { zip: "33830", citySlug: "winter-haven", cityName: "Winter Haven" },
   { zip: "33880", citySlug: "winter-haven", cityName: "Winter Haven" },
   { zip: "33881", citySlug: "winter-haven", cityName: "Winter Haven" },
   { zip: "33882", citySlug: "winter-haven", cityName: "Winter Haven" },

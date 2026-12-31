@@ -6,17 +6,18 @@ nothing on the site guesses. For each: **what's needed**, **why it matters**, an
 Settled already (do not ask again):
 - business name: Imagine Land Works, LLC;
 - insured, not licensed: the site never says "licensed";
-- the Lakeland address is mailing-only;
+- the Lakeland address is mailing-only and private: it is not shown on the site or kept in its data (2026-12-30);
 - Lake Wales is served;
 - the three reviews are genuine;
 - estimates are always free;
 - all photos are the owner's own work;
 - the logo is owned by the business;
 - the home hero uses a real company photo (`owner-photo.png`), replacing the AI image (owner decision, 2026-12-07);
-- the earlier earth brown, leaf green and grey palette and the forest footer are back, with green estimate buttons;
-  the logo's orange is used in the logo and the header's estimate button (2026-12-24, replaces the 2026-12-07 orange action color);
-- the count-up numbers and the How It Works tractor stay, but quicker; cards and gallery photos stay still on hover, and
-  sections no longer fade in while scrolling (2026-12-30, replaces the 2026-12-24 card hover effects);
+- the earth brown, leaf green and grey palette and the forest footer stay (2026-12-24), and every main estimate button
+  is the logo's orange (2026-12-30, replaces the 2026-12-24 green estimate buttons);
+- How It Works, with its tractor, and the equipment are on the About page, and "By the Numbers" with its count-up is
+  removed (2026-12-30);
+- cards and gallery photos stay still on hover, and sections do not fade in while scrolling (2026-12-30);
 - Seth will travel outside the listed areas depending on the size of the job, so unlisted ZIPs starting with 33 or 34
   are told that, not that they are "likely in our service area" (2026-12-30);
 - a ZIP outside the listed areas is not called invalid: the visitor is asked to contact us to confirm (2026-12-30);
@@ -52,7 +53,8 @@ and a Google search URL whose query was misspelled ("landwork").
 ## 2. Original service photographs
 
 - **Needed:**
-  - Real photos for land clearing, bush hogging and excavation. The other six services have them.
+  - Real photos for land clearing, bush hogging and excavation. The other six services have them. Until then the home
+    page shows a site prep photo for land clearing and a pond job for excavation, each with a caption saying so.
   - Before/after pairs taken from the same spot.
 - **Why:** Services without photos now use a text-first layout, and empty galleries are hidden (a build test blocks
   "coming soon" tiles). Real work photos are the strongest trust signal for a contractor and help image search.
@@ -128,11 +130,10 @@ and a Google search URL whose query was misspelled ("landwork").
 
 ## 8. Homepage metrics
 
-- **Done:** "By the Numbers" now shows services offered, cities served and days open per week, counted from the site's
-  own data (`metrics.ts`). The earlier results claims were removed.
+- **Done:** "By the Numbers" was removed on 2026-12-30.
 - **Needed (optional):** a completed-project count from Jobber records.
 - **Why:** Claims about results need records behind them before they run.
-- **Unlocks:** Showing the project count again.
+- **Unlocks:** Showing a project count.
 
 ## 9. Analytics and conversion tracking
 
@@ -173,10 +174,10 @@ and a Google search URL whose query was misspelled ("landwork").
 
 The redesign added no new claims. These existing ones were noticed and left unchanged:
 
-- **Equipment:** "The Iron We Run" and "Here's what shows up to your job site" imply the machines are owned. If any
-  are rented, approve softer wording (for example "The equipment we run").
-- **Coverage:** `/service-area/` says crews travel "into Hillsborough, Highlands, and Hardee counties", but no city
-  pages exist there. Confirm, or approve narrowing the sentence.
+- **Equipment:** the About page says "The Equipment We Use", which fits owned or rented machines. Confirm which are
+  owned before saying so.
+- **Coverage:** the site names Polk County and Plant City, and says other areas depend on the size of the job. Confirm
+  any other county before naming it.
 - **Urgent work, follow-up time, updates:** the site no longer promises help "any time", a reply "within one business
   day", daily updates or end-of-day photos. Confirm any that are standard practice and they can come back.
 - **Insurance:** the site says "insured", not "fully insured". Confirm which services the policy covers and whether
@@ -185,7 +186,7 @@ The redesign added no new claims. These existing ones were noticed and left unch
   part of a land clearing price.
 - **Marketing messages:** the privacy policy says no marketing email is sent and none is planned without an update.
   Confirm in Jobber that no marketing emails or texts, or automatic follow-ups, are switched on.
-- **About page:** optionally give the owner's name and a short story next to the hero photo.
+- **About page:** a short story from Seth about why he started the business. The page has only facts on record.
 
 ## Optional product decisions
 
@@ -194,9 +195,7 @@ The redesign added no new claims. These existing ones were noticed and left unch
 
 ## Future projects
 
-- **Mobile Readability and Typography Optimization** (separate project, agreed 2026-12-30). Phones use a 90% root font
-  size, so body text is 14.4px and the smallest text 10.8px. Review: root size (possibly 90% to 100%), body and small
-  text, spacing, reading outdoors, form fields, browser zoom, and 320px layouts. Raising the root size grows all
-  spacing by about 11%, so every page needs checking at 320px.
+- **Lakeland page title.** It may compete with the land clearing page for the same searches. Decide with Search Console
+  data, not before.
 - **Make the Firefox and WebKit browser tests mandatory** after ten clean CI runs in a row. Real failures there need
   fixing before that too.

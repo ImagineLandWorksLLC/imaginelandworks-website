@@ -1,65 +1,45 @@
 ---
-// Closing estimate band on most pages: earth brown, the forest estimate button
-// (primary), then call and text (secondary). Phone and text links come from
-// src/data/contact.ts, never from the display string.
+// Closing estimate band on most pages: earth brown, with the estimate button first, then call
+// and text. Phone and text links come from src/data/contact.ts, never from the display string.
 import { faPhone } from "@fortawesome/free-solid-svg-icons";
 import { iconFromDef, iconSvg } from "@utils/icons";
 import { contact } from "@data/contact";
 import { textUsHref } from "@utils/textHandoff";
 
 interface Props {
-  headline: string;
-  subheadline: string;
-  body: string;
-  ctaLabel: string;
-  ctaHref: string;
-  /** Kept for existing callers; the number shown always comes from contact.ts. */
-  phone?: string;
-  phoneLabel: string;
+  headline?: string;
+  body?: string;
 }
 
-const { headline, subheadline, body, ctaLabel, ctaHref, phoneLabel } = Astro.props;
-
-const phoneSvg = iconFromDef(faPhone, "size-5 shrink-0");
+const {
+  headline = "Get a Free Estimate",
+  body = "We'll look at the property and give you a written estimate. No obligation.",
+} = Astro.props;
 ---
 
-<section class="bg-accent-strong text-primary-content py-16 md:py-24">
+<section class="bg-accent-strong text-primary-content section-y">
   <div class="container mx-auto px-6">
-    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-10 lg:gap-16">
-
-      <!-- Copy -->
+    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8 lg:gap-16">
       <div class="flex-1 max-w-2xl">
-        <p class="eyebrow on-brown mb-3">
-          {subheadline}
-        </p>
         <h2 class="text-primary-content leading-tight">{headline}</h2>
-        <p class="text-primary-content text-lg leading-relaxed mb-0">{body}</p>
+        <p class="text-lg leading-relaxed mb-0">{body}</p>
       </div>
 
-      <!-- Actions -->
-      <div class="flex flex-col items-stretch sm:items-start lg:items-stretch gap-4 shrink-0 w-full sm:w-auto lg:min-w-80">
-        <a href={ctaHref} class="btn tap btn-primary btn-lg" data-cta="estimate">{ctaLabel}</a>
-
+      <div class="flex flex-col items-stretch sm:items-start lg:items-stretch gap-3 shrink-0 w-full sm:w-auto lg:min-w-80">
+        <a href="/book/" class="btn tap btn-brand btn-lg" data-cta="estimate">Get a Free Estimate</a>
         <a
           href={contact.phone.tel}
+          class="btn tap btn-lg btn-outline border-primary-content/70 text-primary-content hover:bg-primary-content hover:text-primary hover:border-primary-content"
           data-cta="call"
-          class="flex items-center gap-4 rounded-box border border-primary-content/30 bg-primary/15 px-5 py-4 hover:bg-primary/30 transition-colors"
         >
-          <span class="flex size-10 items-center justify-center rounded-full bg-primary text-primary-content shrink-0">
-            <Fragment set:html={phoneSvg} />
-          </span>
-          <span class="flex flex-col leading-tight">
-            <span class="text-primary-content text-xs uppercase tracking-wider">{phoneLabel}</span>
-            <span class="font-heading text-2xl tracking-wide">{contact.phone.display}</span>
-          </span>
+          <Fragment set:html={iconFromDef(faPhone, "size-4")} />
+          Call {contact.phone.display}
         </a>
-
-        <a href={textUsHref} data-cta="text" class="tap inline-flex items-center gap-2 text-sm text-primary-content underline-offset-4 hover:underline self-start max-lg:-mt-2 lg:self-center">
+        <a href={textUsHref} data-cta="text" class="tap inline-flex items-center gap-2 underline underline-offset-4 hover:no-underline self-start lg:self-center">
           <Fragment set:html={iconSvg("sms", "size-4")} />
-          <span>Prefer to text? Message us at <span class="whitespace-nowrap">{contact.phone.display}</span></span>
+          Or text us
         </a>
       </div>
-
     </div>
   </div>
 </section>

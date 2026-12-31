@@ -32,7 +32,7 @@ export const serviceCities: ServiceCity[] = [
     lat: 28.0395,
     lng: -81.9498,
     blurb:
-      "As our home base, Lakeland is where Imagine Land Works does its best work. From new residential developments near South Lakeland to agricultural parcels in the rural outskirts, we handle land clearing, excavation, and site preparation close to home.",
+      "Imagine Land Works is based in Lakeland. We handle land clearing, excavation and site preparation on residential lots and rural parcels.",
   },
   {
     name: "Auburndale",
@@ -41,7 +41,7 @@ export const serviceCities: ServiceCity[] = [
     lat: 28.0656,
     lng: -81.7892,
     blurb:
-      "Auburndale's growing residential market and proximity to I-4 mean plenty of lots to clear and prepare. Whether you're clearing a lot for a new build, prepping a commercial pad, or cleaning up storm damage, Imagine Land Works is a short drive away.",
+      "We clear and prepare lots in Auburndale for new homes and commercial pads, and clean up storm damage.",
   },
   {
     name: "Winter Haven",
@@ -50,7 +50,7 @@ export const serviceCities: ServiceCity[] = [
     lat: 28.0222,
     lng: -81.7329,
     blurb:
-      "With hundreds of lakes and fast-growing neighborhoods, Winter Haven presents unique land clearing challenges. Imagine Land Works offers land clearing, pond cleaning, and residential site prep across the Winter Haven area. Work near lakes and wetlands may need review by the county or state first.",
+      "We offer land clearing, pond cleaning and residential site prep around Winter Haven. Work near lakes and wetlands may need review by the county or state first.",
   },
   {
     name: "Bartow",
@@ -59,7 +59,7 @@ export const serviceCities: ServiceCity[] = [
     lat: 27.8967,
     lng: -81.8432,
     blurb:
-      "Bartow's mix of historic neighborhoods and expanding development corridors calls for all kinds of land work. We provide land clearing, concrete removal, and excavation services throughout Bartow and the surrounding Polk County communities.",
+      "We handle land clearing, concrete removal and excavation in Bartow and the surrounding Polk County communities.",
   },
   {
     name: "Polk City",
@@ -68,7 +68,7 @@ export const serviceCities: ServiceCity[] = [
     lat: 28.1722,
     lng: -81.8249,
     blurb:
-      "Polk City's rural character and large parcels are a perfect fit for our bush hogging, forestry mulching, and land clearing services. We help landowners maintain pastures, reclaim overgrown acreage, and prepare sites for agricultural and recreational use.",
+      "We bush hog, mulch and clear land around Polk City: pastures, overgrown acreage and sites for farm or recreational use.",
   },
   {
     name: "Mulberry",
@@ -77,7 +77,7 @@ export const serviceCities: ServiceCity[] = [
     lat: 27.8956,
     lng: -81.9731,
     blurb:
-      "Mulberry and the surrounding Polk County mining region often see large-scale site preparation and land clearing needs. Imagine Land Works brings heavy equipment and operators to projects in the Mulberry area.",
+      "We offer land clearing and site preparation in and around Mulberry.",
   },
   {
     name: "Plant City",
@@ -86,7 +86,7 @@ export const serviceCities: ServiceCity[] = [
     lat: 28.0194,
     lng: -82.1142,
     blurb:
-      "Just over the Hillsborough County line, Plant City is well within our service area. We provide the same professional land clearing, excavation, and site preparation services here that Polk County customers rely on — same crew, same equipment, same commitment.",
+      "Plant City is just over the Hillsborough County line and within our service area. We offer land clearing, excavation and site preparation there.",
   },
   {
     name: "Haines City",
@@ -95,7 +95,7 @@ export const serviceCities: ServiceCity[] = [
     lat: 28.1139,
     lng: -81.6273,
     blurb:
-      "Haines City sits at the heart of Polk County's development boom. Imagine Land Works supports builders, investors, and property owners throughout the Haines City area with land clearing, lot grading, stump removal, and full site preparation services.",
+      "In and around Haines City, in northeast Polk County, we offer land clearing, lot grading, stump removal and site preparation.",
   },
   {
     name: "Lake Wales",
@@ -104,7 +104,7 @@ export const serviceCities: ServiceCity[] = [
     lat: 27.9014,
     lng: -81.5859,
     blurb:
-      "Imagine Land Works serves property owners, builders and investors in Lake Wales and the surrounding east Polk County area with land clearing, forestry mulching, site preparation and excavation services.",
+      "We serve property owners and builders in Lake Wales and east Polk County with land clearing, forestry mulching, site preparation and excavation.",
   },
   {
     name: "Central Florida",
@@ -115,6 +115,6 @@ export const serviceCities: ServiceCity[] = [
     showOnMap: false,
     region: true,
     blurb:
-      "Imagine Land Works serves clients across Central Florida. If your project falls outside our primary Polk County coverage cities, reach out — we're willing to travel for the right job. Call us and we'll let you know if we can make it work.",
+      "Outside our listed Polk County cities? We travel for some jobs, depending on size. Call and tell us where the property is.",
   },
 ];

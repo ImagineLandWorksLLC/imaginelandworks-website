@@ -3,6 +3,8 @@ import DefaultLayout from "@layouts/DefaultLayout.astro";
 import Schema from "@components/Schema.astro";
 import ServiceAreaMap from "@components/ServiceAreaMap.astro";
 import Breadcrumb from "@components/services/Breadcrumb.astro";
+import SectionHeader from "@components/SectionHeader.astro";
+import ZipChecker from "@components/ZipChecker.astro";
 import FreeEstimateCTA from "@components/FreeEstimateCTA.astro";
 import { serviceCities } from "@data/serviceArea";
 import { contact } from "@data/contact";
@@ -25,21 +27,17 @@ const breadcrumbSchema = buildBreadcrumbSchema([
   <Schema slot="head" schema={breadcrumbSchema} />
 
   <!-- Hero -->
-  <section class="bg-base-100 py-16 md:py-24">
-    <div class="container mx-auto px-6 max-w-4xl">
-      <p class="eyebrow mb-3">
-        Where We Work
-      </p>
-      <h1 class="text-primary font-heading leading-tight mb-6">
-        Land Clearing Service Area — Polk County & Central Florida
+  <section class="bg-base-100 section-y">
+    <div class="container mx-auto px-6">
+      <h1 class="text-primary font-heading mb-6">
+        Where We Work in Polk County and Central Florida
       </h1>
       <p class="text-base-content/70 text-lg leading-relaxed max-w-2xl mb-8">
-        Based in Lakeland, FL, Imagine Land Works runs crews throughout Polk County and into
-        neighboring counties. We provide land clearing, excavation, site preparation, concrete removal,
-        and more to residential and commercial customers across central Florida.
+        We're based in Lakeland and offer land clearing, excavation, site preparation and concrete
+        removal throughout Polk County. Outside the areas listed here, it depends on the size of the job.
       </p>
       <div class="flex flex-wrap gap-4">
-        <a href="/book/" class="btn tap btn-primary btn-lg" data-cta="estimate">Get a Free Estimate</a>
+        <a href="/book/" class="btn tap btn-brand btn-lg" data-cta="estimate">Get a Free Estimate</a>
         <a href={contact.phone.tel} class="btn tap btn-outline btn-primary btn-lg" data-cta="call">
           Call {contact.phone.display}
         </a>
@@ -50,30 +48,23 @@ const breadcrumbSchema = buildBreadcrumbSchema([
   <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Service Area" }]} />
 
   <!-- City cards -->
-  <section class="bg-base-200 py-16 md:py-24">
+  <section class="bg-base-200 section-y">
     <div class="container mx-auto px-6">
-      <div class="text-center mb-12">
-        <p class="eyebrow mb-2">
-          Cities We Serve
-        </p>
-        <h2 class="text-primary font-heading leading-tight">
-          From Lakeland to Polk County and Beyond
-        </h2>
-        <p class="text-base-content/70 max-w-xl mx-auto mt-4">
-          Select your city below to learn more about our services in your area.
-        </p>
+      <div class="grid gap-8 lg:grid-cols-2 lg:items-start mb-10">
+        <SectionHeader title="Cities We Serve" class="mb-0! md:mb-0!" />
+        <ZipChecker />
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 max-w-6xl mx-auto">
+      <div class="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-5">
         {serviceCities.map((city) => (
           <a
             href={`/service-area/${city.slug}/`}
             class="card bg-base-100 shadow-sm border border-base-300 rounded-box hover:shadow-md hover:border-primary/30 transition-[box-shadow,border-color] duration-(--motion-hover) no-underline group"
           >
-            <div class="card-body p-6 gap-3">
+            <div class="card-body p-5 gap-1">
               <div class="flex items-center gap-2 text-accent-text">
                 <Fragment set:html={pinSvg} />
-                <span class="font-heading text-primary text-lg group-hover:text-secondary transition-colors duration-(--motion-hover)">
+                <span class="min-w-0 [overflow-wrap:anywhere] font-heading text-primary text-lg group-hover:text-secondary transition-colors duration-(--motion-hover)">
                   {city.name}
                 </span>
               </div>
@@ -82,12 +73,6 @@ const breadcrumbSchema = buildBreadcrumbSchema([
                   {city.county}
                 </p>
               )}
-              <p class="text-sm text-base-content/70 leading-relaxed line-clamp-3 mb-0">
-                {city.blurb}
-              </p>
-              <span class="text-sm text-primary group-hover:text-secondary transition-colors duration-(--motion-hover) mt-auto">
-                See services &rarr;
-              </span>
             </div>
           </a>
         ))}
@@ -96,15 +81,9 @@ const breadcrumbSchema = buildBreadcrumbSchema([
   </section>
 
   <!-- Interactive service area map -->
-  <section class="bg-base-100 py-16 md:py-24">
-    <div class="container mx-auto px-6 max-w-4xl">
-      <div class="text-center mb-8">
-        <p class="eyebrow mb-2">Coverage Map</p>
-        <h2 class="text-primary font-heading leading-tight">Our Service Area</h2>
-        <p class="text-base-content/70 mt-3">
-          Click any pin to see services available in that city.
-        </p>
-      </div>
+  <section class="bg-base-100 section-y">
+    <div class="container mx-auto px-6">
+      <SectionHeader title="Service Area Map" intro="Tap a pin to open that city's page." />
       <ServiceAreaMap cities={serviceCities} class="aspect-video lg:aspect-auto lg:h-120" />
     </div>
   </section>
@@ -112,11 +91,6 @@ const breadcrumbSchema = buildBreadcrumbSchema([
   <!-- CTA -->
   <FreeEstimateCTA
     headline="Not Sure If We Cover Your Area?"
-    subheadline="Just Ask — We'll Tell You Straight."
-    body="Our crews are based in Lakeland and regularly travel throughout Polk County and into Hillsborough, Highlands, and Hardee counties. If you're in central Florida, there's a good chance we can help."
-    ctaLabel="Get a Free Estimate"
-    ctaHref="/book/"
-    phone={contact.phone.display}
-    phoneLabel="Call Us Today"
+    body="Tell us where the property is and what you need done. How far we travel depends on the size of the job."
   />
 </DefaultLayout>

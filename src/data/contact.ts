@@ -77,9 +77,8 @@ export const contact = {
     tel: "tel:+18136909943",
   },
   email: "seth@imaginelandworks.com",
-  /** Mailing address only: customers are not received here (owner confirmed 2026-12-07). */
+  /** City-level only. The street address stays off the site and out of this public file (owner, 2026-12-30). */
   address: {
-    street: "3454 Airfield Dr W",
     city: "Lakeland",
     state: "FL",
     zip: "33811",

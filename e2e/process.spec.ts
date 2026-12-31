@@ -1,5 +1,5 @@
 import type { Page } from "@playwright/test";
-import { expect, recordCounts, reducedMotion, test } from "./fixtures";
+import { expect, reducedMotion, test } from "./fixtures";
 
 /** How far the tractor's centre is from the last step's icon, in pixels. */
 const offset = (page: Page) =>
@@ -20,7 +20,7 @@ test.describe("How It Works tractor @cross", () => {
   // Steps through the animation instead of watching it, so it works however slowly a browser draws.
   test("drives the whole line in under a second, without widening the page", async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
-    await page.goto("/");
+    await page.goto("/about/");
     const trip = await page.evaluate(async () => {
       const rail = document.querySelector<HTMLElement>(".hiw-rail")!;
       const root = document.documentElement;
@@ -61,7 +61,7 @@ test.describe("How It Works tractor @cross", () => {
       "WebKit in CI draws only a frame or two during the trip; the test above covers it"
     );
     await page.setViewportSize({ width: 1280, height: 900 });
-    await page.goto("/");
+    await page.goto("/about/");
     const trip = await page.evaluate(async () => {
       const rail = document.querySelector<HTMLElement>(".hiw-rail")!;
       const page = document.documentElement;
@@ -91,7 +91,7 @@ test.describe("How It Works tractor @cross", () => {
 
   test("stays centred on the last step at every desktop width", async ({ page }) => {
     await reducedMotion(page, true);
-    await page.goto("/");
+    await page.goto("/about/");
     for (const width of [1024, 1280, 1440, 1920, 1100]) {
       await page.setViewportSize({ width, height: 900 });
       expect(await offset(page), `${width}px`).toBeLessThanOrEqual(1);
@@ -100,21 +100,8 @@ test.describe("How It Works tractor @cross", () => {
 });
 
 test("steps light up when scrolling fast past them", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/about/");
   await page.locator(".hiw-step").last().scrollIntoViewIfNeeded();
   await page.mouse.wheel(0, 300);
   await expect(page.locator(".hiw-step.is-active")).toHaveCount(4);
-});
-
-test("numbers count up and end on the real figure", async ({ page }) => {
-  await page.goto("/");
-  const numbers = page.locator("[data-count]");
-  const final = await numbers.allTextContents();
-  await recordCounts(page);
-  await numbers.first().scrollIntoViewIfNeeded();
-  await page.waitForTimeout(1000);
-  await expect(numbers).toHaveText(final, { timeout: 500 });
-  // The final figures are in the page from the start, so also check that it really counted.
-  const seen = await page.evaluate(() => (window as unknown as { counts: string[] }).counts);
-  expect(new Set(seen).size).toBeGreaterThan(2);
 });

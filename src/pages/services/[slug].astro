@@ -7,20 +7,18 @@ import BeforeAfterGrid from "@components/services/BeforeAfterGrid.astro";
 import PhotoGallery from "@components/services/PhotoGallery.astro";
 import ServiceVideos from "@components/services/ServiceVideos.astro";
 import RelatedServices from "@components/services/RelatedServices.astro";
-import ValueProps from "@components/ValueProps.astro";
 import Testimonials from "@components/Testimonials.astro";
 import ServiceArea from "@components/ServiceArea.astro";
 import ProjectCard from "@components/projects/ProjectCard.astro";
 import { publishedProjects } from "@utils/siteProjects";
 import FreeEstimateCTA from "@components/FreeEstimateCTA.astro";
 import RelatedArticles from "@components/RelatedArticles.astro";
+import SectionHeader from "@components/SectionHeader.astro";
 import FAQSection from "@components/FAQSection.astro";
 import Schema from "@components/Schema.astro";
 import { serviceSections } from "@data/serviceSections";
 import { reviews } from "@data/reviews";
 import { serviceCities } from "@data/serviceArea";
-import { contact, getSocialHref } from "@data/contact";
-import { defaultValueProps } from "@data/valueProps";
 import { buildBreadcrumbSchema, buildLocalBusinessSchema, SITE_URL } from "@utils/schema";
 import PricingRange from "@components/services/PricingRange.astro";
 import { getEstimateService } from "@data/estimator";
@@ -50,6 +48,10 @@ const pricing =
         note: ESTIMATE_DISCLAIMER,
       }
     : null;
+// One review, the closest match we have: tree removal, fallen trees, or (elsewhere) storm cleanup
+// and a driveway. Add a match here when a customer reviews another service.
+const reviewer = ({ "tree-work": "Dave Fuhrmann", "land-clearing": "Maya Shapiro" } as Record<string, string>)[service.anchor] ?? "Florida Boy";
+const review = reviews.find((r) => r.name === reviewer) ?? reviews[0]!;
 const relatedProjects = publishedProjects.filter(
   (p) => p.category === service.anchor || p.services?.includes(service.anchor),
 );
@@ -106,9 +108,9 @@ const breadcrumbSchema = buildBreadcrumbSchema([
   {faqSchema && <Schema slot="head" schema={faqSchema} />}
 
   <ServiceHero
-    eyebrow={service.eyebrow}
     title={`${service.title} in Lakeland, FL`}
-    shortDescription={service.shortDescription}
+    description={service.description}
+    photo={service.hero}
   />
 
   <Breadcrumb
@@ -120,13 +122,10 @@ const breadcrumbSchema = buildBreadcrumbSchema([
   />
 
   <!-- What the project may include -->
-  <section class="bg-base-100 py-16 md:py-24">
-    <div class="container mx-auto px-6 max-w-3xl">
-      <p class="eyebrow mb-2">
-        What Your Project May Include
-      </p>
-      <h2 class="text-primary font-heading mb-8">{service.title} Service</h2>
-      <ul class="space-y-4">
+  <section class="bg-base-100 section-y">
+    <div class="container mx-auto px-6">
+      <SectionHeader title="What Your Project May Include" />
+      <ul class="grid gap-x-12 gap-y-4 md:grid-cols-2">
         {service.capabilities.map((item) => (
           <li class="flex items-start gap-4 text-base-content/80">
             <span class="mt-2 size-2.5 rounded-full bg-secondary shrink-0"></span>
@@ -134,11 +133,14 @@ const breadcrumbSchema = buildBreadcrumbSchema([
           </li>
         ))}
       </ul>
+      {["land-clearing", "excavation", "site-preparation"].includes(service.anchor) && (
+        <p class="mt-8 mb-0"><a href="/about/#equipment" class="tap inline-flex items-center text-primary underline underline-offset-4 hover:no-underline">See the equipment we use</a></p>
+      )}
     </div>
   </section>
 
   {pricing && (
-    <PricingRange {...pricing} serviceName={service.title} />
+    <PricingRange {...pricing} serviceName={service.title} slug={service.anchor} />
   )}
 
   <ServiceProcess steps={service.processSteps} />
@@ -157,7 +159,7 @@ const breadcrumbSchema = buildBreadcrumbSchema([
   )}
 
   {relatedProjects.length > 0 && (
-    <section class="bg-base-200 py-16">
+    <section class="bg-base-200 section-y">
       <div class="container mx-auto px-6 max-w-6xl">
         <h2 class="text-primary font-heading text-center mb-10">{service.title} Projects</h2>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -175,14 +177,7 @@ const breadcrumbSchema = buildBreadcrumbSchema([
     </section>
   )}
 
-  <ValueProps items={defaultValueProps} />
-
-  <Testimonials
-    layout="featured"
-    reviews={reviews}
-    ctaLabel="Read More Reviews"
-    ctaHref={getSocialHref("google")}
-  />
+  <Testimonials reviews={[review]} />
 
   <ServiceArea
     cities={serviceCities}
@@ -203,11 +198,6 @@ const breadcrumbSchema = buildBreadcrumbSchema([
 
   <FreeEstimateCTA
     headline={`Get a Free ${service.title} Estimate`}
-    subheadline="No Obligation. No Guesswork."
-    body={`Ready to get started? We'll assess your property and give you a straight, honest estimate for your ${service.title.toLowerCase()} project, fast. Serving Central Florida and surrounding areas.`}
-    ctaLabel="Get a Free Estimate"
-    ctaHref="/book/"
-    phone={contact.phone.display}
-    phoneLabel="Call Us Today"
+    body={`We'll look at the property and give you a written estimate for your ${service.title.toLowerCase()} project. No obligation.`}
   />
 </DefaultLayout>
