@@ -67,7 +67,7 @@ export const serviceSections: ServiceSectionData[] = [
       "Seasonal lawn care planning",
     ],
     cta: "Get a Lawn Care Quote",
-    image: "lawn-care-cover.png",
+    image: "lawn-care/gallery/job-2.jpg",
     imagePlaceholder: "Insert lawn care service image here",
     seoTitle: "Lawn Care in Lakeland, FL",
     seoDescription:
@@ -127,7 +127,6 @@ export const serviceSections: ServiceSectionData[] = [
       "Stump grinding and root mass extraction",
       "Chipping on site, or hauling debris away",
       "Site walks before and after the work",
-      "Heavy equipment operators with local Lakeland experience",
     ],
     cta: "Get a Free Estimate",
     imagePlaceholder: "Insert land clearing service image here",
@@ -332,8 +331,7 @@ export const serviceSections: ServiceSectionData[] = [
       "Overgrowth removal along fence lines and property borders",
       "Pasture reclaiming for agricultural or recreational use",
       "Right-of-way and easement maintenance",
-      "Recurring acreage maintenance programs available",
-      "Fast turnaround on large lot and multi-acre projects",
+      "Small lots through multi-acre parcels",
     ],
     cta: "Get a Bush Hogging Quote",
     imagePlaceholder: "Insert bush hogging service image here",
@@ -374,12 +372,12 @@ export const serviceSections: ServiceSectionData[] = [
       {
         question: "Can you bush hog close to fences, trees, and structures?",
         answer:
-          "Yes. Our operators are experienced at working around fence lines, tree bases, and property boundaries without damaging adjacent structures or desirable vegetation.",
+          "Yes. We work around fence lines, tree bases, and property boundaries. Point out anything you want kept before we start.",
       },
       {
         question: "What's the difference between bush hogging and land clearing?",
         answer:
-          "Bush hogging cuts down overgrown grass, brush, and light vegetation with a rotary mower attachment. Land clearing is a more intensive process that removes trees, stumps, and root systems. Bush hogging is ideal for maintenance and light reclaiming; land clearing is for full site preparation.",
+          "Bush hogging cuts down overgrown grass, brush, and light vegetation with a rotary mower attachment. Land clearing removes trees and brush, with stump work included when your written estimate lists it. Bush hogging suits upkeep and light reclaiming. Land clearing suits getting a site ready to build on.",
       },
     ],
   },
@@ -522,7 +520,7 @@ export const serviceSections: ServiceSectionData[] = [
       "Tree removal, single trees to full-lot clearing",
       "Crown trimming and canopy shaping for health and clearance",
       "Dead, leaning, and hazardous tree takedown",
-      "Storm damage cleanup and emergency tree debris removal",
+      "Storm damage cleanup and fallen tree removal",
       "Stump grinding to below-grade for a clean finish",
       "Chip and haul away or leave mulch on-site",
     ],
@@ -598,7 +596,7 @@ export const serviceSections: ServiceSectionData[] = [
           "Signs of a hazardous tree include dead or dying branches, a leaning trunk, root damage, fungal growth at the base, and hollow or decayed sections. If you are unsure, we can assess the tree's condition and recommend the safest course of action.",
       },
       {
-        question: "Do you offer emergency tree removal after storms?",
+        question: "Can you remove fallen trees after a storm?",
         answer:
           "Call us. After a storm we can remove fallen or hanging trees, and we'll tell you how soon we can get there. If a tree is touching a power line, stay away and call your electric utility first.",
       },

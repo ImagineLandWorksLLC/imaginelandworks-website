@@ -24,7 +24,6 @@ export function getStaticPaths() {
 const { city } = Astro.props;
 
 const { title: seoTitle, description: seoDescription } = citySeo(city);
-const coverageLabel = city.county ? `all of ${city.county}` : "all of Central Florida";
 const placeLabel = city.region ? city.name : `${city.name}, FL`;
 const cityServices = orderServicesForCity(services, city);
 const hasLocalContent = Boolean(city.localIntro || city.typicalJobs?.length);
@@ -143,7 +142,7 @@ const breadcrumbSchema = buildBreadcrumbSchema([
   <FreeEstimateCTA
     headline={`Get a Free Estimate in ${city.name}`}
     subheadline="No Obligation. No Guesswork."
-    body={`Whether you need land cleared, a site prepped, or old concrete removed in ${city.name}, we'll give you a straight, honest estimate fast. Serving ${city.name} and ${coverageLabel}.`}
+    body={`Whether you need land cleared, a site prepped, or old concrete removed in ${city.name}, we'll look at the property and give you a written estimate.`}
     ctaLabel="Get a Free Estimate"
     ctaHref="/book/"
     phone={contact.phone.display}

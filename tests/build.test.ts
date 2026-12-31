@@ -118,7 +118,7 @@ describe.skipIf(!hasDist)("build output", () => {
   it("describes a service-area business without review markup or a street address", () => {
     for (const p of content) {
       expect(p.html, p.route).not.toContain('"aggregateRating"');
-      expect(p.html, p.route).not.toContain(`"streetAddress":"${contact.address.street}"`);
+      expect(p.html, p.route).not.toContain('"streetAddress"');
     }
   });
 

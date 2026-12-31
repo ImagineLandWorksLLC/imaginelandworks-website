@@ -19,6 +19,12 @@ describe("checkZip", () => {
     });
   });
 
+  it("lists each ZIP once, so a visitor is never told the wrong city", () => {
+    const zips = serviceZips.map((z) => z.zip);
+    expect(zips.filter((z, i) => zips.indexOf(z) !== i)).toEqual([]);
+    expect(checkZip("33830", serviceZips)).toMatchObject({ cityName: "Bartow" });
+  });
+
   it("calls other 33x and 34x ZIPs likely and the rest unknown", () => {
     expect(checkZip("33999", serviceZips).kind).toBe("likely");
     expect(checkZip("34999", serviceZips).kind).toBe("likely");
