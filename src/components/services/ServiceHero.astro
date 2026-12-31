@@ -30,7 +30,7 @@ if (photo && !image) throw new Error(`serviceSections.ts: missing hero photo ${p
     >
       <h1 class="text-primary-content mb-4">{title}</h1>
       <p class="text-lg leading-relaxed text-primary-content/90 mb-0">{description}</p>
-      <div class="flex flex-wrap gap-3 mt-6">
+      <div class="flex flex-wrap gap-3 mt-6" data-hero-actions>
         <a href="/book/" class="btn tap btn-brand btn-lg" data-cta="estimate">Get a Free Estimate</a>
         <a
           href={contact.phone.tel}

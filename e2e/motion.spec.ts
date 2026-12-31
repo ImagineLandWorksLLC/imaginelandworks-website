@@ -165,3 +165,15 @@ test("404 grass stays still with reduced motion", async ({ page }) => {
   await reducedMotion(page, true);
   await expect(grass).not.toHaveAttribute("style", /translateY/);
 });
+
+test("the header does not animate a resize with reduced motion", async ({ page, isMobile }) => {
+  test.skip(isMobile, "sizes are set here");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.setViewportSize({ width: 820, height: 800 });
+  await page.goto("/about/");
+  await page.setViewportSize({ width: 1024, height: 800 });
+  const running = await page.evaluate(
+    () => document.querySelector(".nav-bar")!.getAnimations().length
+  );
+  expect(running).toBe(0);
+});

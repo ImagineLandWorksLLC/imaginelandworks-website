@@ -64,7 +64,8 @@ const breadcrumbSchema = buildBreadcrumbSchema([
       <!-- ─── Right: Form Column ─────────────────────────────────── -->
       <div class="lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:sticky lg:top-[calc(var(--header-h,5rem)+1.5rem)]" id="request-form">
         <h2 class="sr-only" tabindex="-1" data-request-form-heading>Estimate request form</h2>
-        <div class="bg-base-100 rounded-box shadow-lg border border-base-300 p-2">
+        <!-- Phones: the card runs almost to the edge, so Jobber's frame gets 32px more width. -->
+        <div class="-mx-4 sm:mx-0 bg-base-100 rounded-box shadow-lg border border-base-300 p-2">
           <QuoteSummaryCard />
           <JobberForm />
         </div>

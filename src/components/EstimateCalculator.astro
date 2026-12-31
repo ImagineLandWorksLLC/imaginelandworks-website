@@ -8,6 +8,7 @@ import {
   formatAcreage,
 } from "@utils/estimate";
 import SectionHeader from "@components/SectionHeader.astro";
+import SeeAlso from "@components/SeeAlso.astro";
 import TextHandoffButton from "@components/TextHandoffButton.astro";
 import PlannerHint from "@components/PlannerHint.astro";
 
@@ -41,7 +42,9 @@ const overMax = maxAcres + sliderStep;
     <SectionHeader
       title="Get a Ballpark Price"
       intro="Pick a service and lot size to see what a typical job costs. Work we can't price online gets a free written estimate."
-    />
+    >
+      <SeeAlso class="mt-2" text="Read [what land clearing costs in Florida](/resources/land-clearing-cost-florida/)." />
+    </SectionHeader>
 
     <div class="grid grid-cols-1 lg:grid-cols-2 rounded-box border border-base-300 overflow-hidden">
       <!-- Your project -->

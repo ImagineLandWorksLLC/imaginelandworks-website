@@ -9,10 +9,9 @@ const { clienthubId, formUrl, workRequestUrl } = contact.jobber;
   <!-- Always visible, above the form: an error inside Jobber's cross-origin frame can't be
        detected by this page, so the alternatives must never depend on the frame. -->
   <p class="text-center text-sm text-base-content/80 mb-4" data-booking-alternatives>
-    Form not working?{" "}
+    Form cut off or not loading?{" "}
     <a href={workRequestUrl} target="_blank" rel="noopener noreferrer" class="underline hover:text-primary" data-cta="book-fallback">
-      Open it in a new tab<span class="sr-only"> (opens in a new tab)</span>
-    </a>, call <a href={contact.phone.tel} class="underline hover:text-primary whitespace-nowrap" data-cta="call">{contact.phone.display}</a>,
+      Open it in its own tab<span class="sr-only"> (opens in a new tab)</span></a>, call <a href={contact.phone.tel} class="underline hover:text-primary whitespace-nowrap" data-cta="call">{contact.phone.display}</a>,
     or <a href={textUsHref} class="underline hover:text-primary" data-cta="text">text us</a>.
   </p>
   <!-- What shows is set by data-jobber-state on the wrapper (src/utils/jobberForm.ts and the styles
