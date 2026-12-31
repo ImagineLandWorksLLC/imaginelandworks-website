@@ -10,6 +10,8 @@ import { formatResourceDate, getPublishedResources, getRelatedResources } from "
 import { serviceSections } from "@data/serviceSections";
 import { buildBreadcrumbSchema, LOGO_URL, SITE_URL } from "@utils/schema";
 import { shareImageUrl } from "@utils/shareImage";
+import PriceTable from "@components/PriceTable.astro";
+import { richText } from "@utils/richText";
 import RelatedArticles from "@components/RelatedArticles.astro";
 import ogDefaultSrc from "@assets/images/og-default.png";
 
@@ -29,9 +31,10 @@ const articleSchema = {
   headline: resource.title,
   description: resource.seoDescription,
   image: shareImage,
-  author: { "@type": "Organization", name: "Imagine Land Works" },
+  author: { "@type": "Organization", "@id": `${SITE_URL}/#business`, name: "Imagine Land Works" },
   publisher: {
     "@type": "Organization",
+    "@id": `${SITE_URL}/#business`,
     name: "Imagine Land Works",
     logo: { "@type": "ImageObject", url: LOGO_URL },
   },
@@ -109,9 +112,16 @@ const faqSchema = resource.faqs && resource.faqs.length > 0
           {section.heading && (
             <h2 class="text-primary font-heading text-2xl">{section.heading}</h2>
           )}
-          {section.paragraphs.map((p) => (
-            <p class="text-base-content/80 text-lg leading-relaxed">{p}</p>
-          ))}
+          {section.priceTable && <PriceTable />}
+          {section.paragraphs.map((p) =>
+            Array.isArray(p) ? (
+              <ul class="list-disc pl-6 space-y-2 text-base-content/80 text-lg leading-relaxed">
+                {p.map((item) => <li set:html={richText(item)} />)}
+              </ul>
+            ) : (
+              <p class="text-base-content/80 text-lg leading-relaxed" set:html={richText(p)} />
+            ),
+          )}
         </div>
       ))}
     </div>
