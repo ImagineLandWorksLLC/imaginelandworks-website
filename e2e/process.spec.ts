@@ -8,7 +8,10 @@ const offset = (page: Page) =>
       const { x, width } = el.getBoundingClientRect();
       return x + width / 2;
     };
-    return Math.abs(centre(document.querySelector("#hiw-marker")!) - centre([...document.querySelectorAll(".hiw-icon")].at(-1)!));
+    return Math.abs(
+      centre(document.querySelector("#hiw-marker")!) -
+        centre([...document.querySelectorAll(".hiw-icon")].at(-1)!)
+    );
   });
 
 test.describe("How It Works tractor @cross", () => {

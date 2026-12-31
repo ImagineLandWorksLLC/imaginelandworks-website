@@ -6,7 +6,11 @@ async function announcements(page: Page, selector: string) {
   await page.locator(selector).evaluate((el) => {
     const w = window as unknown as { heard: string[] };
     w.heard = [];
-    new MutationObserver(() => w.heard.push(el.textContent!.trim())).observe(el, { childList: true, characterData: true, subtree: true });
+    new MutationObserver(() => w.heard.push(el.textContent!.trim())).observe(el, {
+      childList: true,
+      characterData: true,
+      subtree: true,
+    });
   });
   return () => page.evaluate(() => (window as unknown as { heard: string[] }).heard);
 }
@@ -44,7 +48,9 @@ test("ZIP checker: error, correction, and each kind of result", async ({ page })
   await input.fill("90210");
   await check.click();
   await expect(result).toContainText("Let's check your location.");
-  await expect(result).toContainText("ZIP code 90210 is outside our listed service areas. Contact us to confirm whether we can serve your property.");
+  await expect(result).toContainText(
+    "ZIP code 90210 is outside our listed service areas. Contact us to confirm whether we can serve your property."
+  );
   await expect(input).not.toHaveAttribute("aria-invalid");
   await expect(page.locator("[data-zip-next]")).toBeHidden();
   await expect(page.locator("[data-zip-contact] a")).toHaveCount(3);
@@ -65,7 +71,9 @@ test("calculator: moving the slider does not repeat the ZIP result", async ({ pa
   expect(await heard()).toEqual(["Yes, we serve Lakeland (33801)."]);
 
   await zip.fill("90210");
-  await expect(page.locator("#est-zip-status")).toHaveText(/^Let's check your location\. ZIP code 90210 is outside our listed service areas\./);
+  await expect(page.locator("#est-zip-status")).toHaveText(
+    /^Let's check your location\. ZIP code 90210 is outside our listed service areas\./
+  );
   await zip.fill("338");
   await zip.blur();
   await expect(zip).toHaveAttribute("aria-invalid", "true");
