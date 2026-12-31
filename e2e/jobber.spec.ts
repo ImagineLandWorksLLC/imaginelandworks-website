@@ -28,7 +28,11 @@ const EMBED_SCRIPT = `(() => {
   xhr.send();
 })();`;
 
-const html = (body: string) => ({ contentType: "text/html", headers: { "access-control-allow-origin": "*" }, body });
+const html = (body: string) => ({
+  contentType: "text/html",
+  headers: { "access-control-allow-origin": "*" },
+  body,
+});
 const workingFrame = (height: number) =>
   // Starts from a ResizeObserver, which browsers pause in frames they consider out of sight.
   html(`<h1>Request form</h1><script>
@@ -46,22 +50,40 @@ function gate() {
 }
 
 type Handler = (route: Route) => unknown;
-async function mockJobber(page: Page, { script, form, frame }: { script?: Handler; form?: Handler; frame?: Handler } = {}) {
+async function mockJobber(
+  page: Page,
+  { script, form, frame }: { script?: Handler; form?: Handler; frame?: Handler } = {}
+) {
   const requests = { script: 0, posts: 0 };
   page.on("request", (r) => {
     if (SCRIPT.test(r.url())) requests.script++;
     if (r.method() !== "GET") requests.posts++;
   });
-  await page.route(/work_request_embed\.css/, (r) => r.fulfill({ contentType: "text/css", body: "" }));
-  await page.route(SCRIPT, script ?? ((r) => r.fulfill({ contentType: "text/javascript", body: EMBED_SCRIPT })));
-  await page.route(FORM_PAGE, form ?? ((r) => r.fulfill(html(`<iframe class="jobber-work-request" src="${FRAME}" style="visibility:hidden;width:100%;border:0"></iframe>`))));
+  await page.route(/work_request_embed\.css/, (r) =>
+    r.fulfill({ contentType: "text/css", body: "" })
+  );
+  await page.route(
+    SCRIPT,
+    script ?? ((r) => r.fulfill({ contentType: "text/javascript", body: EMBED_SCRIPT }))
+  );
+  await page.route(
+    FORM_PAGE,
+    form ??
+      ((r) =>
+        r.fulfill(
+          html(
+            `<iframe class="jobber-work-request" src="${FRAME}" style="visibility:hidden;width:100%;border:0"></iframe>`
+          )
+        ))
+  );
   await page.route(FRAME, frame ?? ((r) => r.fulfill(workingFrame(960))));
   await page.clock.install();
   return requests;
 }
 
 const wrapper = (page: Page) => page.locator("[data-jobber-form]");
-const state = (page: Page, value: string) => expect(wrapper(page)).toHaveAttribute("data-jobber-state", value);
+const state = (page: Page, value: string) =>
+  expect(wrapper(page)).toHaveAttribute("data-jobber-state", value);
 const frame = (page: Page) => page.locator("iframe.jobber-work-request");
 const loading = (page: Page) => page.locator(".jobber-form-placeholder");
 const fallback = (page: Page) => page.locator("[data-jobber-fallback]");
@@ -76,7 +98,8 @@ test.afterEach(async ({ page }, info) => {
   if (info.status === "skipped") return;
   // In every state: the other ways to reach us are there, and form and failure never show together.
   await expect(page.locator("[data-booking-alternatives] a")).toHaveCount(3);
-  for (const link of await page.locator("[data-booking-alternatives] a").all()) await expect(link).toBeVisible();
+  for (const link of await page.locator("[data-booking-alternatives] a").all())
+    await expect(link).toBeVisible();
   expect((await fallback(page).isVisible()) && (await frame(page).isVisible())).toBe(false);
 });
 
@@ -121,7 +144,11 @@ test("a blocked script shows the fallback at once", async ({ page }) => {
 
 for (const [name, form] of [
   ["a network failure", (r: Route) => r.abort()],
-  ["a refusal by Jobber", (r: Route) => r.fulfill({ status: 403, headers: { "access-control-allow-origin": "*" }, body: "" })],
+  [
+    "a refusal by Jobber",
+    (r: Route) =>
+      r.fulfill({ status: 403, headers: { "access-control-allow-origin": "*" }, body: "" }),
+  ],
 ] as const) {
   test(`${name} shows one failure message`, async ({ page }) => {
     await mockJobber(page, { form });
@@ -151,18 +178,43 @@ for (const [name, frameHandler] of [
 }
 
 test("a form that confirms late does not move", async ({ page }) => {
-  const slowFrame = html(`<h1>Form</h1><script>onmessage = () => parent.postMessage("960px", "*")</script>`);
+  const slowFrame = html(
+    `<h1>Form</h1><script>onmessage = () => parent.postMessage("960px", "*")</script>`
+  );
   await mockJobber(page, { frame: (r) => r.fulfill(slowFrame) });
   await open(page);
   await state(page, "present");
   await page.clock.runFor(4_100);
   await state(page, "unconfirmed");
-  const top = (await frame(page).boundingBox())!.y;
-  await frame(page).evaluate((el) => (el as HTMLIFrameElement).contentWindow!.postMessage("go", "*"));
+  // Within the form's own box: on desktop the page header is still shrinking after the scroll.
+  const topInBox = () =>
+    frame(page).evaluate(
+      (el) =>
+        el.getBoundingClientRect().y - el.closest("[data-jobber-form]")!.getBoundingClientRect().y
+    );
+  const top = await topInBox();
+  await frame(page).evaluate((el) =>
+    (el as HTMLIFrameElement).contentWindow!.postMessage("go", "*")
+  );
   await state(page, "ready");
   await expect(page.getByText("If the form below looks blank")).toBeHidden();
-  expect((await frame(page).boundingBox())!.y).toBeCloseTo(top, 0);
+  expect(await topInBox()).toBeCloseTo(top, 0);
 });
+
+/** Let a held form through, and wait until it has reported its height to the page. */
+async function arrives(page: Page, held: { open: () => void }) {
+  const reported = page.evaluate(
+    () =>
+      new Promise<void>((resolve) =>
+        addEventListener("message", (e) => {
+          if (/px$/.test(e.data)) resolve();
+        })
+      )
+  );
+  held.open();
+  await reported;
+  await page.clock.runFor(100);
+}
 
 test.describe("a form that arrives after the fallback", () => {
   async function late(page: Page, hold: "script" | "form" = "form") {
@@ -173,7 +225,9 @@ test.describe("a form that arrives after the fallback", () => {
         await r.fulfill(
           hold === "script"
             ? { contentType: "text/javascript", body: EMBED_SCRIPT }
-            : html(`<iframe class="jobber-work-request" src="${FRAME}" style="visibility:hidden;width:100%;border:0"></iframe>`),
+            : html(
+                `<iframe class="jobber-work-request" src="${FRAME}" style="visibility:hidden;width:100%;border:0"></iframe>`
+              )
         );
       },
     });
@@ -192,7 +246,9 @@ test.describe("a form that arrives after the fallback", () => {
       await expect(frame(page)).toBeVisible();
       await expect(fallback(page)).toBeHidden();
       await expect(page.locator("[data-jobber-status]")).toHaveText("The estimate form is ready.");
-      expect((await page.locator("[data-jobber-stage]").boundingBox())!.height).toBeGreaterThan(880);
+      expect((await page.locator("[data-jobber-stage]").boundingBox())!.height).toBeGreaterThan(
+        880
+      );
     });
   }
 
@@ -229,17 +285,24 @@ test.describe("a form that arrives after the fallback", () => {
     const box = (await link.boundingBox())!;
     await page.mouse.move(box.x + 3, box.y + 20);
     await page.mouse.down();
-    held.open();
-    await expect(page.getByRole("button", { name: "Show the form" })).toBeVisible();
+    await arrives(page, held);
+    // Nothing changes mid-press.
+    const show = page.getByRole("button", { name: "Show the form" });
+    await expect(show).toBeHidden();
+    await state(page, "fallback");
     // Pressing a button nudges it by half a pixel.
     const now = (await link.boundingBox())!;
     expect(Math.abs(now.x - box.x) + Math.abs(now.y - box.y)).toBeLessThan(1);
-    await page.evaluate(() => document.addEventListener("click", (e) => {
-      e.preventDefault();
-      document.body.dataset.clicked = (e.target as HTMLElement).dataset.cta;
-    }));
+    await page.evaluate(() =>
+      document.addEventListener("click", (e) => {
+        e.preventDefault();
+        document.body.dataset.clicked = (e.target as HTMLElement).dataset.cta;
+      })
+    );
     await page.mouse.up();
     await expect(page.locator("body")).toHaveAttribute("data-clicked", "text");
+    await page.clock.runFor(500);
+    await expect(show).toBeVisible();
     await page.evaluate(() => (document.activeElement as HTMLElement).blur());
     await state(page, "fallback");
     await page.mouse.move(5, 5);
@@ -247,11 +310,21 @@ test.describe("a form that arrives after the fallback", () => {
     await state(page, "ready");
   });
 
+  test("Show the form works with a tap or click", async ({ page, isMobile }) => {
+    const held = await late(page);
+    await fallback(page).getByRole("link").first().focus();
+    held.open();
+    const show = page.getByRole("button", { name: "Show the form" });
+    await (isMobile ? show.tap() : show.click());
+    await state(page, "ready");
+    await expect(frame(page)).toBeFocused();
+  });
+
   test("does not swap between a finger lifting and its click", async ({ page }) => {
     const held = await late(page);
     await fallback(page).dispatchEvent("pointerdown", { pointerType: "touch" });
-    held.open();
-    await expect(page.getByRole("button", { name: "Show the form" })).toBeVisible();
+    await arrives(page, held);
+    await state(page, "fallback");
     await fallback(page).dispatchEvent("pointerup", { pointerType: "touch" });
     await page.clock.runFor(300);
     await state(page, "fallback");
@@ -303,7 +376,8 @@ test("the page below does not jump for a range of form heights", async ({ page }
     const w = window as unknown as { cls: number };
     w.cls = 0;
     new PerformanceObserver((list) => {
-      for (const e of list.getEntries() as (PerformanceEntry & { value: number })[]) w.cls += e.value;
+      for (const e of list.getEntries() as (PerformanceEntry & { value: number })[])
+        w.cls += e.value;
     }).observe({ type: "layout-shift", buffered: true });
   });
   await mockJobber(page);
