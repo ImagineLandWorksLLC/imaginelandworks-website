@@ -69,7 +69,7 @@ const radioCard =
               </label>
             ))}
           </fieldset>
-          <p id="planner-propertyType-error" class="text-error text-sm mt-3 min-h-5" role="alert" data-error-for="propertyType"></p>
+          <p id="planner-propertyType-error" class="text-error text-sm mt-3 min-h-5" data-error-for="propertyType"></p>
         </section>
 
         <section data-step="2" aria-labelledby="step-title-2" class="mt-12">
@@ -83,7 +83,7 @@ const radioCard =
               </label>
             ))}
           </fieldset>
-          <p id="planner-outcome-error" class="text-error text-sm mt-3 min-h-5" role="alert" data-error-for="outcome"></p>
+          <p id="planner-outcome-error" class="text-error text-sm mt-3 min-h-5" data-error-for="outcome"></p>
         </section>
 
         <section data-step="3" aria-labelledby="step-title-3" class="mt-12">
@@ -93,12 +93,12 @@ const radioCard =
             <div>
               <label for="planner-acres" class="text-sm mb-1 block">Approximate acreage</label>
               <input id="planner-acres" name="acres" type="number" inputmode="decimal" min="0" step="0.25" class="input tap input-bordered w-full" aria-describedby="planner-acres-error" />
-              <p id="planner-acres-error" class="text-error text-sm mt-1 min-h-5" role="alert" data-error-for="acres"></p>
+              <p id="planner-acres-error" class="text-error text-sm mt-1 min-h-5" data-error-for="acres"></p>
             </div>
             <div>
               <label for="planner-zip" class="text-sm mb-1 block">Property ZIP code</label>
               <input id="planner-zip" name="zip" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="5" placeholder="33811" class="input tap input-bordered w-full" aria-describedby="planner-zip-error" />
-              <p id="planner-zip-error" class="text-error text-sm mt-1 min-h-5" role="alert" data-error-for="zip"></p>
+              <p id="planner-zip-error" class="text-error text-sm mt-1 min-h-5" data-error-for="zip"></p>
             </div>
             <div>
               <label for="planner-terrain" class="text-sm mb-1 block">Terrain</label>
@@ -157,6 +157,7 @@ const radioCard =
           </p>
         </section>
 
+        <p class="sr-only" role="status" data-error-count></p>
         <div class="flex justify-between gap-3 mt-10 pt-6 border-t border-base-300" data-nav hidden>
           <button type="button" class="btn tap btn-ghost" data-back>Back</button>
           <button type="button" class="btn tap btn-primary" data-next>Next</button>
@@ -205,6 +206,7 @@ const radioCard =
     const summaryEl = root.querySelector<HTMLElement>("[data-summary]")!;
     const copyBtn = root.querySelector<HTMLButtonElement>("[data-copy]")!;
     const copyStatus = root.querySelector<HTMLElement>("[data-copy-status]")!;
+    const errorCount = root.querySelector<HTMLElement>("[data-error-count]")!;
     const quoteCta = root.querySelector<HTMLAnchorElement>("[data-quote-cta]")!;
     const sections = Array.from(root.querySelectorAll<HTMLElement>("[data-step]"));
 
@@ -278,9 +280,15 @@ const radioCard =
     }
 
     // ── Rendering ────────────────────────────────────────────────────────────
-    /** Show errors, mark the fields invalid, and return the first invalid control (in page order). */
+    /**
+     * Show errors, mark the fields invalid, and return the first invalid control (in page order).
+     * Focus moves to that control, whose description reads its error out; the count is only
+     * announced when there are more to fix.
+     */
     function showErrors(errors: StepErrors): HTMLElement | null {
       let first: HTMLElement | null = null;
+      const count = Object.values(errors).filter(Boolean).length;
+      errorCount.textContent = count > 1 ? `${count} answers need fixing.` : "";
       root!.querySelectorAll<HTMLElement>("[data-error-for]").forEach((el) => {
         const name = el.dataset.errorFor as keyof PlannerAnswers;
         const message = errors[name] ?? "";
@@ -288,6 +296,11 @@ const radioCard =
         form.querySelectorAll<HTMLElement>(`[name="${name}"]`).forEach((field) => {
           if (message) field.setAttribute("aria-invalid", "true");
           else field.removeAttribute("aria-invalid");
+          // Radios get their description from the fieldset, which is not read on every focus.
+          if (field.matches("[type=radio]")) {
+            if (message) field.setAttribute("aria-describedby", el.id);
+            else field.removeAttribute("aria-describedby");
+          }
         });
         if (message && !first) first = form.querySelector<HTMLElement>(`[name="${name}"]`);
       });
@@ -397,6 +410,12 @@ const radioCard =
     form.addEventListener("input", () => {
       readForm();
       save();
+      // Drop each error as its answer is fixed; new ones only appear on Next.
+      if (form.querySelector("[aria-invalid]")) {
+        const { errors } = goNext(step, answers);
+        const shown = [...root.querySelectorAll<HTMLElement>("[data-error-for]")].filter((el) => el.textContent);
+        showErrors(Object.fromEntries(shown.map(({ dataset }) => [dataset.errorFor, errors[dataset.errorFor as keyof StepErrors]])));
+      }
     });
     form.addEventListener("change", readForm);
     form.addEventListener("submit", (e) => e.preventDefault());
