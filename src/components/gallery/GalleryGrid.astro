@@ -13,7 +13,8 @@ interface Props {
 
 const { items, categories = [] } = Astro.props;
 
-// Photos and videos open in the lightbox — before/after tiles are already
+// Photo and video tiles are links to the full file; the script opens them in the lightbox
+// instead, so they still work without it. Before/after tiles are already
 // fully interactive (drag-to-compare) directly in the grid.
 const resolvedTiles = await Promise.all(
   items.map(async (item) => {
@@ -47,10 +48,9 @@ const tiles = resolvedTiles.filter(({ item, meta, full }) => item.kind === "befo
     <div class="grid grid-cols-1 items-start sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
       {tiles.map(({ item, photo, video, meta, full }, i) => (
         photo && meta && full ? (
-          <button
-            type="button"
-            class="overflow-hidden rounded-box cursor-zoom-in relative bg-base-300 hover:not-focus-visible:outline-3 hover:not-focus-visible:outline-offset-2 hover:not-focus-visible:outline-accent"
-            aria-haspopup="dialog"
+          <a
+            href={video ?? full.src}
+            class="block overflow-hidden rounded-box cursor-zoom-in relative bg-base-300 hover:not-focus-visible:outline-3 hover:not-focus-visible:outline-offset-2 hover:not-focus-visible:outline-accent"
             data-gallery-tile
             data-category={item.category}
             data-full={full.src}
@@ -80,7 +80,7 @@ const tiles = resolvedTiles.filter(({ item, meta, full }) => item.kind === "befo
                 {item.caption}
               </span>
             )}
-          </button>
+          </a>
         ) : item.kind === "before-after" ? (
           <div class="sm:col-span-2 lg:col-span-1" data-gallery-tile data-category={item.category}>
             <BeforeAfterSlider
@@ -109,12 +109,13 @@ const tiles = resolvedTiles.filter(({ item, meta, full }) => item.kind === "befo
   const filter = document.querySelector<HTMLElement>("[data-gallery-filter]");
   const empty = document.querySelector<HTMLElement>("[data-gallery-empty]");
   let current = 0;
+  let opener: HTMLElement | undefined;
 
-  const visibleButtons = () =>
+  const visibleTiles = () =>
     tiles.filter((t) => !t.hidden && t.dataset.full) as HTMLElement[];
 
   function render(i: number) {
-    const list = visibleButtons();
+    const list = visibleTiles();
     if (!list.length || !stage) return;
     current = ((i % list.length) + list.length) % list.length;
     const t = list[current];
@@ -145,10 +146,15 @@ const tiles = resolvedTiles.filter(({ item, meta, full }) => item.kind === "befo
   }
 
   tiles.forEach((tile) => {
-    if (!tile.dataset.full) return;
-    tile.addEventListener("click", () => {
-      render(visibleButtons().indexOf(tile));
-      dialog?.showModal();
+    if (!tile.dataset.full || !dialog?.showModal) return;
+    tile.setAttribute("aria-haspopup", "dialog");
+    tile.addEventListener("click", (e) => {
+      // Leave "open in a new tab" and similar to the browser.
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      opener = tile;
+      render(visibleTiles().indexOf(tile));
+      dialog.showModal();
     });
   });
 
@@ -157,6 +163,8 @@ const tiles = resolvedTiles.filter(({ item, meta, full }) => item.kind === "befo
   // Stop a video at once; clear the stage once the viewer has faded out (unless it was reopened).
   dialog?.addEventListener("close", () => {
     stage?.querySelector("video")?.pause();
+    // Safari does not focus a link when it is clicked, so the browser may not return there itself.
+    opener?.focus({ preventScroll: true });
     window.setTimeout(() => {
       if (!dialog.open) stage?.replaceChildren();
     }, 300);

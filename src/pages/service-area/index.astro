@@ -73,7 +73,7 @@ const breadcrumbSchema = buildBreadcrumbSchema([
             <div class="card-body p-6 gap-3">
               <div class="flex items-center gap-2 text-accent-text">
                 <Fragment set:html={pinSvg} />
-                <span class="font-heading text-primary text-lg group-hover:text-secondary transition-colors duration-200">
+                <span class="font-heading text-primary text-lg group-hover:text-secondary transition-colors duration-(--motion-hover)">
                   {city.name}
                 </span>
               </div>
@@ -85,7 +85,7 @@ const breadcrumbSchema = buildBreadcrumbSchema([
               <p class="text-sm text-base-content/70 leading-relaxed line-clamp-3 mb-0">
                 {city.blurb}
               </p>
-              <span class="text-sm text-primary group-hover:text-secondary transition-colors duration-200 mt-auto">
+              <span class="text-sm text-primary group-hover:text-secondary transition-colors duration-(--motion-hover) mt-auto">
                 See services &rarr;
               </span>
             </div>
