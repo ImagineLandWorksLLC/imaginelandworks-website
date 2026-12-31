@@ -121,8 +121,14 @@ test("gallery viewer fades without moving, and is instant with reduced motion", 
       );
   const box = page.locator("#gallery-lightbox .modal-box");
 
-  await tile.evaluate((el: HTMLElement) => el.click());
-  const running = await animated();
+  // Opened and read in one step, so the short fade cannot be over before it is checked.
+  const running = await tile.evaluate((el: HTMLElement) => {
+    el.click();
+    return document
+      .getElementById("gallery-lightbox")!
+      .getAnimations({ subtree: true })
+      .map((a) => (a as CSSTransition).transitionProperty);
+  });
   expect(running).toContain("opacity");
   expect(running).not.toContain("scale");
   expect(running).not.toContain("translate");
