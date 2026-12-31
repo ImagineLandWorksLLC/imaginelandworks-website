@@ -12,7 +12,7 @@ const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
 await page.setContent(`<style>
   @font-face { font-family: Oswald; font-weight: 700; src: url(${oswald}); }
   body { margin: 0; width: 1200px; height: 630px; display: flex; flex-direction: column; font: 700 34px Oswald; }
-  .photo { flex: 1; min-height: 0; width: 100%; object-fit: cover; object-position: 50% 42%; }
+  .photo { flex: 1; min-height: 0; width: 100%; object-fit: cover; object-position: 50% 12%; }
   .band { display: flex; align-items: center; justify-content: space-between; height: 130px; padding: 0 48px; background: #fff; color: #1f3d2b; }
   .logo { display: flex; flex-direction: column; }
   .logo img { height: 52px; }

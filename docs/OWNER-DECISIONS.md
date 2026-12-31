@@ -189,6 +189,8 @@ The redesign added no new claims. These existing ones were noticed and left unch
   part of a land clearing price.
 - **Marketing messages:** the privacy policy says no marketing email is sent and none is planned without an update.
   Confirm in Jobber that no marketing emails or texts, or automatic follow-ups, are switched on.
+- **Footer logo:** "LAND WORKS, LLC" in the full logo is black, which is hard to read on the dark green footer. Approve a
+  version with light lettering, or keep it as it is.
 - **About page:** a short story from Seth about why he started the business. The page has only facts on record.
 
 ## Optional product decisions
