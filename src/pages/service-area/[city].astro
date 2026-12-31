@@ -45,7 +45,7 @@ const breadcrumbSchema = buildBreadcrumbSchema([
   <Schema slot="head" schema={breadcrumbSchema} />
 
   <!-- Hero -->
-  <section class="bg-base-100 py-16 md:py-24">
+  <section class="bg-base-100 section-y">
     <div class="container mx-auto px-6 max-w-4xl">
       <!-- Breadcrumb -->
       <nav aria-label="Breadcrumb" class="mb-8">
@@ -80,7 +80,7 @@ const breadcrumbSchema = buildBreadcrumbSchema([
   </section>
 
   {hasLocalContent && (
-    <section class="bg-base-200 py-16">
+    <section class="bg-base-200 section-y">
       <div class="container mx-auto px-6 max-w-4xl">
         <h2 class="text-primary font-heading mb-6">Land Clearing {city.region ? "Across" : "in"} {city.name}</h2>
         {city.localIntro && (

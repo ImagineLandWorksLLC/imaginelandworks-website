@@ -32,7 +32,7 @@ const sliderStep = 0.25;
 const overMax = maxAcres + sliderStep;
 ---
 
-<section class="bg-base-200 py-16 md:py-24" id="estimate" data-estimate-calculator>
+<section class="bg-base-200 section-y" id="estimate" data-estimate-calculator>
   <div class="container mx-auto px-6">
     <SectionHeader
       eyebrow="What Will It Cost?"
@@ -149,7 +149,7 @@ const overMax = maxAcres + sliderStep;
         <p class="text-base-content/70 text-sm uppercase tracking-widest font-heading mb-2">
           Estimated Range
         </p>
-        <p id="est-result" class="tabular-nums font-heading text-primary text-4xl md:text-5xl">{initial.headline}</p>
+        <p id="est-result" class="tabular-nums font-heading text-primary text-(length:--text-price)">{initial.headline}</p>
         <p id="est-note" class="text-base-content/70 text-sm max-w-md mx-auto mt-3">{initial.note}</p>
         <!-- Screen-reader announcement, debounced so dragging the slider doesn't announce every step -->
         <p id="est-announce" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
@@ -284,7 +284,7 @@ const overMax = maxAcres + sliderStep;
       const text = describeResult(est);
       result.textContent = text.headline;
       result.className =
-        "tabular-nums font-heading text-primary " + (est.kind === "range" ? "text-4xl md:text-5xl" : "text-2xl md:text-3xl");
+        "tabular-nums font-heading text-primary " + (est.kind === "range" ? "text-(length:--text-price)" : "text-2xl md:text-3xl");
       note.textContent = text.note;
       fill(factorsList, est.kind === "invalid" ? [] : est.factors);
       fill(exclusionsList, est.kind === "range" ? est.exclusions : []);

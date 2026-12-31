@@ -40,7 +40,7 @@ const isCurrent = (href: string) => (href === "/" ? path === "/" : path.startsWi
         alt="Imagine Land Works"
         width={464}
         height={76}
-        class="h-6 lg:h-7 w-auto"
+        class="h-6 max-[359px]:h-5 lg:h-7 w-auto"
         loading="eager"
       />
       <span
@@ -58,7 +58,7 @@ const isCurrent = (href: string) => (href === "/" ? path === "/" : path.startsWi
           <a
             href={href}
             aria-current={isCurrent(href) ? "page" : undefined}
-            class="nav-link relative block px-2 xl:px-3 py-2 rounded-field text-[0.95rem] whitespace-nowrap text-base-content/80 hover:text-primary transition-colors"
+            class="nav-link relative block px-2 xl:px-3 py-2 rounded-field text-base whitespace-nowrap text-base-content/80 hover:text-primary transition-colors"
           >
             {label}
           </a>
@@ -70,7 +70,7 @@ const isCurrent = (href: string) => (href === "/" ? path === "/" : path.startsWi
     <div class="hidden lg:flex items-center gap-3 xl:gap-5 ml-auto lg:ml-0 shrink-0">
       <a
         href={contact.phone.tel}
-        class="flex items-center gap-2 text-[0.95rem] text-primary hover:text-secondary transition-colors whitespace-nowrap"
+        class="flex items-center gap-2 text-base text-primary hover:text-secondary transition-colors whitespace-nowrap"
         data-cta="call"
       >
         <Fragment set:html={phoneSvg} />
@@ -83,7 +83,7 @@ const isCurrent = (href: string) => (href === "/" ? path === "/" : path.startsWi
     <div class="flex lg:hidden items-center gap-1 ml-auto">
       <a
         href={contact.phone.tel}
-        class="flex items-center gap-2 min-h-[44px] px-2 max-[359px]:px-0 rounded-field text-[0.95rem] text-primary whitespace-nowrap"
+        class="flex items-center gap-2 min-h-[44px] px-2 max-[359px]:px-0 rounded-field text-base max-[359px]:text-sm text-primary whitespace-nowrap"
         aria-label={`Call ${contact.phone.display}`}
         data-cta="call"
       >
