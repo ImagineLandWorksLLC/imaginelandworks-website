@@ -1,5 +1,5 @@
 import type { Page } from "@playwright/test";
-import { expect, reducedMotion, test } from "./fixtures";
+import { expect, recordCounts, reducedMotion, test } from "./fixtures";
 
 /** How far the tractor's centre is from the last step's icon, in pixels. */
 const offset = (page: Page) =>
@@ -65,7 +65,11 @@ test("numbers count up and end on the real figure", async ({ page }) => {
   await page.goto("/");
   const numbers = page.locator("[data-count]");
   const final = await numbers.allTextContents();
+  await recordCounts(page);
   await numbers.first().scrollIntoViewIfNeeded();
   await page.waitForTimeout(1000);
   await expect(numbers).toHaveText(final, { timeout: 500 });
+  // The final figures are in the page from the start, so also check that it really counted.
+  const seen = await page.evaluate(() => (window as unknown as { counts: string[] }).counts);
+  expect(new Set(seen).size).toBeGreaterThan(2);
 });

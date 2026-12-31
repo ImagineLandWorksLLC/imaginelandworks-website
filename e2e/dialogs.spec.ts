@@ -45,6 +45,17 @@ test.describe("gallery viewer @cross", () => {
     await expect(tile).toBeFocused();
   });
 
+  // Safari does not focus a link that is clicked, so the page has to give focus back itself.
+  test("returns focus after a click too", async ({ page }) => {
+    await page.goto("/gallery/");
+    const tile = page.locator("[data-gallery-tile][data-full]").first();
+    await tile.click();
+    await expect(page.locator("#gallery-lightbox")).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(page.locator("#gallery-lightbox")).toBeHidden();
+    await expect(tile).toBeFocused();
+  });
+
   test("survives rapid opening and closing", async ({ page }) => {
     await page.goto("/gallery/");
     const tile = page.locator("[data-gallery-tile][data-full]").first();

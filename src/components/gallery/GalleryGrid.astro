@@ -33,11 +33,13 @@ const tiles = resolvedTiles.filter(({ item, meta, full }) => item.kind === "befo
 <section class="bg-base-100 py-16 md:py-24">
   <div class="container mx-auto px-6">
 
+    <!-- The filter needs JavaScript. Its space is kept until the script runs, so the photos don't jump. -->
+    <noscript><style is:inline>[data-gallery-filter] { display: none; }</style></noscript>
     {categories.length > 1 && (
-      <fieldset class="max-w-6xl mx-auto mb-10 flex flex-wrap justify-center gap-2" data-gallery-filter hidden>
+      <fieldset class="max-w-6xl mx-auto mb-10 flex flex-wrap justify-center gap-2 invisible" data-gallery-filter>
         <legend class="sr-only">Filter projects by service</legend>
         {[{ slug: "all", label: "All" }, ...categories].map((c, i) => (
-          <label class="gallery-chip btn tap btn-sm btn-outline btn-primary has-checked:btn-active has-focus-visible:outline-2 has-focus-visible:outline-offset-2">
+          <label class="gallery-chip btn tap btn-sm btn-outline btn-primary has-checked:bg-primary has-checked:text-primary-content has-focus-visible:outline-2 has-focus-visible:outline-offset-2">
             <input type="radio" name="gallery-category" value={c.slug} class="sr-only" checked={i === 0} />
             {c.label}
           </label>
@@ -188,7 +190,7 @@ const tiles = resolvedTiles.filter(({ item, meta, full }) => item.kind === "befo
   }
 
   if (filter) {
-    filter.hidden = false;
+    filter.classList.remove("invisible");
     const radios = Array.from(filter.querySelectorAll<HTMLInputElement>("input[type=radio]"));
     const fromHash = decodeURIComponent(location.hash.replace(/^#/, ""));
     const initial = radios.find((r) => r.value === fromHash);

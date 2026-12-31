@@ -54,3 +54,13 @@ export async function applyCsp(page: Page): Promise<string[]> {
 
 export const reducedMotion = (page: Page, on: boolean) =>
   page.emulateMedia({ reducedMotion: on ? "reduce" : "no-preference" });
+
+/** Keep every value the count-up numbers pass through in `window.counts`. */
+export const recordCounts = (page: Page) =>
+  page.evaluate(() => {
+    const w = window as unknown as { counts: string[] };
+    w.counts = [];
+    for (const el of document.querySelectorAll("[data-count]")) {
+      new MutationObserver(() => w.counts.push(el.textContent!)).observe(el, { childList: true, characterData: true, subtree: true });
+    }
+  });

@@ -54,9 +54,9 @@ const phoneSvg = iconFromDef(faPhone, "size-5 shrink-0");
           </span>
         </a>
 
-        <a href={textUsHref} data-cta="text" class="tap inline-flex items-center gap-2 text-sm text-primary-content underline-offset-4 hover:underline self-start lg:self-center">
+        <a href={textUsHref} data-cta="text" class="tap inline-flex items-center gap-2 text-sm text-primary-content underline-offset-4 hover:underline self-start max-lg:-mt-2 lg:self-center">
           <Fragment set:html={iconSvg("sms", "size-4")} />
-          Prefer to text? Message us at {contact.phone.display}
+          <span>Prefer to text? Message us at <span class="whitespace-nowrap">{contact.phone.display}</span></span>
         </a>
       </div>
 
