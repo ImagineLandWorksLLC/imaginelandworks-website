@@ -30,7 +30,13 @@ const EMBED_SCRIPT = `(() => {
 
 const html = (body: string) => ({ contentType: "text/html", headers: { "access-control-allow-origin": "*" }, body });
 const workingFrame = (height: number) =>
-  html(`<h1>Request form</h1><script>setInterval(() => parent.postMessage("${height}px", "*"), 50)</script>`);
+  // Starts from a ResizeObserver, which browsers pause in frames they consider out of sight.
+  html(`<h1>Request form</h1><script>
+    new ResizeObserver((_, o) => {
+      o.disconnect();
+      setInterval(() => parent.postMessage("${height}px", "*"), 50);
+    }).observe(document.body);
+  </script>`);
 
 /** A request that waits until the test lets it through. */
 function gate() {
@@ -144,6 +150,20 @@ for (const [name, frameHandler] of [
   });
 }
 
+test("a form that confirms late does not move", async ({ page }) => {
+  const slowFrame = html(`<h1>Form</h1><script>onmessage = () => parent.postMessage("960px", "*")</script>`);
+  await mockJobber(page, { frame: (r) => r.fulfill(slowFrame) });
+  await open(page);
+  await state(page, "present");
+  await page.clock.runFor(4_100);
+  await state(page, "unconfirmed");
+  const top = (await frame(page).boundingBox())!.y;
+  await frame(page).evaluate((el) => (el as HTMLIFrameElement).contentWindow!.postMessage("go", "*"));
+  await state(page, "ready");
+  await expect(page.getByText("If the form below looks blank")).toBeHidden();
+  expect((await frame(page).boundingBox())!.y).toBeCloseTo(top, 0);
+});
+
 test.describe("a form that arrives after the fallback", () => {
   async function late(page: Page, hold: "script" | "form" = "form") {
     const held = gate();
@@ -197,18 +217,30 @@ test.describe("a form that arrives after the fallback", () => {
     await expect(frame(page)).toBeHidden();
     await show.press("Enter");
     await state(page, "ready");
-    await expect(page.locator("[data-request-form-heading]")).toBeFocused();
+    await expect(frame(page)).toBeFocused();
   });
 
   test("waits while the fallback is being clicked", async ({ page, isMobile }) => {
     test.skip(isMobile, "needs a mouse");
     const held = await late(page);
-    const box = (await fallback(page).boundingBox())!;
-    await page.mouse.move(box.x + 20, box.y + 20);
+    // At this width all the buttons would fit on one row, so a fourth one would move the rest.
+    await page.setViewportSize({ width: 900, height: 900 });
+    const link = fallback(page).getByRole("link").last();
+    const box = (await link.boundingBox())!;
+    await page.mouse.move(box.x + 3, box.y + 20);
     await page.mouse.down();
     held.open();
     await expect(page.getByRole("button", { name: "Show the form" })).toBeVisible();
+    // Pressing a button nudges it by half a pixel.
+    const now = (await link.boundingBox())!;
+    expect(Math.abs(now.x - box.x) + Math.abs(now.y - box.y)).toBeLessThan(1);
+    await page.evaluate(() => document.addEventListener("click", (e) => {
+      e.preventDefault();
+      document.body.dataset.clicked = (e.target as HTMLElement).dataset.cta;
+    }));
     await page.mouse.up();
+    await expect(page.locator("body")).toHaveAttribute("data-clicked", "text");
+    await page.evaluate(() => (document.activeElement as HTMLElement).blur());
     await state(page, "fallback");
     await page.mouse.move(5, 5);
     await page.clock.runFor(500);
@@ -223,7 +255,12 @@ test.describe("a form that arrives after the fallback", () => {
     await fallback(page).dispatchEvent("pointerup", { pointerType: "touch" });
     await page.clock.runFor(300);
     await state(page, "fallback");
-    await page.clock.runFor(200);
+    // A second press starts the wait again.
+    await fallback(page).dispatchEvent("pointerdown", { pointerType: "touch" });
+    await page.clock.runFor(1_000);
+    await state(page, "fallback");
+    await fallback(page).dispatchEvent("pointerup", { pointerType: "touch" });
+    await page.clock.runFor(500);
     await state(page, "ready");
   });
 });
