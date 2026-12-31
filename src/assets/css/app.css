@@ -82,6 +82,14 @@
 
   --font-heading: "Oswald", "Arial Narrow", sans-serif;
   --font-body: "Poppins", system-ui, sans-serif;
+
+  /* Reading sizes. Nothing on the site is smaller than 14px, on any screen. */
+  --text-xs: 0.875rem;
+  --text-xs--line-height: 1.5;
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.55;
+  /* The calculator's result: "$4,500–$8,000" must fit on one line at 320px */
+  --text-price: clamp(1.875rem, 1.2rem + 3.2vw, 3rem);
 }
 
 /* -------------------------------------------------------
@@ -125,6 +133,16 @@
   font-display: swap;
 }
 
+/* Poppins 600 (buttons and bold text). Without it browsers draw a fake bold. */
+@font-face {
+  font-family: 'Poppins';
+  src: url('/fonts/poppins/Poppins-SemiBold.woff2') format('woff2'),
+       url('/fonts/poppins/Poppins-SemiBold.ttf') format('truetype');
+  font-weight: 600 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* -------------------------------------------------------
    BASE TYPOGRAPHY
    ------------------------------------------------------- */
@@ -163,20 +181,21 @@
     overflow-wrap: break-word;
   }
 
-  /* Full size from ~396px up; scales down on the smallest phones so long words such as
-     "Maintenance" don't push the page sideways at 320–360px. */
-  h1 { font-size: clamp(2.5rem, 17vw, 4.210rem); }
-  h2 { font-size: clamp(2.25rem, 9vw, 3.158rem); }
-  h3 { font-size: 2.369rem; }
-  h4 { font-size: 1.777rem; }
-  h5 { font-size: 1.333rem; }
+  /* About 43px on phones and 68px on desktop. rem keeps the visitor's own text size setting. */
+  h1 { font-size: clamp(2.5rem, 2.1rem + 2.7vw, 4.25rem); line-height: 1.1; }
+  h2 { font-size: clamp(2rem, 1.65rem + 1.5vw, 2.875rem); }
+  h3 { font-size: 1.5rem; }
+  h4 { font-size: 1.25rem; }
+  h5 { font-size: 1.125rem; }
+  h1, h2, h3, h4 { text-wrap: balance; }
 
   p {
     margin: 0 0 1em;
+    text-wrap: pretty;
   }
 
   small {
-    font-size: 0.750rem;
+    font-size: 0.875rem;
   }
 
   /* One visible focus style site-wide: forest on light, brown on forest, white on the brown band. */
@@ -205,8 +224,8 @@
 }
 
 /* Finger-sized controls (44px) on phones, tablets and touch screens; no change on a wide window
-   with a mouse. Added by hand to the controls that need it. In px, because the smaller root font
-   on phones would shrink rem sizes to 40px. */
+   with a mouse. Added by hand to the controls that need it. In px, so a
+   visitor's own text size setting can't shrink them. */
 @utility tap {
   @media (width < 64rem), (pointer: coarse) {
     min-height: 44px;
@@ -219,13 +238,19 @@
   }
 }
 
+/* Space above and below a page section: 48px on phones, up to 96px on wide screens. */
+@utility section-y {
+  padding-block: clamp(3rem, 2rem + 4vw, 6rem);
+}
+
 @layer components {
-  /* Eyebrow label above section headings (SectionHeader and a few one-offs). */
+  /* Small label above a heading. Only where it adds a fact the heading doesn't give, such as
+     the county or an article's category. */
   .eyebrow {
     font-family: var(--font-heading);
     font-size: 1rem;
     line-height: 1.4;
-    letter-spacing: 0.16em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--color-secondary);
   }
@@ -247,6 +272,22 @@
   outline-color: var(--color-primary-content);
 }
 
+/* Button text: 16px, 18px on large buttons (16px on the narrowest phones, so labels fit). */
+.btn {
+  --fontsize: 1rem;
+}
+.btn-sm {
+  --fontsize: 0.875rem;
+}
+.btn-lg {
+  --fontsize: 1.125rem;
+}
+@media (width < 24rem) {
+  .btn-lg {
+    --fontsize: 1rem;
+  }
+}
+
 /* iPhones zoom the page into any field whose text is under 16px. */
 @media (pointer: coarse) {
   .input,
@@ -259,13 +300,4 @@
 /* A press answers faster than a hover. */
 .btn:active {
   transition-duration: var(--motion-press);
-}
-
-/* -------------------------------------------------------
-   RESPONSIVE TYPE
-   ------------------------------------------------------- */
-@media (max-width: 600px) {
-  html {
-    font-size: 90%;
-  }
 }

@@ -53,18 +53,18 @@ const columns = [
   },
 ];
 
-const heading = "font-body text-secondary-on-dark text-[0.75rem] font-semibold uppercase tracking-[0.18em] pb-3 mb-5 border-b border-white/10";
+const heading = "font-body text-secondary-on-dark text-xs font-semibold uppercase tracking-[0.1em] pb-3 mb-5 border-b border-white/10";
 // Links carry the space between rows as padding, so the whole row can be tapped.
 const link = "text-primary-content/75 hover:text-primary-content transition-colors";
 ---
 
 <!-- Forest footer. Pages should not end in a forest band, or the two would merge. -->
-<footer class="bg-primary text-primary-content border-t border-white/10 text-[15px] md:text-base">
+<footer class="bg-primary text-primary-content border-t border-white/10">
 
   <!-- Main grid. Phones: one column. Small tablets: logo row, then links two across.
        Tablets and small laptops: logo on the left, link groups stacked two by two beside it.
        Wide screens: everything in one row. -->
-  <div class="container mx-auto px-8 py-24 md:py-28">
+  <div class="container mx-auto px-6 py-14 md:py-20">
     <div class="grid grid-cols-1 gap-12 sm:grid-cols-2 md:grid-cols-[12rem_1fr_auto] md:gap-x-10 lg:grid-cols-[16rem_1fr_1fr] lg:gap-x-16 xl:grid-cols-[1.4fr_1fr_1fr_1fr_1.9fr] xl:gap-x-12">
 
       <!-- Brand -->
@@ -79,7 +79,7 @@ const link = "text-primary-content/75 hover:text-primary-content transition-colo
           class="w-64 sm:w-48 lg:w-64 h-auto"
         />
         <p class="text-sm leading-relaxed text-primary-content/75 max-w-[28ch] mb-0">
-          Professional land clearing and site preparation serving the region since {contact.founding}.
+          Locally owned land clearing and site work, based in {contact.address.city}, {contact.address.state}.
         </p>
       </div>
 
@@ -122,7 +122,7 @@ const link = "text-primary-content/75 hover:text-primary-content transition-colo
             {contact.address.city}, {contact.address.state}
           </li>
         </ul>
-        <h3 class="font-body text-secondary-on-dark text-[0.75rem] font-semibold uppercase tracking-[0.18em] mb-2">Hours</h3>
+        <h3 class="font-body text-secondary-on-dark text-xs font-semibold uppercase tracking-[0.1em] mb-2">Hours</h3>
         <dl class="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm text-primary-content/75">
           {contact.hours.map((h) => (
             <>
@@ -138,7 +138,7 @@ const link = "text-primary-content/75 hover:text-primary-content transition-colo
 
   <!-- Bottom bar -->
   <div class="border-t border-white/12">
-    <div class="container mx-auto px-8 py-5 flex flex-col lg:flex-row items-center justify-between gap-4">
+    <div class="container mx-auto px-6 py-5 flex flex-col lg:flex-row items-center justify-between gap-4">
 
       <span class="text-xs text-primary-content/70 tracking-wide text-center lg:text-left">
         &copy; {year} {contact.legalName}

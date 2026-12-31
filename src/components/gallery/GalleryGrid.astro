@@ -30,7 +30,7 @@ const resolvedTiles = await Promise.all(
 const tiles = resolvedTiles.filter(({ item, meta, full }) => item.kind === "before-after" || (meta && full));
 ---
 
-<section class="bg-base-100 py-16 md:py-24">
+<section class="bg-base-100 section-y">
   <div class="container mx-auto px-6">
 
     <!-- The filter needs JavaScript. Its space is kept until the script runs, so the photos don't jump. -->
