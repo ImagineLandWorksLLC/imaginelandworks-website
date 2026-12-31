@@ -1,29 +1,21 @@
 ---
 // Shared section heading and optional intro.
-// - level: keep the heading level the page already uses (default h2).
-// - align: "left" for most content sections, "center" for short, centered blocks.
 // - tone: "dark" on forest bands (light text).
 // Put extra content in the default slot; it renders under the intro.
 interface Props {
   title: string;
   intro?: string;
-  level?: 2 | 3;
-  align?: "left" | "center";
   tone?: "light" | "dark";
-  id?: string;
   class?: string;
 }
 
-const { title, intro, level = 2, align = "left", tone = "light", id, class: className } = Astro.props;
-
-const Heading = `h${level}` as "h2" | "h3";
-const centered = align === "center";
+const { title, intro, tone = "light", class: className } = Astro.props;
 ---
 
-<div class:list={["mb-8 md:mb-10 max-w-3xl", centered && "text-center mx-auto", className]}>
-  <Heading id={id} class:list={[tone === "dark" ? "text-primary-content" : "text-primary", "mb-0"]}>
+<div class:list={["mb-8 md:mb-10 max-w-3xl", className]}>
+  <h2 class:list={[tone === "dark" ? "text-primary-content" : "text-primary", "mb-0"]}>
     {title}
-  </Heading>
+  </h2>
   {
     intro && (
       <p

@@ -62,7 +62,7 @@ export function describeFactors(input: EstimateInput, service?: Pick<EstimateSer
   const veg = labelFor(vegetationOptions, input.vegetation);
   const terrain = labelFor(terrainOptions, input.terrain);
   const access = labelFor(accessOptions, input.access);
-  if (input.vegetation === "dense") specific.push(`Dense vegetation (${veg}) may increase the price`);
+  if (input.vegetation === "dense" && service?.usesAcreage !== false) specific.push(`Dense vegetation (${veg}) may increase the price`);
   if (input.terrain && input.terrain !== "flat") specific.push(`${terrain} terrain may increase the price`);
   if (input.access === "limited") specific.push(`Limited access (${access}) may increase the price`);
   if (input.haulDebris) specific.push("Debris hauling was requested and may be priced separately");

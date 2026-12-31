@@ -31,7 +31,7 @@ export const services: Service[] = [
     leadPhoto: {
       src: "site-preparation/gallery/job-1.jpg",
       alt: "Imagine Land Works track loader beside a cleared, leveled lot bordered by trees",
-      caption: "A cleared and leveled lot",
+      caption: "Cleared and leveled lot, a site prep job",
       position: "80% 60%",
     },
   },

@@ -9,7 +9,7 @@ test.describe("no sideways scroll", () => {
   for (const path of KEY_PAGES) {
     test(path, async ({ page }) => {
       await page.goto(path);
-      for (const width of [320, 390, 768, 1024, 1280, 1440, 1920]) {
+      for (const width of [320, 344, 360, 375, 390, 412, 768, 1024, 1280, 1440, 1920]) {
         await page.setViewportSize({ width, height: 900 });
         expect(await page.evaluate(overflow), `${width}px`).toBeLessThanOrEqual(0);
       }

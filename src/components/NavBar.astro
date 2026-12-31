@@ -83,12 +83,12 @@ const isCurrent = (href: string) => (href === "/" ? path === "/" : path.startsWi
     <div class="flex lg:hidden items-center gap-1 ml-auto">
       <a
         href={contact.phone.tel}
-        class="flex items-center gap-2 min-h-[44px] px-2 max-[359px]:px-0 rounded-field text-base max-[359px]:text-sm text-primary whitespace-nowrap"
+        class="flex items-center gap-2 min-h-[44px] px-2 max-[389px]:px-0 rounded-field text-base max-[389px]:text-sm text-primary whitespace-nowrap"
         aria-label={`Call ${contact.phone.display}`}
         data-cta="call"
       >
         <!-- With large browser text the number no longer fits: keep the icon, so the menu button stays on screen -->
-        <span class="max-[359px]:hidden max-[19.9rem]:inline!"><Fragment set:html={phoneSvg} /></span>
+        <span class="max-[374px]:hidden max-[19.9rem]:inline!"><Fragment set:html={phoneSvg} /></span>
         <span class="max-[19.9rem]:hidden">{contact.phone.display}</span>
       </a>
       <button

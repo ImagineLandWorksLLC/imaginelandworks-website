@@ -32,7 +32,7 @@ describe("calculateEstimate", () => {
   });
 
   it("does not list vegetation as a price factor for services priced by scope", () => {
-    const r = calculateEstimate(svc("excavation"), {});
+    const r = calculateEstimate(svc("excavation"), { vegetation: "dense" });
     if (r.kind !== "custom") throw new Error("expected custom");
     expect(r.factors[0]).toBe("Size and scope of the work");
     expect(r.factors.join(" ")).not.toMatch(/vegetation/i);

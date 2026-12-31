@@ -12,8 +12,8 @@ const git = (...args) =>
 
 /** Files that hold the content of each one-off page. */
 const PAGE_SOURCES = {
-  "/": ["src/pages/index.astro", "src/data/services.ts", "src/data/faqs.ts", "src/data/equipment.ts", "src/data/metrics.ts", "src/data/reviews.ts"],
-  "/about/": ["src/pages/about.mdx", "src/components/AboutPage.astro"],
+  "/": ["src/pages/index.astro", "src/data/services.ts", "src/data/faqs.ts", "src/data/estimator.ts", "src/data/reviews.ts", "src/components/WorkPreview.astro"],
+  "/about/": ["src/pages/about.mdx", "src/components/AboutPage.astro", "src/data/equipment.ts", "src/data/processSteps.ts"],
   "/accessibility/": ["src/pages/accessibility.mdx"],
   "/book/": ["src/pages/book.astro"],
   "/contact/": ["src/pages/contact.mdx", "src/components/ContactPage.astro", "src/data/contact.ts"],

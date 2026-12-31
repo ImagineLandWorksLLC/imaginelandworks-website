@@ -48,7 +48,7 @@ const pricing =
         note: ESTIMATE_DISCLAIMER,
       }
     : null;
-// One relevant review: the tree removal one on Tree Work, the storm cleanup and driveway one elsewhere.
+// One review: the tree removal one on Tree Work, and the shortest one (storm cleanup and a driveway) elsewhere.
 const review = reviews.find((r) => r.name === (service.anchor === "tree-work" ? "Dave Fuhrmann" : "Florida Boy")) ?? reviews[0]!;
 const relatedProjects = publishedProjects.filter(
   (p) => p.category === service.anchor || p.services?.includes(service.anchor),
