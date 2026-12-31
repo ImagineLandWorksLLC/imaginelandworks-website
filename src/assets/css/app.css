@@ -160,6 +160,24 @@
       scroll-padding-bottom: calc(5rem + env(safe-area-inset-bottom));
     }
 
+    /* Waits while the page's opening buttons are on screen (src/utils/actionBar.ts). */
+    [data-action-bar] {
+      transition:
+        translate var(--motion-panel) ease-out,
+        visibility var(--motion-panel);
+    }
+    @media (scripting: enabled) {
+      html:has([data-hero-actions]) [data-action-bar][data-waits] {
+        visibility: hidden;
+        translate: 0 100%;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      [data-action-bar] {
+        transition: none;
+      }
+    }
+
     /* The open menu has its own Call and Free Estimate buttons, so hide the duplicate bar. */
     html:has(#mobile-menu.is-open) [data-action-bar] {
       visibility: hidden;
