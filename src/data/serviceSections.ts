@@ -131,12 +131,8 @@ const sections: ServiceSectionData[] = [
     anchor: "land-clearing",
     seeAlso:
       "Read [what changes the cost of clearing land](/resources/land-clearing-cost-florida/). Not building? [Forestry mulching](/services/mulching/) usually costs less.",
-    image: "site-preparation/gallery/job-1.jpg",
-    hero: {
-      src: "site-preparation/gallery/job-1.jpg",
-      position: "80% 60%",
-      caption: "Cleared and leveled lot, a site prep job",
-    },
+    image: "land-clearing/gallery/job-1.jpg",
+    hero: { src: "land-clearing/gallery/job-1.jpg", position: "65% 40%" },
     title: "Land Clearing",
     description:
       "We clear trees, brush and overgrowth to get your property ready for building, farming or simply using it again. That includes house lots, vacant lots and larger acreage. Stump work, grading and hauling are available too. Your written estimate lists exactly what your job includes.",
@@ -170,6 +166,13 @@ const sections: ServiceSectionData[] = [
       },
     ],
     relatedServices: ["site-preparation", "excavation", "demolition"],
+    galleryPhotos: [
+      { src: "land-clearing/gallery/job-1.jpg", alt: "Deere backhoe at the edge of the woods behind uprooted stumps, roots and brush" },
+      { src: "land-clearing/gallery/job-2.jpg", alt: "Two crew members with a Deere mulching machine and a CAT track loader beside a cut tree and its stump" },
+      { src: "land-clearing/gallery/job-3.jpg", alt: "Kubota mini excavator among cut vines and branches in front of overgrown trees" },
+      { src: "land-clearing/gallery/job-4.jpg", alt: "Two large piles of stumps and roots on a cleared sandy lot" },
+      { src: "land-clearing/gallery/job-5.jpg", alt: "Kubota excavator on a partly cleared lot with a stump, brush piles and a burning debris pile behind it" },
+    ],
     faqs: [
       {
         question: "How much does land clearing cost in Lakeland, FL?",
@@ -246,6 +249,8 @@ const sections: ServiceSectionData[] = [
       { src: "site-preparation/gallery/job-4.jpg", alt: "Skid steer smoothing the dirt floor of an outdoor arena in front of metal bleachers" },
       { src: "site-preparation/gallery/job-5.jpg", alt: "Link-Belt excavator and skid steer on an open gravel and dirt yard" },
       { src: "site-preparation/gallery/job-6.jpg", alt: "Freshly graded strip of soil beside a paved drive with an excavator parked nearby" },
+      { src: "site-preparation/gallery/job-7.jpg", alt: "Open-sided pole barn standing on freshly graded ground" },
+      { src: "site-preparation/gallery/job-8.jpg", alt: "CAT track loader scooping soil dropped by a dump truck" },
     ],
     faqs: [
       {
@@ -437,6 +442,12 @@ const sections: ServiceSectionData[] = [
       },
     ],
     relatedServices: ["site-preparation", "land-clearing", "pond-cleaning"],
+    galleryPhotos: [
+      { src: "excavation/gallery/job-1.jpg", alt: "Mini excavator with its bucket raised on an overgrown slope" },
+      { src: "excavation/gallery/job-2.jpg", alt: "Kubota excavator beside an uprooted tree with a large root ball and a mound of sand" },
+      { src: "excavation/gallery/job-3.jpg", alt: "Pickup truck towing a Kubota mini excavator on a trailer" },
+      { src: "excavation/gallery/job-4.jpg", alt: "Flatbed truck towing a backhoe on a trailer at dusk" },
+    ],
     faqs: [
       {
         question: "What types of excavation projects do you handle?",
@@ -504,6 +515,7 @@ const sections: ServiceSectionData[] = [
     galleryPhotos: [
       { src: "mulching/gallery/job-1.jpg", alt: "CAT 275 track loader with a forestry mulching head grinding brush" },
       { src: "mulching/gallery/job-2.jpg", alt: "Side view of a forestry mulcher leaving a layer of ground-up vegetation behind it" },
+      { src: "mulching/gallery/job-3.jpg", alt: "Deere 333G track loader with a mulching head working through thick woods" },
     ],
     faqs: [
       {
@@ -569,6 +581,9 @@ const sections: ServiceSectionData[] = [
     galleryPhotos: [
       { src: "tree-work/gallery/job-1.jpg", alt: "Crew member in a raised boom lift basket beside a tall tree being taken down in sections" },
       { src: "tree-work/gallery/job-2.jpg", alt: "Crew member in a helmet standing in the basket of a green boom lift among mature trees" },
+      { src: "tree-work/gallery/job-3.jpg", alt: "Crew member cutting the base of a large tree while a track loader's grapple rests against the trunk" },
+      { src: "tree-work/gallery/job-4.jpg", alt: "Green Avant loader carrying a large stump with its roots attached" },
+      { src: "tree-work/gallery/job-5.jpg", alt: "Large bare oak with broken limbs standing beside power lines" },
     ],
     sharePhoto: { src: "tree-work/gallery/job-2.jpg", alt: "Crew member in a helmet standing in the basket of a green boom lift among mature trees" },
     videos: [
