@@ -230,10 +230,10 @@ function brandIconSvg(key: keyof typeof brandIcons, cls = "size-5") {
                   class="tap flex items-center gap-3 rounded-box border border-base-300 px-4 py-3 hover:border-primary/40 hover:bg-primary/5 transition-colors duration-(--motion-hover) no-underline group"
                   aria-label={`${label} — opens in a new tab`}
                 >
-                  <span class="shrink-0 text-base-content/70 group-hover:text-primary transition-colors duration-200">
+                  <span class="shrink-0 text-base-content/70 group-hover:text-primary transition-colors duration-(--motion-hover)">
                     <Fragment set:html={brandIconSvg(key)} />
                   </span>
-                  <span class="text-sm text-base-content/70 group-hover:text-primary transition-colors duration-200 leading-tight min-w-0">
+                  <span class="text-sm text-base-content/70 group-hover:text-primary transition-colors duration-(--motion-hover) leading-tight min-w-0">
                     {label}
                   </span>
                 </a>
