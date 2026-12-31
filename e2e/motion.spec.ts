@@ -87,6 +87,7 @@ test.describe("nothing is hidden while the page loads or scrolls", () => {
           ].filter(
             (el) =>
               el.getBoundingClientRect().height > 0 &&
+              !el.closest("details:not([open])") && // closed by design until the visitor opens it
               !el.checkVisibility({ opacityProperty: true })
           );
           // Anything that can take focus must be visible (the before/after slider's range input sits
@@ -95,7 +96,7 @@ test.describe("nothing is hidden while the page loads or scrolls", () => {
             ...document.querySelectorAll<HTMLElement>("a[href], button, input, select, textarea"),
           ].filter(
             (el) =>
-              !el.matches(".ba-range, .sr-only, .collapse > input, [tabindex='-1']") &&
+              !el.matches(".ba-range, .sr-only, [tabindex='-1']") &&
               el.checkVisibility({ visibilityProperty: true }) &&
               !el.checkVisibility({ visibilityProperty: true, opacityProperty: true })
           );

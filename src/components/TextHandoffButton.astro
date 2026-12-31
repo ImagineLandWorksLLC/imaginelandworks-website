@@ -41,14 +41,14 @@ const { id, label = "Text this to us", size = "lg", class: className } = Astro.p
   </noscript>
   <p
     id={`${id}-help`}
-    class="text-xs text-base-content/70 mt-2 max-w-sm"
+    class="text-sm text-base-content/75 mt-2 mb-0 max-w-sm"
     data-text-handoff-help
     hidden
   >
     {TEXT_HANDOFF_HELP}
   </p>
   <p
-    class="text-xs text-base-content/80 mt-1 min-h-4"
+    class="text-sm text-base-content/80 mt-1 mb-0 empty:hidden"
     role="status"
     aria-live="polite"
     data-text-handoff-status

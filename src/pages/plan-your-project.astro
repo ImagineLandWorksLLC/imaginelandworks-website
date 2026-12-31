@@ -26,7 +26,6 @@ const radioCard =
 
   <section class="bg-base-100 section-y">
     <div class="container mx-auto px-6 text-center max-w-3xl">
-      <p class="eyebrow mb-2">Project Planner</p>
       <h1 class="text-primary font-heading leading-tight">Plan Your Land Project</h1>
       <p class="text-base-content/70 text-lg leading-relaxed mt-4">
         Answer a few questions to see which services may fit your property. You don't need to share
@@ -74,7 +73,7 @@ const radioCard =
 
         <section data-step="2" aria-labelledby="step-title-2" class="mt-12">
           <h2 id="step-title-2" tabindex="-1" class="text-primary font-heading mb-2">2. What do you want to accomplish?</h2>
-          <fieldset class="grid gap-3 mt-4" aria-describedby="planner-outcome-error">
+          <fieldset class="grid sm:grid-cols-2 gap-3 mt-4" aria-describedby="planner-outcome-error">
             <legend class="sr-only">Desired outcome</legend>
             {outcomeOptions.map((o) => (
               <label class={radioCard}>
@@ -153,7 +152,7 @@ const radioCard =
           <p class="text-xs text-base-content/70 mt-2 min-h-4" role="status" aria-live="polite" data-copy-status></p>
           <p class="text-xs text-base-content/70 mt-4">
             Recommendations are preliminary and are not a quote. Prefer to talk?
-            Call <a class="underline" href={contact.phone.tel}>{contact.phone.display}</a>.
+            Call <a class="underline" href={contact.phone.tel} data-cta="call">{contact.phone.display}</a>.
           </p>
         </section>
 
@@ -319,7 +318,7 @@ const radioCard =
         const p = document.createElement("p");
         p.className = "text-base-content/70";
         p.textContent =
-          "We couldn't narrow this down from your answers. Request a quote and we'll talk it through with you.";
+          "No problem if you're not sure. Request a free estimate and we'll talk it through with you.";
         results.append(p);
       } else {
         const list = document.createElement("ul");
@@ -451,7 +450,7 @@ const radioCard =
         await navigator.clipboard.writeText(text);
         copyStatus.textContent = "Summary copied. Paste it into the quote request form.";
       } catch {
-        copyStatus.textContent = "Couldn't copy automatically — select the summary above and copy it.";
+        copyStatus.textContent = "Couldn't copy automatically. Select the summary above and copy it.";
       }
     });
 

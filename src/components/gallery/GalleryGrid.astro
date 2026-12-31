@@ -95,6 +95,8 @@ const tiles = resolvedTiles.filter(({ item, meta, full }) => item.kind === "befo
       ))}
     </div>
 
+    <!-- Tells screen readers what the filter did -->
+    <p class="sr-only" role="status" data-gallery-status></p>
     <p class="text-center text-base-content/70 mt-8 hidden" data-gallery-empty>No projects match that filter yet.</p>
 
   </div>
@@ -110,6 +112,7 @@ const tiles = resolvedTiles.filter(({ item, meta, full }) => item.kind === "befo
   const tiles = Array.from(document.querySelectorAll<HTMLElement>("[data-gallery-tile]"));
   const filter = document.querySelector<HTMLElement>("[data-gallery-filter]");
   const empty = document.querySelector<HTMLElement>("[data-gallery-empty]");
+  const status = document.querySelector<HTMLElement>("[data-gallery-status]");
   let current = 0;
   let opener: HTMLElement | undefined;
 
@@ -137,6 +140,9 @@ const tiles = resolvedTiles.filter(({ item, meta, full }) => item.kind === "befo
       const img = document.createElement("img");
       img.src = t.dataset.full ?? "";
       img.alt = t.dataset.alt ?? "";
+      img.onerror = () => {
+        if (caption && img.isConnected) caption.textContent = "This photo didn't load. Check your connection and try again.";
+      };
       img.className = "max-h-[65vh] rounded-lg object-contain mx-auto";
       stage.replaceChildren(img);
     }
@@ -210,6 +216,8 @@ const tiles = resolvedTiles.filter(({ item, meta, full }) => item.kind === "befo
     radios.forEach((r) =>
       r.addEventListener("change", () => {
         applyFilter(r.value);
+        const n = tiles.filter((t) => !t.hidden).length;
+        if (status) status.textContent = `Showing ${n} ${n === 1 ? "item" : "items"}.`;
         history.replaceState(null, "", r.value === "all" ? location.pathname : `#${r.value}`);
       }),
     );

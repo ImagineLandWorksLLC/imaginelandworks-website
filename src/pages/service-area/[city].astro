@@ -9,7 +9,7 @@ import ValueProps from "@components/ValueProps.astro";
 import { serviceCities } from "@data/serviceArea";
 import { services } from "@data/services";
 import { reviews } from "@data/reviews";
-import { contact, getSocialHref } from "@data/contact";
+import { contact } from "@data/contact";
 import { defaultValueProps } from "@data/valueProps";
 import { buildBreadcrumbSchema, buildLocalBusinessSchema, SITE_URL } from "@utils/schema";
 import { citySeo, nearbyCities, orderServicesForCity } from "@utils/cityPage";
@@ -124,12 +124,7 @@ const breadcrumbSchema = buildBreadcrumbSchema([
   <ValueProps items={defaultValueProps} />
 
   <!-- Reviews -->
-  <Testimonials
-    layout="featured"
-    reviews={reviews}
-    ctaLabel="Read More Reviews"
-    ctaHref={getSocialHref("google")}
-  />
+  <Testimonials reviews={reviews.slice(0, 1)} />
 
   <!-- Full service area -->
   <ServiceArea

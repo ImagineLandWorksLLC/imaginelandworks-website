@@ -280,6 +280,27 @@
   outline-color: var(--color-primary-content);
 }
 
+/* DaisyUI also hides the focus ring on cards that are links. */
+a.card:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* High-contrast mode drops background colours, so show what is selected in the system's own. */
+@media (forced-colors: active) {
+  .btn[aria-pressed="true"],
+  .btn[aria-current="step"],
+  .btn:has(:checked) {
+    forced-color-adjust: none;
+    background: Highlight;
+    color: HighlightText;
+  }
+  .radio:checked::before {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
+}
+
 /* Button text: 16px, 18px on large buttons (16px on the narrowest phones, so labels fit). */
 .btn {
   --fontsize: 1rem;
