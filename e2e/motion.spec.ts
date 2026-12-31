@@ -1,5 +1,5 @@
 import type { Locator, Page } from "@playwright/test";
-import { expect, KEY_PAGES, reducedMotion, test } from "./fixtures";
+import { expect, KEY_PAGES, recordCounts, reducedMotion, test } from "./fixtures";
 
 /** Position (within the parent), size and independent transforms of an element and its contents. */
 const geometry = (target: Locator) =>
@@ -50,7 +50,15 @@ test.describe("hover", () => {
     const { before, after } = await hover(page, card);
     const moved = after.filter((g, i) => g !== before[i]);
     expect(moved.length).toBeGreaterThan(0);
-    expect(moved.every((g) => g.includes("3px") || g.endsWith("none none none"))).toBe(true);
+    // The arrow slides; its own lines go with it. Nothing else may move or resize.
+    const arrow = await card.evaluate((root) => {
+      const icon = [...root.querySelectorAll("svg")].at(-1)!;
+      const all = [root, ...root.querySelectorAll("*")];
+      return all.flatMap((el, i) => (el === icon.parentElement || el === icon || icon.contains(el) ? [i] : []));
+    });
+    const movedAt = after.flatMap((g, i) => (g === before[i] ? [] : [i]));
+    expect(movedAt.filter((i) => !arrow.includes(i))).toEqual([]);
+    expect(moved.some((g) => g.includes("3px"))).toBe(true);
     expect((await card.boundingBox())!.width).toBe(box!.width);
     expect(after[0]).toBe(before[0]);
   });
@@ -60,7 +68,16 @@ test.describe("nothing is hidden while the page loads or scrolls", () => {
   for (const path of [...KEY_PAGES, "/terms/"]) {
     test(path, async ({ page }) => {
       await page.goto(path);
-      const invisible = await page.evaluate(() => {
+      const invisible = await page.evaluate(async () => {
+        const found: string[] = [];
+        // At the top, then after each jump down the page, with no time for a fade to finish.
+        for (let y = 0; y < document.body.scrollHeight; y += innerHeight) {
+          scrollTo({ top: y, behavior: "instant" });
+          await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+          found.push(...check());
+        }
+        return found;
+        function check() {
         const faded = [...document.querySelectorAll("main section, main section > div, main li")].filter(
           (el) => el.getBoundingClientRect().height > 0 && !el.checkVisibility({ opacityProperty: true }),
         );
@@ -73,6 +90,7 @@ test.describe("nothing is hidden while the page loads or scrolls", () => {
             !el.checkVisibility({ visibilityProperty: true, opacityProperty: true }),
         );
         return [...faded, ...focusable].map((el) => el.outerHTML.slice(0, 80));
+        }
       });
       expect(invisible).toEqual([]);
     });
@@ -89,9 +107,11 @@ test("gallery viewer fades without moving, and is instant with reduced motion", 
     );
   const box = page.locator("#gallery-lightbox .modal-box");
 
-  await tile.press("Enter");
-  expect(await animated()).not.toEqual(expect.arrayContaining(["scale"]));
-  expect(await animated()).not.toEqual(expect.arrayContaining(["translate"]));
+  await tile.evaluate((el: HTMLElement) => el.click());
+  const running = await animated();
+  expect(running).toContain("opacity");
+  expect(running).not.toContain("scale");
+  expect(running).not.toContain("translate");
   await expect(box).toHaveCSS("scale", "none");
   await page.keyboard.press("Escape");
 
@@ -108,7 +128,9 @@ test("turning on reduced motion mid-animation shows the finished state", async (
   await page.goto("/");
   const numbers = page.locator("[data-count]");
   const final = await numbers.evaluateAll((els) => els.map((el) => el.previousElementSibling!.textContent));
+  await recordCounts(page);
   await numbers.first().scrollIntoViewIfNeeded();
+  await page.waitForFunction(() => (window as unknown as { counts: string[] }).counts.length > 0);
   await page.locator("#hiw-track").scrollIntoViewIfNeeded();
   await reducedMotion(page, true);
   await expect(numbers).toHaveText(final as string[], { timeout: 300 });
