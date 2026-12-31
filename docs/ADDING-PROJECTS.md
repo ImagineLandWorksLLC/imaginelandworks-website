@@ -44,6 +44,8 @@ instead of creating a case study.
    Image paths are relative to `src/assets/images/` and start with `projects/<slug>/`.
    `category` must be an existing service slug such as `land-clearing`.
 3. Write real alt text for each image describing what is visible.
+   The page title is `title` and the search description is `description`. If `title` is over 39 characters, add a
+   shorter `seoTitle`. If `description` is not 120–160 characters, add a `seoDescription` that is.
 4. Set `published: true` once everything is verified.
 5. Run `npm run build` and `npm test`. Check `/projects/<slug>/` with `npm run preview`.
 
