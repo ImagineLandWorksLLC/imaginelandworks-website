@@ -1,0 +1,50 @@
+---
+// Planning prices by lot size. Every figure comes from calculateEstimate(), so the table can't
+// drift from the calculator, and only owner-approved rates can appear.
+import { estimateServices } from "@data/estimator";
+import { calculateEstimate, ESTIMATE_DISCLAIMER, formatMoney } from "@utils/estimate";
+
+const sizes = [
+  { label: "¼ to ½ acre", acres: [0.25, 0.5] },
+  { label: "1 acre", acres: [1] },
+  { label: "2 acres", acres: [2] },
+  { label: "5 acres", acres: [5] },
+];
+const methods = estimateServices.filter((s) => s.pricingStatus === "approved");
+
+const rows = sizes.map(({ label, acres }) => ({
+  label,
+  prices: methods.map((method) => {
+    const [first, ...others] = acres.map((a) => calculateEstimate(method, { acres: a }));
+    // One row, one price: if the rates change so that these sizes differ, the row needs splitting.
+    if (first.kind !== "range" || others.some((o) => o.kind !== "range" || o.low !== first.low || o.high !== first.high)) {
+      throw new Error(`PriceTable: no single price for ${method.slug}, ${label}`);
+    }
+    return first;
+  }),
+}));
+---
+
+<!-- Fits from 320px. With larger text it scrolls inside this box, which the keyboard can reach. -->
+<div class="overflow-x-auto" role="region" aria-label="Planning prices by lot size" tabindex="0">
+<table class="w-full border-collapse text-[0.875rem] sm:text-base">
+  <caption class="sr-only">Planning price ranges by lot size and method</caption>
+  <thead>
+    <tr class="border-b-2 border-primary text-left align-bottom">
+      <th scope="col" class="py-2 pr-1">Lot size</th>
+      {methods.map((m) => <th scope="col" class="py-2 px-0.5 min-[360px]:px-1.5 sm:px-3">{m.label}</th>)}
+    </tr>
+  </thead>
+  <tbody>
+    {rows.map((row) => (
+      <tr class="border-b border-base-300 align-top">
+        <th scope="row" class="py-3 pr-1 text-left">{row.label}</th>
+        {row.prices.map((p) => (
+          <td class="py-3 px-0.5 min-[360px]:px-1.5 sm:px-3 tabular-nums">{formatMoney(p.low)}–<wbr />{formatMoney(p.high)}</td>
+        ))}
+      </tr>
+    ))}
+  </tbody>
+</table>
+</div>
+<p class="text-sm text-base-content/75">{ESTIMATE_DISCLAIMER}</p>

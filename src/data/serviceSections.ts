@@ -1,5 +1,7 @@
 import type { FAQ } from "@data/faqs";
+import { estimateServices } from "@data/estimator";
 import { services } from "@data/services";
+import { formatMoney } from "@utils/estimate";
 export type { FAQ };
 
 export interface ServicePhoto {
@@ -46,6 +48,8 @@ export interface ServiceSectionData {
   processSteps: { title: string; description: string }[];
   relatedServices: string[];
   faqs: FAQ[];
+  /** One line of links to a related page: **bold** and same-site [links](/page/) (src/utils/richText.ts). */
+  seeAlso?: string;
   /** General service photos shown in the PhotoGallery section. Add as photos become available. */
   galleryPhotos?: ServicePhoto[];
   /** Photo shown when the page is shared, cropped wide. Defaults to the first gallery photo. */
@@ -55,6 +59,10 @@ export interface ServiceSectionData {
   /** Pairs for the BeforeAfterGrid slider. Both photos must show the same place. */
   beforeAfterPhotos?: BeforeAfterPair[];
 }
+
+// The approved rates, so this answer always matches the calculator.
+const clearing = estimateServices.find((s) => s.slug === "land-clearing")!;
+const landClearingPriceAnswer = `Our planning range is ${formatMoney(clearing.ratePerAcreLow)}–${formatMoney(clearing.ratePerAcreHigh)} per acre, with a minimum project charge of ${formatMoney(clearing.minLow)}–${formatMoney(clearing.minHigh)}. It is not a quote. Your price depends on the size of the area, the trees and brush, access and what happens to the debris. We look at the property and put the scope and price in writing before any work begins.`;
 
 const sections: ServiceSectionData[] = [
   {
@@ -121,6 +129,8 @@ const sections: ServiceSectionData[] = [
   },
   {
     anchor: "land-clearing",
+    seeAlso:
+      "Read [what changes the cost of clearing land](/resources/land-clearing-cost-florida/). Not building? [Forestry mulching](/services/mulching/) usually costs less.",
     image: "site-preparation/gallery/job-1.jpg",
     hero: {
       src: "site-preparation/gallery/job-1.jpg",
@@ -129,7 +139,7 @@ const sections: ServiceSectionData[] = [
     },
     title: "Land Clearing",
     description:
-      "We clear trees, brush and overgrowth to get your property ready for building, farming or simply using it again. Stump work, grading and hauling are available too. Your written estimate lists exactly what your job includes.",
+      "We clear trees, brush and overgrowth to get your property ready for building, farming or simply using it again. That includes house lots, vacant lots and larger acreage. Stump work, grading and hauling are available too. Your written estimate lists exactly what your job includes.",
     capabilities: [
       "Brush and shrub removal",
       "Tree removal including large-diameter hardwoods",
@@ -141,7 +151,7 @@ const sections: ServiceSectionData[] = [
       "We clear trees, brush and overgrowth. Stump grinding, grading and hauling are available when your project needs them.",
     seoTitle: "Land Clearing in Lakeland, FL",
     seoDescription:
-      "Land clearing in Lakeland, FL. Imagine Land Works clears trees and brush, with stump grinding and hauling available. Insured. Free estimates.",
+      "Lot and land clearing in Lakeland, FL, for home sites and overgrown property. See planning prices per acre and what a job can include. Free estimates.",
     processSteps: [
       {
         title: "Site Walk & Quote",
@@ -164,7 +174,7 @@ const sections: ServiceSectionData[] = [
       {
         question: "How much does land clearing cost in Lakeland, FL?",
         answer:
-          "Cost varies by acreage, terrain, and vegetation density. We provide free on-site estimates for land clearing projects in Polk County, so you can see the scope and price in writing before any work begins.",
+          landClearingPriceAnswer,
       },
       {
         question: "Do I need a permit to clear land in Florida?",
@@ -190,6 +200,8 @@ const sections: ServiceSectionData[] = [
   },
   {
     anchor: "site-preparation",
+    seeAlso:
+      "Trees or brush still on the lot? Start with [lot clearing](/services/land-clearing/).",
     hero: { src: "site-preparation/gallery/job-2.jpg", position: "45% 50%" },
     title: "Site Preparation",
     description:
@@ -208,7 +220,7 @@ const sections: ServiceSectionData[] = [
       "Grading, leveling, compaction and rough drainage to get your lot ready to build on.",
     seoTitle: "Site Preparation in Lakeland, FL",
     seoDescription:
-      "Site preparation in Lakeland, FL: grading, leveling, compaction and rough drainage for residential and commercial lots. Free estimates.",
+      "Site preparation in Lakeland, FL: grading, leveling, compaction, house pads and rough drainage for homes and commercial lots. Free estimates.",
     processSteps: [
       {
         title: "Survey & Plan",
@@ -384,6 +396,8 @@ const sections: ServiceSectionData[] = [
   },
   {
     anchor: "excavation",
+    seeAlso:
+      "See [what affects excavation pricing in Polk County](/resources/excavation-pricing-factors-polk-county/).",
     hero: {
       src: "site-preparation/gallery/job-5.jpg",
       position: "92% 60%",
@@ -448,6 +462,8 @@ const sections: ServiceSectionData[] = [
   },
   {
     anchor: "mulching",
+    seeAlso:
+      "Planning to build? See [land clearing for a building site](/services/land-clearing/).",
     hero: { src: "mulching/gallery/job-2.jpg", position: "40% 60%" },
     title: "Forestry Mulching",
     description:
@@ -466,7 +482,7 @@ const sections: ServiceSectionData[] = [
       "We grind brush and trees where they stand and leave the mulch on the ground. No burn piles and nothing to haul.",
     seoTitle: "Forestry Mulching in Lakeland, FL",
     seoDescription:
-      "Forestry mulching in Lakeland, FL. We clear land by grinding brush and trees in place: no burn piles, no hauling. Free estimates.",
+      "Forestry mulching and brush clearing in Lakeland, FL. We grind brush and trees in place, with no burn piles and no hauling. Free estimates.",
     processSteps: [
       {
         title: "Property Walkthrough",

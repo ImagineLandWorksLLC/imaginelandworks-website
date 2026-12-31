@@ -34,5 +34,6 @@ const format = (n: number) => `$${n.toLocaleString("en-US")}`;
       <a href={ctaHref} class="btn tap btn-brand btn-lg" data-cta="estimate">Get a Free Estimate</a>
       <a href={`/?service=${slug}#estimate`} class="btn tap btn-outline btn-primary btn-lg">Price your lot size</a>
     </div>
+    <slot />
   </div>
 </section>

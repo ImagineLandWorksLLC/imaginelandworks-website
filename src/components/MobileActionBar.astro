@@ -1,7 +1,8 @@
 ---
 // Sticky call / estimate bar for phones and small tablets. Desktop already shows both in the
 // navbar. On very short screens (landscape phones, high zoom) it sits after the footer instead of
-// covering the page. Not rendered on /book/ (BookingLayout), where the form itself is the action.
+// covering the page. Where the page opens with its own estimate and call buttons
+// ([data-hero-actions]), the bar waits until those leave the screen. Not rendered on /book/ (BookingLayout), where the form itself is the action.
 import { faPhone } from "@fortawesome/free-solid-svg-icons";
 import { iconFromDef } from "@utils/icons";
 import { contact } from "@data/contact";
@@ -14,6 +15,7 @@ const phoneSvg = iconFromDef(faPhone, "size-4");
 
 <nav
   data-action-bar
+  data-waits
   aria-label="Quick contact"
   class="lg:hidden fixed [@media(height<30rem)]:static inset-x-0 bottom-0 z-40 bg-base-100/95 backdrop-blur border-t border-base-300 shadow-[0_-2px_10px_rgba(0,0,0,0.08)] px-3 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]"
 >
@@ -26,3 +28,8 @@ const phoneSvg = iconFromDef(faPhone, "size-4");
     <a href="/book/" class="btn btn-brand h-auto min-h-[48px] min-w-0 px-2 py-1" data-cta="estimate">Free Estimate</a>
   </div>
 </nav>
+
+<script>
+  import { initActionBar } from "@utils/actionBar";
+  initActionBar();
+</script>

@@ -12,6 +12,7 @@ export const KEY_PAGES = [
   "/about/",
   "/contact/",
   "/plan-your-project/",
+  "/resources/land-clearing-cost-florida/",
   "/book/",
 ];
 

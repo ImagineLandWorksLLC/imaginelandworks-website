@@ -51,7 +51,10 @@ const faqSchema = {
     description="We clear overgrown property, prepare building sites and handle excavation projects throughout Polk County and Central Florida."
     facts="Locally owned by Seth. Insured. Free estimates."
   />
-  <ServicesOverview services={services} />
+  <ServicesOverview
+    services={services}
+    seeAlso="Clearing a house lot or an overgrown property? See [land clearing in Lakeland](/services/land-clearing/)."
+  />
   <WorkPreview />
   <Testimonials reviews={reviews} />
   <EstimateCalculator services={estimateServices} ctaHref="/book/" plannerHint />
