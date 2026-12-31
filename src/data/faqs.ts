@@ -26,6 +26,6 @@ export const faqs: FAQ[] = [
   },
   {
     question: "What equipment do you use?",
-    answer: "Skid steers, forestry mulchers, mini and full-size excavators, bulldozers, and dump trucks, all professional-grade, for clearing, grading, excavation, mulching, and concrete removal. See our full equipment lineup on this page.",
+    answer: "Skid steers, forestry mulchers, mini and full-size excavators, bulldozers, and dump trucks. The About page shows each machine and what we use it for.",
   },
 ];
