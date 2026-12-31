@@ -1,48 +1,23 @@
 ---
-interface Step {
-  title: string;
-  description: string;
-}
+import SectionHeader from "@components/SectionHeader.astro";
 
 interface Props {
-  steps: Step[];
-  heading?: string;
+  steps: { title: string; description: string }[];
 }
 
-const { steps, heading = "How We Do It" } = Astro.props;
+const { steps } = Astro.props;
 ---
 
 <section class="bg-base-200 section-y">
   <div class="container mx-auto px-6">
-
-    <div class="text-center mb-14">
-      <p class="eyebrow mb-2">
-        Our Process
-      </p>
-      <h2 class="text-primary font-heading">{heading}</h2>
-    </div>
-
-    <div class="relative grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
-
-      <!-- Connector line (desktop only) -->
-      <div
-        class="hidden md:block absolute top-8 left-[calc(16.66%+1rem)] right-[calc(16.66%+1rem)] h-px bg-base-300"
-        aria-hidden="true"
-      ></div>
-
+    <SectionHeader title="How We Do It" />
+    <ol class="grid grid-cols-1 md:grid-cols-3 gap-8" role="list">
       {steps.map((step, i) => (
-        <div class="flex flex-col items-center text-center gap-4 relative">
-
-          <!-- Step circle -->
-          <div class="relative z-10 flex items-center justify-center w-16 h-16 rounded-full bg-primary text-primary-content font-heading text-2xl shadow-sm ring-4 ring-base-200">
-            {i + 1}
-          </div>
-
-          <h3 class="font-heading text-primary text-xl">{step.title}</h3>
-          <p class="text-base-content/70 text-sm leading-relaxed">{step.description}</p>
-        </div>
+        <li class="border-t-2 border-accent pt-4">
+          <h3 class="text-primary text-xl mb-2">{i + 1}. {step.title}</h3>
+          <p class="text-base-content/80 leading-relaxed mb-0">{step.description}</p>
+        </li>
       ))}
-    </div>
-
+    </ol>
   </div>
 </section>

@@ -14,7 +14,7 @@ export const faqs: FAQ[] = [
   },
   {
     question: "Can you handle small residential jobs?",
-    answer: "Absolutely. We work on everything from small backyard cleanups to full property clearing.",
+    answer: "Yes. We work on everything from small backyard cleanups to full property clearing.",
   },
   {
     question: "Are you insured?",

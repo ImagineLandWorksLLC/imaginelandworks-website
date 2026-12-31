@@ -7,6 +7,7 @@ import { contact } from "@data/contact";
 import { textUsHref } from "@utils/textHandoff";
 import Testimonials from "@components/Testimonials.astro";
 import { reviews } from "@data/reviews";
+import { serviceCities } from "@data/serviceArea";
 import { services } from "@data/services";
 import { buildBreadcrumbSchema, buildLocalBusinessSchema, SITE_URL } from "@utils/schema";
 
@@ -23,7 +24,11 @@ const contactPageSchema = {
   mainEntity: businessNode,
 };
 
-// The shortest review, so the form stays near the top of the screen on phones.
+const list = new Intl.ListFormat("en-US");
+const serviceList = list.format(services.map((s) => s.title.toLowerCase()));
+const cityList = new Intl.ListFormat("en-US", { type: "unit" }).format(serviceCities.filter((c) => !c.region).map((c) => c.name));
+
+// The shortest review, to keep this page brief.
 const shortReview = reviews.toSorted((a, b) => a.text.length - b.text.length).slice(0, 1);
 
 const breadcrumbSchema = buildBreadcrumbSchema([
@@ -48,21 +53,12 @@ const breadcrumbSchema = buildBreadcrumbSchema([
 
         <!-- Page header -->
         <div>
-          <p class="eyebrow mb-3 flex items-center gap-3">
-            <span class="h-0.5 w-8 rounded-full bg-accent" aria-hidden="true"></span>
-            Free Estimates · No Obligation
-          </p>
           <h1 class="text-primary leading-tight mb-4">
             Get a Free Estimate
           </h1>
           <p class="text-base-content/70 text-lg leading-relaxed">
-            Serving Lakeland, Polk County, and surrounding Central Florida
-            communities. Fill out the form and we'll follow up by phone
-            or email.
+            Tell us about the property and the work. We'll follow up by phone or email.
           </p>
-          <div class="mt-6">
-            <Testimonials layout="compact" reviews={shortReview} />
-          </div>
         </div>
 
       <!-- ─── Right: Form Column ─────────────────────────────────── -->
@@ -77,41 +73,37 @@ const breadcrumbSchema = buildBreadcrumbSchema([
       <!-- ─── The rest of the left column ────────────────────────── -->
       <div class="flex flex-col gap-12 lg:gap-10">
 
-        <!-- Services list -->
-        <div>
-          <h2 class="font-heading text-primary text-2xl mb-5">Services We Quote</h2>
-          <ul class="grid grid-cols-1 sm:grid-cols-2 gap-y-3 gap-x-4">
-            {
-              services.map((service) => (
-                <li class="flex items-center gap-2 text-base-content/80">
-                  <span
-                    aria-hidden="true"
-                    class="w-5 h-5 rounded-full bg-secondary/15 flex items-center justify-center shrink-0"
-                  >
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      viewBox="0 0 16 16"
-                      class="w-3 h-3 fill-secondary"
-                      aria-hidden="true"
-                    >
-                      <path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z" />
-                    </svg>
-                  </span>
-                  <span>{service.title}</span>
-                </li>
-              ))
-            }
-          </ul>
+        <!-- Call CTA card -->
+        <div class="bg-base-200 rounded-box p-6 flex flex-col gap-1.5 border border-base-300">
+          <p class="font-heading text-primary text-xs uppercase tracking-widest">
+            Prefer to call or text?
+          </p>
+          <a
+            href={contact.phone.tel}
+            class="tap inline-flex items-center self-start text-3xl font-heading tracking-wide text-primary hover:text-secondary transition-colors duration-150"
+            data-cta="call"
+          >
+            {contact.phone.display}
+          </a>
+          <div class="flex flex-wrap gap-2 mt-2">
+            <a href={contact.phone.tel} class="btn tap btn-outline btn-primary btn-sm" data-cta="call">Call</a>
+            <a href={textUsHref} class="btn tap btn-outline btn-primary btn-sm" data-cta="text">Text us</a>
+          </div>
+          <p class="text-base-content/75 text-sm mt-2 mb-0">
+            {contact.hours.filter((h) => h.hours).map((h) => `${h.days} ${h.hours}`).join(" · ")}
+          </p>
         </div>
+
+        <Testimonials layout="compact" reviews={shortReview} />
 
         <!-- What to expect steps -->
         <div>
-          <h2 class="font-heading text-primary text-2xl mb-5">What to Expect</h2>
+          <h2 class="font-heading text-primary text-2xl mb-5">What Happens Next</h2>
           <ol class="flex flex-col gap-5">
             {
               [
                 {
-                  title: "Submit this form",
+                  title: "Send the form",
                   body: "Tell us about your project, property size, and timeline.",
                 },
                 {
@@ -139,34 +131,10 @@ const breadcrumbSchema = buildBreadcrumbSchema([
           </ol>
         </div>
 
-        <!-- Call CTA card -->
-        <div class="bg-base-200 rounded-box p-6 flex flex-col gap-1.5 border border-base-300">
-          <p class="font-heading text-primary text-xs uppercase tracking-widest">
-            Prefer to call or text?
-          </p>
-          <a
-            href={contact.phone.tel}
-            class="tap inline-flex items-center self-start text-3xl font-heading tracking-wide text-primary hover:text-secondary transition-colors duration-150"
-            data-cta="call"
-          >
-            {contact.phone.display}
-          </a>
-          <div class="flex flex-wrap gap-2 mt-2">
-            <a href={contact.phone.tel} class="btn tap btn-outline btn-primary btn-sm" data-cta="call">Call</a>
-            <a href={textUsHref} class="btn tap btn-outline btn-primary btn-sm" data-cta="text">Text us</a>
-          </div>
-          <p class="text-base-content/75 text-sm mt-2 mb-0">
-            {contact.hours.filter((h) => h.hours).map((h) => `${h.days} ${h.hours}`).join(" · ")}
-          </p>
-        </div>
-
         <!-- Service area note -->
         <p class="text-base-content/70 text-sm leading-relaxed">
-          Proudly serving Lakeland, Plant City, Bartow, Winter Haven,
-          Auburndale, Lake Wales, Haines City, and all of Polk County, FL.
-          <a href="/service-area/" class="underline hover:text-primary transition-colors duration-150 ml-1">
-            View full service area →
-          </a>
+          We quote {serviceList}. We work in {cityList} and the rest of Polk County.{" "}
+          <a href="/service-area/" class="underline hover:text-primary">See our service area</a>
         </p>
 
       </div>

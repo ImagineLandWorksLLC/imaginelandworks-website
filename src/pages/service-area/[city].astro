@@ -1,16 +1,14 @@
 ---
 import DefaultLayout from "@layouts/DefaultLayout.astro";
 import Schema from "@components/Schema.astro";
-import ServiceArea from "@components/ServiceArea.astro";
 import ServicesOverview from "@components/ServicesOverview.astro";
 import Testimonials from "@components/Testimonials.astro";
 import FreeEstimateCTA from "@components/FreeEstimateCTA.astro";
-import ValueProps from "@components/ValueProps.astro";
 import { serviceCities } from "@data/serviceArea";
 import { services } from "@data/services";
 import { reviews } from "@data/reviews";
 import { contact } from "@data/contact";
-import { defaultValueProps } from "@data/valueProps";
+import { serviceZips } from "@data/serviceZips";
 import { buildBreadcrumbSchema, buildLocalBusinessSchema, SITE_URL } from "@utils/schema";
 import { citySeo, nearbyCities, orderServicesForCity } from "@utils/cityPage";
 
@@ -27,6 +25,7 @@ const { title: seoTitle, description: seoDescription } = citySeo(city);
 const placeLabel = city.region ? city.name : `${city.name}, FL`;
 const cityServices = orderServicesForCity(services, city);
 const hasLocalContent = Boolean(city.localIntro || city.typicalJobs?.length);
+const zips = serviceZips.filter((z) => z.citySlug === city.slug).map((z) => z.zip);
 const nearby = nearbyCities(city, serviceCities);
 
 const pageUrl = `${SITE_URL}/service-area/${city.slug}/`;
@@ -46,7 +45,7 @@ const breadcrumbSchema = buildBreadcrumbSchema([
 
   <!-- Hero -->
   <section class="bg-base-100 section-y">
-    <div class="container mx-auto px-6 max-w-4xl">
+    <div class="container mx-auto px-6">
       <!-- Breadcrumb -->
       <nav aria-label="Breadcrumb" class="mb-8">
         <ol class="flex items-center gap-2 text-sm text-base-content/70">
@@ -76,6 +75,14 @@ const breadcrumbSchema = buildBreadcrumbSchema([
           Call {contact.phone.display}
         </a>
       </div>
+      <p class="mt-3 mb-0">
+        <a href="/#estimate" class="tap inline-flex items-center text-primary underline underline-offset-4 hover:no-underline">Get a ballpark price</a>
+      </p>
+      {zips.length > 0 && (
+        <p class="mt-3 mb-0 text-base-content/80">
+          <span class="font-semibold">{city.name} ZIP codes:</span> {zips.join(", ")}
+        </p>
+      )}
     </div>
   </section>
 
@@ -101,9 +108,7 @@ const breadcrumbSchema = buildBreadcrumbSchema([
   {nearby.length > 0 && (
     <nav aria-labelledby="nearby-title" class="bg-base-100 border-b border-base-300 py-8">
       <div class="container mx-auto px-6 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-6">
-        <h2 id="nearby-title" class="font-heading text-primary text-base uppercase tracking-widest m-0">
-          Nearby service areas
-        </h2>
+        <h2 id="nearby-title" class="text-primary text-xl m-0">Nearby</h2>
         <ul class="flex flex-wrap gap-2">
           {nearby.map((c) => (
             <li>
@@ -112,6 +117,7 @@ const breadcrumbSchema = buildBreadcrumbSchema([
               </a>
             </li>
           ))}
+          <li><a href="/service-area/" class="btn tap btn-sm btn-ghost text-primary underline">All service areas</a></li>
         </ul>
       </div>
     </nav>
@@ -120,27 +126,12 @@ const breadcrumbSchema = buildBreadcrumbSchema([
   <!-- Services (city's featured services first) -->
   <ServicesOverview services={cityServices} />
 
-  <!-- Value props -->
-  <ValueProps items={defaultValueProps} />
-
   <!-- Reviews -->
   <Testimonials reviews={reviews.slice(0, 1)} />
-
-  <!-- Full service area -->
-  <ServiceArea
-    cities={serviceCities}
-    ctaLabel="See All Areas We Serve"
-    ctaHref="/service-area/"
-  />
 
   <!-- CTA -->
   <FreeEstimateCTA
     headline={`Get a Free Estimate in ${city.name}`}
-    subheadline="No Obligation. No Guesswork."
     body={`Whether you need land cleared, a site prepped, or old concrete removed in ${city.name}, we'll look at the property and give you a written estimate.`}
-    ctaLabel="Get a Free Estimate"
-    ctaHref="/book/"
-    phone={contact.phone.display}
-    phoneLabel="Call Us Today"
   />
 </DefaultLayout>

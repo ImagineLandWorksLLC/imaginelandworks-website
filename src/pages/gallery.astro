@@ -11,13 +11,17 @@ import type { GalleryItem } from "@data/gallery";
 import { serviceSections } from "@data/serviceSections";
 import { resolveServiceImage } from "@utils/images";
 import { shareImageUrl } from "@utils/shareImage";
-import { contact } from "@data/contact";
 import { buildBreadcrumbSchema, SITE_URL } from "@utils/schema";
 
 // Built from each service's photos so any photo added to a service page
 // automatically shows up here too — no separate list to keep in sync.
 // Services without photos are simply not shown (no placeholder tiles).
-const galleryItems: GalleryItem[] = serviceSections.flatMap((service) => {
+// Strongest photos first; services not named here follow in their usual order.
+const ORDER = ["mulching", "site-preparation", "pond-cleaning", "demolition", "tree-work", "lawn-care"];
+const rank = (anchor: string) => (ORDER.includes(anchor) ? ORDER.indexOf(anchor) : ORDER.length);
+const gallerySections = serviceSections.toSorted((a, b) => rank(a.anchor) - rank(b.anchor));
+
+const galleryItems: GalleryItem[] = gallerySections.flatMap((service) => {
   const items: GalleryItem[] = (service.galleryPhotos ?? []).map((photo): GalleryItem => ({
     kind: "photo",
     photo,
@@ -42,7 +46,7 @@ const galleryItems: GalleryItem[] = serviceSections.flatMap((service) => {
   return items;
 });
 
-const categories = serviceSections
+const categories = gallerySections
   .filter((s) => s.galleryPhotos?.length || s.beforeAfterPhotos?.length)
   .map((s) => ({ slug: s.anchor, label: s.title }));
 
@@ -67,17 +71,10 @@ const breadcrumbSchema = buildBreadcrumbSchema([
 <DefaultLayout title={seoTitle} description={seoDescription} {...share}>
   <Schema slot="head" schema={breadcrumbSchema} />
 
-  <section class="bg-base-100 section-y">
-    <div class="container mx-auto px-6 text-center max-w-4xl">
-      <p class="eyebrow mb-2">
-        Our Work
-      </p>
-      <h1 class="text-primary font-heading leading-tight">
-        Project Gallery
-      </h1>
-      <p class="text-base-content/75 text-lg leading-relaxed max-w-2xl mx-auto mt-4">
-        Photos and videos from recent jobs around Lakeland and Polk County, FL. We add new work as projects wrap up.
-      </p>
+  <section class="bg-base-100 pt-8 pb-4 md:pt-12">
+    <div class="container mx-auto px-6">
+      <h1 class="text-primary mb-0">Project Photos</h1>
+      <p class="text-base-content/80 text-lg mt-2 mb-0">Photos and videos of our work.</p>
     </div>
   </section>
 
@@ -102,13 +99,5 @@ const breadcrumbSchema = buildBreadcrumbSchema([
   <GalleryGrid items={galleryItems} categories={categories} />
   <GalleryLightbox />
 
-  <FreeEstimateCTA
-    headline="Ready to Start Your Own Project?"
-    subheadline="No Obligation. No Guesswork."
-    body="Whatever your land clearing, excavation, or site prep project looks like, we'll give you a straight, honest estimate, fast."
-    ctaLabel="Get a Free Estimate"
-    ctaHref="/book/"
-    phone={contact.phone.display}
-    phoneLabel="Call Us Today"
-  />
+  <FreeEstimateCTA />
 </DefaultLayout>

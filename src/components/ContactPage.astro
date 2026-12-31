@@ -51,12 +51,10 @@ function brandIconSvg(key: keyof typeof brandIcons, cls = "size-5") {
   <div class="container mx-auto px-6">
 
     <!-- Page header -->
-    <div class="text-center mb-12">
-      <p class="eyebrow mb-2">Reach Out</p>
+    <div class="max-w-5xl mx-auto mb-8">
       <h1 class="text-primary font-heading">Contact Us</h1>
-      <p class="text-base-content/70 max-w-xl mx-auto mt-2 mb-0">
-        Have a project in mind or questions about our services? We're here to help.
-        Reach us by phone, email, or get started online.
+      <p class="text-base-content/70 text-lg mt-2 mb-0">
+        Call, text, email or send an estimate request.
       </p>
     </div>
 
@@ -147,14 +145,14 @@ function brandIconSvg(key: keyof typeof brandIcons, cls = "size-5") {
 
           </ul>
 
-          <!-- Emergency note -->
+          <!-- Storm damage note -->
           <div class="flex items-start gap-3 bg-accent/10 border border-accent/25 rounded-box px-4 py-3.5 mt-2">
             <span class="shrink-0 text-accent-text mt-0.5">
               <Fragment set:html={iconSvg(faTriangleExclamation, "size-4")} />
             </span>
             <p class="text-sm text-base-content/80 mb-0 leading-relaxed">
-              <span class="font-bold text-accent-text">Need urgent help?</span>
-              Call us about storm damage or other urgent work, and we'll tell you how soon we can help.
+              <span class="font-bold text-accent-text">Storm damage?</span>
+              Call and we'll tell you how soon we can get there.
             </p>
           </div>
 
@@ -169,8 +167,7 @@ function brandIconSvg(key: keyof typeof brandIcons, cls = "size-5") {
           <div class="card-body p-8 gap-4">
 
             <div class="mb-2">
-              <h2 class="font-heading text-primary-content text-2xl mb-1">Take Action</h2>
-              <p class="text-primary-content/80 text-sm mb-0">Get your project started today.</p>
+              <h2 class="font-heading text-primary-content text-2xl mb-0">Request an Estimate</h2>
             </div>
 
             <!-- 1. Primary: the estimate request form -->
@@ -219,7 +216,7 @@ function brandIconSvg(key: keyof typeof brandIcons, cls = "size-5") {
 
             <div>
               <h2 class="font-heading text-primary text-2xl mb-1">Follow Us</h2>
-              <p class="text-sm text-base-content/70 mb-0">Stay updated with our latest projects and offers.</p>
+              <p class="text-sm text-base-content/70 mb-0">Job photos and videos.</p>
             </div>
 
             <div class="grid grid-cols-2 gap-3">
@@ -229,7 +226,7 @@ function brandIconSvg(key: keyof typeof brandIcons, cls = "size-5") {
                   target="_blank"
                   rel="noopener noreferrer"
                   class="tap flex items-center gap-3 rounded-box border border-base-300 px-4 py-3 hover:border-primary/40 hover:bg-primary/5 transition-colors duration-(--motion-hover) no-underline group"
-                  aria-label={`${label} — opens in a new tab`}
+                  aria-label={`${label}, opens in a new tab`}
                 >
                   <span class="shrink-0 text-base-content/70 group-hover:text-primary transition-colors duration-(--motion-hover)">
                     <Fragment set:html={brandIconSvg(key)} />

@@ -376,11 +376,11 @@ test("the form comes before the rest of the page, so a slow phone does not draw 
 }) => {
   await page.goto("/book/");
   const first = await page.evaluate(() => {
-    const services = [...document.querySelectorAll("h2")].find(
-      (h) => h.textContent === "Services We Quote"
+    const next = [...document.querySelectorAll("h2")].find(
+      (h) => h.textContent === "What Happens Next"
     )!;
     return !!(
-      document.querySelector("#request-form")!.compareDocumentPosition(services) &
+      document.querySelector("#request-form")!.compareDocumentPosition(next) &
       Node.DOCUMENT_POSITION_FOLLOWING
     );
   });
