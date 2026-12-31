@@ -17,7 +17,7 @@ const panel = background === "base-100" ? "bg-base-200" : "bg-base-100";
     <SectionHeader eyebrow="FAQ" title="Common Questions" align="center" />
 
     <!-- Accordion -->
-    <div class="max-w-2xl mx-auto flex flex-col gap-3" data-reveal>
+    <div class="max-w-2xl mx-auto flex flex-col gap-3">
       {faqs.map((faq, i) => (
         <div class:list={["collapse collapse-plus border border-base-300 rounded-box", panel]}>
           <input type="checkbox" name={`faq-${i}`} aria-label={faq.question} />

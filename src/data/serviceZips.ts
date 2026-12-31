@@ -6,7 +6,7 @@ export interface ZipEntry {
 
 /**
  * ZIP codes mapped to their service-area city page. Not exhaustive — the
- * ZIP checker falls back to a "likely in range" message for other
+ * ZIP checker falls back to a "depends on the size of the job" message for other
  * Central Florida (33x/34x) ZIPs rather than a hard no.
  */
 export const serviceZips: ZipEntry[] = [

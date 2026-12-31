@@ -33,7 +33,7 @@ const icon = services.find((s) => s.anchor === section.anchor)?.icon;
       ]}
     >
       <!-- Copy -->
-      <div class="flex-1 min-w-0" data-reveal>
+      <div class="flex-1 min-w-0">
         <p class="eyebrow mb-3 flex items-center gap-3">
           <span class="h-0.5 w-8 rounded-full bg-accent" aria-hidden="true"></span>
           {section.eyebrow}
@@ -55,14 +55,14 @@ const icon = services.find((s) => s.anchor === section.anchor)?.icon;
         <div class="flex flex-wrap items-center gap-3 mt-6">
           <a
             href="/book/"
-            class="btn btn-primary btn-lg max-w-full h-auto min-h-12 py-3 whitespace-normal text-center"
+            class="btn btn-primary btn-lg max-w-full h-auto min-h-[48px] py-3 whitespace-normal text-center"
             data-cta="estimate"
           >
             {section.cta}
           </a>
           <a
             href={`/services/${section.anchor}/`}
-            class="btn btn-outline btn-primary btn-lg max-w-full h-auto min-h-12 py-3 whitespace-normal text-center"
+            class="btn btn-outline btn-primary btn-lg max-w-full h-auto min-h-[48px] py-3 whitespace-normal text-center"
             aria-label={`View service details: ${section.title}`}
           >
             View Service Details
@@ -71,7 +71,7 @@ const icon = services.find((s) => s.anchor === section.anchor)?.icon;
       </div>
 
       <!-- Photo, or the capabilities panel when there is no photo yet -->
-      <div class="flex-1 w-full min-w-0" data-reveal>
+      <div class="flex-1 w-full min-w-0">
         {imageData ? (
           <Image
             src={imageData}

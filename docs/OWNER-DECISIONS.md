@@ -15,7 +15,11 @@ Settled already (do not ask again):
 - the home hero uses a real company photo (`owner-photo.png`), replacing the AI image (owner decision, 2026-12-07);
 - the earlier earth brown, leaf green and grey palette and the forest footer are back, with green estimate buttons;
   the logo's orange is used in the logo and the header's estimate button (2026-12-24, replaces the 2026-12-07 orange action color);
-- the old site's interactive touches stay (count-up numbers, card hover effects) (2026-12-24);
+- the count-up numbers and the How It Works tractor stay, but quicker; cards and gallery photos stay still on hover, and
+  sections no longer fade in while scrolling (2026-12-30, replaces the 2026-12-24 card hover effects);
+- Seth will travel outside the listed areas depending on the size of the job, so unlisted ZIPs starting with 33 or 34
+  are told that, not that they are "likely in our service area" (2026-12-30);
+- a ZIP outside the listed areas is not called invalid: the visitor is asked to contact us to confirm (2026-12-30);
 - Jobber stays the main way to ask for an estimate, with "text us" as the alternative (2026-12-07);
 - Microsoft 365 is used for email;
 - Jobber is owner-only with 2FA on;
@@ -187,3 +191,12 @@ The redesign added no new claims. These existing ones were noticed and left unch
 
 - Expose the estimate calculator as a WebMCP tool (currently only the built-in WebMCP tools exist).
 - Keep or relax the AI-crawler blocks in `public/robots.txt`.
+
+## Future projects
+
+- **Mobile Readability and Typography Optimization** (separate project, agreed 2026-12-30). Phones use a 90% root font
+  size, so body text is 14.4px and the smallest text 10.8px. Review: root size (possibly 90% to 100%), body and small
+  text, spacing, reading outdoors, form fields, browser zoom, and 320px layouts. Raising the root size grows all
+  spacing by about 11%, so every page needs checking at 320px.
+- **Make the Firefox and WebKit browser tests mandatory** after ten clean CI runs in a row. Real failures there need
+  fixing before that too.

@@ -72,8 +72,8 @@ const breadcrumbSchema = buildBreadcrumbSchema([
         <p class="text-base-content/70 text-sm uppercase tracking-wide -mt-4 mb-8">{city.travelNote}</p>
       )}
       <div class="flex flex-wrap gap-4">
-        <a href="/book/" class="btn btn-primary btn-lg" data-cta="estimate">Get a Free Estimate</a>
-        <a href={contact.phone.tel} class="btn btn-outline btn-primary btn-lg" data-cta="call">
+        <a href="/book/" class="btn tap btn-primary btn-lg" data-cta="estimate">Get a Free Estimate</a>
+        <a href={contact.phone.tel} class="btn tap btn-outline btn-primary btn-lg" data-cta="call">
           Call {contact.phone.display}
         </a>
       </div>
@@ -108,7 +108,7 @@ const breadcrumbSchema = buildBreadcrumbSchema([
         <ul class="flex flex-wrap gap-2">
           {nearby.map((c) => (
             <li>
-              <a href={`/service-area/${c.slug}/`} class="btn btn-sm btn-outline btn-primary">
+              <a href={`/service-area/${c.slug}/`} class="btn tap btn-sm btn-outline btn-primary">
                 {c.name}, FL
               </a>
             </li>

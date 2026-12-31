@@ -85,22 +85,21 @@
 }
 
 /* -------------------------------------------------------
-   SCROLL REVEAL (progressive enhancement)
-   BaseLayout's script marks only below-the-fold [data-reveal] elements with
-   .reveal-pending, then adds .in-view as they scroll in. Without JavaScript, if the
-   script fails, or with reduced motion, nothing is ever hidden.
+   MOTION
+   Use as duration-(--motion-hover) or var(--motion-hover).
+   - Animate opacity, translate, scale, transform, colour and shadow. The only exceptions are the
+     desktop header's height and DaisyUI's accordion.
+   - Movement goes under motion-safe: or prefers-reduced-motion: no-preference. Tailwind 4 moves
+     things with `translate` and `scale`, so motion-reduce:transform-none does not stop them.
+   - Nothing fades or slides in on scroll. The tractor, the count-up and the grass on the 404 and
+     500 pages are the only motion tied to scrolling.
    ------------------------------------------------------- */
-@media (prefers-reduced-motion: no-preference) {
-  [data-reveal].reveal-pending {
-    opacity: 0;
-    transform: translateY(16px);
-    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
-  }
-
-  [data-reveal].reveal-pending.in-view {
-    opacity: 1;
-    transform: none;
-  }
+:root {
+  --motion-press: 100ms;
+  --motion-hover: 150ms;
+  --motion-panel: 200ms;
+  --motion-dialog: 220ms;
+  --motion-travel: 900ms; /* the tractor, start to finish */
 }
 
 /* -------------------------------------------------------
@@ -205,6 +204,21 @@
   }
 }
 
+/* Finger-sized controls (44px) on phones, tablets and touch screens; no change on a wide window
+   with a mouse. Added by hand to the controls that need it. In px, because the smaller root font
+   on phones would shrink rem sizes to 40px. */
+@utility tap {
+  @media (width < 64rem), (pointer: coarse) {
+    min-height: 44px;
+  }
+}
+@utility tap-square {
+  @media (width < 64rem), (pointer: coarse) {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
 @layer components {
   /* Eyebrow label above section headings (SectionHeader and a few one-offs). */
   .eyebrow {
@@ -231,6 +245,20 @@
 }
 :is(.bg-primary, .bg-accent-strong) .btn:focus-visible {
   outline-color: var(--color-primary-content);
+}
+
+/* iPhones zoom the page into any field whose text is under 16px. */
+@media (pointer: coarse) {
+  .input,
+  .select,
+  .textarea {
+    font-size: max(1rem, 16px);
+  }
+}
+
+/* A press answers faster than a hover. */
+.btn:active {
+  transition-duration: var(--motion-press);
 }
 
 /* -------------------------------------------------------
