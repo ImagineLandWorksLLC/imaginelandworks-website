@@ -41,12 +41,12 @@ export const services: Service[] = [
     icon: "digging",
     anchor: "excavation",
     featured: true,
-    // Stand-in from a pond job until there is a photo of digging.
+    // Stand-in from a site preparation job until there is a photo of digging.
     leadPhoto: {
-      src: "pond-cleaning/gallery/job-1.jpg",
-      alt: "Mini excavator at the edge of a pond beside a large pile of removed vegetation",
-      caption: "Mini excavator pulling weeds from a pond bank",
-      position: "80% 45%",
+      src: "site-preparation/gallery/job-5.jpg",
+      alt: "Link-Belt excavator and skid steer on an open gravel and dirt yard",
+      caption: "Excavator and track loader on an open lot",
+      position: "90% 55%",
     },
   },
   {

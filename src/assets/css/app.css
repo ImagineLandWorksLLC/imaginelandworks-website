@@ -100,7 +100,7 @@
      desktop header's height and DaisyUI's accordion.
    - Movement goes under motion-safe: or prefers-reduced-motion: no-preference. Tailwind 4 moves
      things with `translate` and `scale`, so motion-reduce:transform-none does not stop them.
-   - Nothing fades or slides in on scroll. The tractor, the count-up and the grass on the 404 and
+   - Nothing fades or slides in on scroll. The tractor and the grass on the 404 and
      500 pages are the only motion tied to scrolling.
    ------------------------------------------------------- */
 :root {
@@ -182,8 +182,9 @@
     overflow-wrap: break-word;
   }
 
-  /* About 43px on phones and 68px on desktop. rem keeps the visitor's own text size setting. */
-  h1 { font-size: clamp(2.5rem, 2.1rem + 2.7vw, 4.25rem); line-height: 1.1; }
+  /* About 43px on phones and 52px on desktop; the home hero goes a little larger. rem keeps the
+     visitor's own text size setting, and the vw limit keeps a long word on a small phone. */
+  h1 { font-size: min(clamp(2.5rem, 2.3rem + 1.6vw, 3.25rem), 13.5vw); line-height: 1.1; }
   h2 { font-size: clamp(2rem, 1.65rem + 1.5vw, 2.875rem); }
   h3 { font-size: 1.5rem; }
   h4 { font-size: 1.25rem; }
@@ -294,6 +295,12 @@ a.card:focus-visible {
   }
 }
 
+/* Two sections in a row on the same background read as one: don't double the space between them. */
+.section-y.bg-base-100 + .section-y.bg-base-100,
+.section-y.bg-base-200 + .section-y.bg-base-200 {
+  padding-top: 0;
+}
+
 /* Button text: 16px, 18px on large buttons (16px on the narrowest phones, so labels fit). */
 .btn {
   --fontsize: 1rem;
@@ -307,6 +314,14 @@ a.card:focus-visible {
 @media (width < 24rem) {
   .btn-lg {
     --fontsize: 1rem;
+  }
+  /* Labels wrap instead of spilling out when the visitor's browser text is large. */
+  .btn:not(.btn-square, .btn-circle) {
+    height: auto;
+    min-height: max(var(--size), 44px);
+    max-width: 100%;
+    padding-block: 0.375rem;
+    white-space: normal;
   }
 }
 

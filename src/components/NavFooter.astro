@@ -114,7 +114,7 @@ const link = "text-primary-content/75 hover:text-primary-content transition-colo
             <a href={`mailto:${contact.email}`} data-cta="email" class={`flex items-center gap-3 py-1.5 ${link}`}>
               <span class="shrink-0 text-secondary-on-dark"><Fragment set:html={envelopeSvg} /></span>
               <!-- If the column is too narrow, break after the @ rather than mid-word -->
-              <span class="min-w-0">{contact.email.split("@")[0]}@<wbr />{contact.email.split("@")[1]}</span>
+              <span class="min-w-0 [overflow-wrap:anywhere]">{contact.email.split("@")[0]}@<wbr />{contact.email.split("@")[1]}</span>
             </a>
           </li>
           <li class="flex items-center gap-3 py-1.5 text-primary-content/75">

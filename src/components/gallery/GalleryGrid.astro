@@ -36,7 +36,7 @@ const tiles = resolvedTiles.filter(({ item, meta, full }) => item.kind === "befo
     <!-- The filter needs JavaScript. Its space is kept until the script runs, so the photos don't jump. -->
     <noscript><style is:inline>[data-gallery-filter] { display: none; }</style></noscript>
     {categories.length > 1 && (
-      <fieldset class="relative min-w-0 -mx-6 mb-6 flex gap-2 overflow-x-auto px-6 py-1 sm:mx-0 sm:flex-wrap sm:px-0 invisible" data-gallery-filter>
+      <fieldset class="relative min-w-0 -mx-6 mb-6 flex gap-2 overflow-x-auto px-6 py-1 max-sm:mask-r-from-85% sm:mx-0 sm:flex-wrap sm:px-0 invisible" data-gallery-filter>
         <legend class="sr-only">Filter projects by service</legend>
         {[{ slug: "all", label: "All" }, ...categories].map((c, i) => (
           <label class="gallery-chip shrink-0 btn tap btn-sm btn-outline btn-primary has-checked:bg-primary has-checked:text-primary-content has-focus-visible:outline-2 has-focus-visible:outline-offset-2">

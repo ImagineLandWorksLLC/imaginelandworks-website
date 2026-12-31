@@ -53,11 +53,11 @@ export async function initServiceMap(el: HTMLElement, pins: MapPin[]): Promise<v
   el.innerHTML = ""; // clear placeholder
 
   const map = L.map(el, {
-    center: [28.1, -82.5],
-    zoom: 7,
     scrollWheelZoom: false,
     zoomControl: true,
   });
+  // Start close enough to tell the towns apart.
+  map.fitBounds(L.latLngBounds(pins.map((p) => [p.lat, p.lng])), { padding: [32, 32], maxZoom: 11 });
 
   // OpenFreeMap "positron" vector style (open source, no API key) rendered
   // through MapLibre GL. Without WebGL or the MapLibre
@@ -84,7 +84,7 @@ export async function initServiceMap(el: HTMLElement, pins: MapPin[]): Promise<v
     }
   }
   if (!vectorLayerAdded) {
-    // No basemap: pins and the coverage circle on a plain background. Free raster tiles now need
+    // No basemap: pins on a plain background. Free raster tiles now need
     // an API key (CARTO stamps "API KEY REQUIRED" on them), and every city is also a text link.
     el.style.background = "var(--color-base-200)";
   }
@@ -97,22 +97,11 @@ export async function initServiceMap(el: HTMLElement, pins: MapPin[]): Promise<v
   const green = token("--color-secondary", "#2E7D32");
   const brown = token("--color-accent", "#A67C52");
 
-  // Service-area shaded circle (~80-mile radius from the primary city)
-  const home = pins.find((p) => p.primary) ?? pins[0]!;
-  L.circle([home.lat, home.lng], {
-    radius: 130_000, // metres ≈ 80 miles
-    color: green,
-    weight: 2,
-    dashArray: "8 5",
-    fillColor: green,
-    fillOpacity: 0.08,
-  }).addTo(map);
-
   // City markers
   pins.forEach((pin) => {
     const size = pin.primary ? 16 : 11;
-    // Minimum touch target size (WCAG 2.5.8). At the default zoom the Polk County pins sit a few
-    // pixels apart, so their targets overlap and axe reports target-size; the criterion's
+    // Minimum touch target size (WCAG 2.5.8). On small maps, or zoomed out, neighbouring pins
+    // can overlap and axe reports target-size; the criterion's
     // "equivalent" exception applies because every city is also a text link beside each map.
     const hit = 24;
     const bg = pin.primary ? brown : forest;

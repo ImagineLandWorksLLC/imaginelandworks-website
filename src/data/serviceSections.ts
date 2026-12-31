@@ -34,7 +34,12 @@ export interface ServiceSectionData {
       comes from the gallery entry for the same file. */
   image?: string;
   /** Photo in the page's hero, with the part to keep in view (CSS object-position). */
-  hero?: { src: string; position: string };
+  hero?: {
+    src: string;
+    position: string;
+    /** Needed when the photo is from another kind of job. */
+    caption?: string;
+  };
   shortDescription: string;
   seoTitle: string;
   seoDescription: string;
@@ -117,7 +122,11 @@ const sections: ServiceSectionData[] = [
   {
     anchor: "land-clearing",
     image: "site-preparation/gallery/job-1.jpg",
-    hero: { src: "site-preparation/gallery/job-1.jpg", position: "80% 60%" },
+    hero: {
+      src: "site-preparation/gallery/job-1.jpg",
+      position: "80% 60%",
+      caption: "Cleared and leveled lot, a site prep job",
+    },
     title: "Land Clearing",
     description:
       "We clear trees, brush and overgrowth to get your property ready for building, farming or simply using it again. Stump work, grading and hauling are available too. Your written estimate lists exactly what your job includes.",
@@ -375,6 +384,11 @@ const sections: ServiceSectionData[] = [
   },
   {
     anchor: "excavation",
+    hero: {
+      src: "site-preparation/gallery/job-5.jpg",
+      position: "92% 60%",
+      caption: "Excavator and track loader on an open lot",
+    },
     title: "Excavation",
     description:
       "We dig foundations, trenches for your utility contractor, retention ponds and drainage channels. For utility lines, we dig the trench and your utility contractor installs the lines.",

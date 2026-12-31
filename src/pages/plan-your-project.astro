@@ -24,10 +24,10 @@ const radioCard =
 <DefaultLayout title={title} description={description}>
   <Schema slot="head" schema={breadcrumbSchema} />
 
-  <section class="bg-base-100 section-y">
-    <div class="container mx-auto px-6 text-center max-w-3xl">
-      <h1 class="text-primary font-heading leading-tight">Plan Your Land Project</h1>
-      <p class="text-base-content/70 text-lg leading-relaxed mt-4">
+  <section class="bg-base-100 py-8 md:py-10">
+    <div class="container mx-auto px-6">
+      <h1 class="text-primary font-heading">Plan Your Land Project</h1>
+      <p class="text-base-content/70 text-lg leading-relaxed mb-0 max-w-3xl">
         Answer a few questions to see which services may fit your property. You don't need to share
         any contact details to see your results.
       </p>
@@ -36,10 +36,10 @@ const radioCard =
 
   <Breadcrumb items={[{ label: "Home", href: "/" }, { label: "Plan Your Project" }]} />
 
-  <section class="bg-base-200 section-y">
-    <div class="container mx-auto px-6 max-w-3xl" data-planner>
+  <section class="bg-base-200 pt-6 pb-12 md:pb-20">
+    <div class="container mx-auto px-6"><div class="max-w-3xl [overflow-wrap:anywhere]" data-planner>
 
-      <ol class="flex flex-wrap justify-center gap-2 mb-8 text-sm" aria-label="Progress" data-progress hidden>
+      <ol class="planner-steps flex flex-wrap gap-2 mb-5 text-sm" aria-label="Progress" data-progress hidden>
         {STEP_TITLES.map((t, i) => (
           <li>
             <button
@@ -48,14 +48,14 @@ const radioCard =
               data-progress-step={i + 1}
             >
               <span class="font-heading">{i + 1}</span>
-              <span class="hidden sm:inline">{t}</span>
-              <span class="sr-only sm:hidden">{t}</span>
+              <!-- Only the current step shows its name, and none on phones, so all five fit on one row -->
+              <span class="planner-step-name">{t}</span>
             </button>
           </li>
         ))}
       </ol>
 
-      <form class="bg-base-100 rounded-box border border-base-300 shadow-sm p-6 md:p-10" novalidate data-planner-form>
+      <form class="bg-base-100 rounded-box border border-base-300 shadow-sm p-5 md:p-8" novalidate data-planner-form>
 
         <section data-step="1" aria-labelledby="step-title-1">
           <h2 id="step-title-1" tabindex="-1" class="text-primary font-heading mb-2">1. What type of property is it?</h2>
@@ -170,9 +170,37 @@ const radioCard =
           <a class="underline" href="/book/">request a free quote</a> directly.
         </p>
       </noscript>
-    </div>
+    </div></div>
   </section>
 </DefaultLayout>
+
+<style>
+  [data-planner] h2 {
+    font-size: 1.75rem;
+  }
+  .planner-step-name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  @media (width >= 40rem) {
+    [aria-current="step"] .planner-step-name {
+      position: static;
+      width: auto;
+      height: auto;
+      clip-path: none;
+    }
+  }
+  /* Steps not reached yet: plain grey, but readable. */
+  .planner-steps button:disabled {
+    color: color-mix(in oklab, var(--color-base-content) 70%, transparent);
+    border-color: var(--color-base-300);
+    background: var(--color-base-100);
+  }
+</style>
 
 <script>
   import { services } from "@data/services";
