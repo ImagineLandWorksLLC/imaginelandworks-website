@@ -10,9 +10,9 @@ import { resourceCategoryLabels } from "@data/resourceSchema";
 import { getResources } from "@utils/resourceCollection";
 import { formatResourceDate, getPublishedResources, getRelatedResources } from "@utils/resources";
 import { serviceSections } from "@data/serviceSections";
-import { contact } from "@data/contact";
 import { buildBreadcrumbSchema, LOGO_URL, SITE_URL } from "@utils/schema";
 import { shareImageUrl } from "@utils/shareImage";
+import PriceTable from "@components/PriceTable.astro";
 import RelatedArticles from "@components/RelatedArticles.astro";
 import ogDefaultSrc from "@assets/images/og-default.png";
 
@@ -25,7 +25,11 @@ export async function getStaticPaths() {
 
 const { resource } = Astro.props;
 const resources = await getResources();
-const { Content } = await render((await getEntry("resources", resource.slug))!);
+const entry = (await getEntry("resources", resource.slug))!;
+const { Content } = await render(entry);
+// Markdown can't hold a component, so a line with only [[price-table]] marks where the table goes.
+const [beforeTable, afterTable, ...extraTables] = (entry.rendered?.html ?? "").split("<p>[[price-table]]</p>");
+if (extraTables.length > 0) throw new Error(`${resource.slug}: use [[price-table]] once`);
 const shareImage = await shareImageUrl(ogDefaultSrc);
 
 const articleSchema = {
@@ -34,9 +38,10 @@ const articleSchema = {
   headline: resource.title,
   description: resource.seoDescription,
   image: shareImage,
-  author: { "@type": "Organization", name: "Imagine Land Works" },
+  author: { "@type": "Organization", "@id": `${SITE_URL}/#business`, name: "Imagine Land Works" },
   publisher: {
     "@type": "Organization",
+    "@id": `${SITE_URL}/#business`,
     name: "Imagine Land Works",
     logo: { "@type": "ImageObject", url: LOGO_URL },
   },
@@ -107,9 +112,15 @@ const faqSchema = resource.faqs && resource.faqs.length > 0
     ]}
   />
 
-  <section class="bg-base-100 py-16 md:py-24">
+  <section class="bg-base-100 section-y">
     <div class="article-body container mx-auto px-6 max-w-3xl">
-      <Content />
+      {afterTable === undefined ? <Content /> : (
+        <>
+          <Fragment set:html={beforeTable} />
+          <PriceTable />
+          <Fragment set:html={afterTable} />
+        </>
+      )}
     </div>
   </section>
 
@@ -126,13 +137,5 @@ const faqSchema = resource.faqs && resource.faqs.length > 0
     />
   )}
 
-  <FreeEstimateCTA
-    headline="Get a Free Estimate for Your Property"
-    subheadline="No Obligation. No Guesswork."
-    body="Ready to find out what your land actually needs? We'll assess your property and give you a straight, honest estimate, fast."
-    ctaLabel="Get a Free Estimate"
-    ctaHref="/book/"
-    phone={contact.phone.display}
-    phoneLabel="Call Us Today"
-  />
+  <FreeEstimateCTA headline="Get a Free Estimate for Your Property" />
 </DefaultLayout>

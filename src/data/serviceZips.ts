@@ -6,7 +6,7 @@ export interface ZipEntry {
 
 /**
  * ZIP codes mapped to their service-area city page. Not exhaustive — the
- * ZIP checker falls back to a "likely in range" message for other
+ * ZIP checker falls back to a "depends on the size of the job" message for other
  * Central Florida (33x/34x) ZIPs rather than a hard no.
  */
 export const serviceZips: ZipEntry[] = [
@@ -24,7 +24,6 @@ export const serviceZips: ZipEntry[] = [
   // Auburndale
   { zip: "33823", citySlug: "auburndale", cityName: "Auburndale" },
   // Winter Haven
-  { zip: "33830", citySlug: "winter-haven", cityName: "Winter Haven" },
   { zip: "33880", citySlug: "winter-haven", cityName: "Winter Haven" },
   { zip: "33881", citySlug: "winter-haven", cityName: "Winter Haven" },
   { zip: "33882", citySlug: "winter-haven", cityName: "Winter Haven" },

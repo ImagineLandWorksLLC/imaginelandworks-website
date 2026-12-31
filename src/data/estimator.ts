@@ -35,6 +35,8 @@ export interface EstimateService {
   /** Minimum project charge, so small lots never read as unrealistically cheap */
   minLow: number;
   minHigh: number;
+  /** One plain sentence on what this method does, to help people pick between similar services. */
+  explain?: string;
   /** Why no number is shown, for services that are not "approved". */
   customReason?: string;
 }
@@ -51,6 +53,7 @@ export const estimateServices: EstimateService[] = [
     ratePerAcreHigh: 8000,
     minLow: 2500,
     minHigh: 4000,
+    explain: "Removes trees and brush. The usual choice before building.",
   },
   {
     slug: "mulching",
@@ -63,6 +66,7 @@ export const estimateServices: EstimateService[] = [
     ratePerAcreHigh: 3000,
     minLow: 1000,
     minHigh: 1800,
+    explain: "Grinds brush and trees where they stand. Mulch and roots stay, so it is usually not the choice for a building pad.",
   },
   {
     slug: "bush-hogging",
@@ -75,6 +79,7 @@ export const estimateServices: EstimateService[] = [
     ratePerAcreHigh: 600,
     minLow: 200,
     minHigh: 600,
+    explain: "Cuts tall grass and light brush. Roots stay.",
   },
   {
     slug: "lawn-care",

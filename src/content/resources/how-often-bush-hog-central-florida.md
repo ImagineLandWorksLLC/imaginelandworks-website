@@ -42,6 +42,6 @@ Tall grass hiding the ground, woody saplings starting to appear, brush creeping 
 
 ## The Cost of Waiting
 
-Once saplings turn into small trees, a bush hog may no longer be enough, and the job can turn into forestry mulching or land clearing, which takes more time and heavier equipment. Regular cuts are usually the simpler way to keep land open.
+Once saplings turn into small trees, a bush hog may no longer be enough, and the job can turn into [forestry mulching](/services/mulching/) or [land clearing](/services/land-clearing/), which takes more time and heavier equipment. Regular cuts are usually the simpler way to keep land open.
 
 Want a schedule that fits your property? Request a free estimate and we'll talk through how often your land needs attention.

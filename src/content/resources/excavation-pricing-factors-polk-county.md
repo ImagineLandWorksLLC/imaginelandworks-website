@@ -38,4 +38,4 @@ Polk County regulates filling and excavating in its unincorporated areas, so add
 
 ## Why a Site Visit Beats an Online Number
 
-Every one of these factors is easier to judge in person than from a description. That's why we price excavation after looking at the site rather than from an online calculator. Our project planner can help you organize the details first, and a free estimate gets you a real number.
+Every one of these factors is easier to judge in person than from a description. That's why we price [excavation](/services/excavation/) after looking at the site rather than from an online calculator. Our [project planner](/plan-your-project/) can help you organize the details first, and a free estimate gets you a real number.

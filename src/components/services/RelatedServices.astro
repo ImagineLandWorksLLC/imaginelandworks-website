@@ -1,5 +1,7 @@
 ---
 import type { ServiceSectionData } from "@data/serviceSections";
+import { iconSvg } from "@utils/icons";
+import SectionHeader from "@components/SectionHeader.astro";
 
 interface Props {
   relatedSlugs: string[];
@@ -15,40 +17,28 @@ const related = relatedSlugs
 ---
 
 {related.length > 0 && (
-  <section class="bg-base-200 py-16 md:py-24">
+  <section class="bg-base-200 section-y">
     <div class="container mx-auto px-6">
-
-      <div class="text-center mb-12">
-        <p class="eyebrow mb-2">
-          Explore More
-        </p>
-        <h2 class="text-primary font-heading">Related Services</h2>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+      <SectionHeader title="Related Services" />
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
         {related.map((service) => (
           <a
             href={`/services/${service.anchor}/`}
-            class="card bg-base-100 shadow-sm rounded-box hover:shadow-lg transition-shadow duration-200 group no-underline"
+            class="card bg-base-100 border border-base-300 rounded-box hover:shadow-lg transition-shadow duration-(--motion-hover) group no-underline"
           >
-            <div class="card-body gap-3 p-7">
-              <p class="text-secondary font-heading text-xs uppercase tracking-widest">
-                {service.eyebrow}
-              </p>
-              <h3 class="card-title font-heading text-primary text-xl leading-tight group-hover:underline">
-                {service.title}
-              </h3>
-              <p class="text-base-content/70 text-sm leading-relaxed grow">
-                {service.shortDescription}
-              </p>
-              <span class="text-primary text-sm mt-2">
-                Learn more →
+            <div class="card-body gap-2 p-6">
+              <h3 class="text-primary text-xl mb-0 group-hover:underline underline-offset-4">{service.title}</h3>
+              <p class="text-base text-base-content/80 leading-relaxed mb-0">{service.shortDescription}</p>
+              <span class="mt-auto pt-2 inline-flex items-center gap-2 font-heading tracking-wide text-secondary">
+                See {service.title.toLowerCase()}
+                <span class="transition-[translate] duration-(--motion-hover) motion-safe:group-hover:translate-x-[3px] motion-safe:group-focus-visible:translate-x-[3px]">
+                  <Fragment set:html={iconSvg("arrow-right", "size-3.5")} />
+                </span>
               </span>
             </div>
           </a>
         ))}
       </div>
-
     </div>
   </section>
 )}

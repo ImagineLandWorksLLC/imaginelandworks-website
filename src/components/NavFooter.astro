@@ -53,17 +53,18 @@ const columns = [
   },
 ];
 
-const heading = "font-body text-secondary-on-dark text-[0.75rem] font-semibold uppercase tracking-[0.18em] pb-3 mb-5 border-b border-white/10";
+const heading = "font-body text-secondary-on-dark text-xs font-semibold uppercase tracking-[0.1em] pb-3 mb-5 border-b border-white/10";
+// Links carry the space between rows as padding, so the whole row can be tapped.
 const link = "text-primary-content/75 hover:text-primary-content transition-colors";
 ---
 
 <!-- Forest footer. Pages should not end in a forest band, or the two would merge. -->
-<footer class="bg-primary text-primary-content border-t border-white/10 text-[15px] md:text-base">
+<footer class="bg-primary text-primary-content border-t border-white/10">
 
   <!-- Main grid. Phones: one column. Small tablets: logo row, then links two across.
        Tablets and small laptops: logo on the left, link groups stacked two by two beside it.
        Wide screens: everything in one row. -->
-  <div class="container mx-auto px-8 py-24 md:py-28">
+  <div class="container mx-auto px-6 py-14 md:py-20">
     <div class="grid grid-cols-1 gap-12 sm:grid-cols-2 md:grid-cols-[12rem_1fr_auto] md:gap-x-10 lg:grid-cols-[16rem_1fr_1fr] lg:gap-x-16 xl:grid-cols-[1.4fr_1fr_1fr_1fr_1.9fr] xl:gap-x-12">
 
       <!-- Brand -->
@@ -78,16 +79,16 @@ const link = "text-primary-content/75 hover:text-primary-content transition-colo
           class="w-64 sm:w-48 lg:w-64 h-auto"
         />
         <p class="text-sm leading-relaxed text-primary-content/75 max-w-[28ch] mb-0">
-          Professional land clearing and site preparation serving the region since {contact.founding}.
+          Locally owned land clearing and site work, based in {contact.address.city}, {contact.address.state}.
         </p>
       </div>
 
       {columns.map((col) => (
         <nav aria-labelledby={col.id} class="flex flex-col">
           <h2 id={col.id} class={heading}>{col.title}</h2>
-          <ul class="flex flex-col gap-3" role="list">
+          <ul class="-my-1.5 flex flex-col" role="list">
             {col.links.map((l) => (
-              <li><a class={link} href={l.href}>{l.label}</a></li>
+              <li><a class={`block py-1.5 ${link}`} href={l.href}>{l.label}</a></li>
             ))}
           </ul>
         </nav>
@@ -96,32 +97,32 @@ const link = "text-primary-content/75 hover:text-primary-content transition-colo
       <!-- Contact and hours -->
       <div class="flex flex-col">
         <h2 class={heading}>Get in touch</h2>
-        <ul class="flex flex-col gap-3 mb-6" role="list">
+        <ul class="-mt-1.5 mb-4.5 flex flex-col" role="list">
           <li>
-            <a href={contact.phone.tel} class={`flex items-center gap-3 ${link}`} data-cta="call">
+            <a href={contact.phone.tel} class={`flex items-center gap-3 py-1.5 ${link}`} data-cta="call">
               <span class="shrink-0 text-secondary-on-dark"><Fragment set:html={phoneSvg} /></span>
               {contact.phone.display}
             </a>
           </li>
           <li>
-            <a href={textUsHref} class={`flex items-center gap-3 ${link}`} data-cta="text">
+            <a href={textUsHref} class={`flex items-center gap-3 py-1.5 ${link}`} data-cta="text">
               <span class="shrink-0 text-secondary-on-dark"><Fragment set:html={iconSvg("sms", "size-4")} /></span>
               Text us
             </a>
           </li>
           <li>
-            <a href={`mailto:${contact.email}`} class={`flex items-center gap-3 ${link}`}>
+            <a href={`mailto:${contact.email}`} data-cta="email" class={`flex items-center gap-3 py-1.5 ${link}`}>
               <span class="shrink-0 text-secondary-on-dark"><Fragment set:html={envelopeSvg} /></span>
               <!-- If the column is too narrow, break after the @ rather than mid-word -->
-              <span class="min-w-0">{contact.email.split("@")[0]}@<wbr />{contact.email.split("@")[1]}</span>
+              <span class="min-w-0 [overflow-wrap:anywhere]">{contact.email.split("@")[0]}@<wbr />{contact.email.split("@")[1]}</span>
             </a>
           </li>
-          <li class="flex items-center gap-3 text-primary-content/75">
+          <li class="flex items-center gap-3 py-1.5 text-primary-content/75">
             <span class="shrink-0 text-secondary-on-dark"><Fragment set:html={pinSvg} /></span>
             {contact.address.city}, {contact.address.state}
           </li>
         </ul>
-        <h3 class="font-body text-secondary-on-dark text-[0.75rem] font-semibold uppercase tracking-[0.18em] mb-2">Hours</h3>
+        <h3 class="font-body text-secondary-on-dark text-xs font-semibold uppercase tracking-[0.1em] mb-2">Hours</h3>
         <dl class="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm text-primary-content/75">
           {contact.hours.map((h) => (
             <>
@@ -137,7 +138,7 @@ const link = "text-primary-content/75 hover:text-primary-content transition-colo
 
   <!-- Bottom bar -->
   <div class="border-t border-white/12">
-    <div class="container mx-auto px-8 py-5 flex flex-col lg:flex-row items-center justify-between gap-4">
+    <div class="container mx-auto px-6 py-5 flex flex-col lg:flex-row items-center justify-between gap-4">
 
       <span class="text-xs text-primary-content/70 tracking-wide text-center lg:text-left">
         &copy; {year} {contact.legalName}
@@ -156,7 +157,7 @@ const link = "text-primary-content/75 hover:text-primary-content transition-colo
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Facebook (opens in a new tab)"
-          class="size-11 rounded-full flex items-center justify-center ring-1 ring-white/20 bg-white/6 hover:bg-white/15 hover:ring-white/35 transition-all duration-200"
+          class="tap-square size-11 rounded-full flex items-center justify-center ring-1 ring-white/20 bg-white/6 hover:bg-white/15 hover:ring-white/35 transition-[background-color,box-shadow] duration-(--motion-hover)"
         >
           <img src={FacebookIcon.src} alt="" aria-hidden="true" width="18" height="18" class="size-4.5 invert opacity-75" />
         </a>
@@ -165,7 +166,7 @@ const link = "text-primary-content/75 hover:text-primary-content transition-colo
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Instagram (opens in a new tab)"
-          class="size-11 rounded-full flex items-center justify-center ring-1 ring-white/20 bg-white/6 hover:bg-white/15 hover:ring-white/35 transition-all duration-200"
+          class="tap-square size-11 rounded-full flex items-center justify-center ring-1 ring-white/20 bg-white/6 hover:bg-white/15 hover:ring-white/35 transition-[background-color,box-shadow] duration-(--motion-hover)"
         >
           <img src={InstagramIcon.src} alt="" aria-hidden="true" width="18" height="18" class="size-4.5 invert opacity-75" />
         </a>

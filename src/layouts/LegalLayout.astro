@@ -130,7 +130,7 @@ const hasToc = tocHeadings.length > 0;
 
   .toc-label {
     font-family: 'Oswald', sans-serif;
-    font-size: 0.65rem;
+    font-size: 0.875rem;
     font-weight: 700;
     letter-spacing: 0.12em;
     text-transform: uppercase;
@@ -156,7 +156,7 @@ const hasToc = tocHeadings.length > 0;
     display: flex;
     align-items: center;
     min-height: 24px;
-    font-size: 0.78rem;
+    font-size: 0.875rem;
     color: var(--color-base-content);
     text-decoration: none;
     padding: 0.4rem 0.75rem;
@@ -184,7 +184,7 @@ const hasToc = tocHeadings.length > 0;
   .doc-type-badge {
     display: inline-block;
     font-family: 'Oswald', sans-serif;
-    font-size: 0.65rem;
+    font-size: 0.875rem;
     font-weight: 700;
     letter-spacing: 0.12em;
     text-transform: uppercase;
@@ -273,8 +273,8 @@ const hasToc = tocHeadings.length > 0;
     position: fixed;
     bottom: 2rem;
     right: 2rem;
-    width: 2.5rem;
-    height: 2.5rem;
+    width: 44px;
+    height: 44px;
     background: var(--color-primary);
     color: var(--color-primary-content);
     border: none;
@@ -284,8 +284,8 @@ const hasToc = tocHeadings.length > 0;
     align-items: center;
     justify-content: center;
     opacity: 0;
-    transform: translateY(0.5rem);
-    transition: opacity 0.2s, transform 0.2s;
+    visibility: hidden; /* out of the tab order until it can be seen */
+    transition: opacity var(--motion-panel), visibility var(--motion-panel);
     pointer-events: none;
     z-index: 100;
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
@@ -293,8 +293,19 @@ const hasToc = tocHeadings.length > 0;
 
   .back-to-top.visible {
     opacity: 1;
-    transform: translateY(0);
+    visibility: visible;
     pointer-events: auto;
+  }
+
+  /* Wide tables must not push a small phone, or one with large text, sideways. */
+  @media (width < 26rem) {
+    .legal-page :global(a) {
+      overflow-wrap: anywhere;
+    }
+    .legal-page :global(:is(td, th)) {
+      padding-inline: 0.5rem;
+      overflow-wrap: anywhere;
+    }
   }
 
   /* ---- Mobile ---- */

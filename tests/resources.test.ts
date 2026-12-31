@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
 import type { Resource } from "@data/resourceSchema";
+import { estimateServices } from "@data/estimator";
+import { calculateEstimate, formatMoney } from "@utils/estimate";
+import { richText } from "@utils/richText";
 import { formatResourceDate, getPublishedResources, getRelatedResources } from "@utils/resources";
 import { resources } from "./helpers/resources";
 
@@ -78,5 +81,43 @@ describe("article drafts", () => {
       const text = JSON.stringify(r);
       expect(text, r.slug).not.toContain("[VERIFY");
     }
+  });
+});
+
+describe("article prices", () => {
+  const article = resources.find((r) => r.slug === "land-clearing-cost-florida")!;
+  const text = [article.body, ...article.faqs!.map((f) => f.answer)].join("\n");
+
+  it("only quotes ranges the calculator gives for an approved service", () => {
+    const allowed = new Set(
+      estimateServices
+        .filter((s) => s.pricingStatus === "approved")
+        .flatMap((s) => [0.25, 0.5, 1, 2, 5].map((acres) => calculateEstimate(s, { acres })))
+        .flatMap((r) => (r.kind === "range" ? [`${formatMoney(r.low)} to ${formatMoney(r.high)}`] : [])),
+    );
+    const quoted = text.match(/\$[\d,]+\d to \$[\d,]+\d/g) ?? [];
+    expect(quoted.length).toBeGreaterThan(10);
+    expect(quoted.filter((q) => !allowed.has(q))).toEqual([]);
+    // No loose dollar figures outside those ranges.
+    expect(text.replace(/\$[\d,]+\d to \$[\d,]+\d/g, "")).not.toContain("$");
+  });
+});
+
+describe("article links", () => {
+  it("go only to pages on this site, so an outside link can't be added unseen", () => {
+    for (const r of resources) {
+      const links = [...r.body.matchAll(/\]\(([^)\s]*)/g)].map((m) => m[1]!);
+      expect(links.filter((l) => !/^\/(?!\/)/.test(l)), r.slug).toEqual([]);
+      expect(r.body, r.slug).not.toMatch(/https?:|<a\s/);
+    }
+  });
+});
+
+describe("richText", () => {
+  it("renders bold and same-site links, and escapes everything else", () => {
+    expect(richText("**A** & <b>")).toBe("<strong>A</strong> &amp; &lt;b&gt;");
+    expect(richText("[cost](/book/)")).toContain('<a href="/book/"');
+    expect(richText("[x](https://example.com/)")).not.toContain("<a");
+    expect(richText("[x](//example.com/)")).not.toContain("<a");
   });
 });

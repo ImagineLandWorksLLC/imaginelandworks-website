@@ -23,21 +23,22 @@ import { contact } from "@data/contact";
         500
       </p>
       <h1 class="font-heading text-primary text-2xl lg:text-4xl uppercase mb-4 leading-snug">
-        Whoa — looks like we hit a stump.
+        Whoa, looks like we hit a stump.
       </h1>
       <p class="text-base-content/70 max-w-sm mx-auto mb-10 leading-relaxed">
         Something broke on our end. Give it a moment and try again, or reach us
         directly at{" "}
         <a
           href={contact.phone.tel}
+          data-cta="call"
           class="text-primary font-heading hover:text-accent-text transition-colors"
           >{contact.phone.display}</a
         >.
       </p>
       <div class="flex flex-wrap items-center justify-center gap-4">
-        <a href="/" class="btn btn-outline btn-primary btn-lg">Go Home</a>
-        <a href="javascript:location.reload()" class="btn btn-outline btn-primary btn-lg">Try Again</a>
-        <a href="/book/" class="btn btn-primary btn-lg" data-cta="estimate">Get a Free Estimate</a>
+        <a href="/" class="btn tap btn-outline btn-primary btn-lg">Go Home</a>
+        <a href="javascript:location.reload()" class="btn tap btn-outline btn-primary btn-lg">Try Again</a>
+        <a href="/book/" class="btn tap btn-brand btn-lg" data-cta="estimate">Get a Free Estimate</a>
       </div>
     </div>
 
@@ -53,7 +54,7 @@ import { contact } from "@data/contact";
       id="grass-scene"
       aria-hidden="true"
       class="absolute bottom-0 left-0 w-full"
-      style="z-index: 10; will-change: transform;"
+      style="z-index: 10;"
     >
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 380" preserveAspectRatio="none" class="w-full block" style="height:clamp(200px,28vw,380px);">
         <path d="M0,220 C180,180 360,200 540,185 C720,170 900,190 1080,178 C1260,166 1380,185 1440,180 L1440,380 L0,380 Z" fill="#4a7c1f"/>
@@ -185,13 +186,15 @@ import { contact } from "@data/contact";
       const grass = document.getElementById("grass-scene");
       if (!grass) return;
 
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
       let ticking = false;
 
       function update() {
-        grass.style.transform = "translateY(-" + window.scrollY * 0.15 + "px)";
+        grass.style.transform = reduced.matches ? "" : "translateY(-" + window.scrollY * 0.15 + "px)";
         ticking = false;
       }
 
+      reduced.addEventListener("change", update);
       window.addEventListener(
         "scroll",
         function () {

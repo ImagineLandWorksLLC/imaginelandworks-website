@@ -1,0 +1,14 @@
+---
+// One plain sentence that points to a related page. The link text says what the page is about.
+import { richText } from "@utils/richText";
+
+interface Props {
+  /** Plain text with same-site [links](/page/). */
+  text: string;
+  class?: string;
+}
+
+const { text, class: className = "mt-6" } = Astro.props;
+---
+
+<p class:list={["mb-0 text-lg text-base-content/80", className]} set:html={richText(text)} />

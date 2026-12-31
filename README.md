@@ -15,6 +15,7 @@ npm run build     # Production build in dist/
 npm run preview   # Serve the production build locally
 npm run lint      # ESLint
 npm test          # Unit tests, plus checks on dist/ (run the build first)
+npm run test:e2e  # Browser and accessibility tests on dist/ (first time: npx playwright install chromium firefox)
 ```
 
 No environment variables are required. `.env.example` describes one optional setting.
@@ -52,7 +53,6 @@ Service, city, project and article pages are generated from the files in `src/da
 | Calculator prices | `src/data/estimator.ts` (only prices marked `approved` are shown) |
 | Testimonials | `src/data/reviews.ts` |
 | FAQs | `src/data/faqs.ts` |
-| "By the Numbers" | `src/data/metrics.ts` |
 | Equipment | `src/data/equipment.ts` |
 | Colors and fonts | `src/assets/css/app.css` |
 | Page title and description | The page's own file in `src/pages/`; services use `serviceSections.ts` |
