@@ -64,6 +64,8 @@ test("calculator: moving the slider does not repeat the ZIP result", async ({ pa
   for (let i = 0; i < 5; i++) await page.keyboard.press("ArrowRight");
   expect(await heard()).toEqual(["Yes, we serve Lakeland (33801)."]);
 
+  await zip.fill("90210");
+  await expect(page.locator("#est-zip-status")).toHaveText(/^Let's check your location\. ZIP code 90210 is outside our listed service areas\./);
   await zip.fill("338");
   await zip.blur();
   await expect(zip).toHaveAttribute("aria-invalid", "true");
@@ -109,4 +111,12 @@ test("planner: errors clear as they are fixed", async ({ page }) => {
   await page.locator("#planner-zip").fill("33801");
   await next.click();
   await expect(page.locator("#step-title-4")).toBeFocused();
+
+  // An earlier step left with a mistake: jumping ahead leads back to the field itself.
+  const step = (n: number) => page.locator(`[data-progress-step="${n}"]`);
+  await step(3).click();
+  await page.locator("#planner-acres").fill("-1");
+  await step(1).click();
+  await step(4).click();
+  await expect(page.locator("#planner-acres")).toBeFocused();
 });
