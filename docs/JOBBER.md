@@ -22,7 +22,8 @@ the request record, and notifications.
 - The form area reserves about the frame's final height (960px on phones, 56rem from `sm`, 57.5rem from `lg`) so the
   page does not jump while Jobber's frame grows. Phones use px because their root font is 90%, which turned the
   earlier 60rem into 864px. With a mocked form 700, 960 and 1100px tall at 320, 390 and 430px wide, layout shift
-  was about 0.001. The real form's height still needs a look on a phone.
+  was about 0.001. With the real form (phone Lighthouse, 2026-12-30) the page itself did not shift either; the 0.043
+  Lighthouse reports comes from inside Jobber's frame, so this site cannot change it.
 - **Automated browsers:** Jobber's servers (behind Cloudflare) refuse requests from browsers that identify as
   `HeadlessChrome`, so headless test tools see a CORS error and "Form is currently unavailable" on desktop, on the
   live site too. Real visitors are not affected. Do not disguise a test browser to get past this: automated tests use
@@ -48,10 +49,13 @@ or hide everything from it, so the form and the failure message can never appear
 - **How we know the form works:** a loaded frame proves nothing, because browsers fire `load` for error pages too, and
   the page cannot look inside a frame from another site. The only positive sign is the message the running form sends
   with its height (such as `912px`), which Jobber's own script uses to size the frame. We listen for it and check that
-  it comes from Jobber's frame and origin. **Jobber does not document it.** If it ever stops, visitors still get the
+  it comes from Jobber's frame and origin. **Jobber does not document it**, but the real form
+  sent it on 2026-12-30 (seen in Lighthouse's phone screenshots of a local build). If it ever stops, visitors still get the
   form, in the `unconfirmed` state with the hint. That is the best this page can do.
 - **Late forms:** after the fallback shows, only a confirmed form replaces it, and never while someone is pressing,
-  hovering over or focused on the box. A **Show the form** button appears instead, and moves focus to the form heading.
+  hovering over or focused on the box, or pressing anywhere on the page. A **Show the form** button appears instead, and moves focus into the form.
+- **Not proven with the real form:** late recovery relies on Jobber's hidden frame still reporting its height. It works
+  with the mock. If it does not happen for real, visitors keep the links in the box.
 - **Clean-up:** in `ready` and `failed`, all timers, listeners and the observer stop. A wrapper that already has a state
   is never started twice.
 

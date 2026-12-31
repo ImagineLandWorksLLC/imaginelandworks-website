@@ -75,12 +75,19 @@ export function loadJobberForm(container: HTMLElement): void {
   let loaded = false;
   let confirmed = false;
   let pointerDown = false;
+  let release: number | undefined;
+
+  // Only on a change, so the same message is not read out twice (fallback, then failed).
+  const announce = (text: string) => {
+    if (announcer.textContent !== text) announcer.textContent = text;
+  };
 
   const apply = (next: JobberState) => {
     if (next === state) return;
     state = next;
     container.dataset.jobberState = state;
-    announcer.textContent = ANNOUNCE[state] ?? "";
+    if (state === "unconfirmed") container.dataset.jobberHint = "";
+    announce(ANNOUNCE[state] ?? "");
     if (state === "ready" || state === "failed") {
       timers.forEach((t) => window.clearTimeout(t));
       observer.disconnect();
@@ -88,7 +95,8 @@ export function loadJobberForm(container: HTMLElement): void {
     }
   };
 
-  // A late form never replaces the fallback under someone's finger, cursor or keyboard focus.
+  // A late form never replaces the fallback under someone's finger, cursor or keyboard focus. A
+  // press anywhere counts, because the swap also moves everything below the form.
   // It waits until they leave, or press "Show the form".
   const inUse = () =>
     pointerDown ||
@@ -100,7 +108,7 @@ export function loadJobberForm(container: HTMLElement): void {
     if (state === "fallback" && !force && inUse()) {
       if (showForm.hidden) {
         showForm.hidden = false;
-        announcer.textContent = "The estimate form has loaded. Choose Show the form to use it.";
+        announce("The estimate form has loaded. Choose Show the form to use it.");
       }
       return;
     }
@@ -142,13 +150,21 @@ export function loadJobberForm(container: HTMLElement): void {
 
   // Checked after the event, once focus or the click has settled.
   const settle = () => window.setTimeout(() => confirm());
-  fallback.addEventListener("pointerdown", () => (pointerDown = true), { signal });
+  window.addEventListener(
+    "pointerdown",
+    () => {
+      window.clearTimeout(release);
+      pointerDown = true;
+    },
+    { signal },
+  );
   for (const type of ["pointerup", "pointercancel"] as const) {
     window.addEventListener(
       type,
       () => {
         if (!pointerDown) return;
-        window.setTimeout(() => {
+        window.clearTimeout(release);
+        release = window.setTimeout(() => {
           pointerDown = false;
           confirm();
         }, TAP_MS);
@@ -162,7 +178,7 @@ export function loadJobberForm(container: HTMLElement): void {
     "click",
     () => {
       confirm(true);
-      document.querySelector<HTMLElement>("[data-request-form-heading]")?.focus();
+      frame?.focus();
     },
     { signal },
   );

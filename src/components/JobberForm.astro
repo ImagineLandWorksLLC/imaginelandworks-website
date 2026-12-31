@@ -56,8 +56,9 @@ const { clienthubId, formUrl, workRequestUrl } = contact.jobber;
       <a href={textUsHref} class="btn tap btn-outline btn-primary" data-cta="text">
         Text us
       </a>
-      <button type="button" class="btn tap btn-outline btn-primary" data-jobber-show hidden>Show the form</button>
     </div>
+    <!-- Below the links, so they stay put if this appears while one of them is being pressed. -->
+    <button type="button" class="btn tap btn-outline btn-primary mt-3" data-jobber-show hidden>Show the form</button>
   </div>
   <p class="text-center text-sm text-base-content/70 mt-4" data-collection-notice>
     This form is provided by Jobber, a third-party service that may set its own cookies. The
@@ -94,23 +95,28 @@ const { clienthubId, formUrl, workRequestUrl } = contact.jobber;
     display: none;
   }
   [data-jobber-state="slow"] .jobber-form-slow,
-  [data-jobber-state="unconfirmed"] .jobber-form-hint {
+  [data-jobber-hint] .jobber-form-hint {
     display: block;
+  }
+  /* Keeps its space once the form confirms, so the form does not move under a finger. */
+  [data-jobber-state="ready"] .jobber-form-hint {
+    visibility: hidden;
   }
   [data-jobber-state="unconfirmed"] .jobber-form-placeholder,
   [data-jobber-state="ready"] .jobber-form-placeholder {
     display: none;
   }
-  /* The fallback replaces the whole stage. A form still loading behind it stays laid out, so it
-     can report its height, but takes no space and can't be reached. */
+  /* The fallback replaces the whole stage. A form still loading behind it keeps an invisible area
+     over the wrapper, because browsers may pause a frame with no area and it would never report its
+     height. It takes no space and can't be reached. */
   :is([data-jobber-state="fallback"], [data-jobber-state="failed"]) .jobber-form-fallback {
     display: block;
   }
   :is([data-jobber-state="fallback"], [data-jobber-state="failed"]) .jobber-form-stage {
     position: absolute;
+    inset: 0;
     visibility: hidden;
     pointer-events: none;
-    height: 0;
     min-height: 0;
     overflow: hidden;
   }
