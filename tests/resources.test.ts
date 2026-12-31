@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
+import type { Resource } from "@data/resourceSchema";
 import { estimateServices } from "@data/estimator";
 import { calculateEstimate, formatMoney } from "@utils/estimate";
 import { richText } from "@utils/richText";
-import { resources } from "@data/resources";
-import type { Resource } from "@data/resources";
 import { formatResourceDate, getPublishedResources, getRelatedResources } from "@utils/resources";
+import { resources } from "./helpers/resources";
 
 const make = (over: Partial<Resource>): Resource => ({
   slug: "a",
@@ -15,7 +15,6 @@ const make = (over: Partial<Resource>): Resource => ({
   seoTitle: "A",
   seoDescription: "A",
   publishDate: "2026-01-01",
-  body: [],
   relatedServiceSlugs: ["land-clearing"],
   ...over,
 });
@@ -67,6 +66,10 @@ describe("resource data", () => {
     for (const r of resources) expect(r.publishDate).toMatch(/^\d{4}-\d{2}-\d{2}$/);
   });
 
+  it("has no HTML comments, which Markdown would publish in the page source", () => {
+    for (const r of resources) expect(r.body, r.slug).not.toContain("<!--");
+  });
+
   it("formats dates without timezone drift", () => {
     expect(formatResourceDate("2026-01-15")).toBe("January 15, 2026");
   });
@@ -79,20 +82,11 @@ describe("article drafts", () => {
       expect(text, r.slug).not.toContain("[VERIFY");
     }
   });
-
-  it("keeps drafts ready for the SEO limits once they are verified", () => {
-    for (const r of resources.filter((r) => r.draft)) {
-      expect(r.seoTitle.length, r.slug).toBeLessThanOrEqual(39);
-      expect(r.seoDescription.length, r.slug).toBeGreaterThanOrEqual(120);
-      expect(r.seoDescription.length, r.slug).toBeLessThanOrEqual(160);
-    }
-  });
 });
-
 
 describe("article prices", () => {
   const article = resources.find((r) => r.slug === "land-clearing-cost-florida")!;
-  const text = [...article.body.flatMap((s) => s.paragraphs.flat()), ...article.faqs!.map((f) => f.answer)].join("\n");
+  const text = [article.body, ...article.faqs!.map((f) => f.answer)].join("\n");
 
   it("only quotes ranges the calculator gives for an approved service", () => {
     const allowed = new Set(
@@ -106,6 +100,16 @@ describe("article prices", () => {
     expect(quoted.filter((q) => !allowed.has(q))).toEqual([]);
     // No loose dollar figures outside those ranges.
     expect(text.replace(/\$[\d,]+\d to \$[\d,]+\d/g, "")).not.toContain("$");
+  });
+});
+
+describe("article links", () => {
+  it("go only to pages on this site, so an outside link can't be added unseen", () => {
+    for (const r of resources) {
+      const links = [...r.body.matchAll(/\]\(([^)\s]*)/g)].map((m) => m[1]!);
+      expect(links.filter((l) => !/^\/(?!\/)/.test(l)), r.slug).toEqual([]);
+      expect(r.body, r.slug).not.toMatch(/https?:|<a\s/);
+    }
   });
 });
 

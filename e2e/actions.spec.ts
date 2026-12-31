@@ -21,6 +21,32 @@ test.describe("phone action bar", () => {
     await page.goto("/gallery/");
     await expect(page.locator("[data-action-bar]")).toBeVisible();
   });
+
+  test("makes way for the open menu", async ({ page }) => {
+    await page.goto("/gallery/");
+    await page.locator("#menu-btn").click();
+    await expect(page.locator("[data-action-bar]")).toBeHidden();
+  });
+
+  for (const path of ["/", "/services/land-clearing/", "/service-area/lakeland/"]) {
+    test(`never covers the focused control on ${path}`, async ({ page }) => {
+      await page.goto(path);
+      const covered: string[] = [];
+      for (let i = 0; i < 60; i++) {
+        await page.keyboard.press("Tab");
+        const text = await page.evaluate(() => {
+          const el = document.activeElement;
+          const bar = document.querySelector("[data-action-bar]");
+          if (!el || el === document.body || !bar?.checkVisibility({ visibilityProperty: true }) || bar.contains(el)) return null;
+          const box = el.getBoundingClientRect();
+          if (box.width < 2) return null;
+          return box.bottom > bar.getBoundingClientRect().top + 1 ? (el.textContent || el.tagName).trim() : null;
+        });
+        if (text) covered.push(text);
+      }
+      expect(covered).toEqual([]);
+    });
+  }
 });
 
 test.describe("phone action bar without JavaScript", () => {
