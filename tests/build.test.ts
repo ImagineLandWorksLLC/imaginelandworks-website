@@ -135,6 +135,15 @@ describe.skipIf(!hasDist)("build output", () => {
     expect(page("/book/")).not.toContain('aria-label="Quick contact"');
   });
 
+  it("makes every main estimate button orange, and nothing else", () => {
+    for (const p of pages) {
+      for (const [tag] of p.html.matchAll(/<a\b[^>]*\bclass="[^"]*\bbtn\b[^>]*>/g)) {
+        const main = /\shref="\/book\/"/.test(tag) && !/btn-outline|btn-ghost/.test(tag);
+        expect(/\bbtn-brand\b/.test(tag), `${p.route} ${tag}`).toBe(main);
+      }
+    }
+  });
+
   it("does not link the 2 MB source favicon", () => {
     expect(page("/")).not.toContain('href="/favicon.svg"');
   });
