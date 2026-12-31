@@ -36,6 +36,10 @@ export interface Project {
   city?: string;
   county?: string;
   description: string;
+  /** Page title without the brand, 39 characters at most. Defaults to `title`. */
+  seoTitle?: string;
+  /** Search description, 120–160 characters. Defaults to `description`. */
+  seoDescription?: string;
   /** What the customer needed (e.g. "Clear a 2-acre homesite for a new build"). */
   goals?: string;
   /** What the site looked like before work started (vegetation, terrain, access, debris). */

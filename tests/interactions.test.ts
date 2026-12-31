@@ -51,3 +51,12 @@ describe("countUpText", () => {
     expect(countUpText("Local", 0.2)).toBe("Local");
   });
 });
+
+describe("mobile action bar", () => {
+  it("keeps keyboard focus above the fixed bar (WCAG 2.4.11)", () => {
+    const css = readFileSync(resolve(__dirname, "../src/assets/css/app.css"), "utf8");
+    const bar = readFileSync(resolve(__dirname, "../src/components/MobileActionBar.astro"), "utf8");
+    expect(bar).toMatch(/data-action-bar/);
+    expect(css).toMatch(/html:has\(\[data-action-bar\]\)\s*\{\s*scroll-padding-bottom:/);
+  });
+});

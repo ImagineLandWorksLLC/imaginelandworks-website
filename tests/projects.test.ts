@@ -13,7 +13,8 @@ const base: Project = {
   category: "land-clearing",
   city: "Lakeland",
   county: "Polk County",
-  description: "A cleared lot.",
+  description:
+    "A cleared one-acre lot in Lakeland, FL: brush and small trees removed and the debris chipped on site, ready for grading.",
   scope: ["Clear brush"],
   deliverables: ["Cleared lot"],
   galleryImages: [{ src: "projects/ok/a.jpg", alt: "Cleared lot" }],
@@ -37,8 +38,25 @@ describe("validateProject", () => {
     ["missing alt text", { galleryImages: [{ src: "projects/ok/a.jpg", alt: "" }] }],
     ["no images", { galleryImages: [] }],
     ["bad slug", { slug: "Bad Slug" }],
+    [
+      "title too long for search results",
+      { title: "Clearing an overgrown five-acre pasture near Lakeland" },
+    ],
+    ["description too short for search results", { description: "A cleared lot." }],
+    ["description too long for search results", { seoDescription: "x".repeat(161) }],
   ])("rejects: %s", (_name, patch) => {
     expect(validateProject({ ...base, ...patch } as Project, ctx).valid).toBe(false);
+  });
+
+  it("accepts long on-page text when shorter search text is given", () => {
+    const p = {
+      ...base,
+      title: "Clearing an overgrown five-acre pasture near Lakeland",
+      seoTitle: "Five-Acre Pasture Clearing",
+      seoDescription: base.description,
+      description: base.description.repeat(3),
+    };
+    expect(validateProject(p, ctx).errors).toEqual([]);
   });
 
   it("rejects a before/after pair that uses the same image twice", () => {
@@ -60,7 +78,7 @@ describe("getPublishedProjects", () => {
   it("drops testimonials that are not approved", () => {
     const [p] = getPublishedProjects(
       [{ ...base, testimonial: { quote: "Great", attribution: "A. Customer", approved: false } }],
-      ctx,
+      ctx
     );
     expect(p.testimonial).toBeUndefined();
   });
@@ -68,7 +86,7 @@ describe("getPublishedProjects", () => {
   it("keeps approved testimonials", () => {
     const [p] = getPublishedProjects(
       [{ ...base, testimonial: { quote: "Great", attribution: "A. Customer", approved: true } }],
-      ctx,
+      ctx
     );
     expect(p.testimonial?.quote).toBe("Great");
   });
@@ -85,7 +103,10 @@ describe("filterProjects", () => {
     expect(filterProjects(list, { category: "all" })).toHaveLength(3);
   });
   it("filters by primary or related service", () => {
-    expect(filterProjects(list, { category: "land-clearing" }).map((p) => p.slug)).toEqual(["ok-project", "multi"]);
+    expect(filterProjects(list, { category: "land-clearing" }).map((p) => p.slug)).toEqual([
+      "ok-project",
+      "multi",
+    ]);
   });
   it("filters by featured", () => {
     expect(filterProjects(list, { featured: true }).map((p) => p.slug)).toEqual(["demo"]);
