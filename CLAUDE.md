@@ -54,13 +54,15 @@ layout: "@layouts/DefaultLayout.astro"
 - **Tailwind CSS v4** loaded via `@tailwindcss/vite` plugin (not PostCSS).
 - **DaisyUI v5** loaded via `@plugin "daisyui"` in `src/assets/css/app.css`.
 - Custom DaisyUI theme `imagine-landworks` is defined in `app.css` — always use its semantic tokens (`--color-primary`, `--color-secondary`, `--color-accent`, etc.) rather than hardcoded colors. Extra tokens (`accent-text`, `accent-strong`, `accent-on-dark`, `secondary-on-dark`, `font-heading`, `font-body`) live in the `@theme` block; there is no `tailwind.config.ts` (Tailwind v4 would ignore it).
-- Palette roles: **primary** forest green (headings, dark bands, footer, main button on light surfaces), **secondary** leaf green (eyebrows, links, main button on forest bands; as text only on base-100/200), **accent** earth brown for rules, icons and small highlights, **accent-text** for brown text on light backgrounds (plain `text-accent` fails contrast there), **accent-strong** for the brown estimate band with white text, **accent-on-dark** for stars and icons on forest. The logo's orange (`brand-orange`, `btn-brand`, dark text) is for the desktop header only: its estimate button and current-page rule (the mobile menu's button is green, and the mobile action bar hides while the menu is open). `tests/contrast.test.ts` checks every pairing; run it after changing a color.
-- CTA hierarchy: one solid green "Get a Free Estimate" (`/book/`) per block (`btn-primary` on light and brown, `btn-secondary` on forest), then outline Call / Text us, then text links. Section intros use `SectionHeader.astro` (eyebrow, heading level 2 or 3, optional intro).
+- Palette roles: **primary** forest green (headings, dark bands, footer), **secondary** leaf green (links, small non-estimate buttons such as Check ZIP; as text only on base-100/200), **accent** earth brown for rules, icons and small highlights, **accent-text** for brown text on light backgrounds (plain `text-accent` fails contrast there), **accent-strong** for the brown estimate band with white text, **accent-on-dark** for stars and icons on forest. The logo's orange (`btn-brand`, near-black text) is for main estimate buttons and the header's current-page rule only; a build test enforces it. `tests/contrast.test.ts` checks every pairing; run it after changing a color.
+- CTA hierarchy: one solid green "Get a Free Estimate" (`/book/`) per block (`btn-brand`; on the brown band it gets a near-black edge), then outline Call / Text us, then text links. The closing band is `FreeEstimateCTA.astro`. Section headings use `SectionHeader.astro` (left-aligned, level 2 or 3, optional intro) and sections use `section-y` for vertical space. The small `.eyebrow` label is only for facts the heading lacks (county, article category).
+- **Page copy** is plain: no slogans, no em dashes, no claims without a record. One orange button per section.
+- **Photos:** `HeroPhoto.astro` sits behind the home and service heroes. Alt text says what is in the picture; a photo standing in for another service needs a visible caption (`leadPhoto.caption` in `services.ts`).
 - The footer is forest green, so pages must not end in a `bg-primary` band; use the brown estimate band.
-- Interactive touches are part of the brand: count-up metrics (`src/utils/countUp.ts`), the How It Works tractor, the gallery lightbox and the 404 grass. Keep them. Cards stay still on hover (only the arrow, line, border and shadow change), and there are no scroll or entrance fades (owner decision, 2026-12-30).
+- Interactive touches are part of the brand: the How It Works tractor (on `/about/`), the gallery lightbox and the 404 grass. Keep them. Cards stay still on hover (only the arrow, line, border and shadow change), and there are no scroll or entrance fades (owner decision, 2026-12-30).
 - **Motion:** durations are tokens in `:root` of `app.css` (`--motion-press`, `-hover`, `-panel`, `-dialog`, `-travel`), used as `duration-(--motion-hover)`. Name the properties (no `transition-all`). Put movement behind `motion-safe:`: Tailwind 4 uses separate `translate` and `scale` properties, so `motion-reduce:transform-none` does nothing. Reduced motion turned on mid-visit must take effect at once (`e2e/motion.spec.ts`).
-- **Tap targets:** add `tap` (44px tall) or `tap-square` (44px both ways) to main buttons, fields and icon buttons. They apply below `lg` and on touch screens, in px because the phone root font is 90%. Fields get 16px text on touch screens so iPhones don't zoom in.
-- Fonts are self-hosted in `public/fonts/`: **Oswald 700** (headings, `font-heading`) and **Poppins 400** (body, `font-body`).
+- **Tap targets:** add `tap` (44px tall) or `tap-square` (44px both ways) to main buttons, fields and icon buttons. They apply below `lg` and on touch screens. Fields get 16px text on touch screens so iPhones don't zoom in.
+- Fonts are self-hosted in `public/fonts/`: **Oswald 700** (headings, `font-heading`), **Poppins 400** (body, `font-body`) and **Poppins 600** (buttons, bold text). The root font is 100% everywhere; supporting text is at least 14px (`text-xs`).
 
 ### Path aliases (tsconfig.json)
 
@@ -98,8 +100,8 @@ All site content is driven by TypeScript data files in `src/data/`:
 
 | File | Controls |
 |---|---|
-| `services.ts` | Service cards on home/services pages; slugs for `[slug].astro` |
-| `serviceSections.ts` | Full content for each service detail page |
+| `services.ts` | Services in order of importance, used by the home, `/services/` and city pages; the three `featured` ones have a `leadPhoto` |
+| `serviceSections.ts` | Full content for each service page, including its `hero` photo; exported in `services.ts` order. `photoAlt()` gives a photo's description |
 | `serviceArea.ts` | City list, lat/lng, map markers, city page generation |
 | `contact.ts` | Phone, email, address, social URLs used site-wide; `googleBusiness.profileUrl` is the only Google link (reviews, CTAs, `sameAs`; a build test enforces it) |
 | `legal.ts` | `legalContact` for the privacy & terms pages (derived from `contact.ts`), document status; also the third-party provider registry (`tests/compliance.test.ts` fails on any third-party origin not listed there) |
@@ -107,9 +109,7 @@ All site content is driven by TypeScript data files in `src/data/`:
 | `gallery.ts`, `equipment.ts` | Gallery photos/before-afters and equipment cards (photos optional until real ones exist) |
 | `faqs.ts` | FAQ accordion on home and service pages |
 | `reviews.ts` | Testimonials section |
-| `metrics.ts` | "By the Numbers", counted from site data; results claims need records first |
-| `valueProps.ts` | Value proposition cards |
-| `processSteps.ts` | "How It Works" steps |
+| `processSteps.ts` | "How It Works" steps on `/about/` |
 | `estimator.ts` | Calculator rates and `pricingStatus` (only `approved` rates are ever shown as dollars; also feeds service-page price ranges) |
 | `projectOptions.ts` | Shared vegetation/terrain/access options for the calculator and planner |
 | `projects.ts` | Verified project case studies (ships empty; see `docs/ADDING-PROJECTS.md`) |
@@ -121,7 +121,7 @@ All site content is driven by TypeScript data files in `src/data/`:
 - **Utility:** `src/utils/schema.ts` — exports `buildBreadcrumbSchema()`, `buildLocalBusinessSchema()` (the single LocalBusiness definition; do not hand-write copies), and `SITE_URL`.
 - **Where schemas live:** inline in the `.astro` page that needs them, except frontmatter breadcrumbs, which `DefaultLayout` renders. `buildLocalBusinessSchema()` is used by the home, `/book/`, service and city pages.
 - **MDX pitfall:** an `.mdx` page with a frontmatter `layout:` does not pass named slots to its layout, so `slot="head"` content is silently dropped (`tests/mdxHeadSlot.test.ts` guards this). For breadcrumbs on such a page use the `breadcrumb:` frontmatter field (`DefaultLayout` renders the JSON-LD); for anything else, use an `.astro` page.
-- **LocalBusiness is a service-area business:** the Lakeland address is mailing-only, so the node has city/state/ZIP but no `streetAddress` or `geo`; hours come from `contact.hours[].schema`. There is deliberately no `aggregateRating`/`review` markup (self-serving reviews aren't eligible). Build tests enforce both.
+- **LocalBusiness is a service-area business:** the Lakeland address is mailing-only and private, so it is nowhere in the repo's data and the node has city/state/ZIP but no `streetAddress` or `geo`; hours come from `contact.hours[].schema`. There is deliberately no `aggregateRating`/`review` markup (self-serving reviews aren't eligible). Build tests enforce both.
 - **Titles:** `SEO.astro` appends ` | Imagine Land Works`, so hand-written titles omit the brand and stay ≤ 39 characters. A build test enforces titles ≤ 60 and descriptions 120–160 characters on indexable pages.
 
 ### Do NOT edit these files
@@ -175,8 +175,8 @@ Service and project photos live in `src/assets/images/{services,projects}/` and 
 - Phone links always use `contact.phone.tel` (E.164; a build test enforces one format).
 - `MobileActionBar.astro` (sticky Call / Free Estimate, below `lg`) is rendered by `DefaultLayout`; `/book/` uses `BookingLayout` and has none.
 - Text links use `textUsHref` from `src/utils/textHandoff.ts` (built from `contact.phone.tel`). "Text this to us" buttons (`TextHandoffButton.astro`, on the calculator, planner and `/book/` summary) build an `sms:` link with the summary only when clicked, copy it too, and never send it anywhere else; see `docs/JOBBER.md`.
-- Key CTAs carry `data-cta="call|text|estimate|book-fallback"`; `src/utils/track.ts` raises an `ilw:cta` DOM event and sends nothing. Any analytics tool needs an owner decision and a Privacy Policy update first.
-- The estimate calculator has a Simple view (default: service + lot-size slider) and a Detailed view (the same slider plus site details). The slider's last step means "more than the largest size" and returns a custom estimate. ZIP never affects or blocks the price.
+- Phone, text, email and estimate links carry `data-cta="call|text|email|estimate|book-fallback"` (a build test checks); `src/utils/track.ts` raises an `ilw:cta` DOM event and sends nothing. Any analytics tool needs an owner decision and a Privacy Policy update first.
+- The estimate calculator has a Simple view (default: service + lot-size slider) and a Detailed view (the same slider plus site details). The slider's last step means "more than the largest size" and returns a custom estimate. ZIP never affects or blocks the price. `/?service=<slug>#estimate` opens it on that service.
 
 ### Brand icons
 

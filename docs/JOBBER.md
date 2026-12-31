@@ -20,8 +20,7 @@ the request record, and notifications.
 - Jobber's iframe has no `title`, so the component adds "Estimate request form" as soon as the frame appears.
 - On phones, `/book/` shows the form right after the page heading (the rest of the page follows it).
 - The form area reserves about the frame's final height (960px on phones, 56rem from `sm`, 57.5rem from `lg`) so the
-  page does not jump while Jobber's frame grows. Phones use px because their root font is 90%, which turned the
-  earlier 60rem into 864px. With a mocked form 700, 960 and 1100px tall at 320, 390 and 430px wide, layout shift
+  page does not jump while Jobber's frame grows. With a mocked form 700, 960 and 1100px tall at 320, 390 and 430px wide, layout shift
   was about 0.001. With the real form (phone Lighthouse, 2026-12-30) the page itself did not shift either; the 0.043
   Lighthouse reports comes from inside Jobber's frame, so this site cannot change it.
 - **Automated browsers:** Jobber's servers (behind Cloudflare) refuse requests from browsers that identify as
