@@ -8,13 +8,15 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 npm run dev       # Start dev server at localhost:3030 (server.port in astro.config.mjs; uses polling for WSL2)
 npm run build     # Build production site to ./dist/
 npm run preview   # Preview the production build locally
-npm run lint      # ESLint (src/); `npm run lint:fix` to autofix
+npm run lint      # ESLint (src/ and e2e/); `npm run lint:fix` to autofix
 npm run format    # Prettier (src/); `npm run format:check` to verify only
 npm test          # Vitest: unit tests + build-output checks (run `npm run build` first for the latter)
+npm run test:e2e  # Playwright browser + axe tests against dist/ (run `npm run build` first)
+npx playwright test jobber --project=chromium   # One browser spec (projects: chromium, phone, firefox, webkit)
 npx vitest run tests/estimate.test.ts   # Run a single test file (add `-t "name"` for one test)
 ```
 
-Build-output tests in `tests/build.test.ts` and `tests/compliance.test.ts` read `dist/`. They are skipped when it does not exist and otherwise check whatever build is there, so rebuild after any change to `src/` before trusting them. CI (`.github/workflows/ci.yml`) runs lint, and build then test, on pull requests and pushes to `main`; a push to `main` deploys to production. Requires Node >=22.23.4 (also pinned in `netlify.toml`).
+Build-output tests in `tests/build.test.ts` and `tests/compliance.test.ts` read `dist/`. They are skipped when it does not exist and otherwise check whatever build is there, so rebuild after any change to `src/` before trusting them. CI (`.github/workflows/ci.yml`) runs lint, build then test, and the browser tests on pull requests and pushes to `main`; a push to `main` deploys to production. Requires Node >=22.23.4 (also pinned in `netlify.toml`).
 
 Most of `src/` is not Prettier-formatted and four files fail to parse, so `npm run format` makes a large unrelated diff: format only the files you touch (`npx prettier --write <file>`), and expect `format:check` to fail. CI does not run it.
 
@@ -55,8 +57,9 @@ layout: "@layouts/DefaultLayout.astro"
 - Palette roles: **primary** forest green (headings, dark bands, footer, main button on light surfaces), **secondary** leaf green (eyebrows, links, main button on forest bands; as text only on base-100/200), **accent** earth brown for rules, icons and small highlights, **accent-text** for brown text on light backgrounds (plain `text-accent` fails contrast there), **accent-strong** for the brown estimate band with white text, **accent-on-dark** for stars and icons on forest. The logo's orange (`brand-orange`, `btn-brand`, dark text) is for the header only: its estimate button and current-page rule. `tests/contrast.test.ts` checks every pairing; run it after changing a color.
 - CTA hierarchy: one solid green "Get a Free Estimate" (`/book/`) per block (`btn-primary` on light and brown, `btn-secondary` on forest), then outline Call / Text us, then text links. Section intros use `SectionHeader.astro` (eyebrow, heading level 2 or 3, optional intro).
 - The footer is forest green, so pages must not end in a `bg-primary` band; use the brown estimate band.
-- Interactive touches are part of the brand: count-up metrics (`src/utils/countUp.ts`), hover lift on equipment and service cards, the How It Works tractor, the gallery lightbox and the 404 grass. Keep them, and skip motion under `prefers-reduced-motion`.
-- Scroll reveal is progressive: add `data-reveal`; `src/utils/reveal.ts` hides only below-the-fold elements, and never without JS or under reduced motion.
+- Interactive touches are part of the brand: count-up metrics (`src/utils/countUp.ts`), the How It Works tractor, the gallery lightbox and the 404 grass. Keep them. Cards stay still on hover (only the arrow, line, border and shadow change), and there are no scroll or entrance fades (owner decision, 2026-12-30).
+- **Motion:** durations are tokens in `:root` of `app.css` (`--motion-press`, `-hover`, `-panel`, `-dialog`, `-travel`), used as `duration-(--motion-hover)`. Name the properties (no `transition-all`). Put movement behind `motion-safe:`: Tailwind 4 uses separate `translate` and `scale` properties, so `motion-reduce:transform-none` does nothing. Reduced motion turned on mid-visit must take effect at once (`e2e/motion.spec.ts`).
+- **Tap targets:** add `tap` (44px tall) or `tap-square` (44px both ways) to main buttons, fields and icon buttons. They apply below `lg` and on touch screens, in px because the phone root font is 90%. Fields get 16px text on touch screens so iPhones don't zoom in.
 - Fonts are self-hosted in `public/fonts/`: **Oswald 700** (headings, `font-heading`) and **Poppins 400** (body, `font-body`).
 
 ### Path aliases (tsconfig.json)
@@ -81,7 +84,7 @@ FontAwesome icons (`@fortawesome/free-solid-svg-icons`) are used without a React
 
 ### External integrations
 
-- **Jobber** — booking/work-request form embedded via `JobberForm.astro`. The form is injected by a third-party script from `d3ey4dbjkt2f6s.cloudfront.net` using a `clienthub_id`. Used only on `/book/`; other pages link there.
+- **Jobber** — booking/work-request form embedded via `JobberForm.astro`, with its loading states in `src/utils/jobberForm.ts`. A loaded iframe does not mean a working form; read `docs/JOBBER.md` before changing this. The form is injected by a third-party script from `d3ey4dbjkt2f6s.cloudfront.net` using a `clienthub_id`. Used only on `/book/`; other pages link there.
 - **Map** — `ServiceAreaMap.astro` calls `initServiceMap()` (`src/utils/serviceMap.ts`): Leaflet with an OpenFreeMap vector basemap (MapLibre GL via `@maplibre/maplibre-gl-leaflet`, no API key). Leaflet and MapLibre are bundled npm dependencies, dynamically imported when the map nears the viewport (no third-party CDN). Without WebGL the pins show on a plain background (free raster tiles need a key). The CSP in `netlify.toml` allows `tiles.openfreemap.org` and `worker-src 'self' blob:`.
 - **Sitemap** — generated automatically by `@astrojs/sitemap` at build time (404, 500, privacy and terms filtered out; a new `noindex` page must be added to that filter); `site` is set to `https://imaginelandworks.com` in `astro.config.mjs`.
 - **IndexNow** — local Netlify build plugin `netlify/plugins/indexnow/` submits the URLs from the built sitemap after deploy.
@@ -152,6 +155,8 @@ All site content is driven by TypeScript data files in `src/data/`:
 | `src/utils/planner.ts` | Rule table + `recommendServices()` and step navigation for `/plan-your-project/` |
 | `src/utils/projects.ts` | `validateProject()`, `getPublishedProjects()` (throws on invalid published projects), `filterProjects()` |
 | `src/utils/cityPage.ts` | City page titles/descriptions, service order and nearby cities |
+| `src/utils/zip.ts` | `checkZip()` and `zipMessage()`: the only ZIP rules and wording, used by the ZIP checker and the calculator |
+| `src/utils/jobberForm.ts` | `nextJobberState()`: loading, fallback and late-form states for `JobberForm.astro` (see `docs/JOBBER.md`) |
 | `src/utils/resources.ts` | Published/related article helpers |
 | `src/utils/quoteSummary.ts` | Builds the project summary kept in `sessionStorage` and shown on `/book/` (never in URLs or analytics) |
 
@@ -176,6 +181,10 @@ Service and project photos live in `src/assets/images/{services,projects}/` and 
 ### Brand icons
 
 `public/favicon.svg` (~2 MB) and `public/images/ImagineLandWorks.png` (~1.2 MB) are sources only. `node scripts/generate-icons.mjs` builds the linked favicons, the 512px structured-data logo and the footer logo (`src/assets/images/logo-full.png`); rerun it after changing either source.
+
+### Browser tests
+
+`e2e/` runs against the built site on port 4329 (or `E2E_BASE_URL`). `e2e/fixtures.ts` blocks every request that is not to localhost and fails on page errors, so no test can reach Jobber: `e2e/jobber.spec.ts` mocks it. Tests tagged `@cross` also run in Firefox and WebKit, which are advisory in CI until ten clean runs in a row (then set `advisory: false` in `ci.yml`). Import `test` from `./fixtures`, not from Playwright.
 
 ### Client-side scripts
 
