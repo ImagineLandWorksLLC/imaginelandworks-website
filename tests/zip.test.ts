@@ -38,6 +38,12 @@ describe("zipMessage", () => {
     );
   });
 
+  it("says travel depends on the job for unlisted ZIPs in the wider area", () => {
+    expect(message("33101")).toBe(
+      "ZIP code 33101 isn't on our regular list, but we may travel there depending on the size of the job."
+    );
+  });
+
   it("says how to fix an incomplete ZIP", () => {
     expect(message("338")).toBe("Enter all 5 digits of the ZIP code, for example 33801.");
   });

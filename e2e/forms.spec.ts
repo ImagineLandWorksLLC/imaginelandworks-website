@@ -42,7 +42,9 @@ test("ZIP checker: error, correction, and each kind of result", async ({ page })
 
   await input.fill("33999");
   await check.click();
-  await expect(result).toHaveText("ZIP code 33999 is likely in our service area.");
+  await expect(result).toHaveText(
+    "ZIP code 33999 isn't on our regular list, but we may travel there depending on the size of the job."
+  );
   await expect(page.locator("[data-zip-next]")).toHaveAttribute("href", "/book/");
 
   await input.fill("90210");

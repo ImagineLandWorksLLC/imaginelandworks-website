@@ -28,7 +28,7 @@ export function zipMessage(status: ZipStatus, zip: string): string {
     case "served":
       return `Yes, we serve ${status.cityName} (${zip}).`;
     case "likely":
-      return `ZIP code ${zip} is likely in our service area.`;
+      return `ZIP code ${zip} isn't on our regular list, but we may travel there depending on the size of the job.`;
     case "unknown":
       return `ZIP code ${zip} is outside our listed service areas. Contact us to confirm whether we can serve your property.`;
   }
