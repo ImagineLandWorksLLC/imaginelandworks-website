@@ -36,6 +36,9 @@ test.describe("gallery viewer @cross", () => {
     await tile.press("Enter");
     await expect(dialog).toBeVisible();
     await expect(page.locator("#lightbox-stage img")).toBeVisible();
+    await expect
+      .poll(() => dialog.evaluate((el) => el.contains(document.activeElement)))
+      .toBe(true);
     const position = page.locator("#lightbox-counter");
     await expect(position).toHaveText(/^1 of /);
     await page.keyboard.press("ArrowRight");

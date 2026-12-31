@@ -147,6 +147,10 @@ const tiles = resolvedTiles.filter(({ item, meta, full }) => item.kind === "befo
     if (nextBtn) nextBtn.hidden = list.length < 2;
   }
 
+  const focusInside = () => {
+    if (dialog?.open && !dialog.contains(document.activeElement)) dialog.querySelector("button")?.focus();
+  };
+
   tiles.forEach((tile) => {
     if (!tile.dataset.full || !dialog?.showModal) return;
     tile.setAttribute("aria-haspopup", "dialog");
@@ -157,6 +161,9 @@ const tiles = resolvedTiles.filter(({ item, meta, full }) => item.kind === "befo
       opener = tile;
       render(visibleTiles().indexOf(tile));
       dialog.showModal();
+      // Safari can leave focus on the page behind. Tried again once the viewer has been drawn.
+      focusInside();
+      requestAnimationFrame(focusInside);
     });
   });
 
@@ -171,7 +178,8 @@ const tiles = resolvedTiles.filter(({ item, meta, full }) => item.kind === "befo
       if (!dialog.open) stage?.replaceChildren();
     }, 300);
   });
-  dialog?.addEventListener("keydown", (e) => {
+  document.addEventListener("keydown", (e) => {
+    if (!dialog?.open) return;
     // Arrow keys seek inside a focused video.
     if (e.target instanceof HTMLVideoElement) return;
     if (e.key === "ArrowLeft") render(current - 1);
