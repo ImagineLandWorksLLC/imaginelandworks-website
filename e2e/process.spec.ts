@@ -42,11 +42,16 @@ test.describe("How It Works tractor @cross", () => {
     expect(trip.x).toEqual([...trip.x].sort((a, b) => a - b)); // always forwards
     expect(trip.x.at(-1)! - trip.x[0]!).toBeGreaterThan(500);
     expect(trip.widest).toBe(0);
-    // Scrolling to it is what starts it for visitors.
-    await page.evaluate(() =>
-      document.querySelector("#hiw-track")!.scrollIntoView({ block: "center" })
-    );
-    await expect(page.locator(".hiw-line")).toHaveClass(/is-done/);
+    // Scrolling to it is what starts it for visitors. Keep nudging, as a hand would: WebKit in CI
+    // can go seconds without drawing, and nothing is seen to scroll into view until it does.
+    let nudge = 0;
+    await expect(async () => {
+      await page.evaluate((by) => {
+        document.querySelector("#hiw-track")!.scrollIntoView({ block: "center" });
+        scrollBy(0, by);
+      }, nudge++ % 2);
+      await expect(page.locator(".hiw-line")).toHaveClass(/is-done/, { timeout: 500 });
+    }).toPass({ timeout: 10_000 });
     await expect.poll(() => offset(page)).toBeLessThanOrEqual(1);
   });
 
