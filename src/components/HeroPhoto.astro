@@ -12,9 +12,11 @@ interface Props {
   /** object-position on phones and on desktop. */
   position?: string;
   desktopPosition?: string;
+  /** Shown on the photo, when it is from another kind of job. */
+  caption?: string;
 }
 
-const { src, alt, position = "50% 50%", desktopPosition = position } = Astro.props;
+const { src, alt, position = "50% 50%", desktopPosition = position, caption } = Astro.props;
 ---
 
 <div class="relative -z-10 h-56 sm:h-80 md:h-96 lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[56%]">
@@ -33,6 +35,11 @@ const { src, alt, position = "50% 50%", desktopPosition = position } = Astro.pro
   />
   <div class="absolute inset-x-0 bottom-0 h-10 bg-linear-to-t from-primary to-primary/0 lg:hidden" aria-hidden="true"></div>
   <div class="absolute inset-0 hidden lg:block bg-linear-to-r from-primary to-primary/0 to-20%" aria-hidden="true"></div>
+  {caption && (
+    <p class="absolute right-0 top-0 lg:top-auto lg:bottom-0 mb-0 max-w-full rounded-bl-field lg:rounded-bl-none lg:rounded-tl-field bg-primary/90 px-3 py-1.5 text-sm leading-snug">
+      {caption}
+    </p>
+  )}
 </div>
 
 <style is:global>

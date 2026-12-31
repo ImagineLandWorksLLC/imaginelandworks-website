@@ -13,7 +13,7 @@ import { processSteps } from "@data/processSteps";
 
 <section class="bg-base-100 py-10 md:py-20">
   <div class="container mx-auto px-6">
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center max-w-6xl mx-auto">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center">
       <Image
         src={ownerPhoto}
         alt="Seth, owner of Imagine Land Works, on a CAT compact track loader"
@@ -61,6 +61,7 @@ import { processSteps } from "@data/processSteps";
     </p>
     <div class="flex flex-wrap justify-center gap-3">
       <a href="/book/" class="btn tap btn-brand btn-lg" data-cta="estimate">Get a Free Estimate</a>
+      <a href={contact.phone.tel} data-cta="call" class="btn tap btn-lg btn-outline border-primary-content/60 text-primary-content hover:bg-primary-content hover:text-primary hover:border-primary-content">Call {contact.phone.display}</a>
       <a href="/gallery/" class="btn tap btn-lg btn-outline border-primary-content/60 text-primary-content hover:bg-primary-content hover:text-primary hover:border-primary-content">See our work</a>
     </div>
   </div>

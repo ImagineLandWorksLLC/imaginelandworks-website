@@ -28,8 +28,9 @@ const icon = services.find((s) => s.anchor === section.anchor)?.icon;
   <div class="container mx-auto px-6">
     <div
       class:list={[
-        "flex flex-col gap-10 lg:gap-16",
-        imageData ? "lg:items-center" : "lg:items-stretch",
+        "flex gap-6 lg:gap-16",
+        // Phones: the photo first, then the words.
+        imageData ? "flex-col-reverse lg:items-center" : "flex-col lg:items-stretch",
         reversed ? "lg:flex-row-reverse" : "lg:flex-row",
       ]}
     >
@@ -50,13 +51,6 @@ const icon = services.find((s) => s.anchor === section.anchor)?.icon;
         )}
 
         <div class="flex flex-wrap items-center gap-3 mt-6">
-          <a
-            href="/book/"
-            class="btn btn-brand btn-lg max-w-full h-auto min-h-[48px] py-3 whitespace-normal text-center"
-            data-cta="estimate"
-          >
-            Get a Free Estimate
-          </a>
           <a
             href={`/services/${section.anchor}/`}
             class="btn btn-outline btn-primary btn-lg max-w-full h-auto min-h-[48px] py-3 whitespace-normal text-center"

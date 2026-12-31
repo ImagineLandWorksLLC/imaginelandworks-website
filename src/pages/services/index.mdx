@@ -15,6 +15,11 @@ import ServiceSection from "@components/services/ServiceSection.astro";
   <div class="container mx-auto px-6">
     <h1 class="text-primary mb-4">Land Clearing and Site Work Services</h1>
     <p class="text-lg text-base-content/80 mb-0">Not sure which one you need? <a href="/plan-your-project/" class="text-secondary underline underline-offset-4 hover:no-underline">Plan your project</a> and see which services may fit.</p>
+    <ul class="mt-6 flex flex-wrap gap-2" role="list" aria-label="Services on this page">
+      {serviceSections.map((section) => (
+        <li><a href={`#${section.anchor}`} class="btn tap btn-sm btn-outline btn-primary">{section.title}</a></li>
+      ))}
+    </ul>
   </div>
 </section>
 

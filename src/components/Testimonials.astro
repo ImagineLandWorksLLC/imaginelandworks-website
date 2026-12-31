@@ -26,7 +26,7 @@ const single = reviews.length === 1;
 {layout === "band" && reviews.length > 0 && (
   <section class="bg-primary text-primary-content section-y">
     <div class="container mx-auto px-6">
-      <div class:list={[single && "max-w-3xl"]}>
+      <div class:list={[single && "lg:grid lg:grid-cols-[1fr_2fr] lg:gap-x-16"]}>
         <SectionHeader title={single ? "What a Customer Says" : "What Customers Say"} tone="dark" />
         <div class:list={["grid grid-cols-1 gap-8", !single && "lg:grid-cols-3 lg:gap-10"]}>
           {reviews.map((r) => (
@@ -45,7 +45,7 @@ const single = reviews.length === 1;
           href={googleBusiness.profileUrl}
           target="_blank"
           rel="noopener noreferrer"
-          class="btn tap btn-outline mt-8 border-primary-content/60 text-primary-content hover:bg-primary-content hover:text-primary hover:border-primary-content"
+          class:list={["btn tap btn-outline mt-8 border-primary-content/60 text-primary-content hover:bg-primary-content hover:text-primary hover:border-primary-content", single && "lg:col-start-2 lg:justify-self-start"]}
         >
           Read our Google reviews<span class="sr-only"> (opens in a new tab)</span>
         </a>

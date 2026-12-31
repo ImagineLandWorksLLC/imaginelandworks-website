@@ -1,5 +1,6 @@
 ---
 import type { ServiceSectionData } from "@data/serviceSections";
+import { iconSvg } from "@utils/icons";
 import SectionHeader from "@components/SectionHeader.astro";
 
 interface Props {
@@ -28,6 +29,12 @@ const related = relatedSlugs
             <div class="card-body gap-2 p-6">
               <h3 class="text-primary text-xl mb-0 group-hover:underline underline-offset-4">{service.title}</h3>
               <p class="text-base text-base-content/80 leading-relaxed mb-0">{service.shortDescription}</p>
+              <span class="mt-auto pt-2 inline-flex items-center gap-2 font-heading tracking-wide text-secondary">
+                See {service.title.toLowerCase()}
+                <span class="transition-[translate] duration-(--motion-hover) motion-safe:group-hover:translate-x-[3px] motion-safe:group-focus-visible:translate-x-[3px]">
+                  <Fragment set:html={iconSvg("arrow-right", "size-3.5")} />
+                </span>
+              </span>
             </div>
           </a>
         ))}

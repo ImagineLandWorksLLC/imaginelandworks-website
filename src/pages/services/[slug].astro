@@ -48,8 +48,10 @@ const pricing =
         note: ESTIMATE_DISCLAIMER,
       }
     : null;
-// One review: the tree removal one on Tree Work, and the shortest one (storm cleanup and a driveway) elsewhere.
-const review = reviews.find((r) => r.name === (service.anchor === "tree-work" ? "Dave Fuhrmann" : "Florida Boy")) ?? reviews[0]!;
+// One review, the closest match we have: tree removal, fallen trees, or (elsewhere) storm cleanup
+// and a driveway. Add a match here when a customer reviews another service.
+const reviewer = ({ "tree-work": "Dave Fuhrmann", "land-clearing": "Maya Shapiro" } as Record<string, string>)[service.anchor] ?? "Florida Boy";
+const review = reviews.find((r) => r.name === reviewer) ?? reviews[0]!;
 const relatedProjects = publishedProjects.filter(
   (p) => p.category === service.anchor || p.services?.includes(service.anchor),
 );

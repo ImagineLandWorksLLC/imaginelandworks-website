@@ -19,7 +19,7 @@ if (photo && !image) throw new Error(`serviceSections.ts: missing hero photo ${p
 ---
 
 <section class="relative isolate overflow-hidden bg-primary text-primary-content">
-  {photo && image && <HeroPhoto src={image} alt={photoAlt(photo.src)} position={photo.position} />}
+  {photo && image && <HeroPhoto src={image} alt={photoAlt(photo.src)} position={photo.position} caption={photo.caption} />}
 
   <div class="container mx-auto px-6">
     <div
@@ -28,7 +28,7 @@ if (photo && !image) throw new Error(`serviceSections.ts: missing hero photo ${p
         image ? "pt-4 lg:max-w-[min(36rem,42%)] lg:min-h-[28rem] lg:py-14" : "pt-12 max-w-3xl lg:py-20",
       ]}
     >
-      <h1 class="text-primary-content mb-4 lg:text-[clamp(2.75rem,4vw,3.5rem)]">{title}</h1>
+      <h1 class="text-primary-content mb-4">{title}</h1>
       <p class="text-lg leading-relaxed text-primary-content/90 mb-0">{description}</p>
       <div class="flex flex-wrap gap-3 mt-6">
         <a href="/book/" class="btn tap btn-brand btn-lg" data-cta="estimate">Get a Free Estimate</a>
