@@ -41,13 +41,18 @@ export async function applyCsp(page: Page): Promise<string[]> {
   await page.exposeFunction("__csp", (v: string) => violations.push(v));
   await page.addInitScript(() => {
     document.addEventListener("securitypolicyviolation", (e) =>
-      (window as unknown as { __csp(v: string): void }).__csp(`${e.violatedDirective} ${e.blockedURI}`),
+      (window as unknown as { __csp(v: string): void }).__csp(
+        `${e.violatedDirective} ${e.blockedURI}`
+      )
     );
   });
   await page.route(/^http:\/\/localhost/, async (route) => {
     if (route.request().resourceType() !== "document") return route.fallback();
     const response = await route.fetch();
-    await route.fulfill({ response, headers: { ...response.headers(), "content-security-policy": policy } });
+    await route.fulfill({
+      response,
+      headers: { ...response.headers(), "content-security-policy": policy },
+    });
   });
   return violations;
 }
@@ -61,6 +66,10 @@ export const recordCounts = (page: Page) =>
     const w = window as unknown as { counts: string[] };
     w.counts = [];
     for (const el of document.querySelectorAll("[data-count]")) {
-      new MutationObserver(() => w.counts.push(el.textContent!)).observe(el, { childList: true, characterData: true, subtree: true });
+      new MutationObserver(() => w.counts.push(el.textContent!)).observe(el, {
+        childList: true,
+        characterData: true,
+        subtree: true,
+      });
     }
   });

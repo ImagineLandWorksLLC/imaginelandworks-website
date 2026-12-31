@@ -1,7 +1,20 @@
 import { describe, expect, it } from "vitest";
-import { isHeightMessage, nextJobberState, type JobberEvent, type JobberState } from "@utils/jobberForm";
+import {
+  isHeightMessage,
+  nextJobberState,
+  type JobberEvent,
+  type JobberState,
+} from "@utils/jobberForm";
 
-const STATES: JobberState[] = ["loading", "slow", "present", "unconfirmed", "ready", "fallback", "failed"];
+const STATES: JobberState[] = [
+  "loading",
+  "slow",
+  "present",
+  "unconfirmed",
+  "ready",
+  "fallback",
+  "failed",
+];
 const EVENTS: JobberEvent[] = ["slow", "timeout", "loaded", "grace", "confirmed", "error"];
 const run = (...events: JobberEvent[]) => events.reduce<JobberState>(nextJobberState, "loading");
 
@@ -49,7 +62,19 @@ describe("nextJobberState", () => {
 describe("isHeightMessage", () => {
   it("accepts only a real pixel height", () => {
     for (const ok of ["912px", "1040.5px"]) expect(isHeightMessage(ok)).toBe(true);
-    for (const bad of ["0px", "-5px", "px", "912", "912px;", " 912px", "submitted", 912, null, undefined, { h: "912px" }]) {
+    for (const bad of [
+      "0px",
+      "-5px",
+      "px",
+      "912",
+      "912px;",
+      " 912px",
+      "submitted",
+      912,
+      null,
+      undefined,
+      { h: "912px" },
+    ]) {
       expect(isHeightMessage(bad)).toBe(false);
     }
   });

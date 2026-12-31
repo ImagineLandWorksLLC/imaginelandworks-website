@@ -8,7 +8,9 @@ const geometry = (target: Locator) =>
     const origin = root.parentElement!.getBoundingClientRect();
     return [root, ...root.querySelectorAll("*")].map((el) => {
       const box = el.getBoundingClientRect();
-      const [x, y, width, height] = [box.x - origin.x, box.y - origin.y, box.width, box.height].map((n) => n.toFixed(2));
+      const [x, y, width, height] = [box.x - origin.x, box.y - origin.y, box.width, box.height].map(
+        (n) => n.toFixed(2)
+      );
       const { translate, scale, rotate } = getComputedStyle(el);
       return [x, y, width, height, translate, scale, rotate].join(" ");
     });
@@ -54,7 +56,9 @@ test.describe("hover", () => {
     const arrow = await card.evaluate((root) => {
       const icon = [...root.querySelectorAll("svg")].at(-1)!;
       const all = [root, ...root.querySelectorAll("*")];
-      return all.flatMap((el, i) => (el === icon.parentElement || el === icon || icon.contains(el) ? [i] : []));
+      return all.flatMap((el, i) =>
+        el === icon.parentElement || el === icon || icon.contains(el) ? [i] : []
+      );
     });
     const movedAt = after.flatMap((g, i) => (g === before[i] ? [] : [i]));
     expect(movedAt.filter((i) => !arrow.includes(i))).toEqual([]);
@@ -78,18 +82,24 @@ test.describe("nothing is hidden while the page loads or scrolls", () => {
         }
         return found;
         function check() {
-        const faded = [...document.querySelectorAll("main section, main section > div, main li")].filter(
-          (el) => el.getBoundingClientRect().height > 0 && !el.checkVisibility({ opacityProperty: true }),
-        );
-        // Anything that can take focus must be visible (the before/after slider's range input sits
-        // under its own drawn handle; sr-only inputs have a visible label).
-        const focusable = [...document.querySelectorAll<HTMLElement>("a[href], button, input, select, textarea")].filter(
-          (el) =>
-            !el.matches(".ba-range, .sr-only, .collapse > input, [tabindex='-1']") &&
-            el.checkVisibility({ visibilityProperty: true }) &&
-            !el.checkVisibility({ visibilityProperty: true, opacityProperty: true }),
-        );
-        return [...faded, ...focusable].map((el) => el.outerHTML.slice(0, 80));
+          const faded = [
+            ...document.querySelectorAll("main section, main section > div, main li"),
+          ].filter(
+            (el) =>
+              el.getBoundingClientRect().height > 0 &&
+              !el.checkVisibility({ opacityProperty: true })
+          );
+          // Anything that can take focus must be visible (the before/after slider's range input sits
+          // under its own drawn handle; sr-only inputs have a visible label).
+          const focusable = [
+            ...document.querySelectorAll<HTMLElement>("a[href], button, input, select, textarea"),
+          ].filter(
+            (el) =>
+              !el.matches(".ba-range, .sr-only, .collapse > input, [tabindex='-1']") &&
+              el.checkVisibility({ visibilityProperty: true }) &&
+              !el.checkVisibility({ visibilityProperty: true, opacityProperty: true })
+          );
+          return [...faded, ...focusable].map((el) => el.outerHTML.slice(0, 80));
         }
       });
       expect(invisible).toEqual([]);
@@ -97,14 +107,18 @@ test.describe("nothing is hidden while the page loads or scrolls", () => {
   }
 });
 
-test("gallery viewer fades without moving, and is instant with reduced motion", async ({ page }) => {
+test("gallery viewer fades without moving, and is instant with reduced motion", async ({
+  page,
+}) => {
   await page.goto("/gallery/");
   const tile = page.locator("[data-gallery-tile][data-full]").first();
   // Transitions running on the viewer or its box (DaisyUI also fades the page's own background).
   const animated = () =>
-    page.locator("#gallery-lightbox").evaluate((el) =>
-      el.getAnimations({ subtree: true }).map((a) => (a as CSSTransition).transitionProperty),
-    );
+    page
+      .locator("#gallery-lightbox")
+      .evaluate((el) =>
+        el.getAnimations({ subtree: true }).map((a) => (a as CSSTransition).transitionProperty)
+      );
   const box = page.locator("#gallery-lightbox .modal-box");
 
   await tile.evaluate((el: HTMLElement) => el.click());
@@ -127,7 +141,9 @@ test("gallery viewer fades without moving, and is instant with reduced motion", 
 test("turning on reduced motion mid-animation shows the finished state", async ({ page }) => {
   await page.goto("/");
   const numbers = page.locator("[data-count]");
-  const final = await numbers.evaluateAll((els) => els.map((el) => el.previousElementSibling!.textContent));
+  const final = await numbers.evaluateAll((els) =>
+    els.map((el) => el.previousElementSibling!.textContent)
+  );
   await recordCounts(page);
   await numbers.first().scrollIntoViewIfNeeded();
   await page.waitForFunction(() => (window as unknown as { counts: string[] }).counts.length > 0);

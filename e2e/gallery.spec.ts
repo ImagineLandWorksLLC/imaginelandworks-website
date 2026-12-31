@@ -16,7 +16,8 @@ test("the photos do not jump when the filter appears", async ({ page }) => {
     const w = window as unknown as { cls: number };
     w.cls = 0;
     new PerformanceObserver((list) => {
-      for (const e of list.getEntries() as (PerformanceEntry & { value: number })[]) w.cls += e.value;
+      for (const e of list.getEntries() as (PerformanceEntry & { value: number })[])
+        w.cls += e.value;
     }).observe({ type: "layout-shift", buffered: true });
   });
   await page.goto("/gallery/");
@@ -26,11 +27,17 @@ test("the photos do not jump when the filter appears", async ({ page }) => {
 });
 
 test.describe("gallery links", () => {
-  test("a new-tab click is left to the browser, a plain click opens the viewer", async ({ page, isMobile }) => {
+  test("a new-tab click is left to the browser, a plain click opens the viewer", async ({
+    page,
+    isMobile,
+  }) => {
     test.skip(isMobile, "needs a keyboard and mouse");
     await page.goto("/gallery/");
     const tile = page.locator("[data-gallery-tile][data-full]").first();
-    const [tab] = await Promise.all([page.context().waitForEvent("page"), tile.click({ modifiers: ["ControlOrMeta"] })]);
+    const [tab] = await Promise.all([
+      page.context().waitForEvent("page"),
+      tile.click({ modifiers: ["ControlOrMeta"] }),
+    ]);
     await tab.close();
     await expect(page.locator("#gallery-lightbox")).toBeHidden();
     await tile.click();
@@ -58,7 +65,9 @@ test.describe("gallery links", () => {
 
     test("every tile opens its own file", async ({ page, request }) => {
       await page.goto("/gallery/");
-      const files = await page.locator("a[data-gallery-tile]").evaluateAll((els) => els.map((el) => el.getAttribute("href")!));
+      const files = await page
+        .locator("a[data-gallery-tile]")
+        .evaluateAll((els) => els.map((el) => el.getAttribute("href")!));
       expect(files.length).toBeGreaterThan(15);
       for (const file of files) expect((await request.head(file)).ok(), file).toBe(true);
     });

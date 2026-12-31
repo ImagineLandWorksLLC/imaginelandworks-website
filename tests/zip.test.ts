@@ -12,7 +12,11 @@ describe("checkZip", () => {
   });
 
   it("finds listed ZIPs, ignoring spaces around them", () => {
-    expect(checkZip(" 33801 ", serviceZips)).toEqual({ kind: "served", cityName: "Lakeland", citySlug: "lakeland" });
+    expect(checkZip(" 33801 ", serviceZips)).toEqual({
+      kind: "served",
+      cityName: "Lakeland",
+      citySlug: "lakeland",
+    });
   });
 
   it("calls other 33x and 34x ZIPs likely and the rest unknown", () => {
@@ -30,7 +34,7 @@ describe("zipMessage", () => {
 
   it("does not call a ZIP outside our areas invalid or promise to cover it", () => {
     expect(message("90210")).toBe(
-      "ZIP code 90210 is outside our listed service areas. Contact us to confirm whether we can serve your property.",
+      "ZIP code 90210 is outside our listed service areas. Contact us to confirm whether we can serve your property."
     );
   });
 

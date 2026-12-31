@@ -15,9 +15,14 @@ test.describe("controls are finger-sized", () => {
         await page.setViewportSize({ width, height: 844 });
         const small = await page.locator(CONTROLS).evaluateAll((els) =>
           els
-            .filter((el) => el.checkVisibility({ visibilityProperty: true }) && getComputedStyle(el).display !== "inline" && !el.closest("footer li"))
+            .filter(
+              (el) =>
+                el.checkVisibility({ visibilityProperty: true }) &&
+                getComputedStyle(el).display !== "inline" &&
+                !el.closest("footer li")
+            )
             .map((el) => ({ el: el.outerHTML.slice(0, 90), h: el.getBoundingClientRect().height }))
-            .filter(({ h }) => h < 43.99),
+            .filter(({ h }) => h < 43.99)
         );
         expect(small, `${width}px`).toEqual([]);
       }
@@ -33,10 +38,14 @@ test.describe("controls are finger-sized", () => {
     }
     await page.goto("/");
     await page.getByRole("button", { name: "Detailed" }).click();
-    for (const field of await page.locator("[data-estimate-calculator] :is(.input, .select)").all()) {
+    for (const field of await page
+      .locator("[data-estimate-calculator] :is(.input, .select)")
+      .all()) {
       expect((await field.boundingBox())!.height).toBeGreaterThanOrEqual(43.99);
       // Under 16px, iPhones zoom the page when the field is tapped.
-      expect(parseFloat(await field.evaluate((el) => getComputedStyle(el).fontSize))).toBeGreaterThanOrEqual(16);
+      expect(
+        parseFloat(await field.evaluate((el) => getComputedStyle(el).fontSize))
+      ).toBeGreaterThanOrEqual(16);
     }
   });
 });
@@ -51,11 +60,18 @@ test("keyboard focus is always visible", async ({ page, isMobile }) => {
         const el = document.activeElement as HTMLElement;
         if (el === document.body) return null;
         // Controls drawn by a neighbour or label show their ring there.
-        const shown = [el, el.closest("label"), el.closest(".collapse")].filter(Boolean) as Element[];
+        const shown = [el, el.closest("label"), el.closest(".collapse")].filter(
+          Boolean
+        ) as Element[];
         return {
           el: el.outerHTML.slice(0, 80),
-          visible: el.checkVisibility({ opacityProperty: true, visibilityProperty: true }) || el.matches(".collapse > input"),
-          ring: shown.some((e) => { const s = getComputedStyle(e); return s.outlineStyle !== "none" && parseFloat(s.outlineWidth) > 0; }),
+          visible:
+            el.checkVisibility({ opacityProperty: true, visibilityProperty: true }) ||
+            el.matches(".collapse > input"),
+          ring: shown.some((e) => {
+            const s = getComputedStyle(e);
+            return s.outlineStyle !== "none" && parseFloat(s.outlineWidth) > 0;
+          }),
         };
       });
       if (focus) expect(focus).toMatchObject({ visible: true, ring: true });
