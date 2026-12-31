@@ -29,7 +29,7 @@ const { title, description, facts } = Astro.props;
       <h1 class="text-primary-content mb-4 lg:text-[clamp(3rem,4.4vw,4rem)]">{title}</h1>
       <p class="text-lg leading-relaxed text-primary-content/90 mb-0">{description}</p>
 
-      <div class="flex flex-wrap gap-3 mt-6">
+      <div class="flex flex-wrap gap-3 mt-6" data-hero-actions>
         <a href="/book/" class="btn tap btn-brand btn-lg" data-cta="estimate">Get a Free Estimate</a>
         <a
           href={contact.phone.tel}
@@ -41,7 +41,7 @@ const { title, description, facts } = Astro.props;
         </a>
       </div>
       <p class="mt-3 mb-0">
-        <a href="#estimate" class="tap inline-flex items-center underline underline-offset-4 hover:no-underline">Get a ballpark price</a>
+        <a href="#estimate" class="tap inline-flex items-center text-lg font-semibold underline underline-offset-4 hover:no-underline">Get a ballpark price</a>
       </p>
       <p class="mt-3 mb-0 text-primary-content/85">{facts}</p>
     </div>

@@ -103,6 +103,8 @@ const tiles = resolvedTiles.filter(({ item, meta, full }) => item.kind === "befo
 </section>
 
 <script>
+  import { explainVideoFailure } from "@utils/videoFallback";
+
   const dialog = document.getElementById("gallery-lightbox") as HTMLDialogElement | null;
   const stage = document.getElementById("lightbox-stage");
   const caption = document.getElementById("lightbox-caption");
@@ -126,6 +128,7 @@ const tiles = resolvedTiles.filter(({ item, meta, full }) => item.kind === "befo
     const t = list[current];
     if (t.dataset.video) {
       const video = document.createElement("video");
+      explainVideoFailure(video);
       video.src = t.dataset.video;
       video.poster = t.dataset.full ?? "";
       video.setAttribute("aria-label", t.dataset.alt ?? "");

@@ -10,7 +10,7 @@ the request record, and notifications.
 - The form renders inside Jobber's own embed. This site **cannot** read its fields or tell whether the visitor
   successfully submitted it (cross-origin), and it does not try to.
 - Fallbacks (all use `contact.jobber.workRequestUrl`):
-  - A permanent "Form not working? Open it in a new tab or call …" line **above** the form. It never depends on
+  - A permanent "Form cut off or not loading? Open it in its own tab, call …" line **above** the form. It never depends on
     the embed, so it also covers an error shown *inside* Jobber's frame, which this page cannot detect.
   - A box with "Open Estimate Request Form", "Call …" and "Text us" buttons, shown in place of the form when it fails
     or takes too long (see [Loading states](#loading-states)).

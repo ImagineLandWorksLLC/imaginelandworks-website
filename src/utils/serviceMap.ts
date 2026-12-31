@@ -62,6 +62,16 @@ export async function initServiceMap(el: HTMLElement, pins: MapPin[]): Promise<v
   // OpenFreeMap "positron" vector style (open source, no API key) rendered
   // through MapLibre GL. Without WebGL or the MapLibre
   // chunk, the pins show on a plain background.
+  const showPlainBackground = () => {
+    el.style.background = "var(--color-base-200)";
+    if (el.querySelector("[data-map-note]")) return;
+    const note = document.createElement("p");
+    note.dataset.mapNote = "";
+    note.className = "absolute inset-x-0 top-0 z-[500] m-0 bg-base-100/95 px-14 py-2 text-center text-sm text-base-content";
+    note.setAttribute("role", "status");
+    note.textContent = "The map background didn't load. The pins still link to each city's page.";
+    el.append(note);
+  };
   let vectorLayerAdded = false;
   if (webglSupported()) {
     try {
@@ -74,10 +84,17 @@ export async function initServiceMap(el: HTMLElement, pins: MapPin[]): Promise<v
         import("maplibre-gl/dist/maplibre-gl.css?url").then((m) => loadStylesheet(m.default)),
       ]);
       setWorkerUrl(workerUrl);
-      maplibreGL({
+      const layer = maplibreGL({
         style: "https://tiles.openfreemap.org/styles/positron",
         attribution: OPENFREEMAP_ATTRIBUTION,
       } as Parameters<typeof maplibreGL>[0]).addTo(map);
+      // The map service is blocked or down: say so, or the pins float on an unexplained gray box.
+      const gl = layer.getMaplibreMap();
+      let ready = false;
+      gl.once("styledata", () => (ready = true));
+      gl.on("error", () => {
+        if (!ready) showPlainBackground();
+      });
       vectorLayerAdded = true;
     } catch {
       // fall through to the plain background
@@ -86,7 +103,7 @@ export async function initServiceMap(el: HTMLElement, pins: MapPin[]): Promise<v
   if (!vectorLayerAdded) {
     // No basemap: pins on a plain background. Free raster tiles now need
     // an API key (CARTO stamps "API KEY REQUIRED" on them), and every city is also a text link.
-    el.style.background = "var(--color-base-200)";
+    showPlainBackground();
   }
 
   // Brand colours come from the theme tokens in src/assets/css/app.css, so the map
