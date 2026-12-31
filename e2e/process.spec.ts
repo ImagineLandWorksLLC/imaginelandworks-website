@@ -17,7 +17,40 @@ const offset = (page: Page) =>
 test.describe("How It Works tractor @cross", () => {
   test.skip(({ isMobile }) => isMobile, "the tractor only shows on wide screens");
 
-  test("arrives at the last step within a second, without widening the page", async ({ page }) => {
+  // Steps through the animation instead of watching it, so it works however slowly a browser draws.
+  test("drives the whole line in under a second, without widening the page", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto("/");
+    const trip = await page.evaluate(async () => {
+      const rail = document.querySelector<HTMLElement>(".hiw-rail")!;
+      const root = document.documentElement;
+      const started = new Promise((resolve) =>
+        rail.addEventListener("transitionrun", resolve, { once: true })
+      );
+      document.querySelector("#hiw-track")!.scrollIntoView({ block: "center" });
+      await started;
+      const animation = rail.getAnimations()[0]!;
+      const total = Number(animation.effect!.getComputedTiming().endTime);
+      animation.pause();
+      const at = [0, 0.25, 0.5, 0.75, 0.999].map((part) => {
+        animation.currentTime = total * part;
+        return { x: rail.getBoundingClientRect().x, extra: root.scrollWidth - root.clientWidth };
+      });
+      animation.finish();
+      return { total, x: at.map((p) => p.x), widest: Math.max(...at.map((p) => p.extra)) };
+    });
+    expect(trip.total).toBeLessThanOrEqual(1000);
+    expect(trip.x).toEqual([...trip.x].sort((a, b) => a - b)); // always forwards
+    expect(trip.x.at(-1)! - trip.x[0]!).toBeGreaterThan(500);
+    expect(trip.widest).toBe(0);
+    expect(await offset(page)).toBeLessThanOrEqual(1);
+  });
+
+  test("arrives at the last step within a second, in real time", async ({ page, browserName }) => {
+    test.skip(
+      browserName === "webkit",
+      "WebKit in CI draws only a frame or two during the trip; the test above covers it"
+    );
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto("/");
     const trip = await page.evaluate(async () => {
