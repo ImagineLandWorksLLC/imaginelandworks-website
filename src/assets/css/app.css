@@ -74,9 +74,10 @@
   --color-accent-strong: #856342;
   /* Light tan for stars and icons on tinted forest cards */
   --color-accent-on-dark: #C9A57F;
-  /* Logo orange: header only (estimate button and current-page rule), with near-black text */
+  /* Logo orange: the estimate buttons and the header's current-page rule, with near-black text */
   --color-brand-orange: #EC7827;
   --color-brand-orange-hover: #DC6E22;
+  --color-brand-orange-edge: #B9540F;
   /* Bright leaf green for eyebrows and headings on the forest band */
   --color-secondary-on-dark: #5DBF5D;
 
@@ -214,12 +215,19 @@
 /* -------------------------------------------------------
    SHARED PATTERNS
    ------------------------------------------------------- */
-/* The orange header button. Used once per screen so it stands out. */
+/* The main action: every solid button that leads to /book/ (tests/build.test.ts). Orange with
+   near-black text. The darker edge makes it stand out on white; on the brown band, where orange
+   and brown are too alike, the edge is near-black. Call and Text stay outlined. */
 @utility btn-brand {
   --btn-color: var(--color-brand-orange);
   --btn-fg: var(--color-accent-content);
+  --btn-border: var(--color-brand-orange-edge);
   &:hover {
     --btn-bg: var(--color-brand-orange-hover);
+  }
+  .bg-accent-strong & {
+    --btn-border: var(--color-accent-content);
+    border-width: 2px;
   }
 }
 
