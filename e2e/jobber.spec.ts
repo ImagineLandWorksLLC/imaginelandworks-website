@@ -371,6 +371,22 @@ test("ignores messages that do not come from the form", async ({ page }) => {
   await state(page, "present");
 });
 
+test("the form comes before the rest of the page, so a slow phone does not draw the rest first", async ({
+  page,
+}) => {
+  await page.goto("/book/");
+  const first = await page.evaluate(() => {
+    const services = [...document.querySelectorAll("h2")].find(
+      (h) => h.textContent === "Services We Quote"
+    )!;
+    return !!(
+      document.querySelector("#request-form")!.compareDocumentPosition(services) &
+      Node.DOCUMENT_POSITION_FOLLOWING
+    );
+  });
+  expect(first).toBe(true);
+});
+
 test("the page below does not jump for a range of form heights", async ({ page }, info) => {
   await page.addInitScript(() => {
     const w = window as unknown as { cls: number };
