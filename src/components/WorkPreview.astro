@@ -1,0 +1,77 @@
+---
+// "Our Work" on the home page: real photos, taken from the service pages' own data.
+// The before and after photos are from different angles, so they sit side by side instead of in
+// the slider. Captions say only what the photos show: no place, date or result is on record.
+import { Image } from "astro:assets";
+import { serviceSections } from "@data/serviceSections";
+import type { BeforeAfterPair } from "@data/serviceSections";
+import { resolveServiceImage } from "@utils/images";
+import { iconSvg } from "@utils/icons";
+import SectionHeader from "@components/SectionHeader.astro";
+
+const service = (anchor: string) => serviceSections.find((s) => s.anchor === anchor);
+const photo = (p: { src: string; alt: string } | undefined) => {
+  const meta = resolveServiceImage(p?.src);
+  if (!p || !meta) throw new Error(`WorkPreview: missing photo ${p?.src}`);
+  return { ...p, meta };
+};
+const pair = (p: BeforeAfterPair | undefined) => [
+  { label: "Before", ...photo(p?.before) },
+  { label: "After", ...photo(p?.after) },
+];
+
+const pairs = [
+  { photos: pair(service("pond-cleaning")?.beforeAfterPhotos?.[0]), caption: "Pond bank cleared of tall weeds and brush" },
+  { photos: pair(service("tree-work")?.beforeAfterPhotos?.[0]), caption: "Large tree taken down to a low stump" },
+];
+const single = photo(service("mulching")?.galleryPhotos?.[1]);
+---
+
+<section class="bg-base-200 section-y">
+  <div class="container mx-auto px-6">
+    <SectionHeader title="Our Work" />
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {pairs.map(({ photos, caption }) => (
+        <figure class="m-0">
+          <div class="grid grid-cols-2 gap-1 overflow-hidden rounded-box">
+            {photos.map((p) => (
+              <div class="relative">
+                <Image
+                  src={p.meta}
+                  alt={p.alt}
+                  width={600}
+                  widths={[200, 400, 600]}
+                  sizes="(min-width: 1024px) 200px, (min-width: 768px) 25vw, 50vw"
+                  quality={65}
+                  class="w-full aspect-3/4 object-cover"
+                  loading="lazy"
+                />
+                <span class="absolute left-2 top-2 rounded-field bg-primary px-2.5 py-1 text-sm text-primary-content">{p.label}</span>
+              </div>
+            ))}
+          </div>
+          <figcaption class="mt-3 text-base-content/80">{caption}</figcaption>
+        </figure>
+      ))}
+      <figure class="m-0 md:col-span-2 lg:col-span-1 flex flex-col">
+        <Image
+          src={single.meta}
+          alt={single.alt}
+          width={900}
+          widths={[400, 640, 900]}
+          sizes="(min-width: 1024px) 400px, calc(100vw - 3rem)"
+          quality={65}
+          class="w-full aspect-3/2 lg:aspect-auto lg:h-0 lg:grow object-cover rounded-box"
+          loading="lazy"
+        />
+        <figcaption class="mt-3 text-base-content/80">Forestry mulching in brush</figcaption>
+      </figure>
+    </div>
+
+    <a href="/gallery/" class="btn tap btn-outline btn-primary mt-8">
+      See more of our work
+      <Fragment set:html={iconSvg("arrow-right", "size-3.5")} />
+    </a>
+  </div>
+</section>

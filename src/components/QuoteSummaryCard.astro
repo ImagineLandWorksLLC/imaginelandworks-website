@@ -40,7 +40,7 @@ import TextHandoffButton from "@components/TextHandoffButton.astro";
         await navigator.clipboard.writeText(summary);
         if (status) status.textContent = "Copied.";
       } catch {
-        if (status) status.textContent = "Couldn't copy automatically — select the text above and copy it.";
+        if (status) status.textContent = "Couldn't copy automatically. Select the text above and copy it.";
       }
     });
 

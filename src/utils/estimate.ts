@@ -21,6 +21,8 @@ export type EstimateResult =
       acres: number;
       factors: string[];
       exclusions: string[];
+      /** The minimum project charge sets this range, not the size. */
+      atMinimum: boolean;
     }
   | { kind: "custom"; serviceLabel: string; reason: string; factors: string[] }
   | { kind: "invalid"; errors: Partial<Record<"acres" | "zip", string>> };
@@ -43,15 +45,19 @@ const BASE_FACTORS = [
 
 const EXCLUSIONS = [
   "Permits, surveys, or engineering",
-  "Debris hauling or disposal unless included in your written quote",
-  "Stump grinding, grading, fill, or seeding unless included in your written quote",
+  "Debris hauling or disposal unless included in your written estimate",
+  "Stump grinding, grading, fill, or seeding unless included in your written estimate",
 ];
 
 const ZIP_RE = /^\d{5}$/;
 
 /** Factors that apply to this particular job, based on what the visitor told us. */
-export function describeFactors(input: EstimateInput): string[] {
-  const factors = [...BASE_FACTORS];
+export function describeFactors(input: EstimateInput, service?: Pick<EstimateService, "usesAcreage">): string[] {
+  // Trees, concrete, digging and ponds are not priced by what grows on the lot.
+  const factors =
+    service && !service.usesAcreage
+      ? ["Size and scope of the work", ...BASE_FACTORS.slice(1)]
+      : [...BASE_FACTORS];
   const specific: string[] = [];
   const veg = labelFor(vegetationOptions, input.vegetation);
   const terrain = labelFor(terrainOptions, input.terrain);
@@ -92,7 +98,7 @@ export function calculateEstimate(service: EstimateService, input: EstimateInput
   const { zip: _zip, ...priced } = validateEstimateInput(service, input);
   if (Object.keys(priced).length > 0) return { kind: "invalid", errors: priced };
 
-  const factors = describeFactors(input);
+  const factors = describeFactors(input, service);
 
   if (service.pricingStatus !== "approved") {
     return {
@@ -126,7 +132,8 @@ export function calculateEstimate(service: EstimateService, input: EstimateInput
     };
   }
 
-  return { kind: "range", low, high, serviceLabel: service.label, acres, factors, exclusions: EXCLUSIONS };
+  const atMinimum = low > service.ratePerAcreLow * acres || high > service.ratePerAcreHigh * acres;
+  return { kind: "range", low, high, serviceLabel: service.label, acres, factors, exclusions: EXCLUSIONS, atMinimum };
 }
 
 export const formatMoney = (n: number) => `$${Math.round(n).toLocaleString("en-US")}`;
@@ -143,7 +150,9 @@ export function describeResult(result: EstimateResult): { headline: string; note
     case "range":
       return {
         headline: `${formatMoney(result.low)}–${formatMoney(result.high)}`,
-        note: "Preliminary planning range for a typical job of this size.",
+        note: result.atMinimum
+          ? "Preliminary planning range. At this size, our minimum charge for a job sets the price."
+          : "Preliminary planning range for a typical job of this size.",
       };
     case "custom":
       return { headline: CUSTOM_ESTIMATE_LABEL, note: result.reason };

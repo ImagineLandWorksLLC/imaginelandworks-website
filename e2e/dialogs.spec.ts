@@ -76,6 +76,6 @@ test.describe("gallery viewer @cross", () => {
 
 test("home page loads without errors @cross", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Landworks Done Right");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Land Clearing & Excavation in Lakeland, FL");
   await expect(page.locator("#est-result")).toContainText("$");
 });

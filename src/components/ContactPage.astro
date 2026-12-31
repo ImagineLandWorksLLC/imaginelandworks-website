@@ -75,6 +75,7 @@ function brandIconSvg(key: keyof typeof brandIcons, cls = "size-5") {
             <li class="py-5 first:pt-0">
               <a
                 href={contact.phone.tel}
+                data-cta="call"
                 class="tap flex items-center gap-4 group no-underline"
               >
                 <span class="shrink-0 w-11 h-11 rounded-box bg-primary/10 text-primary flex items-center justify-center group-hover:bg-primary group-hover:text-primary-content transition-colors duration-(--motion-hover)">
@@ -82,11 +83,10 @@ function brandIconSvg(key: keyof typeof brandIcons, cls = "size-5") {
                 </span>
                 <div class="min-w-0">
                   <p class="text-xs uppercase tracking-widest text-base-content/70 mb-0.5">Phone</p>
-                  <p class="font-heading text-xl text-primary group-hover:text-secondary transition-colors duration-(--motion-hover) mb-0 truncate">
+                  <p class="font-heading text-xl text-primary group-hover:text-secondary transition-colors duration-(--motion-hover) mb-0 whitespace-nowrap">
                     {contact.phone.display}
                   </p>
                 </div>
-                <span class="badge badge-secondary badge-soft ml-auto shrink-0 text-xs">Click to call</span>
               </a>
             </li>
 
@@ -94,6 +94,7 @@ function brandIconSvg(key: keyof typeof brandIcons, cls = "size-5") {
             <li class="py-5">
               <a
                 href={`mailto:${contact.email}`}
+                data-cta="email"
                 class="tap flex items-center gap-4 group no-underline"
               >
                 <span class="shrink-0 w-11 h-11 rounded-box bg-primary/10 text-primary flex items-center justify-center group-hover:bg-primary group-hover:text-primary-content transition-colors duration-(--motion-hover)">
@@ -101,7 +102,7 @@ function brandIconSvg(key: keyof typeof brandIcons, cls = "size-5") {
                 </span>
                 <div class="min-w-0">
                   <p class="text-xs uppercase tracking-widest text-base-content/70 mb-0.5">Email</p>
-                  <p class="font-heading text-base text-primary group-hover:text-secondary transition-colors duration-(--motion-hover) mb-0 truncate">
+                  <p class="font-heading text-base text-primary group-hover:text-secondary transition-colors duration-(--motion-hover) mb-0 break-all">
                     {contact.email}
                   </p>
                 </div>

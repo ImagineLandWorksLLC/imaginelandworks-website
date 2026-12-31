@@ -133,7 +133,7 @@ export async function initServiceMap(el: HTMLElement, pins: MapPin[]): Promise<v
 
     const marker = L.marker([pin.lat, pin.lng], {
       icon,
-      alt: `${pin.name}, FL — view land clearing services`,
+      alt: `${pin.name}, FL: view land clearing services`,
     }).addTo(map);
     marker.bindPopup(
       `<div style="font-family:sans-serif;min-width:130px;">

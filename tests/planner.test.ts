@@ -62,6 +62,28 @@ describe("recommendServices", () => {
     expect(result.notes.join(" ")).toMatch(/on-site assessment/);
   });
 
+  it("covers storm cleanup, ponds and grading, and never offers lawn care for them", () => {
+    const storm = recommendServices({ propertyType: "residential", outcome: "storm-cleanup" });
+    expect(storm.recommendations[0]).toMatchObject({ slug: "tree-work", confidence: "likely" });
+    expect(storm.notes.join(" ")).toMatch(/power line/);
+    expect(slugs({ propertyType: "residential", outcome: "clean-pond" })).toEqual(["pond-cleaning"]);
+    expect(find({ outcome: "grade-land" }, "site-preparation")?.confidence).toBe("likely");
+    for (const outcome of ["storm-cleanup", "clean-pond", "grade-land"] as const) {
+      expect(slugs({ propertyType: "residential", outcome })).not.toContain("lawn-care");
+    }
+  });
+
+  it("gives a next step, not a guess, to someone who isn't sure", () => {
+    const result = recommendServices({ propertyType: "residential", outcome: "not-sure" });
+    expect(result.recommendations).toEqual([]);
+    expect(result.notes[0]).toMatch(/suggest what fits/);
+  });
+
+  it("can suggest every service we offer", () => {
+    const offered = new Set(RULES.flatMap((r) => r.suggest.map((s) => s.slug)));
+    expect([...offered].sort()).toEqual(services.map((s) => s.anchor).sort());
+  });
+
   it("merges duplicate suggestions, keeping the highest confidence and all reasons", () => {
     const rec = find({ outcome: "remove-structure", propertyType: "vacant" }, "land-clearing");
     expect(rec?.confidence).toBe("possible");

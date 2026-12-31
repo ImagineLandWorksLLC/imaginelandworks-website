@@ -19,7 +19,7 @@ import Schema from "@components/Schema.astro";
 import { serviceSections } from "@data/serviceSections";
 import { reviews } from "@data/reviews";
 import { serviceCities } from "@data/serviceArea";
-import { contact, getSocialHref } from "@data/contact";
+import { contact } from "@data/contact";
 import { defaultValueProps } from "@data/valueProps";
 import { buildBreadcrumbSchema, buildLocalBusinessSchema, SITE_URL } from "@utils/schema";
 import PricingRange from "@components/services/PricingRange.astro";
@@ -50,6 +50,8 @@ const pricing =
         note: ESTIMATE_DISCLAIMER,
       }
     : null;
+// One relevant review: the tree removal one on Tree Work, the storm cleanup and driveway one elsewhere.
+const review = reviews.find((r) => r.name === (service.anchor === "tree-work" ? "Dave Fuhrmann" : "Florida Boy")) ?? reviews[0]!;
 const relatedProjects = publishedProjects.filter(
   (p) => p.category === service.anchor || p.services?.includes(service.anchor),
 );
@@ -138,7 +140,7 @@ const breadcrumbSchema = buildBreadcrumbSchema([
   </section>
 
   {pricing && (
-    <PricingRange {...pricing} serviceName={service.title} />
+    <PricingRange {...pricing} serviceName={service.title} slug={service.anchor} />
   )}
 
   <ServiceProcess steps={service.processSteps} />
@@ -177,12 +179,7 @@ const breadcrumbSchema = buildBreadcrumbSchema([
 
   <ValueProps items={defaultValueProps} />
 
-  <Testimonials
-    layout="featured"
-    reviews={reviews}
-    ctaLabel="Read More Reviews"
-    ctaHref={getSocialHref("google")}
-  />
+  <Testimonials reviews={[review]} />
 
   <ServiceArea
     cities={serviceCities}

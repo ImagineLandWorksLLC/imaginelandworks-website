@@ -53,7 +53,7 @@ describe.skipIf(!hasDist)("build output", () => {
 
   it("shows owner-approved dollar figures only", () => {
     const home = page("/");
-    expect(home).toContain("Get a Ballpark Estimate");
+    expect(home).toContain("Get a Ballpark Price");
     // land clearing is the default calculator selection: $4,500 x 1 acre
     expect(home).toContain("$4,500–$8,000");
     // the old, unverified service-page ranges are gone
@@ -295,8 +295,8 @@ describe.skipIf(!hasDist)("build output", () => {
 
   it("shows reviews before the calculator on the home page and one before the form on /book/", () => {
     const home = page("/");
-    expect(home.indexOf("What Clients Say")).toBeGreaterThan(0);
-    expect(home.indexOf("What Clients Say")).toBeLessThan(home.indexOf("data-estimate-calculator"));
+    expect(home.indexOf("What Customers Say")).toBeGreaterThan(0);
+    expect(home.indexOf("What Customers Say")).toBeLessThan(home.indexOf("data-estimate-calculator"));
     const book = page("/book/");
     expect(book.match(/<blockquote/g)).toHaveLength(1);
     expect(book.indexOf("<blockquote")).toBeLessThan(book.indexOf('id="request-form"'));
@@ -311,6 +311,17 @@ describe.skipIf(!hasDist)("build output", () => {
     expect(fallback).toContain(contact.jobber.workRequestUrl);
     expect(fallback).toContain(`href="${contact.phone.tel}"`);
     expect(fallback).toContain(`href="sms:${contact.phone.tel.replace(/^tel:/, "")}"`);
+  });
+
+  it("labels every phone, text and email link outside the legal pages for tracking", () => {
+    for (const p of pages) {
+      const main = /^\/(privacy|terms|accessibility)\//.test(p.route) ? "" : p.html;
+      for (const [tag, scheme] of main.matchAll(/<a\b[^>]*href="(tel|sms|mailto):[^>]*>/g)) {
+        if (/data-jobber|data-booking/.test(tag)) continue;
+        const type = { tel: "call", sms: "text", mailto: "email" }[scheme!];
+        expect(tag, p.route).toContain(`data-cta="${type}"`);
+      }
+    }
   });
 
   it("never shows placeholder or coming-soon tiles", () => {
