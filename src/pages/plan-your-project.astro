@@ -288,7 +288,9 @@ const radioCard =
     function showErrors(errors: StepErrors): HTMLElement | null {
       let first: HTMLElement | null = null;
       const count = Object.values(errors).filter(Boolean).length;
-      errorCount.textContent = count > 1 ? `${count} answers need fixing.` : "";
+      const countText = count > 1 ? `${count} answers need fixing.` : "";
+      // Only on a change, so typing does not make screen readers repeat it.
+      if (errorCount.textContent !== countText) errorCount.textContent = countText;
       root!.querySelectorAll<HTMLElement>("[data-error-for]").forEach((el) => {
         const name = el.dataset.errorFor as keyof PlannerAnswers;
         const message = errors[name] ?? "";
@@ -402,8 +404,8 @@ const radioCard =
       step = result.step;
       furthest = Math.max(furthest, step);
       render(changed);
-      // Blocked by a validation error: take the user to the field that needs fixing.
-      if (!changed && firstInvalid) firstInvalid.focus();
+      // Blocked by a validation error, on this step or an earlier one: go to the field to fix.
+      firstInvalid?.focus();
     }
 
     // ── Events ───────────────────────────────────────────────────────────────

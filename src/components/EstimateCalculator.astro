@@ -324,7 +324,7 @@ const overMax = maxAcres + sliderStep;
       const text = incomplete
         ? "Enter all 5 digits, or leave it blank."
         : status
-          ? zipMessage(status, value)
+          ? `${status.kind === "unknown" ? "Let's check your location. " : ""}${zipMessage(status, value)}`
           : "";
       // Still incomplete: keep the message until the ZIP is finished or cleared.
       if (!text && value && zip.hasAttribute("aria-invalid")) return;

@@ -7,7 +7,8 @@ import { textUsHref } from "@utils/textHandoff";
   <p class="font-heading text-primary text-sm uppercase tracking-widest mb-3">
     Check Your ZIP Code
   </p>
-  <form class="flex gap-2" novalidate>
+  <!-- method="dialog": pressing Check before the script has loaded does nothing, instead of reloading the page. -->
+  <form class="flex gap-2" method="dialog" novalidate>
     <label for="zip-checker-input" class="sr-only">ZIP code</label>
     <input
       id="zip-checker-input"
@@ -76,10 +77,12 @@ import { textUsHref } from "@utils/textHandoff";
         result.replaceChildren(line(message, "text-secondary font-bold"));
         next.href = `/service-area/${status.citySlug}/`;
         next.textContent = "View local services →";
+        delete next.dataset.cta;
       } else if (status.kind === "likely") {
         result.replaceChildren(line(message, "text-primary font-bold"));
         next.href = "/book/";
         next.textContent = "Request an estimate →";
+        next.dataset.cta = "estimate";
       } else {
         result.replaceChildren(line("Let's check your location.", "text-primary font-bold"), line(message, "text-base-content/80"));
       }
