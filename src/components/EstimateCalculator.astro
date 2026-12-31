@@ -71,7 +71,7 @@ const overMax = maxAcres + sliderStep;
         <div id="est-size" data-acreage-field>
           <label for="est-acreage" class="flex items-baseline justify-between font-heading text-primary text-sm uppercase tracking-widest mb-3">
             <span>Lot Size</span>
-            <span id="est-acreage-value" class="text-secondary normal-case tracking-normal">{formatAcreage(initialAcres)}</span>
+            <span id="est-acreage-value" class="text-secondary normal-case tracking-normal tabular-nums">{formatAcreage(initialAcres)}</span>
           </label>
           <input
             id="est-acreage"
@@ -149,7 +149,7 @@ const overMax = maxAcres + sliderStep;
         <p class="text-base-content/70 text-sm uppercase tracking-widest font-heading mb-2">
           Estimated Range
         </p>
-        <p id="est-result" class="font-heading text-primary text-4xl md:text-5xl">{initial.headline}</p>
+        <p id="est-result" class="tabular-nums font-heading text-primary text-4xl md:text-5xl">{initial.headline}</p>
         <p id="est-note" class="text-base-content/70 text-sm max-w-md mx-auto mt-3">{initial.note}</p>
         <!-- Screen-reader announcement, debounced so dragging the slider doesn't announce every step -->
         <p id="est-announce" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></p>
@@ -192,7 +192,7 @@ const overMax = maxAcres + sliderStep;
   import type { EstimateInput } from "@utils/estimate";
   import { buildQuoteSummary, saveQuoteSummary } from "@utils/quoteSummary";
   import { wireTextHandoff } from "@utils/textHandoff";
-  import { checkZip } from "@utils/zip";
+  import { checkZip, zipMessage } from "@utils/zip";
   import type { Access, Terrain, Vegetation } from "@data/projectOptions";
 
   type Mode = "simple" | "detailed";
@@ -284,7 +284,7 @@ const overMax = maxAcres + sliderStep;
       const text = describeResult(est);
       result.textContent = text.headline;
       result.className =
-        "font-heading text-primary " + (est.kind === "range" ? "text-4xl md:text-5xl" : "text-2xl md:text-3xl");
+        "tabular-nums font-heading text-primary " + (est.kind === "range" ? "text-4xl md:text-5xl" : "text-2xl md:text-3xl");
       note.textContent = text.note;
       fill(factorsList, est.kind === "invalid" ? [] : est.factors);
       fill(exclusionsList, est.kind === "range" ? est.exclusions : []);
@@ -296,25 +296,7 @@ const overMax = maxAcres + sliderStep;
         announceTimer = window.setTimeout(() => (announce.textContent = message), announceNow ? 0 : 700);
       }
 
-      // ZIP feedback reuses the ZIP checker's rules. Only a complete entry gets a verdict.
-      zipStatus.textContent = "";
-      zipStatus.className = "text-xs mt-1 min-h-4";
-      zip.removeAttribute("aria-invalid");
-      if (mode === "detailed" && input.zip && input.zip.length === 5) {
-        const z = checkZip(input.zip, serviceZips);
-        if (z.kind === "invalid") {
-          zipStatus.textContent = "Enter a valid 5-digit ZIP code.";
-          zipStatus.classList.add("text-error");
-          zip.setAttribute("aria-invalid", "true");
-        } else if (z.kind === "served") {
-          zipStatus.textContent = `✓ We serve ${z.cityName}.`;
-          zipStatus.classList.add("text-secondary");
-        } else if (z.kind === "likely") {
-          zipStatus.textContent = "You're likely in our service area.";
-        } else {
-          zipStatus.textContent = "Not sure, but we may still be able to help.";
-        }
-      }
+      showZipStatus(mode === "detailed" ? (input.zip ?? "") : "");
 
       summary = buildQuoteSummary({
         source: "estimate-calculator",
@@ -329,6 +311,28 @@ const overMax = maxAcres + sliderStep;
           est.kind === "range" ? `${formatMoney(est.low)}–${formatMoney(est.high)}` : undefined,
       });
       copyBtn.hidden = !touched;
+    }
+
+    /**
+     * ZIP feedback, with the ZIP checker's rules and wording. A complete ZIP gets a verdict; an
+     * incomplete one is only flagged once the visitor leaves the field. Written only when it
+     * changes, so moving the slider does not make screen readers repeat it.
+     */
+    function showZipStatus(value: string, leaving = false) {
+      const incomplete = leaving && value.length > 0 && value.length < 5;
+      const status = value.length === 5 ? checkZip(value, serviceZips) : undefined;
+      const text = incomplete
+        ? "Enter all 5 digits, or leave it blank."
+        : status
+          ? zipMessage(status, value)
+          : "";
+      // Still incomplete: keep the message until the ZIP is finished or cleared.
+      if (!text && value && zip.hasAttribute("aria-invalid")) return;
+      if (zipStatus.textContent === text) return;
+      zipStatus.textContent = text;
+      zipStatus.className = `text-xs mt-1 min-h-4 ${incomplete ? "text-error" : status?.kind === "served" ? "text-secondary" : ""}`;
+      if (incomplete) zip.setAttribute("aria-invalid", "true");
+      else zip.removeAttribute("aria-invalid");
     }
 
     const markTouched = () => {
@@ -352,6 +356,7 @@ const overMax = maxAcres + sliderStep;
       markTouched();
       update();
     });
+    zip.addEventListener("change", () => showZipStatus(zip.value, true));
     [vegetation, terrain, access, haul].forEach((el) =>
       el.addEventListener("change", () => {
         markTouched();
