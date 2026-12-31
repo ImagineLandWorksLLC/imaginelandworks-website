@@ -27,12 +27,11 @@ export const services: Service[] = [
     icon: "mountain-sun",
     anchor: "land-clearing",
     featured: true,
-    // Stand-in from a site preparation job until there is a photo of clearing itself.
     leadPhoto: {
-      src: "site-preparation/gallery/job-1.jpg",
-      alt: "Imagine Land Works track loader beside a cleared, leveled lot bordered by trees",
-      caption: "Cleared and leveled lot, a site prep job",
-      position: "80% 60%",
+      src: "land-clearing/gallery/job-1.jpg",
+      alt: "Deere backhoe at the edge of the woods behind uprooted stumps, roots and brush",
+      caption: "Backhoe on a lot with stumps and roots pulled up",
+      position: "65% 40%",
     },
   },
   {

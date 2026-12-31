@@ -53,12 +53,12 @@ and a Google search URL whose query was misspelled ("landwork").
 ## 2. Original service photographs
 
 - **Needed:**
-  - Real photos for land clearing, bush hogging and excavation. The other six services have them. Until then the home
-    page shows a site prep photo for land clearing and a pond job for excavation, each with a caption saying so.
+  - Real photos of bush hogging, and a wide one of digging for the excavation card and page. Until then those show an
+    excavator parked on an open lot, with a caption saying so.
   - Before/after pairs taken from the same spot.
 - **Why:** Services without photos now use a text-first layout, and empty galleries are hidden (a build test blocks
   "coming soon" tiles). Real work photos are the strongest trust signal for a contractor and help image search.
-  The most useful first: land clearing (machine at work, before/after), then excavation. Landscape orientation, at least 1600 px wide.
+  The most useful first: excavation (digging), then land clearing before/after pairs. Landscape orientation, at least 1600 px wide.
 - **Also wanted:** a wider, higher-resolution version of the hero photo (the current one is 1170 px wide, so the
   desktop hero shows it on the right two-thirds only), and a photo of the dump truck for its equipment card.
 - **Unlocks:**
