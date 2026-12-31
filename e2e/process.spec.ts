@@ -24,11 +24,9 @@ test.describe("How It Works tractor @cross", () => {
     const trip = await page.evaluate(async () => {
       const rail = document.querySelector<HTMLElement>(".hiw-rail")!;
       const root = document.documentElement;
-      const started = new Promise((resolve) =>
-        rail.addEventListener("transitionrun", resolve, { once: true })
-      );
-      document.querySelector("#hiw-track")!.scrollIntoView({ block: "center" });
-      await started;
+      // Start it here and read it at once, before a slow browser can finish it.
+      const line = document.querySelector<HTMLElement>(".hiw-line")!;
+      line.classList.add("is-done");
       const animation = rail.getAnimations()[0]!;
       const total = Number(animation.effect!.getComputedTiming().endTime);
       animation.pause();
@@ -37,13 +35,19 @@ test.describe("How It Works tractor @cross", () => {
         return { x: rail.getBoundingClientRect().x, extra: root.scrollWidth - root.clientWidth };
       });
       animation.finish();
+      line.classList.remove("is-done");
       return { total, x: at.map((p) => p.x), widest: Math.max(...at.map((p) => p.extra)) };
     });
     expect(trip.total).toBeLessThanOrEqual(1000);
     expect(trip.x).toEqual([...trip.x].sort((a, b) => a - b)); // always forwards
     expect(trip.x.at(-1)! - trip.x[0]!).toBeGreaterThan(500);
     expect(trip.widest).toBe(0);
-    expect(await offset(page)).toBeLessThanOrEqual(1);
+    // Scrolling to it is what starts it for visitors.
+    await page.evaluate(() =>
+      document.querySelector("#hiw-track")!.scrollIntoView({ block: "center" })
+    );
+    await expect(page.locator(".hiw-line")).toHaveClass(/is-done/);
+    await expect.poll(() => offset(page)).toBeLessThanOrEqual(1);
   });
 
   test("arrives at the last step within a second, in real time", async ({ page, browserName }) => {
