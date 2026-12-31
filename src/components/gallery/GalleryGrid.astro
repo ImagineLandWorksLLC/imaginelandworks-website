@@ -175,7 +175,10 @@ const tiles = resolvedTiles.filter(({ item, meta, full }) => item.kind === "befo
     // Safari does not focus a link when it is clicked, so the browser may not return there itself.
     opener?.focus({ preventScroll: true });
     window.setTimeout(() => {
-      if (!dialog.open) stage?.replaceChildren();
+      if (dialog.open) return;
+      stage?.replaceChildren();
+      // A browser that draws slowly may still be fading: end it, so the viewer is really gone.
+      dialog.getAnimations({ subtree: true }).forEach((fade) => fade.finish());
     }, 300);
   });
   document.addEventListener("keydown", (e) => {
