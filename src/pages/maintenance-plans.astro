@@ -5,7 +5,6 @@ import PhotoGallery from "@components/services/PhotoGallery.astro";
 import FAQSection from "@components/FAQSection.astro";
 import FreeEstimateCTA from "@components/FreeEstimateCTA.astro";
 import Schema from "@components/Schema.astro";
-import { contact } from "@data/contact";
 import { serviceSections } from "@data/serviceSections";
 import { buildBreadcrumbSchema, SITE_URL } from "@utils/schema";
 
@@ -53,15 +52,14 @@ const faqSchema = {
   <Schema slot="head" schema={faqSchema} />
 
   <section class="bg-base-100 section-y">
-    <div class="container mx-auto px-6 text-center max-w-3xl">
-      <p class="eyebrow mb-2">Maintenance Plans</p>
+    <div class="container mx-auto px-6 max-w-4xl">
       <h1 class="text-primary font-heading leading-tight">Recurring Lawn Maintenance in Lakeland, FL</h1>
       <p class="text-base-content/70 text-lg leading-relaxed mt-4">
-        Keep your lawn looking its best without having to think about it. Tell us about your property and we'll
+        Tell us about your property and we'll
         recommend a mowing and upkeep schedule that fits.
       </p>
       <a href="/book/" class="btn tap btn-brand btn-lg mt-8" data-maintenance-cta data-cta="estimate">
-        Request a Recurring Lawn Estimate
+        Get a Free Estimate
       </a>
     </div>
   </section>
@@ -140,13 +138,8 @@ const faqSchema = {
   <FAQSection faqs={faqs} />
 
   <FreeEstimateCTA
-    headline="Ready for a Lawn You Don't Have to Think About?"
-    subheadline="Free Estimates"
-    body="Tell us about your property and that you're interested in ongoing service. We'll follow up with a recommended schedule and a straight, honest estimate."
-    ctaLabel="Get a Free Estimate"
-    ctaHref="/book/"
-    phone={contact.phone.display}
-    phoneLabel="Call Us Today"
+    headline="Ask About Recurring Lawn Care"
+    body="Tell us about your property and that you want ongoing service. We'll follow up with a schedule and a written estimate."
   />
 </DefaultLayout>
 

@@ -30,16 +30,16 @@ const resolvedTiles = await Promise.all(
 const tiles = resolvedTiles.filter(({ item, meta, full }) => item.kind === "before-after" || (meta && full));
 ---
 
-<section class="bg-base-100 section-y">
+<section class="bg-base-100 pt-4 pb-12 md:pb-20">
   <div class="container mx-auto px-6">
 
     <!-- The filter needs JavaScript. Its space is kept until the script runs, so the photos don't jump. -->
     <noscript><style is:inline>[data-gallery-filter] { display: none; }</style></noscript>
     {categories.length > 1 && (
-      <fieldset class="max-w-6xl mx-auto mb-10 flex flex-wrap justify-center gap-2 invisible" data-gallery-filter>
+      <fieldset class="relative min-w-0 -mx-6 mb-6 flex gap-2 overflow-x-auto px-6 py-1 sm:mx-0 sm:flex-wrap sm:px-0 invisible" data-gallery-filter>
         <legend class="sr-only">Filter projects by service</legend>
         {[{ slug: "all", label: "All" }, ...categories].map((c, i) => (
-          <label class="gallery-chip btn tap btn-sm btn-outline btn-primary has-checked:bg-primary has-checked:text-primary-content has-focus-visible:outline-2 has-focus-visible:outline-offset-2">
+          <label class="gallery-chip shrink-0 btn tap btn-sm btn-outline btn-primary has-checked:bg-primary has-checked:text-primary-content has-focus-visible:outline-2 has-focus-visible:outline-offset-2">
             <input type="radio" name="gallery-category" value={c.slug} class="sr-only" checked={i === 0} />
             {c.label}
           </label>
@@ -47,7 +47,7 @@ const tiles = resolvedTiles.filter(({ item, meta, full }) => item.kind === "befo
       </fieldset>
     )}
 
-    <div class="grid grid-cols-1 items-start sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+    <div class="grid grid-cols-1 items-start sm:grid-cols-2 lg:grid-cols-3 gap-5">
       {tiles.map(({ item, photo, video, meta, full }, i) => (
         photo && meta && full ? (
           <a

@@ -8,7 +8,6 @@ import Schema from "@components/Schema.astro";
 import { resources, resourceCategoryLabels } from "@data/resources";
 import { formatResourceDate, getPublishedResources, getRelatedResources } from "@utils/resources";
 import { serviceSections } from "@data/serviceSections";
-import { contact } from "@data/contact";
 import { buildBreadcrumbSchema, LOGO_URL, SITE_URL } from "@utils/schema";
 import { shareImageUrl } from "@utils/shareImage";
 import RelatedArticles from "@components/RelatedArticles.astro";
@@ -131,13 +130,5 @@ const faqSchema = resource.faqs && resource.faqs.length > 0
     />
   )}
 
-  <FreeEstimateCTA
-    headline="Get a Free Estimate for Your Property"
-    subheadline="No Obligation. No Guesswork."
-    body="Ready to find out what your land actually needs? We'll assess your property and give you a straight, honest estimate, fast."
-    ctaLabel="Get a Free Estimate"
-    ctaHref="/book/"
-    phone={contact.phone.display}
-    phoneLabel="Call Us Today"
-  />
+  <FreeEstimateCTA headline="Get a Free Estimate for Your Property" />
 </DefaultLayout>

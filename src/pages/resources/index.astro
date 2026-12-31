@@ -5,7 +5,6 @@ import FreeEstimateCTA from "@components/FreeEstimateCTA.astro";
 import Schema from "@components/Schema.astro";
 import { resources, resourceCategoryLabels } from "@data/resources";
 import { formatResourceDate, getPublishedResources } from "@utils/resources";
-import { contact } from "@data/contact";
 import { buildBreadcrumbSchema, SITE_URL } from "@utils/schema";
 
 const seoTitle = "Land Clearing & Site Prep Resources";
@@ -22,14 +21,11 @@ const breadcrumbSchema = buildBreadcrumbSchema([
   <Schema slot="head" schema={breadcrumbSchema} />
 
   <section class="bg-base-100 section-y">
-    <div class="container mx-auto px-6 text-center max-w-4xl">
-      <p class="eyebrow mb-2">
-        Guides &amp; Resources
-      </p>
+    <div class="container mx-auto px-6">
       <h1 class="text-primary font-heading leading-tight">
         Land Clearing &amp; Site Prep Resources
       </h1>
-      <p class="text-base-content/70 text-lg leading-relaxed max-w-2xl mx-auto mt-4">
+      <p class="text-base-content/70 text-lg leading-relaxed max-w-2xl mt-4 mb-0">
         Straight answers on cost, permits, and what to know before prepping land in Central Florida.
       </p>
     </div>
@@ -44,7 +40,7 @@ const breadcrumbSchema = buildBreadcrumbSchema([
 
   <section class="bg-base-200 section-y">
     <div class="container mx-auto px-6">
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         {getPublishedResources(resources).map((resource) => (
           <a
             href={`/resources/${resource.slug}/`}
@@ -71,13 +67,5 @@ const breadcrumbSchema = buildBreadcrumbSchema([
     </div>
   </section>
 
-  <FreeEstimateCTA
-    headline="Ready to Start Your Project?"
-    subheadline="No Obligation. No Guesswork."
-    body="Now that you know the costs and the process, let's talk specifics. Get a straight, honest estimate for your property, fast."
-    ctaLabel="Get a Free Estimate"
-    ctaHref="/book/"
-    phone={contact.phone.display}
-    phoneLabel="Call Us Today"
-  />
+  <FreeEstimateCTA />
 </DefaultLayout>

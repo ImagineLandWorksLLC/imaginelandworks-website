@@ -6,7 +6,6 @@ import FreeEstimateCTA from "@components/FreeEstimateCTA.astro";
 import BeforeAfterSlider from "@components/BeforeAfterSlider.astro";
 import Schema from "@components/Schema.astro";
 import { serviceSections } from "@data/serviceSections";
-import { contact } from "@data/contact";
 import { buildBreadcrumbSchema, SITE_URL } from "@utils/schema";
 import { resolveServiceImage } from "@utils/images";
 import { publishedProjects } from "@utils/siteProjects";
@@ -171,13 +170,5 @@ const breadcrumbSchema = buildBreadcrumbSchema([
     </div>
   </section>
 
-  <FreeEstimateCTA
-    headline="Have a Similar Project?"
-    subheadline="No Obligation. No Guesswork."
-    body="Tell us about your property and we'll give you a straight, honest estimate."
-    ctaLabel="Request a Similar Project"
-    ctaHref="/book/"
-    phone={contact.phone.display}
-    phoneLabel="Call Us Today"
-  />
+  <FreeEstimateCTA headline="Have a Similar Project?" />
 </DefaultLayout>

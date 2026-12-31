@@ -12,7 +12,6 @@ import EstimateCalculator from "@components/EstimateCalculator.astro";
 import { services } from "@data/services";
 import { reviews } from "@data/reviews";
 import { serviceCities } from "@data/serviceArea";
-import { contact } from "@data/contact";
 import { faqs } from "@data/faqs";
 import { estimateServices } from "@data/estimator";
 import { buildLocalBusinessSchema } from "@utils/schema";
@@ -62,13 +61,5 @@ const faqSchema = {
     ctaHref="/service-area/"
   />
   <FAQSection faqs={faqs} />
-  <FreeEstimateCTA
-    headline="Get a Free Estimate"
-    subheadline="No Obligation. No Guesswork."
-    body="Tell us about the lot, the brush or the dig, and we'll give you a written estimate."
-    ctaLabel="Get a Free Estimate"
-    ctaHref="/book/"
-    phone={contact.phone.display}
-    phoneLabel="Call Us Today"
-  />
+  <FreeEstimateCTA body="Tell us about the lot, the brush or the dig, and we'll give you a written estimate." />
 </DefaultLayout>
